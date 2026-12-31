@@ -1,0 +1,260 @@
+{
+  "meta": {
+    "experiment": "Experiment 5 - Honest reliability ceiling",
+    "date": "2026-12-31",
+    "formula": "r_observed = r_true * sqrt(rel_brain * rel_iq)",
+    "published_inputs": {
+      "hcp_observed_r": 0.457,
+      "hcp_60min_fc_reliability": 0.96,
+      "hcp_60min_fc_note": "published figure is above 0.96; we use 0.96 as the lower bound",
+      "published_6min_rest_edge_icc": 0.29,
+      "nih_toolbox_fluid_reliability": 0.79,
+      "nih_toolbox_total_reliability": 0.86
+    },
+    "claim": "No estimate here beats the 0.457 record. The analysis estimates what reliability allows, not a new record.",
+    "sources": [
+      "HCP 0.457 observed r and 60-minute FC reliability >0.96, 6-minute rest edge ICC ~0.29, NIH Toolbox fluid 0.79 and total 0.86 are published inputs supplied with this experiment.",
+      "Experiment 3 split-half and test-retest edge reliability JSONs in experiments/results/.",
+      "Experiment 3 model r values in experiments/results/exp3_results.json."
+    ],
+    "caveats": [
+      "The attenuation model assumes classical measurement error with independent errors and the same true-score correlation; it is a benchmark, not a strict bound on every observed model r.",
+      "Experiment 3 test-retest has only 18 ABIDE II pairs and only 1 of 18 is in the 866-person model cohort; split-half shares session noise and is not day-to-day reliability.",
+      "The 0.457 calibration uses the published HCP figure supplied by the owner; we did not re-derive that record from raw HCP data.",
+      "The ABIDE II best observed median r (0.3955, motion scrubbing) is above the 0.258-0.352 attenuation range from Experiment 3's own brain reliabilities. It is still below the 0.457 record. This gap means the simple attenuation model is approximate and the model may pick up non-brain variance (for example age, sex, motion or cohort differences); it is not evidence that the record is beaten."
+    ]
+  },
+  "calibration": {
+    "iq_total_0.86": {
+      "rel_brain_hcp_60min": 0.96,
+      "rel_iq": 0.86,
+      "r_true": 0.502958,
+      "max_observed_if_brain_reliability_1": 0.466424
+    },
+    "iq_fluid_0.79": {
+      "rel_brain_hcp_60min": 0.96,
+      "rel_iq": 0.79,
+      "r_true": 0.524768,
+      "max_observed_if_brain_reliability_1": 0.466424
+    }
+  },
+  "exp3_reliability": {
+    "split_half": {
+      "cc200": {
+        "raw_fisher": 0.5688,
+        "cov_shrinkage": 0.5618,
+        "partial_corr": 0.3778,
+        "motion_scrub": 0.5562
+      },
+      "cc400": {
+        "raw_fisher": 0.5283,
+        "cov_shrinkage": 0.5203,
+        "partial_corr": 0.3735,
+        "motion_scrub": 0.5165
+      },
+      "abide2_hcp": {
+        "raw_fisher": 0.4559,
+        "cov_shrinkage": 0.4503,
+        "partial_corr": 0.3836,
+        "motion_scrub": 0.4553
+      },
+      "abide2_gordon": {
+        "raw_fisher": 0.4064,
+        "cov_shrinkage": 0.4014,
+        "partial_corr": 0.3587,
+        "motion_scrub": 0.4036
+      }
+    },
+    "test_retest": {
+      "n_pairs": 18,
+      "abide2_hcp": {
+        "raw_fisher": 0.3676,
+        "cov_shrinkage": 0.3648,
+        "partial_corr": 0.1631,
+        "motion_scrub": 0.3664
+      },
+      "abide2_gordon": {
+        "raw_fisher": 0.3062,
+        "cov_shrinkage": 0.3043,
+        "partial_corr": 0.1373,
+        "motion_scrub": 0.3078
+      },
+      "note": "18 ABIDE II DCAN pairs; only 1 of 18 is in the 866-person model cohort"
+    }
+  },
+  "attainable_r_by_scenario": [
+    {
+      "scenario": "published_6min_rest_edge_icc",
+      "label": "Published 6-minute resting-state edge ICC",
+      "note": "published HCP/resting-state figure supplied with this experiment; approximate",
+      "rel_brain": 0.29,
+      "attainable_r_iq_total_0.86": 0.251177,
+      "attainable_r_iq_fluid_0.79": 0.251177,
+      "attainable_r_if_calibrated_total_but_abide_iq_fluid": 0.240738,
+      "ratio_to_hcp_record_0.457": 0.549621,
+      "below_hcp_record": true
+    },
+    {
+      "scenario": "exp3_test_retest_abide2_hcp_raw",
+      "label": "Experiment 3 test-retest, ABIDE II HCP2016 raw Fisher-z",
+      "note": "18 pairs; only 1 of 18 pairs is in the 866-person model cohort",
+      "rel_brain": 0.3676,
+      "attainable_r_iq_total_0.86": 0.282793,
+      "attainable_r_iq_fluid_0.79": 0.282793,
+      "attainable_r_if_calibrated_total_but_abide_iq_fluid": 0.27104,
+      "ratio_to_hcp_record_0.457": 0.618803,
+      "below_hcp_record": true
+    },
+    {
+      "scenario": "exp3_test_retest_abide2_gordon_raw",
+      "label": "Experiment 3 test-retest, ABIDE II Gordon2014 raw Fisher-z",
+      "note": "18 pairs; only 1 of 18 pairs is in the 866-person model cohort",
+      "rel_brain": 0.3062,
+      "attainable_r_iq_total_0.86": 0.258097,
+      "attainable_r_iq_fluid_0.79": 0.258097,
+      "attainable_r_if_calibrated_total_but_abide_iq_fluid": 0.24737,
+      "ratio_to_hcp_record_0.457": 0.564764,
+      "below_hcp_record": true
+    },
+    {
+      "scenario": "exp3_split_half_abide2_hcp_raw",
+      "label": "Experiment 3 split-half, ABIDE II HCP2016 raw Fisher-z",
+      "note": "first vs second half of usable frames; shared session noise, not day-to-day test-retest",
+      "rel_brain": 0.4559,
+      "attainable_r_iq_total_0.86": 0.314931,
+      "attainable_r_iq_fluid_0.79": 0.314931,
+      "attainable_r_if_calibrated_total_but_abide_iq_fluid": 0.301842,
+      "ratio_to_hcp_record_0.457": 0.689127,
+      "below_hcp_record": true
+    },
+    {
+      "scenario": "exp3_split_half_abide2_gordon_raw",
+      "label": "Experiment 3 split-half, ABIDE II Gordon2014 raw Fisher-z",
+      "note": "first vs second half of usable frames; shared session noise, not day-to-day test-retest",
+      "rel_brain": 0.4064,
+      "attainable_r_iq_total_0.86": 0.297343,
+      "attainable_r_iq_fluid_0.79": 0.297343,
+      "attainable_r_if_calibrated_total_but_abide_iq_fluid": 0.284985,
+      "ratio_to_hcp_record_0.457": 0.650641,
+      "below_hcp_record": true
+    },
+    {
+      "scenario": "exp3_split_half_abide1_cc400_raw",
+      "label": "Experiment 3 split-half, ABIDE I CC400 raw Fisher-z",
+      "note": "first vs second half of usable frames; shared session noise, not day-to-day test-retest",
+      "rel_brain": 0.5283,
+      "attainable_r_iq_total_0.86": 0.339017,
+      "attainable_r_iq_fluid_0.79": 0.339017,
+      "attainable_r_if_calibrated_total_but_abide_iq_fluid": 0.324927,
+      "ratio_to_hcp_record_0.457": 0.741831,
+      "below_hcp_record": true
+    },
+    {
+      "scenario": "exp3_split_half_abide1_cc200_raw",
+      "label": "Experiment 3 split-half, ABIDE I CC200 raw Fisher-z",
+      "note": "first vs second half of usable frames; shared session noise, not day-to-day test-retest",
+      "rel_brain": 0.5688,
+      "attainable_r_iq_total_0.86": 0.351771,
+      "attainable_r_iq_fluid_0.79": 0.351771,
+      "attainable_r_if_calibrated_total_but_abide_iq_fluid": 0.337151,
+      "ratio_to_hcp_record_0.457": 0.76974,
+      "below_hcp_record": true
+    },
+    {
+      "scenario": "reference_hcp_60min_fc",
+      "label": "Reference: published HCP 60-minute FC reliability (0.96 lower bound)",
+      "note": "calibration point: reproduces 0.457 with total IQ reliability 0.86 and with fluid 0.79 if r_true is calibrated to that composite",
+      "rel_brain": 0.96,
+      "attainable_r_iq_total_0.86": 0.457,
+      "attainable_r_iq_fluid_0.79": 0.457,
+      "attainable_r_if_calibrated_total_but_abide_iq_fluid": 0.438006,
+      "ratio_to_hcp_record_0.457": 1.0,
+      "below_hcp_record": false
+    }
+  ],
+  "targets": [
+    {
+      "target_observed_r": 0.5,
+      "r_squared": 0.25,
+      "required_r_true_at_6min_icc_0.29_iq_total": 1.001202,
+      "required_r_true_at_6min_icc_0.29_iq_fluid": 1.044618,
+      "required_r_true_at_exp3_testretest_hcp_iq_total": 0.889269,
+      "required_r_true_at_exp3_testretest_gordon_iq_total": 0.974357,
+      "required_r_true_at_exp3_split_half_cc200_iq_total": 0.714893,
+      "required_r_true_at_hcp_60min_iq_total": 0.550282,
+      "required_brain_reliability_at_calibrated_r_true_iq_total": 1.149156,
+      "required_brain_reliability_is_possible_le_1": false,
+      "required_iq_reliability_at_calibrated_r_true_perfect_brain": 0.988274,
+      "required_iq_reliability_at_calibrated_r_true_hcp60_brain": 1.029452,
+      "required_iq_reliability_is_possible_le_1_perfect_brain": true,
+      "required_r_true_le_1_at_6min_icc_0.29_iq_total": false,
+      "required_r_true_le_1_at_hcp_60min_iq_total": true,
+      "possible_at_6min_icc_0.29_with_r_true_le_1": false
+    },
+    {
+      "target_observed_r": 0.71,
+      "r_squared": 0.5041,
+      "required_r_true_at_6min_icc_0.29_iq_total": 1.421707,
+      "required_r_true_at_6min_icc_0.29_iq_fluid": 1.483357,
+      "required_r_true_at_exp3_testretest_hcp_iq_total": 1.262762,
+      "required_r_true_at_exp3_testretest_gordon_iq_total": 1.383587,
+      "required_r_true_at_exp3_split_half_cc200_iq_total": 1.015148,
+      "required_r_true_at_hcp_60min_iq_total": 0.7814,
+      "required_brain_reliability_at_calibrated_r_true_iq_total": 2.317157,
+      "required_brain_reliability_is_possible_le_1": false,
+      "required_iq_reliability_at_calibrated_r_true_perfect_brain": 1.992755,
+      "required_iq_reliability_at_calibrated_r_true_hcp60_brain": 2.075787,
+      "required_iq_reliability_is_possible_le_1_perfect_brain": false,
+      "required_r_true_le_1_at_6min_icc_0.29_iq_total": false,
+      "required_r_true_le_1_at_hcp_60min_iq_total": true,
+      "possible_at_6min_icc_0.29_with_r_true_le_1": false
+    },
+    {
+      "target_observed_r": 0.95,
+      "r_squared": 0.9025,
+      "required_r_true_at_6min_icc_0.29_iq_total": 1.902284,
+      "required_r_true_at_6min_icc_0.29_iq_fluid": 1.984774,
+      "required_r_true_at_exp3_testretest_hcp_iq_total": 1.689611,
+      "required_r_true_at_exp3_testretest_gordon_iq_total": 1.851279,
+      "required_r_true_at_exp3_split_half_cc200_iq_total": 1.358297,
+      "required_r_true_at_hcp_60min_iq_total": 1.045535,
+      "required_brain_reliability_at_calibrated_r_true_iq_total": 4.148452,
+      "required_brain_reliability_is_possible_le_1": false,
+      "required_iq_reliability_at_calibrated_r_true_perfect_brain": 3.567669,
+      "required_iq_reliability_at_calibrated_r_true_hcp60_brain": 3.716321,
+      "required_iq_reliability_is_possible_le_1_perfect_brain": false,
+      "required_r_true_le_1_at_6min_icc_0.29_iq_total": false,
+      "required_r_true_le_1_at_hcp_60min_iq_total": false,
+      "possible_at_6min_icc_0.29_with_r_true_le_1": false
+    }
+  ],
+  "observed_abide_model_r": {
+    "cc200": {
+      "raw_fisher_r": 0.252666,
+      "best_variant": "cov_shrinkage",
+      "best_variant_r": 0.253241
+    },
+    "cc400": {
+      "raw_fisher_r": 0.237336,
+      "best_variant": "cov_shrinkage",
+      "best_variant_r": 0.237758
+    },
+    "abide2_hcp": {
+      "raw_fisher_r": 0.390556,
+      "best_variant": "motion_scrub",
+      "best_variant_r": 0.395508
+    },
+    "abide2_gordon": {
+      "raw_fisher_r": 0.378689,
+      "best_variant": "motion_scrub",
+      "best_variant_r": 0.389648
+    }
+  },
+  "checks": {
+    "calibration_total_reproduces_0.457": true,
+    "calibration_fluid_reproduces_0.457": true,
+    "max_attainable_with_calibrated_r_true_and_iq_total_perfect_brain": 0.466424,
+    "max_attainable_with_calibrated_r_true_and_iq_fluid_perfect_brain": 0.466424,
+    "abide_rows_below_hcp_record": true
+  }
+}

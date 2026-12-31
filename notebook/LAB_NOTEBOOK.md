@@ -387,3 +387,73 @@ Raw test-type groups that met the n >= 30 and sites >= 3 rule:
 1. **Experiment 5 - Domain-general harmonisation (next).** Try stronger unsupervised site-invariance methods (CORAL, invariant risk penalties, adversarial site classifier) that do not need test-site labels, and compare against subject z-scoring. Why next: Experiment 4 shows changing the FIQ target does not move r, and test-type splits are confounded with site; the remaining lever in the current plan is stronger site-invariant representations.
 2. **Experiment 6 - Better graph features.** Test spectral and thresholded graph summaries plus node-level features with elastic net, and check whether they add anything on top of the confound-removal model.
 3. **After that - External replication.** Recheck the best pre-registered recipe on an independent cohort with repeated scans, since ABIDE II remains the strongest result and test-retest had only 18 pairs.
+
+## Experiment 5 - Honest reliability ceiling
+
+**Date:** 2026-12-31  
+**Question:** Given the reliability of 6-minute resting-state scans and IQ tests, what observed correlation r can an honest IQ model reach? What is needed for r = 0.50, 0.71 and 0.95?  
+**Status:** Complete. This is a ceiling calculation, not a new prediction model. No estimate beats the 0.457 published HCP record. At 6-minute ABIDE reliability the calibrated model reaches about r = 0.25 to 0.35; r = 0.50, 0.71 and 0.95 are not reachable by brain reliability alone under this model.
+
+#### Method and inputs
+
+- **Formula:** `r_observed = r_true * sqrt(rel_brain * rel_iq)`. Here `r_true` is the correlation between the true stable brain trait and true stable IQ; `rel_brain` is the reliability of the brain measure; `rel_iq` is the reliability of the IQ measure. This is the standard attenuation formula for classical measurement error.
+- **Published inputs (supplied with this experiment, not re-derived here):**
+  - Published HCP observed correlation: **0.457** at high reliability.
+  - HCP 60-minute functional connectivity (FC) reliability: **above 0.96**; we use **0.96** as the lower bound.
+  - Published 6-minute resting-state edge ICC (intraclass correlation, a reliability measure): **about 0.29**.
+  - NIH Toolbox composite reliability: **0.79 fluid** and **0.86 total**.
+- **Calibration to reproduce 0.457:** using total IQ reliability 0.86 gives `r_true = 0.457 / sqrt(0.96 * 0.86) = 0.5030`. Using fluid IQ reliability 0.79 gives `r_true = 0.457 / sqrt(0.96 * 0.79) = 0.5248`. Both calibrations reproduce 0.457 at 60-minute HCP reliability by construction.
+- **Experiment 3 reliability used:** raw Fisher-z edge vectors, split-half and test-retest medians. Split-half: ABIDE I CC200 0.5688, CC400 0.5283; ABIDE II HCP2016 0.4559, Gordon2014 0.4064. Test-retest (18 ABIDE II pairs, only 1 of 18 in the 866-person model cohort): HCP2016 0.3676, Gordon2014 0.3062. Other Experiment 3 variants are in `experiments/results/exp5_ceiling.json`; partial correlation is lower (.14 to .38), which would lower the ceiling further.
+
+#### Attainable observed r at each brain reliability
+
+All values use total IQ reliability 0.86 unless stated. Using fluid IQ reliability 0.79 consistently at both ends gives the same attainable r; if the published 0.457 used total IQ (0.86) but ABIDE FIQ behaves more like fluid IQ (0.79), multiply the ABIDE rows by 0.9585 (for example 0.2512 becomes 0.2407).
+
+| Brain reliability source | rel_brain | Attainable observed r |
+|---|---:|---:|
+| Published 6-minute rest edge ICC | 0.2900 | **0.2512** |
+| Experiment 3 test-retest, ABIDE II Gordon2014 raw | 0.3062 | 0.2581 |
+| Experiment 3 test-retest, ABIDE II HCP2016 raw | 0.3676 | 0.2828 |
+| Experiment 3 split-half, ABIDE II Gordon2014 raw | 0.4064 | 0.2973 |
+| Experiment 3 split-half, ABIDE II HCP2016 raw | 0.4559 | 0.3149 |
+| Experiment 3 split-half, ABIDE I CC400 raw | 0.5283 | 0.3390 |
+| Experiment 3 split-half, ABIDE I CC200 raw | 0.5688 | 0.3518 |
+| Reference: HCP 60-minute FC reliability | 0.9600 | 0.4570 (calibration point) |
+
+- **What 6-minute ABIDE scans can reach:** about **r = 0.25** at the published 6-minute edge ICC of 0.29, and **r = 0.26 to 0.35** across Experiment 3's own test-retest and split-half reliability values. This is well below 0.50.
+- **Check against our observed results:** ABIDE I CC200 raw r = 0.2527 sits at the 0.2512 estimate. ABIDE II HCP2016 raw r = 0.3906 and best motion-scrub r = 0.3955 are above the 0.258 to 0.352 attenuation range, while still below the 0.457 record. The simple attenuation model is a benchmark, not a strict cap; the model may also pick up non-brain variance such as age, sex, motion or cohort differences, and the 18-pair test-retest reliability sample is small and mostly outside the model cohort. This analysis does not claim the record is beaten on any dataset or estimate.
+- **Perfect brain reliability cap:** with the calibrated `r_true` (0.503 for total IQ) and IQ reliability 0.86, even perfect brain reliability (`rel_brain = 1`) caps observed r at **0.4664**. It cannot reach 0.50 without a higher `r_true` or higher IQ reliability.
+
+#### What is needed for r = 0.50, 0.71 and 0.95
+
+A required `r_true` above 1 is impossible, because a correlation cannot exceed 1.
+
+| Target observed r | Required `r_true` at 6-min ICC 0.29 (IQ total 0.86 / fluid 0.79) | Required `r_true` at Experiment 3 test-retest HCP 0.3676 | Required `r_true` at optimistic split-half CC200 0.5688 | Required `r_true` at HCP 60-min 0.96 | Required brain reliability at calibrated `r_true` 0.503 and IQ 0.86 | Required IQ reliability at calibrated `r_true` and perfect brain |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.50 | 1.001 / 1.045 | 0.889 | 0.715 | 0.550 | 1.15 (impossible) | 0.988 (needs near-perfect IQ reliability; current 0.86) |
+| 0.71 | 1.422 / 1.483 | 1.263 | 1.015 | 0.781 | 2.32 (impossible) | 1.99 (impossible) |
+| 0.95 | 1.902 / 1.985 | 1.690 | 1.358 | 1.046 | 4.15 (impossible) | 3.57 (impossible) |
+
+- **r = 0.50:** at 6-minute ICC 0.29 it needs `r_true` = 1.001 with IQ reliability 0.86, slightly above 1 and therefore not attainable under this model. Even the optimistic ABIDE I split-half reliability 0.5688 needs `r_true` = 0.715, far above the calibrated 0.503. At HCP 60-minute reliability 0.96 it needs `r_true` = 0.550.
+- **r = 0.71:** at 6-minute ICC 0.29 it needs `r_true` = 1.422 (impossible). Even the optimistic split-half 0.5688 needs `r_true` = 1.015 (impossible). At HCP 60-minute reliability 0.96 it needs `r_true` = 0.781, well above 0.503.
+- **r = 0.95:** at 6-minute ICC 0.29 it needs `r_true` = 1.902 (impossible). Even at HCP 60-minute reliability 0.96 it needs `r_true` = 1.046 (impossible). Also, with perfect brain reliability and `r_true` = 1, IQ reliability 0.86 caps observed r at `sqrt(0.86) = 0.927`, below 0.95; reaching 0.95 needs IQ reliability at least 0.9025 even with perfect brain reliability and `r_true` = 1.
+- **Plain reading:** at 6-minute ABIDE reliability, r around 0.25 to 0.35 is what this attenuation model allows. The target r = 0.50 needs either a much longer or more reliable brain measure or a higher true correlation and better IQ reliability. r = 0.71 and 0.95 are outside the reach of 6-minute ABIDE data under this model; 0.95 is also outside reach at 60-minute HCP reliability with current IQ reliability.
+
+#### Caveats and honesty notes
+
+- The 0.457 observed HCP value and the published reliability inputs (60-min FC >0.96, 6-min edge ICC ~0.29, NIH Toolbox fluid 0.79 and total 0.86) were supplied with this experiment; we did not re-derive them from raw data. We used 0.96 as the lower bound for "above 0.96".
+- The attenuation formula assumes independent classical measurement error and a single true-score correlation. It is a benchmark, not a strict upper bound for every possible model. ABIDE II's observed r = 0.3955 is above the Experiment 3 reliability range (0.258 to 0.352), which shows this limitation; it is still below 0.457, and we do not claim the record is beaten.
+- Experiment 3 reliability is measured on edge vectors, not directly on the trait-relevant brain signal. Split-half shares session noise and overstates day-to-day reliability. Test-retest has only 18 ABIDE II pairs and only 1 of 18 is in the 866-person model cohort. Raw Fisher-z is primary; partial correlation reliability is lower (.14 to .38), which would lower the ceiling.
+- NIH Toolbox composite reliability is used as a proxy for IQ reliability; ABIDE FIQ tests may have different reliability. Lower IQ reliability lowers every attainable r.
+- No Experiment 5 estimate beats 0.457. All numbers are ceilings or requirements under the stated model, not new model results.
+
+#### Artifacts
+
+- Script: `experiments/exp5_ceiling.py`
+- Results JSON: `experiments/results/exp5_ceiling.json`
+
+## Queue update after Experiment 5
+
+- **Owner cancelled site-harmonisation work.** No Experiment 5 CORAL, invariant-risk or adversarial site-classifier runs. The methods review says gains must come from the target and the data.
+- **Next focus:** better target and data. Longer or repeated scans, better IQ measurement and richer brain features are needed; the ceiling analysis shows that 6-minute ABIDE reliability caps r near 0.25 to 0.35 under this model, and 0.50, 0.71 and 0.95 need much higher true correlation and reliability.
+- **Experiment 6 - Better graph features** remains queued if it can add signal beyond the fixed model.

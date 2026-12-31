@@ -1,0 +1,67 @@
+{
+  "dataset": "abide2",
+  "n": 866,
+  "split_half": {
+    "hcp": {
+      "raw_fisher": {
+        "median": 0.4559,
+        "q25": 0.391,
+        "q75": 0.5287,
+        "mean": 0.4626,
+        "n": 866
+      },
+      "cov_shrinkage": {
+        "median": 0.4503,
+        "q25": 0.3839,
+        "q75": 0.523,
+        "mean": 0.4581,
+        "n": 866
+      },
+      "partial_corr": {
+        "median": 0.3836,
+        "q25": 0.341,
+        "q75": 0.4386,
+        "mean": 0.3999,
+        "n": 866
+      },
+      "motion_scrub": {
+        "median": 0.4553,
+        "q25": 0.3812,
+        "q75": 0.5319,
+        "mean": 0.4594,
+        "n": 866
+      }
+    },
+    "gordon": {
+      "raw_fisher": {
+        "median": 0.4064,
+        "q25": 0.3397,
+        "q75": 0.4742,
+        "mean": 0.412,
+        "n": 866
+      },
+      "cov_shrinkage": {
+        "median": 0.4014,
+        "q25": 0.3368,
+        "q75": 0.4694,
+        "mean": 0.4079,
+        "n": 866
+      },
+      "partial_corr": {
+        "median": 0.3587,
+        "q25": 0.3157,
+        "q75": 0.4173,
+        "mean": 0.3779,
+        "n": 866
+      },
+      "motion_scrub": {
+        "median": 0.4036,
+        "q25": 0.326,
+        "q75": 0.475,
+        "mean": 0.4087,
+        "n": 866
+      }
+    }
+  },
+  "fallback_note": "Raw frame-retention counts before fallback are recorded by the current exp3_features_abide2.py on a fresh run; the existing reliability JSON predates that counter fix and every session had at least 50 frames after fallback."
+}

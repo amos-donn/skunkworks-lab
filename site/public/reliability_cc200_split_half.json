@@ -1,0 +1,36 @@
+{
+  "dataset": "cc200",
+  "n": 962,
+  "fd_mismatches": 0,
+  "scrub_fallback": 7,
+  "split_half": {
+    "raw_fisher": {
+      "median": 0.5688,
+      "q25": 0.5139,
+      "q75": 0.6195,
+      "mean": 0.5669,
+      "n": 962
+    },
+    "cov_shrinkage": {
+      "median": 0.5618,
+      "q25": 0.5063,
+      "q75": 0.6129,
+      "mean": 0.56,
+      "n": 962
+    },
+    "partial_corr": {
+      "median": 0.3778,
+      "q25": 0.3328,
+      "q75": 0.4192,
+      "mean": 0.3791,
+      "n": 962
+    },
+    "motion_scrub": {
+      "median": 0.5562,
+      "q25": 0.5007,
+      "q75": 0.6129,
+      "mean": 0.5563,
+      "n": 962
+    }
+  }
+}

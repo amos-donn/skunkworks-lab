@@ -1,0 +1,389 @@
+# Skunkworks Lab Notebook
+
+**Lab:** Skunkworks Lab  
+**Notebook started:** 2026-12-31  
+**Founding chat:** af9d07fe7a6665b3d8fcae6a
+
+## Mission
+
+Skunkworks Lab is an autonomous research lab. We run experiments day and night, write down the real numbers, and keep the next question in the queue. We report honest tests, including the ones that fail.
+
+## Experiment log
+
+### Experiment 1 - Predict IQ from ABIDE I CC200 connectomes
+
+**Date:** 2026-12-31  
+**Question:** Can we predict full-scale IQ (FIQ) from a resting-state fMRI connectome better than the connectome-iq baseline r = 0.20, when the test people come from scanning sites the model has never seen?  
+**Status:** Complete. Result is exploratory and needs replication.
+
+#### Data and protocol
+
+- Source: public Preprocessed Connectomes Project (PCP) ABIDE I release, CPAC pipeline, band-pass filtered (0.01-0.1 Hz), no global signal regression (`cpac/filt_noglobal`), Craddock CC200 atlas (200 ROIs, 19,900 upper-triangle edges per person).
+- Cohort: **962 people**, **19 sites**. Rules: FIQ present and > 50 (the phenotype file uses -9999 for missing), `FILE_ID` available, and fewer than 20 flat (constant) ROI time series. The flat-ROI rule drops exactly 3 bad scans: `Caltech_0051469`, `Caltech_0051478`, `SDSU_0050209`.
+- Features: Pearson correlation between ROI time series, Fisher-z transformed, NaN pairs from flat ROIs set to 0.
+- Covariates: age at scan, sex, mean head motion (mean FD; one missing value imputed with the training median), autism diagnosis (DX_GROUP 1 vs 2).
+- Primary metric: out-of-fold Pearson r between predicted and real FIQ. Also R², MAE, per-fold r, subject bootstrap 95% CI, and site-cluster bootstrap 95% CI.
+- Outer CV: **6 folds grouped by scanning site**, the same splits as connectome-iq. Test sites are never seen in training.
+  - Fold 0: NYU (175 people)
+  - Fold 1: CMU, SDSU, UM_1 (164)
+  - Fold 2: OLIN, SBL, STANFORD, UCLA_1 (148)
+  - Fold 3: LEUVEN_1, TRINITY, USM (147)
+  - Fold 4: KKI, PITT, UCLA_2, UM_2 (164)
+  - Fold 5: CALTECH, MAX_MUN, OHSU, YALE (164)
+- Important detail found while reproducing: the connectome-iq published JSON lists only 3 site names for folds 2, 4 and 5, but its `n_sites_test` is 4 and its `n_test` matches the full set above. Restoring the 4th site in each of those folds (UCLA_1, UM_2, YALE) reproduces the baseline r = 0.203249 and every fold r exactly.
+- Honesty rules: every scaler, covariate model, site-subspace direction, feature selector, hyperparameter and stack weight is fitted on the outer-training sites only. Hyperparameters are chosen by inner 4-fold site-grouped CV **within the outer training set**, using mean squared error. The outer test sites never enter any fit.
+- Some ideas that need test-site labels (such as standard ComBat on test sites) were **not** used. They cannot be applied honestly to a new site the model has never seen.
+
+#### Results (6 site-grouped outer folds, 962 people)
+
+| Model | r | 95% CI (subject) | 95% CI (site cluster) | R² | MAE | Quick read |
+|---|---:|---|---|---:|---:|---|
+| Baseline ridge reproduced | 0.2032 | 0.1398 to 0.2624 | 0.1345 to 0.2684 | -0.0475 | 12.03 | matches connectome-iq exactly |
+| Confound residualisation (X and FIQ) + covariate add-back + ridge | **0.2408** | 0.1824 to 0.2981 | 0.1887 to 0.2905 | 0.0570 | 11.51 | best single model |
+| Subject-level edge z-scoring + ridge | 0.2339 | 0.1771 to 0.2919 | 0.1712 to 0.2807 | 0.0536 | 11.55 | harmonisation without site labels |
+| Stacking (NNLS on inner-OOF predictions) | 0.2297 | 0.1707 to 0.2882 | 0.1770 to 0.2833 | 0.0501 | 11.57 | honest, but below best single |
+| Subject-level edge centering + ridge | 0.2227 | 0.1654 to 0.2824 | 0.1651 to 0.2688 | 0.0492 | 11.57 | removes global offset |
+| Site-subspace removal, k=1 + ridge | 0.2088 | 0.1487 to 0.2642 | 0.1502 to 0.2583 | 0.0426 | 11.62 | small gain |
+| Ridge edges tuned (privileged PCA basis) | 0.2044 | 0.1466 to 0.2617 | 0.1381 to 0.2563 | 0.0412 | 11.62 | ~baseline |
+| Covariates only (age, sex, motion, diagnosis) | 0.2030 | 0.1400 to 0.2614 | 0.1454 to 0.2727 | 0.0407 | 11.63 | no brain scan at all |
+| Site-subspace removal, k=3 + ridge | 0.2019 | 0.1415 to 0.2606 | 0.1406 to 0.2613 | 0.0396 | 11.64 | no gain |
+| Site-subspace removal, k=5 + ridge | 0.2012 | 0.1411 to 0.2596 | 0.1352 to 0.2614 | 0.0393 | 11.65 | no gain |
+| Top-k edges selected in train + ridge | 0.1421 | 0.0799 to 0.1997 | 0.0600 to 0.2240 | 0.0151 | 11.84 | feature selection hurts |
+| PLS on edges | 0.1409 | 0.0759 to 0.1984 | 0.0391 to 0.2328 | -0.0170 | 12.03 | worse |
+| SVR on 100 PCs | 0.1149 | 0.0566 to 0.1742 | 0.0470 to 0.1886 | 0.0082 | 11.82 | worse |
+| Confound removal from X only (FIQ not residualised) | 0.1127 | 0.0519 to 0.1748 | 0.0420 to 0.1693 | 0.0117 | 11.81 | removes useful age signal |
+| Ridge on graph summary features (strength, degree, spectrum) | 0.0830 | 0.0207 to 0.1419 | 0.0188 to 0.1535 | 0.0061 | 11.86 | too coarse |
+
+Per-fold r for the two key models:
+
+| Fold | Sites held out | Baseline ridge | Confound residualisation + add-back |
+|---:|---|---:|---:|
+| 0 | NYU | 0.328 | 0.209 |
+| 1 | CMU, SDSU, UM_1 | 0.260 | 0.234 |
+| 2 | OLIN, SBL, STANFORD, UCLA_1 | 0.193 | 0.206 |
+| 3 | LEUVEN_1, TRINITY, USM | 0.156 | 0.243 |
+| 4 | KKI, PITT, UCLA_2, UM_2 | 0.246 | 0.329 |
+| 5 | CALTECH, MAX_MUN, OHSU, YALE | 0.157 | 0.283 |
+
+All six folds are positive for the best single model (0.206 to 0.329). The baseline was negative or near zero in no fold, but its weakest fold was 0.156 and its overall R² was negative (-0.047), meaning it predicted worse than always guessing the mean.
+
+#### What we learned
+
+1. **Confound handling matters in two directions.** Removing age, sex, motion and diagnosis from the edges while leaving FIQ raw hurt badly (r = 0.1127), because age itself carries some IQ signal. Residualising both the edges and FIQ on the covariates, predicting the residual, then adding the linear covariate part back gave the best single model (r = 0.2408, +0.038 over baseline). The covariate linear part alone reaches r = 0.2030.
+2. **Simple subject-level normalisation helps.** Z-scoring each person's 19,900 edges (removing per-person global offset and scale) reached r = 0.2339 without using any site labels. This is a cheap harmonisation that works for unseen sites.
+3. **Site-subspace removal is small.** Projecting out the top direction spanned by training-site means gave r = 0.2088; k = 3 and k = 5 gave 0.2019 and 0.2012. No clear gain over baseline.
+4. **Complex models did not beat linear ridge.** PLS (r = 0.141), top-k edge selection (r = 0.142), SVR on 100 PCs (r = 0.115) and graph summary features (r = 0.083) all did worse. With 962 people and 19,900 weak edges, strong regularisation is still the right family.
+5. **Stacking was honest but not better.** Non-negative least squares on inner-OOF predictions gave r = 0.2297, below the best single model. Its weights leaned on the confound-removal model and covariates, and shifted between folds.
+6. **Head motion alone is not the story.** Covariates alone (age, sex, motion, diagnosis) already reach r = 0.2030, equal to the baseline edge model. Any edge model must be compared against this number, not just against zero.
+
+#### Caveats and honesty notes
+
+- We compared 15 variants on the same 6 outer folds. The best number (r = 0.2408) is therefore somewhat optimistic as an estimate of a new pre-registered model. The 95% CI still spans roughly 0.18 to 0.30. Treat 0.2408 as the best exploratory result, not a settled effect.
+- The cohort is modest (962 people, 19 sites) and one site (SBL) has only 5 people.
+- Predictions are still strongly shrunk toward the mean: the best model's prediction SD is 4.05 IQ points while real FIQ SD is 14.85. R² is only 0.057. Most individual-level variance is not explained.
+- Internal split-half edge reliability in this dataset is high (connectome-iq reported mean r = 0.985), but day-to-day reliability is not measured here.
+- The baseline reproduction uses the exact connectome-iq folds and alphas. The "ridge edges tuned" row uses the same features but chooses alpha by inner-CV MSE, so its alpha choices differ from connectome-iq's.
+
+#### Artifacts
+
+- Script: `experiments/exp1_iq_connectome.py`
+- Data builder: `experiments/data_prepare.py`
+- Raw results JSON: `experiments/results/exp1_results.json`
+- Runtime: 170.8 s on the lab VM (numpy 2.6.0, scikit-learn 1.10.0).
+
+## Experiment 2 - Pre-registered replication and ABIDE II
+
+**Date:** 2026-12-31  
+**Question:** Does the Experiment 1 winner replicate as one pre-registered model on 20 random site-grouped splits of ABIDE I CC200 and CC400, and does it hold on the open ABIDE II cohort? Owner targets: 65% checkpoint, 90% goal.  
+**Status:** Complete. Success bar passed on both parcellations; ABIDE II external check passed the r > 0.20 bar; 65% checkpoint and 90% goal not met.
+
+#### Pre-registered model (one model, no variant search)
+
+1. Subject-level edge z-scoring: for each person, subtract the mean over edges and divide by the SD over edges.
+2. Inside each outer-training split, residualise both the z-scored edges and FIQ on covariates (age, sex, mean FD, autism diagnosis) with an intercept.
+3. Standardise residualised edges on outer-training subjects only, fit ridge on residualised FIQ, then add the linear covariate part back to the prediction.
+4. Ridge alpha is chosen by inner 4-fold site-grouped CV inside each outer training set, using MSE, grid `[0.01, 0.1, 1, 10, 100, 1000, 10000, 100000]`.
+5. Outer CV: 20 random site-grouped 6-fold partitions. For each replicate, the unique sites are shuffled (seed `20261231 + 1000 * replicate`) and assigned greedily to the currently smallest fold by subject count. CC200 and CC400 use the same 20 partition designs. ABIDE II uses the same recipe with its own 16 sites.
+6. No test-site labels, no test-fold scaling, no test-fold alpha choice, no feature selection on test sites. All preprocessing, encoding and tuning are fitted on outer-training subjects only.
+
+#### Data
+
+- **ABIDE I CC200:** cached cohort of 962 people, 19 sites, 200 ROIs, 19,900 Fisher-z edges. FIQ > 50, FILE_ID available, fewer than 20 flat ROIs.
+- **ABIDE I CC400:** same 962 people and row order, 392 non-empty ROI columns in the public PCP files (not 400), 76,636 Fisher-z edges.
+- **ABIDE II external cohort:** 866 people from 16 sites, DCAN derivative `HCP2016FreeSurferSubcortical` atlas (379 ROIs, 71,631 edges), filtered ROI time series, Fisher-z Pearson edges. Rules mirror ABIDE I: FIQ present and > 50, age and sex present, fewer than 20 flat ROI time series, at least 100 frames; one baseline scan per person. FIQ mean 110.61, SD 15.16. Phenotype fields (FIQ, age, sex, diagnosis target) come from a public copy of the ABIDE II composite phenotype table (`Bhagya11/ABIDE2_DataAcess_MultimodalDataPreparation/abide2_label.csv`). Of 1013 people with FIQ > 50 in that table, 910 are present in DCAN, and 866 were usable. The motion covariate is a proxy from the DCAN motion mask: mean FD of remaining frames at the 0.5 mm FD threshold. ABIDE II uses a different atlas, preprocessing and motion summary from ABIDE I, so this is an independent-cohort recipe replication, not a transfer of CC200/CC400 model weights.
+
+#### Results (20 random site-grouped 6-fold designs per dataset)
+
+| Dataset | n | Sites | Edges | Median r | IQR r | Range r | Median R² | Median MAE | High/low formula | High/low empirical | Within ±10 | Within ±15 | Splits r > 0.20 |
+|---|---:|---:|---:|---:|---|---|---:|---:|---:|---:|---:|---:|---:|
+| ABIDE I CC200 | 962 | 19 | 19,900 | **0.2462** | 0.2402 to 0.2536 | 0.2114 to 0.2640 | 0.0593 | 11.50 | 54.5% | 60.0% | 51.4% | 70.5% | 20/20 |
+| ABIDE I CC400 | 962 | 19 | 76,636 | **0.2368** | 0.2262 to 0.2459 | 0.2145 to 0.2558 | 0.0463 | 11.58 | 54.4% | 59.8% | 51.1% | 70.0% | 20/20 |
+| ABIDE II HCP2016 | 866 | 16 | 71,631 | **0.3902** | 0.3818 to 0.3970 | 0.3637 to 0.4116 | 0.1449 | 11.18 | 57.3% | 63.1% | 52.5% | 72.4% | 20/20 |
+
+- High/low formula is the brief's `50% + arcsin(r)/π` at the median r. Empirical high/low splits true and predicted FIQ at each outer-training fold's median FIQ and averages agreement across held-out people. Within ±10 / ±15 is the empirical percentage of held-out people with absolute error at most 10 / 15 IQ points.
+- **Success bar:** median out-of-site r > 0.20 on both ABIDE I parcellations. Result: CC200 0.2462 and CC400 0.2368, so the bar passed. All 20/20 split designs were above 0.20 on both parcellations; the result does not depend on one lucky split.
+- **Owner 65% checkpoint:** needs r ≈ 0.45 by the brief's high/low formula. Our median high/low formula values are 54.5% (CC200), 54.4% (CC400) and 57.3% (ABIDE II). Empirical thresholding gives 60.0%, 59.8% and 63.1%. On ABIDE II, 2 of 20 splits reached ≥ 65% empirically (max 65.24%), but the median is 63.1%. The 65% checkpoint is **not met on the median**.
+- **Owner 90% goal:** needs r ≈ 0.95. None of the datasets or splits comes close. The goal is **not met**.
+- **ABIDE II external check:** median r = 0.3902, range 0.3637 to 0.4116, 20/20 splits above 0.20. The model holds above the success bar on new people and scanners. It is notably higher than ABIDE I; this is a different atlas, preprocessing pipeline and cohort, so the size gap cannot be read as a clean parcellation effect.
+- Exploratory (not pre-registered): a covariates-only linear model on the same 20 split designs had median r = 0.190 on CC200 and 0.212 on ABIDE II. Thus edges add signal beyond age/sex/motion/diagnosis in both cohorts; on ABIDE II the edge model raises median r from 0.212 to 0.390.
+- Predictions remain strongly shrunk: CC400 median prediction SD 5.06 IQ points; R² is 0.046 to 0.059 on ABIDE I and 0.145 on ABIDE II; MAE is about 11.2 to 11.6 IQ points against FIQ SD 14.85 (ABIDE I) and 15.16 (ABIDE II).
+
+#### What we learned
+
+1. **The pre-registered combination replicates on ABIDE I.** Subject z-scoring + confound residualisation/add-back + ridge gives median r = 0.2462 on CC200 and 0.2368 on CC400, with all 20 random site-grouped splits above 0.20 on both. The Experiment 1 signal was not one fixed-fold accident.
+2. **ABIDE II is the strongest result so far.** The same recipe reaches median r = 0.3902 (range 0.3637 to 0.4116) on 866 new people across 16 sites with HCP2016 379-ROI edges. This is an independent-cohort replication, not a direct weight transfer, but it is the first new data where the model is clearly above the 0.20 bar.
+3. **The 65% checkpoint remains out of reach.** r ≈ 0.246 (ABIDE I) maps to about 54.5% high/low by the brief's formula; even ABIDE II r ≈ 0.390 maps to 57.3% formula (63.1% empirical median). Reaching 65% by the formula needs r ≈ 0.45. The 90% goal needs r ≈ 0.95.
+4. **CC400 did not beat CC200.** The finer parcellation gave slightly lower median r (0.2368 vs 0.2462) and slightly worse R² (0.046 vs 0.059), so extra edges did not add useful signal under this linear model.
+5. **Variance explained is small.** R² is only 0.046 to 0.059 on ABIDE I. Most individual IQ variance is still unexplained; high within ±10 / ±15 rates partly reflect a model that predicts close to the mean.
+
+#### Caveats and honesty notes
+
+- The 20 split designs resample the same cohort. Their min-to-max spread measures sensitivity to random site grouping, not independent-sample uncertainty. We report the pre-registered median as the primary summary.
+- CC400's public PCP files have 392 non-empty ROI columns, so the parcellation has 76,636 edges, not 80,000. We used what the public files contain.
+- ABIDE II uses DCAN HCP2016 379 ROIs and DCAN filtered timeseries, a different preprocessing pipeline from PCP CPAC; its motion covariate is a proxy (remaining-frame mean FD at 0.5 mm threshold), not the same `func_mean_fd` as ABIDE I. Its higher r may reflect atlas, preprocessing, age range or cohort differences and needs its own replication.
+- ABIDE II includes one small site (UCLA_1, 2 people) and unbalanced site sizes (KKI_1, 210 people). We kept all 16 sites and used site-grouped CV without size trimming, matching the cohort rule. Across the six folds, the median per-fold r over the 20 designs ranges from 0.365 to 0.460, so every site-grouping fold is positive.
+- The public ABIDE II label table codes the diagnostic target as 1/2; we mapped 1 to autism and 2 to control (the ABIDE convention). We did not independently re-verify every row against NITRC.
+- No model was selected or tuned on outer test folds. The only post-hoc analyses were descriptive summaries (medians, IQR, empirical high/low, ±10/±15) and the exploratory covariates-only check labelled above.
+
+#### Artifacts
+
+- Pre-registered script: `experiments/exp2_replication.py`
+- ABIDE I data builders: `experiments/data_prepare.py`, `experiments/data_prepare_cc400.py`
+- ABIDE II data builder: `experiments/data_prepare_abide2.py`
+- Results JSON: `experiments/results/exp2_cc200.json`, `experiments/results/exp2_cc400.json`, `experiments/results/exp2_abide2.json`
+- Runtime: CC200 516.8 s, CC400 592.0 s, ABIDE II 537.5 s on the lab VM (some runs shared CPU with data download).
+
+## Experiment 3 - Denoising ceiling and reliability
+
+**Date:** 2026-12-31  
+**Question:** Which denoising step moves the fixed Experiment 2 model's out-of-site IQ prediction: raw Fisher-z edges, partial correlation, covariance shrinkage or motion scrubbing? How reliable are the edges (split-half and test-retest), and does ABIDE II's higher r hold on a second atlas (Gordon2014)?  
+**Status:** Complete. No denoising variant improved prediction by a meaningful margin; ABIDE II's result holds on Gordon2014; reliability is modest, and partial correlation is worst on both prediction and reliability. 65% checkpoint and 90% goal not met.
+
+#### Fixed model and variants
+
+- **Fixed model:** the pre-registered Experiment 2 winner, unchanged. Subject edge z-scoring -> inner-training confound residualisation of edges and FIQ (age, sex, mean FD, diagnosis, intercept) -> ridge with alpha tuned by inner 4-fold site-grouped CV on MSE inside each outer training set -> covariate add-back. Every split is grouped by site; no test-site labels, no test-fold tuning.
+- **Splits:** the first **5** random site-grouped 6-fold designs from Experiment 2 (`SEED + 1000 * rep`, rep 0 to 4). The raw Fisher-z reference for CC200, CC400 and ABIDE II HCP2016 is the Experiment 2 raw run restricted to these same first 5 designs, so every variant is compared on identical people, sites, folds and tuning rules. The 20-split Experiment 2 medians (0.2462, 0.2368, 0.3902) remain the pre-registered results above; the 5-split values here are noisier and are not directly interchangeable with them.
+- **raw_fisher:** Fisher-z Pearson correlation on all usable frames (Experiment 2 reference).
+- **cov_shrinkage:** standardise ROIs, Ledoit-Wolf shrunk covariance, convert to correlation, Fisher-z.
+- **partial_corr:** invert the Ledoit-Wolf shrunk covariance with ridge `1e-6 * trace(C)/p`, normalise off-diagonals, Fisher-z.
+- **motion_scrub:** keep frames with FD <= 0.5 mm; if fewer than 50 remain, keep the 50 lowest-FD frames in time order; Fisher-z Pearson edges on retained frames. ABIDE I uses CPAC `FD.1D` for all 962 people (0 length mismatches; 7 people had fewer than 50 raw retained frames, minimum 16, and used the fallback). ABIDE II uses the DCAN motion mask `frame_removal` at FD 0.5 (0 = keep, 1 = remove), with the same minimum-50 fallback.
+- **ABIDE II second atlas:** Gordon2014 (`Gordon2014FreeSurferSubcortical`, 352 ROIs, 61,776 edges) on the same 866 people, 16 sites and baseline-preferred sessions as HCP2016 (379 ROIs, 71,631 edges). All four variants were tested with the same fixed model on Gordon2014, and reliability was measured for all four variants on both atlases.
+- **Split-half reliability:** Pearson r between edge vectors from the first and second half of each person's usable frames, median across people. Motion-scrubbed reliability splits the retained frames in half.
+- **Test-retest reliability:** Pearson r between edge vectors from baseline and follow-up sessions for the 18 ABIDE II DCAN pairs with both sessions complete (1 ONRC, 17 UPSMLong), both atlases and all four variants. Only 1 of the 18 pairs (28705) is in the 866-person model cohort; the other 17 are additional UPSMLong subjects outside it. ABIDE I has no repeated scans in the 962-person cohort.
+
+#### Model results (fixed Experiment 2 model, 5 site-grouped splits)
+
+| Dataset | Variant | Median r | Range r | Median R² | Median MAE | High/low formula | High/low empirical | Splits r > 0.20 |
+|---|---|---:|---|---:|---:|---:|---:|---:|
+| ABIDE I CC200 (n=962, 19 sites, 19,900 edges) | raw_fisher | 0.2527 | 0.2396 to 0.2628 | 0.0632 | 11.49 | 54.66% | 60.40% | 5/5 |
+| ABIDE I CC200 | cov_shrinkage | **0.2532** | 0.2403 to 0.2633 | 0.0635 | 11.49 | 54.67% | 60.50% | 5/5 |
+| ABIDE I CC200 | partial_corr | 0.1737 | 0.1647 to 0.1872 | 0.0203 | 11.65 | 53.18% | 57.38% | 0/5 |
+| ABIDE I CC200 | motion_scrub | 0.2499 | 0.2405 to 0.2636 | 0.0616 | 11.51 | 54.61% | 60.19% | 5/5 |
+| ABIDE I CC400 (n=962, 19 sites, 76,636 edges) | raw_fisher | 0.2373 | 0.2204 to 0.2558 | 0.0472 | 11.57 | 54.37% | 59.77% | 5/5 |
+| ABIDE I CC400 | cov_shrinkage | **0.2378** | 0.2207 to 0.2556 | 0.0475 | 11.57 | 54.38% | 59.77% | 5/5 |
+| ABIDE I CC400 | partial_corr | 0.2174 | 0.1939 to 0.2264 | 0.0458 | 11.54 | 54.00% | 58.32% | 4/5 |
+| ABIDE I CC400 | motion_scrub | 0.2369 | 0.2197 to 0.2559 | 0.0464 | 11.60 | 54.36% | 59.15% | 5/5 |
+| ABIDE II HCP2016 (n=866, 16 sites, 71,631 edges) | raw_fisher | 0.3906 | 0.3887 to 0.4116 | 0.1453 | 11.18 | 57.32% | 62.12% | 5/5 |
+| ABIDE II HCP2016 | cov_shrinkage | 0.3897 | 0.3871 to 0.4108 | 0.1446 | 11.19 | 57.30% | 62.12% | 5/5 |
+| ABIDE II HCP2016 | partial_corr | 0.2724 | 0.2698 to 0.2918 | 0.0736 | 11.55 | 55.03% | 60.74% | 5/5 |
+| ABIDE II HCP2016 | motion_scrub | **0.3955** | 0.3894 to 0.4085 | 0.1500 | 11.16 | 57.42% | 63.51% | 5/5 |
+| ABIDE II Gordon2014 (n=866, 16 sites, 61,776 edges) | raw_fisher | 0.3787 | 0.3735 to 0.3927 | 0.1366 | 11.31 | 57.08% | 62.59% | 5/5 |
+| ABIDE II Gordon2014 | cov_shrinkage | 0.3778 | 0.3728 to 0.3921 | 0.1358 | 11.31 | 57.07% | 62.82% | 5/5 |
+| ABIDE II Gordon2014 | partial_corr | 0.2495 | 0.2414 to 0.2733 | 0.0591 | 11.65 | 54.60% | 59.58% | 5/5 |
+| ABIDE II Gordon2014 | motion_scrub | **0.3896** | 0.3822 to 0.3957 | 0.1462 | 11.22 | 57.30% | 61.89% | 5/5 |
+
+- High/low formula is `50% + arcsin(r)/pi` at median r; empirical high/low uses each outer-training fold's median FIQ. IQR and full per-split values are in `experiments/results/exp3_results.json` and the per-variant JSONs.
+- **Denoising did not move the ceiling.** Relative to raw Fisher-z, the largest median-r gain from any non-raw variant is +0.0110 (motion scrubbing on Gordon2014). Covariance shrinkage and motion scrubbing stay within -0.0027 to +0.0110 r of raw across all four datasets: covariance shrinkage is +0.0006 on CC200 and +0.0004 on CC400, -0.0009 on HCP2016 and -0.0009 on Gordon2014; motion scrubbing is -0.0027 on CC200, -0.0004 on CC400, +0.0050 on HCP2016 and +0.0110 on Gordon2014. Partial correlation is clearly worse: -0.0790 on CC200, -0.0199 on CC400, -0.1182 on HCP2016 and -0.1292 on Gordon2014.
+- **ABIDE II second atlas holds.** Raw Fisher-z on Gordon2014 gives median r = 0.3787 (range 0.3735 to 0.3927; 5/5 splits above 0.20; high/low 57.08% formula, 62.59% empirical), compared with 0.3906 on HCP2016. All four variants were tested there: motion scrubbing is the best Gordon2014 row at 0.3896 (range 0.3822 to 0.3957; 5/5 above 0.20; high/low 57.30% formula, 61.89% empirical), covariance shrinkage is 0.3778 and partial correlation is 0.2495. The raw gap is -0.0119 r: the higher ABIDE II result is not specific to HCP2016. All numbers are below the 65% checkpoint (needs r ≈ 0.45) and the 90% goal (needs r ≈ 0.95).
+
+#### Reliability results (median Pearson r across people)
+
+Split-half reliability:
+
+| Dataset | Raw Fisher-z | Covariance shrinkage | Partial correlation | Motion scrubbing |
+|---|---:|---:|---:|---:|
+| ABIDE I CC200 | 0.5688 | 0.5618 | 0.3778 | 0.5562 |
+| ABIDE I CC400 | 0.5283 | 0.5203 | 0.3735 | 0.5165 |
+| ABIDE II HCP2016 | 0.4559 | 0.4503 | 0.3836 | 0.4553 |
+| ABIDE II Gordon2014 | 0.4064 | 0.4014 | 0.3587 | 0.4036 |
+
+Test-retest reliability (18 ABIDE II pairs):
+
+| Atlas | Raw Fisher-z | Covariance shrinkage | Partial correlation | Motion scrubbing |
+|---|---:|---:|---:|---:|
+| ABIDE II HCP2016 | 0.3676 | 0.3648 | 0.1631 | 0.3664 |
+| ABIDE II Gordon2014 | 0.3062 | 0.3043 | 0.1373 | 0.3078 |
+
+- Raw Fisher-z, covariance shrinkage and motion scrubbing have almost identical reliability. Partial correlation is much less reliable in every dataset and both test-retest atlases (split-half 0.36 to 0.38; test-retest 0.14 to 0.16).
+- Test-retest is lower than split-half on ABIDE II (for example raw HCP2016 0.3676 vs 0.4559; median IQR 0.3189 to 0.4043). Day-to-day session noise is larger than within-session split-half noise.
+- **Test-retest sample is mostly outside the model cohort.** Only 1 of the 18 pairs (subject 28705) is in the 866-person ABIDE II model cohort; the other 17 are additional UPSMLong subjects with baseline and follow-up sessions, outside the model cohort. Test-retest reliability describes ABIDE II DCAN scan-rescan stability, not reliability of the exact 866 model subjects.
+
+#### What we learned
+
+1. **Edge-estimator denoising is not the bottleneck.** Raw Fisher-z, Ledoit-Wolf covariance shrinkage and FD > 0.5 mm motion scrubbing stay within about 0.011 r of each other on all four datasets; the only gains above 0.005 are motion scrubbing on HCP2016 (+0.0050) and Gordon2014 (+0.0110). Partial correlation loses 0.02 to 0.13 r and is also the least reliable edge estimate. Better connectivity estimation alone will not reach r ≈ 0.45.
+2. **The ABIDE II advantage is not one atlas.** Gordon2014 reproduces the ABIDE II result: raw median r = 0.3787 and the best Gordon2014 row is motion scrubbing at 0.3896 (5/5 splits above 0.20; high/low 57.30% formula, 61.89% empirical), compared with 0.3906 raw on HCP2016. Atlas choice shifts the number a little but does not explain the ABIDE I vs ABIDE II gap.
+3. **Reliability is modest and sets a ceiling.** Split-half median r is 0.41 to 0.57 for raw/shrinkage/scrub and only 0.36 to 0.38 for partial correlation. Test-retest on 18 pairs is 0.31 to 0.37 for raw/shrinkage/scrub and 0.14 to 0.16 for partial correlation; 17 of those 18 pairs are outside the 866 model cohort. A single session's edges are noisy; this supports treating session-level connectivity noise as a real limit.
+4. **Motion scrubbing does not buy a meaningful gain.** On ABIDE II HCP2016 it is the top row at 0.3955 vs raw 0.3906 (+0.0050), and on Gordon2014 at 0.3896 vs raw 0.3787 (+0.0110); both are tiny relative to split spread and the gap to r ≈ 0.45. On ABIDE I it is slightly below raw. The 65% checkpoint remains unmet (best median formula 57.4%, empirical 63.5%).
+5. **Partial correlation failed under this model.** Its regularised inverse produced lower prediction and much lower reliability; its ridge and shrinkage settings were fixed in advance, not tuned, so another setting might behave differently, but there is no evidence here to prefer it.
+
+#### Caveats and honesty notes
+
+- **5 split designs, not 20.** Experiment 3 evaluated variants on the first 5 Experiment 2 random site-grouped 6-fold designs and recomputed the raw Fisher-z reference on the same 5. This was a practical compute limit on the 2-core VM (each 6-fold replicate scores all people once across site-held-out folds, and large parcellations dominate). Medians over 5 designs have wider spread than the 20-split Experiment 2 medians and should not be compared as if identical; Exp 2's 20-split results remain 0.2462 (CC200), 0.2368 (CC400) and 0.3902 (HCP2016). The per-split values are saved so the 5 can be extended to 20 later.
+- The fixed model is unchanged: subject z-scoring, confound residualisation of edges and FIQ, inner 4-fold site-grouped alpha tuning, covariate add-back. No test-site labels or test-fold tuning.
+- Partial correlation and covariance shrinkage use fixed Ledoit-Wolf and ridge 1e-6 settings; no hyperparameter search was done on test folds. Different shrinkage or thresholds could change the numbers.
+- Motion scrubbing uses a 0.5 mm FD threshold. ABIDE I uses CPAC `FD.1D`; 7 of 962 people had fewer than 50 raw retained frames (minimum 16) and used the 50-lowest-FD fallback. ABIDE II uses the DCAN motion mask at 0.5 mm; all 866 baseline sessions kept at least 50 frames after fallback. Scrubbing removes frames and lowers split-half reliability slightly.
+- Split-half reliability uses first vs second half of usable frames, not two independent sessions. Test-retest has only 18 ABIDE II pairs (1 ONRC, 17 UPSMLong), and only 1 of the 18 (subject 28705) is in the 866-person model cohort; the other 17 are additional UPSMLong subjects outside it. ABIDE I has no repeated scans in this cohort, so ABIDE I test-retest is not claimed.
+- Gordon2014 is a second atlas on the same 16 ABIDE II sites, not an independent cohort. All four variants were tested there, and reliability was measured for all four variants on both atlases.
+- The per-dataset "best" variants differ from raw by at most +0.0110 r (or +0.0006 on ABIDE I); these differences are not meaningful and were not used to select a new model.
+- No model reached the 65% checkpoint or 90% goal. Best median formula high/low is 57.4% (ABIDE II HCP2016 motion scrubbing), best empirical is 63.5%.
+
+#### Artifacts
+
+- Shared features: `experiments/exp3_features_common.py`
+- ABIDE I variant builder: `experiments/exp3_features_abide1.py`
+- ABIDE II variant builder and reliability: `experiments/exp3_features_abide2.py` (815 s on the 2-core VM; no errors across 866 people)
+- Input downloader (ABIDE I FD files and ABIDE II DCAN manifest): `experiments/exp3_download_inputs.py`
+- Fixed-model evaluator: `experiments/exp3_model.py`
+- Combiner: `experiments/exp3_combine.py`
+- Combined results: `experiments/results/exp3_results.json`
+- Per-variant model results: `experiments/results/exp3_{cc200,cc400,abide2_hcp,abide2_gordon}_{raw_fisher,partial_corr,cov_shrinkage,motion_scrub}.json` (raw_fisher rows for CC200, CC400 and HCP2016 come from Experiment 2; all other rows are Experiment 3 files)
+- Reliability JSONs: `experiments/results/reliability_{cc200,cc400}_split_half.json`, `experiments/results/reliability_abide2_split_half.json`, `experiments/results/reliability_abide2_test_retest.json`
+
+## Queue of next experiments
+
+1. **Experiment 4 - Target harmonisation (next).** Split the cohort by FIQ test type (WASI vs WISC vs others, as connectome-iq did) and test whether mixing IQ scales adds noise. Also test predicting a training-site-standardised IQ (training-site statistics only). Why next: Experiment 3 shows edge-estimator denoising and a second atlas do not move the ceiling; the next lever is the target and site-mixed IQ scale.
+2. **Experiment 5 - Domain-general harmonisation.** Try stronger unsupervised site-invariance methods (CORAL, invariant risk penalties, adversarial site classifier) that do not need test-site labels, and compare against subject z-scoring.
+3. **Experiment 6 - Better graph features.** Test spectral and thresholded graph summaries plus node-level features with elastic net, and check whether they add anything on top of the confound-removal model.
+4. **After that - External replication.** Recheck the best pre-registered recipe on an independent cohort with repeated scans, since ABIDE II remains the strongest result and test-retest had only 18 pairs.
+
+## Standing rules
+
+- No test-site labels, no test-set feature selection, no tuning on outer test folds.
+- Report real test numbers, confidence intervals, and failed ideas.
+- Pre-register the primary model for the next experiment before running it.
+- Keep the queue in this file up to date after each experiment.
+
+## Experiment 4 - Target harmonisation and FIQ test-type splits
+
+**Date:** 2026-12-31  
+**Question:** Does mixing FIQ test types (different IQ scales) add noise to out-of-site IQ prediction? Does predicting a training-site-standardised FIQ, using training-site statistics only, improve prediction? New owner target: median out-of-site r >= 0.50 (published record 0.46); the 65% checkpoint and 90% goal still stand.  
+**Status:** Complete. Neither harmonised target improved median r on any dataset. Raw FIQ stays the best target. Models fitted inside one FIQ test-type group were usually below the full mixed cohort. No Experiment 4 result reached r >= 0.50, 65% high/low accuracy or the 90% goal.
+
+#### FIQ test types and site confounding
+
+- **ABIDE I (n=962, 19 sites):** FIQ test type mapped by `FILE_ID` from the PCP phenotype field `FIQ_TEST_TYPE`. Raw counts: WASI 504, UNKNOWN 131, WISC_IV_FULL 90, WAIS_III 56, DAS_II_SA 55, WST 36, WISC_IV_4_SUBTESTS 29, WISC 28, WISC_III 15, HAWIK_IV 14, WAIS 3, GIT 1. Families: WASI 504, WISC 176, WAIS 59, OTHER 92, UNKNOWN 131.
+- **ABIDE II (n=866, 16 sites):** baseline rows from the public ABIDE II phenotype table (`data-indi/disease` release) match our 866 cohort exactly on FIQ (maximum difference 0.0; duplicate run rows had identical FIQ and test type). Raw counts: WISC-IV 319, WASI 218, WASI-II 126, WAIS-III 66, KBIT-2 55, DAS-II early year 27, WAIS-IV-NL 26, DAS-II school age 15, WISC-V 4, WISC-III 3, WAIS-IV 2, WPPSI-III 1, WAIS-III-NL 1, WAIS-IV-NL (10 subtests) 1, DAS-PreSchool 1, DAS-School 1. Families: WASI 344, WISC 326, WAIS 96, OTHER 100.
+- **Family map:** WASI/WASI-II -> WASI; WISC*/HAWIK* -> WISC; WAIS* -> WAIS; UNKNOWN -> UNKNOWN; all others (DAS, KBIT-2, WST, WPPSI, GIT) -> OTHER.
+- **Test type is heavily confounded with site.** In ABIDE I only 9 of 19 sites have more than one family; the largest site holds 34.7% of WASI, 27.3% of WISC, 49.2% of WAIS and 59.8% of OTHER. In ABIDE II only 5 of 16 sites have more than one family; the largest site holds 64.2% of WISC and 56.2% of WAIS. Some raw types are single-site only: DAS_II_SA (YALE), WST (MAX_MUN), KBIT-2 (ABIDEII-BNI_1), WAIS-IV-NL (ABIDEII-KUL_3). UNKNOWN is 131 ABIDE I people at UM_1 and UM_2 only. A test-type split is therefore also close to a site split, and it cannot cleanly separate scale noise from site effects.
+
+#### Protocol
+
+- **Fixed model:** identical to Experiments 2 and 3. Subject edge z-scoring, confound residualisation of edges and target on age, sex, mean FD and diagnosis, ridge alpha tuned by inner 4-fold site-grouped CV on MSE inside each outer training set, covariate add-back. Every split is grouped by site; no test-site labels and no test-fold tuning.
+- **Target modes:**
+  - `raw`: raw FIQ reference.
+  - `type_z`: FIQ z-scored inside each FIQ test-type family using outer-training mean and SD only. Test predictions are mapped back to raw FIQ with the training family mean/SD (global training mean/SD if that family has fewer than 10 training subjects or invalid SD).
+  - `site_z`: FIQ z-scored inside each scanning site using outer-training mean and SD only (sites with fewer than 5 training subjects or invalid SD use global training stats). Held-out sites have no site statistics, so test predictions are mapped back to raw FIQ with the global training mean/SD. All target statistics and mapping parameters come from outer-training subjects only.
+- **Splits:** first 5 random site-grouped 6-fold designs from Experiment 2 (`SEED + 1000 * rep`, reps 0-4), same people and folds for every target mode. CC200 and CC400 share folds; ABIDE II HCP2016 and Gordon2014 share folds. Raw mode reproduces Experiment 3's first-5 raw reference exactly (CC200 0.2527, CC400 0.2373, HCP2016 0.3906, Gordon2014 0.3787; rep 0 CC200 0.2628).
+- **Scoring:** out-of-fold raw-FIQ predictions are scored against raw FIQ: Pearson r, R², MAE, high/low formula (`50% + arcsin(r)/pi` at median r), empirical high/low (training-fold median FIQ), and count of splits with r > 0.20 and r >= 0.50. For `type_z` we also report `r_harmonized`: prediction and test target both in the training-family z scale (using training family mean/SD; no test labels used for scaling).
+- **Type-split models:** fixed raw-FIQ model ran inside each FIQ family and each raw test type with at least 30 people and at least 3 sites. Groups with fewer than 30 people or fewer than 3 sites were skipped. Folds use the same seeds and site grouping inside the group with `n_folds = min(6, group sites)`; inner 4-fold site-grouped tuning uses the training group only. Groups with 6 or fewer sites are leave-one-site-out: each site is its own fold, and the 5 seeds only permute fold labels, so those repeated designs give identical out-of-fold predictions and are not independent repeats.
+
+#### Target harmonisation results (fixed model, first 5 site-grouped splits)
+
+| Dataset | Target | Median r | IQR r | Range r | R² | MAE | High/low formula | High/low empirical | Splits r > 0.20 | Splits r >= 0.50 |
+|---|---|---:|---|---|---:|---:|---:|---:|---:|---:|
+| ABIDE I CC200 (n=962, 19 sites, 19,900 edges) | raw | **0.2527** | 0.2475 to 0.2624 | 0.2396 to 0.2628 | 0.0632 | 11.49 | 54.66% | 60.40% | 5/5 | 0/5 |
+| ABIDE I CC200 | type_z | 0.1547 | 0.1356 to 0.1672 | 0.1245 to 0.2069 | -0.0059 | 11.99 | 52.83% | 54.47% | 1/5 | 0/5 |
+| ABIDE I CC200 | site_z | 0.2448 | 0.2445 to 0.2579 | 0.2363 to 0.2623 | 0.0599 | 11.50 | 54.51% | 60.91% | 5/5 | 0/5 |
+| ABIDE I CC400 (n=962, 19 sites, 76,636 edges) | raw | **0.2373** | 0.2364 to 0.2457 | 0.2204 to 0.2558 | 0.0472 | 11.57 | 54.37% | 59.77% | 5/5 | 0/5 |
+| ABIDE I CC400 | type_z | 0.1547 | 0.1521 to 0.1719 | 0.1442 to 0.2090 | -0.0159 | 12.00 | 52.83% | 55.41% | 1/5 | 0/5 |
+| ABIDE I CC400 | site_z | 0.2282 | 0.2185 to 0.2372 | 0.2136 to 0.2443 | 0.0455 | 11.57 | 54.20% | 58.84% | 5/5 | 0/5 |
+| ABIDE II HCP2016 (n=866, 16 sites, 71,631 edges) | raw | **0.3906** | 0.3898 to 0.4044 | 0.3887 to 0.4116 | 0.1453 | 11.18 | 57.32% | 62.12% | 5/5 | 0/5 |
+| ABIDE II HCP2016 | type_z | 0.3706 | 0.3682 to 0.3759 | 0.3542 to 0.3861 | 0.1193 | 11.41 | 56.92% | 62.36% | 5/5 | 0/5 |
+| ABIDE II HCP2016 | site_z | 0.3857 | 0.3852 to 0.3890 | 0.3835 to 0.4054 | 0.1429 | 11.15 | 57.22% | 63.16% | 5/5 | 0/5 |
+| ABIDE II Gordon2014 (n=866, 16 sites, 61,776 edges) | raw | **0.3787** | 0.3760 to 0.3909 | 0.3735 to 0.3927 | 0.1366 | 11.31 | 57.08% | 62.59% | 5/5 | 0/5 |
+| ABIDE II Gordon2014 | type_z | 0.3495 | 0.3494 to 0.3531 | 0.3252 to 0.3594 | 0.0960 | 11.56 | 56.51% | 61.78% | 5/5 | 0/5 |
+| ABIDE II Gordon2014 | site_z | 0.3705 | 0.3704 to 0.3725 | 0.3688 to 0.3810 | 0.1334 | 11.33 | 56.92% | 62.12% | 5/5 | 0/5 |
+
+- **Raw FIQ is the best target on every dataset.** `type_z` loses -0.0980 r on CC200, -0.0827 on CC400, -0.0200 on HCP2016 and -0.0292 on Gordon2014. `site_z` is close to raw but loses on every dataset: -0.0078, -0.0091, -0.0049 and -0.0082 r. Neither harmonised target helps, so raw FIQ is carried into the full model; the full-model numbers in the usual format are the `raw` rows above.
+- **Harmonised-scale diagnostic.** In the training-family z space, `type_z` median r is 0.2517 (CC200), 0.2379 (CC400), 0.3908 (HCP2016) and 0.3698 (Gordon2014), against raw-target 0.2527, 0.2373, 0.3906 and 0.3787. It is essentially the raw baseline on CC200/CC400/HCP2016 and slightly worse on Gordon2014; it never gives a clear gain. When mapped back to raw FIQ, `type_z` loses more because it does not predict the between-test-type mean differences.
+- **Fallbacks:** ABIDE I `type_z` used the global fallback once across 5 reps (one fold had a family with fewer than 10 training subjects); ABIDE II `type_z` used no fallbacks. ABIDE II `site_z` used the global site-stat fallback for the 2-person ABIDEII-UCLA_1 site in 5 of 5 reps; held-out test sites always map back with the training global mean/SD by design.
+- Non-primary `r_harmonized` for `site_z` (0.2703 CC200, 0.2468 CC400, 0.3988 HCP2016, 0.3858 Gordon2014) pools fold-specific training-global standardisation; it is not a raw-FIQ score and did not translate into raw-scale gains, so we do not use it to claim improvement.
+
+#### FIQ test-type split results (fixed raw-FIQ model inside each group)
+
+Family groups:
+
+| Dataset | Family | n | Sites | Median r | Range r | High/low formula | High/low empirical |
+|---|---|---:|---:|---:|---|---:|---:|
+| ABIDE I CC200 | WASI | 504 | 10 | 0.1580 | 0.1402 to 0.1806 | 52.89% | 58.33% |
+| ABIDE I CC200 | WISC | 176 | 10 | 0.0730 | 0.0508 to 0.1166 | 51.33% | 59.66% |
+| ABIDE I CC200 | WAIS | 59 | 6 | -0.0141 | -0.0141 to -0.0141 | 49.74% | 57.63% |
+| ABIDE I CC200 | OTHER | 92 | 3 | -0.2791 | -0.2791 to -0.2791 | 44.84% | 65.22% |
+| ABIDE I CC400 | WASI | 504 | 10 | 0.1778 | 0.1568 to 0.1934 | 53.26% | 56.94% |
+| ABIDE I CC400 | WISC | 176 | 10 | 0.0850 | 0.0595 to 0.1193 | 51.55% | 55.68% |
+| ABIDE I CC400 | WAIS | 59 | 6 | 0.0541 | 0.0541 to 0.0541 | 50.99% | 57.63% |
+| ABIDE I CC400 | OTHER | 92 | 3 | -0.2569 | -0.2569 to -0.2569 | 45.26% | 66.30% |
+| ABIDE II HCP2016 | WASI | 344 | 11 | 0.2988 | 0.2739 to 0.3067 | 55.53% | 63.95% |
+| ABIDE II HCP2016 | WISC | 326 | 5 | 0.3346 | 0.3346 to 0.3346 | 56.22% | 56.75% |
+| ABIDE II HCP2016 | WAIS | 96 | 4 | -0.0396 | -0.0396 to -0.0396 | 49.28% | 50.00% |
+| ABIDE II HCP2016 | OTHER | 100 | 5 | -0.2347 | -0.2347 to -0.2347 | 45.68% | 43.00% |
+| ABIDE II Gordon2014 | WASI | 344 | 11 | 0.2472 | 0.2339 to 0.2622 | 54.56% | 62.50% |
+| ABIDE II Gordon2014 | WISC | 326 | 5 | 0.3844 | 0.3844 to 0.3844 | 57.20% | 60.12% |
+| ABIDE II Gordon2014 | WAIS | 96 | 4 | -0.0990 | -0.0990 to -0.0990 | 48.19% | 50.00% |
+| ABIDE II Gordon2014 | OTHER | 100 | 5 | -0.2355 | -0.2355 to -0.2355 | 45.66% | 41.00% |
+
+Raw test-type groups that met the n >= 30 and sites >= 3 rule:
+
+| Dataset | Raw test type | n | Sites | Median r | Range r | High/low formula | High/low empirical |
+|---|---|---:|---:|---:|---|---:|---:|
+| ABIDE I CC200 | WASI | 504 | 10 | 0.1580 | 0.1402 to 0.1806 | 52.89% | 58.33% |
+| ABIDE I CC200 | WISC_IV_FULL | 90 | 4 | -0.1847 | -0.1847 to -0.1847 | 46.61% | 45.56% |
+| ABIDE I CC200 | WAIS_III | 56 | 4 | -0.0529 | -0.0529 to -0.0529 | 49.04% | 55.36% |
+| ABIDE I CC400 | WASI | 504 | 10 | 0.1778 | 0.1568 to 0.1934 | 53.26% | 56.94% |
+| ABIDE I CC400 | WISC_IV_FULL | 90 | 4 | -0.2635 | -0.2635 to -0.2635 | 45.14% | 44.44% |
+| ABIDE I CC400 | WAIS_III | 56 | 4 | 0.0078 | 0.0078 to 0.0078 | 50.14% | 62.50% |
+| ABIDE II HCP2016 | WASI | 218 | 8 | 0.2025 | 0.1887 to 0.2174 | 53.72% | 61.01% |
+| ABIDE II HCP2016 | WASI-II | 126 | 3 | -0.1961 | -0.1961 to -0.1961 | 46.40% | 60.32% |
+| ABIDE II HCP2016 | WISC-IV | 319 | 4 | 0.3565 | 0.3565 to 0.3565 | 56.65% | 58.31% |
+| ABIDE II Gordon2014 | WASI | 218 | 8 | 0.1565 | 0.1456 to 0.1733 | 52.87% | 59.17% |
+| ABIDE II Gordon2014 | WASI-II | 126 | 3 | -0.1537 | -0.1537 to -0.1537 | 47.19% | 62.70% |
+| ABIDE II Gordon2014 | WISC-IV | 319 | 4 | 0.4055 | 0.4055 to 0.4055 | 57.62% | 61.44% |
+
+- **Within-type models are mostly below the full mixed cohort.** On ABIDE I CC200 the full-cohort raw r is 0.2527, but WASI is 0.1580 and WISC is 0.0730; on CC400 full raw is 0.2373, WASI 0.1778 and WISC 0.0850. On ABIDE II HCP2016 full raw is 0.3906, but WASI is 0.2988, WISC 0.3346 and WISC-IV 0.3565. On Gordon2014 full raw is 0.3787, WASI 0.2472; WISC is 0.3844 and WISC-IV 0.4055, the only feasible group clearly above its full-cohort raw value (+0.0268). That WISC-IV Gordon result is one leave-one-site-out design on 4 sites and does not replicate on HCP2016 (0.3565 vs 0.3906), so it is not robust evidence that mixing IQ scales adds major noise.
+- **Skipped type groups (fewer than 30 people or fewer than 3 sites):** ABIDE I: UNKNOWN (n=131, 2 sites), DAS_II_SA (55, 1), WST (36, 1), WISC (28, 2), WISC_IV_4_SUBTESTS (29, 2), WISC_III (15, 2), HAWIK_IV (14, 1), WAIS (3, 2), GIT (1, 1). ABIDE II: KBIT-2 (55, 1), WAIS-III (66, 2), WAIS-IV-NL (26, 1), DAS-II early year (27, 2), DAS-II school age (15, 2), WISC-V (4, 1), WISC-III (3, 2), WAIS-IV (2, 2), WPPSI-III (1, 1), WAIS-III-NL (1, 1), WAIS-IV-NL (10 subtests) (1, 1), DAS-PreSchool (1, 1), DAS-School (1, 1).
+- **Small groups are unstable, not informative.** WAIS and OTHER have few sites and tiny or singleton held-out sites; some folds extrapolate covariates far outside the training range. Example: ABIDE II OTHER has MAE 59.84 and R² -31.76 because the 55-person ABIDEII-BNI_1 site is held out as a block while training ages have a much narrower range. Their negative r values do not show that within-scale IQ is unpredictable; they show that this fixed model does not transfer to those tiny site-grouped subsets. Every fitted group had 0/5 splits with r >= 0.50.
+
+#### What we learned
+
+1. **Target harmonisation did not help.** Both training-only target transforms lost on raw FIQ: `type_z` lost 0.020 to 0.098 r and `site_z` lost 0.005 to 0.009 r across all four datasets. Raw FIQ remains the best target and was carried into the full model; no new better target exists to carry forward.
+2. **Removing test-type scale differences does not reveal hidden signal.** Even in the harmonised family-z space, `type_z` matched or slightly underperformed the raw baseline (0.2517 vs 0.2527 CC200; 0.2379 vs 0.2373 CC400; 0.3908 vs 0.3906 HCP2016; 0.3698 vs 0.3787 Gordon2014). Mixing IQ scales is not the main ceiling in this fixed model.
+3. **Within-type fits are mostly lower and heavily confounded with site.** Feasible groups mostly fall below the full mixed cohort; the single exception (ABIDE II Gordon WISC-IV 0.4055 vs full 0.3787) is one leave-one-site-out design, does not replicate on HCP2016, and stays below r = 0.50. Test type and site overlap strongly, so this analysis cannot isolate scale noise from site differences.
+4. **Owner targets remain unmet.** The new r >= 0.50 target and the published record 0.46 were not beaten. The best Experiment 4 full-cohort median r is 0.3906 (ABIDE II HCP2016 raw FIQ); the best feasible type-split median r is 0.4055 (ABIDE II Gordon WISC-IV, 4 sites, one leave-one-site-out design). Best Experiment 4 high/low accuracy by the formula is 57.32% (HCP2016 raw) and empirically 63.16% (HCP2016 site_z); the 65% checkpoint and 90% goal are not met. The lab's overall best formula high/low remains Experiment 3 motion scrubbing on HCP2016 at 57.42% (63.51% empirical).
+5. **Next lever is domain-general harmonisation.** Since the target transform is not the bottleneck, Experiment 5 tests stronger unsupervised site-invariance methods (CORAL, invariant risk penalties, adversarial site classifier) against subject z-scoring.
+
+#### Caveats and honesty notes
+
+- **5 splits, not 20.** Experiment 4 uses the first 5 Experiment 2 site-grouped 6-fold designs. Raw reference reproduces Experiment 3's first-5 numbers; Experiment 2's 20-split medians (0.2462 CC200, 0.2368 CC400, 0.3902 HCP2016) remain the pre-registered results.
+- **Test-type source.** ABIDE I test type comes from the PCP phenotype `FIQ_TEST_TYPE` keyed by `FILE_ID`. ABIDE II test type comes from a public mirror of the ABIDE II phenotype table, not from the NITRC website (which is behind a bot challenge); baseline rows matched all 866 cohort FIQ values exactly, and duplicate run rows had identical FIQ/test type. We did not independently re-verify every row against NITRC.
+- **Families are a pre-specified grouping.** WASI/WASI-II, WISC/HAWIK, WAIS and OTHER were grouped to reduce the 12-16 raw test types to usable sizes. Exact raw-type splits are also reported. Different groupings could give different subgroup numbers.
+- **Thresholds and fallbacks were fixed in advance.** `type_z` falls back to global training mean/SD when a family has fewer than 10 training subjects or invalid SD; `site_z` uses global training stats when a training site has fewer than 5 subjects or invalid SD. Test sites never have site statistics, so they map back with global training stats. No threshold was tuned on outer test folds.
+- **Repeated seeds are not independent repeats for small groups.** For groups with 6 or fewer sites, every site is its own fold; repeated seeds only reorder folds and give identical out-of-fold predictions. The 5-rep median for those groups is one leave-one-site-out estimate, not 5 independent designs.
+- **Small-group failures.** Tiny site-grouped groups have extreme covariate extrapolation on held-out sites and wildly negative R²/MAE (for example ABIDE II OTHER). We report them but do not use them to claim that IQ is unpredictable within a test type. We did not change the fixed model or add covariate clipping after seeing these results.
+- **No test labels enter target scaling.** `type_z` and `site_z` use outer-training mean/SD only; evaluated test predictions are mapped back to raw FIQ using training statistics only. `r_harmonized` uses training family stats for both prediction and test target; it is a diagnostic, not the primary raw-FIQ score.
+
+#### Artifacts
+
+- Shared helpers: `experiments/exp4_common.py`
+- Target-mode evaluator: `experiments/exp4_model.py`
+- FIQ test-type split evaluator: `experiments/exp4_type_splits.py`
+- Combiner: `experiments/exp4_combine.py`
+- Combined results: `experiments/results/exp4_results.json`
+- Per-dataset target results: `experiments/results/exp4_cc200.json`, `experiments/results/exp4_cc400.json`, `experiments/results/exp4_abide2_hcp.json`, `experiments/results/exp4_abide2_gordon.json`
+- Per-dataset type-split results: `experiments/results/exp4_type_splits_cc200.json`, `experiments/results/exp4_type_splits_cc400.json`, `experiments/results/exp4_type_splits_abide2_hcp.json`, `experiments/results/exp4_type_splits_abide2_gordon.json`
+- Runtime: 244.6 s total for all four target-mode runs (52.5 s CC200, 75.8 s CC400, 58.6 s HCP2016, 57.7 s Gordon2014) and 91.7 s for all four type-split runs (13.2 s, 37.6 s, 21.3 s, 19.6 s) on the 2-core VM.
+
+## Queue update after Experiment 4
+
+1. **Experiment 5 - Domain-general harmonisation (next).** Try stronger unsupervised site-invariance methods (CORAL, invariant risk penalties, adversarial site classifier) that do not need test-site labels, and compare against subject z-scoring. Why next: Experiment 4 shows changing the FIQ target does not move r, and test-type splits are confounded with site; the remaining lever in the current plan is stronger site-invariant representations.
+2. **Experiment 6 - Better graph features.** Test spectral and thresholded graph summaries plus node-level features with elastic net, and check whether they add anything on top of the confound-removal model.
+3. **After that - External replication.** Recheck the best pre-registered recipe on an independent cohort with repeated scans, since ABIDE II remains the strongest result and test-retest had only 18 pairs.

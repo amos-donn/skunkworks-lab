@@ -1,0 +1,4662 @@
+{
+  "meta": {
+    "experiment": "Experiment 4 - Target harmonisation and FIQ test-type splits",
+    "cohorts": {
+      "abide1": "ABIDE I PCP CPAC cohort, n=962, 19 sites; FIQ test type from pcp phenotype FIQ_TEST_TYPE",
+      "abide2": "ABIDE II DCAN cohort, n=866, 16 sites; baseline FIQ test type from public ABIDE II phenotype table (data-indi disease release)"
+    },
+    "target_modes": {
+      "raw": "raw FIQ",
+      "type_z": "FIQ z-scored inside FIQ test-type family (WASI, WISC, WAIS, OTHER) with outer-training mean/SD only; test predictions mapped back with training family stats (global training stats if family has <10 training subjects or invalid SD). Families: WASI (WASI/WASI-II); WISC (WISC*/HAWIK*); WAIS (WAIS*); OTHER (DAS, KBIT-2, WST, WPPSI, GIT, etc.); UNKNOWN separate.",
+      "site_z": "FIQ z-scored inside scanning site with outer-training mean/SD only (sites with >=5 training subjects and valid SD; otherwise global training stats). Held-out sites have no site stats, so test predictions are mapped back to raw FIQ with global training mean/SD."
+    },
+    "model": "Fixed Experiment 2/3 model, unchanged except the target transform. Subject edge z-scoring, confound residualisation of edges and target, inner 4-fold site-grouped ridge alpha tuning, covariate add-back. All target statistics, feature scaling, covariate models and tuning use outer-training data only.",
+    "splits": "First 5 Experiment 2 random site-grouped 6-fold designs for target modes (SEED + 1000*rep, reps 0-4). Type-split models use the same seeds and site-grouped folds inside each test-type group (n_folds = min(6, group sites); groups with <=6 sites are leave-one-site-out and repeated seeds only permute fold labels).",
+    "scoring": "Out-of-fold predictions mapped back to raw FIQ are scored against raw FIQ (r, R2, MAE, high/low formula 50% + arcsin(r)/pi, empirical high/low at training median). For type_z we also report r_harmonized: prediction and test target both in the training test-type z scale (training family mean/SD, no test labels used for scaling).",
+    "type_split_rules": "Fixed raw-FIQ model run inside each FIQ test-type group with at least 30 people and at least 3 scanning sites; smaller or fewer-site groups are skipped and recorded."
+  },
+  "datasets": {
+    "cc200": {
+      "label": "ABIDE I CC200",
+      "cohort": "abide1",
+      "n": 962,
+      "n_sites": 19,
+      "n_edges": 19900,
+      "n_reps": 5,
+      "results": {
+        "raw": {
+          "n": 962,
+          "n_sites": 19,
+          "n_edges": 19900,
+          "n_reps": 5,
+          "r": {
+            "median": 0.252666,
+            "q25": 0.247462,
+            "q75": 0.26243,
+            "min": 0.239583,
+            "max": 0.262835,
+            "mean": 0.252995
+          },
+          "r_harmonized": {
+            "median": 0.252666,
+            "q25": 0.247462,
+            "q75": 0.26243,
+            "min": 0.239583,
+            "max": 0.262835,
+            "mean": 0.252995
+          },
+          "hi_lo_formula_harmonized": {
+            "median": 54.6586,
+            "q25": 54.5605,
+            "q75": 54.8429,
+            "min": 54.4124,
+            "max": 54.8505,
+            "mean": 54.66498
+          },
+          "r2": {
+            "median": 0.06319,
+            "q25": 0.060296,
+            "q75": 0.068611,
+            "min": 0.055864,
+            "max": 0.068666,
+            "mean": 0.063325
+          },
+          "mae": {
+            "median": 11.491159,
+            "q25": 11.440975,
+            "q75": 11.509364,
+            "min": 11.420825,
+            "max": 11.514261,
+            "mean": 11.475317
+          },
+          "hi_lo_formula": {
+            "median": 54.6586,
+            "q25": 54.5605,
+            "q75": 54.8429,
+            "min": 54.4124,
+            "max": 54.8505,
+            "mean": 54.66498
+          },
+          "hi_lo_empirical": {
+            "median": 60.395,
+            "q25": 60.2911,
+            "q75": 60.6029,
+            "min": 58.2121,
+            "max": 60.8108,
+            "mean": 60.06238
+          },
+          "within_10": {
+            "median": 51.3514,
+            "q25": 51.3514,
+            "q75": 51.7672,
+            "min": 50.8316,
+            "max": 51.8711,
+            "mean": 51.43454
+          },
+          "within_15": {
+            "median": 70.4782,
+            "q25": 70.0624,
+            "q75": 70.4782,
+            "min": 69.9584,
+            "max": 70.9979,
+            "mean": 70.39502
+          },
+          "n_splits_r_gt_020": 5,
+          "n_splits_r_gt_000": 5,
+          "n_splits_r_ge_050": 0
+        },
+        "type_z": {
+          "n": 962,
+          "n_sites": 19,
+          "n_edges": 19900,
+          "n_reps": 5,
+          "r": {
+            "median": 0.154664,
+            "q25": 0.135621,
+            "q75": 0.167178,
+            "min": 0.124548,
+            "max": 0.206931,
+            "mean": 0.157788
+          },
+          "r_harmonized": {
+            "median": 0.251668,
+            "q25": 0.250144,
+            "q75": 0.257972,
+            "min": 0.214831,
+            "max": 0.260112,
+            "mean": 0.246945
+          },
+          "hi_lo_formula_harmonized": {
+            "median": 54.6398,
+            "q25": 54.611,
+            "q75": 54.7586,
+            "min": 53.9488,
+            "max": 54.7991,
+            "mean": 54.55146
+          },
+          "r2": {
+            "median": -0.005947,
+            "q25": -0.010512,
+            "q75": 0.005111,
+            "min": -0.026703,
+            "max": 0.030276,
+            "mean": -0.001555
+          },
+          "mae": {
+            "median": 11.987902,
+            "q25": 11.929415,
+            "q75": 12.00917,
+            "min": 11.796178,
+            "max": 12.151401,
+            "mean": 11.974813
+          },
+          "hi_lo_formula": {
+            "median": 52.8321,
+            "q25": 52.4811,
+            "q75": 53.0634,
+            "min": 52.2774,
+            "max": 53.8014,
+            "mean": 52.89108
+          },
+          "hi_lo_empirical": {
+            "median": 54.4699,
+            "q25": 54.262,
+            "q75": 54.9896,
+            "min": 53.6383,
+            "max": 57.3805,
+            "mean": 54.94806
+          },
+          "within_10": {
+            "median": 48.6486,
+            "q25": 48.1289,
+            "q75": 48.8565,
+            "min": 47.6091,
+            "max": 49.0644,
+            "mean": 48.4615
+          },
+          "within_15": {
+            "median": 69.1268,
+            "q25": 68.2952,
+            "q75": 69.1268,
+            "min": 68.2952,
+            "max": 69.3347,
+            "mean": 68.83574
+          },
+          "n_splits_r_gt_020": 1,
+          "n_splits_r_gt_000": 5,
+          "n_splits_r_ge_050": 0
+        },
+        "site_z": {
+          "n": 962,
+          "n_sites": 19,
+          "n_edges": 19900,
+          "n_reps": 5,
+          "r": {
+            "median": 0.244838,
+            "q25": 0.244453,
+            "q75": 0.257898,
+            "min": 0.236266,
+            "max": 0.262347,
+            "mean": 0.24916
+          },
+          "r_harmonized": {
+            "median": 0.270345,
+            "q25": 0.265798,
+            "q75": 0.275394,
+            "min": 0.254049,
+            "max": 0.275559,
+            "mean": 0.268229
+          },
+          "hi_lo_formula_harmonized": {
+            "median": 54.9926,
+            "q25": 54.9066,
+            "q75": 55.0884,
+            "min": 54.6846,
+            "max": 55.0915,
+            "mean": 54.95274
+          },
+          "r2": {
+            "median": 0.059934,
+            "q25": 0.059737,
+            "q75": 0.066303,
+            "min": 0.055684,
+            "max": 0.068666,
+            "mean": 0.062065
+          },
+          "mae": {
+            "median": 11.501125,
+            "q25": 11.461981,
+            "q75": 11.513073,
+            "min": 11.431373,
+            "max": 11.536091,
+            "mean": 11.488729
+          },
+          "hi_lo_formula": {
+            "median": 54.5112,
+            "q25": 54.5039,
+            "q75": 54.7573,
+            "min": 54.3501,
+            "max": 54.8413,
+            "mean": 54.59276
+          },
+          "hi_lo_empirical": {
+            "median": 60.9148,
+            "q25": 60.6029,
+            "q75": 61.0187,
+            "min": 59.3555,
+            "max": 61.3306,
+            "mean": 60.6445
+          },
+          "within_10": {
+            "median": 51.7672,
+            "q25": 51.6632,
+            "q75": 52.183,
+            "min": 51.1435,
+            "max": 52.4948,
+            "mean": 51.85034
+          },
+          "within_15": {
+            "median": 70.6861,
+            "q25": 70.4782,
+            "q75": 70.6861,
+            "min": 70.4782,
+            "max": 70.894,
+            "mean": 70.64452
+          },
+          "n_splits_r_gt_020": 5,
+          "n_splits_r_gt_000": 5,
+          "n_splits_r_ge_050": 0
+        }
+      },
+      "gains_vs_raw_r": {
+        "type_z": -0.098002,
+        "site_z": -0.007828
+      }
+    },
+    "cc400": {
+      "label": "ABIDE I CC400",
+      "cohort": "abide1",
+      "n": 962,
+      "n_sites": 19,
+      "n_edges": 76636,
+      "n_reps": 5,
+      "results": {
+        "raw": {
+          "n": 962,
+          "n_sites": 19,
+          "n_edges": 76636,
+          "n_reps": 5,
+          "r": {
+            "median": 0.237336,
+            "q25": 0.236414,
+            "q75": 0.24574,
+            "min": 0.220374,
+            "max": 0.255767,
+            "mean": 0.239126
+          },
+          "r_harmonized": {
+            "median": 0.237336,
+            "q25": 0.236414,
+            "q75": 0.24574,
+            "min": 0.220374,
+            "max": 0.255767,
+            "mean": 0.239126
+          },
+          "hi_lo_formula_harmonized": {
+            "median": 54.3702,
+            "q25": 54.3529,
+            "q75": 54.5281,
+            "min": 54.0524,
+            "max": 54.717,
+            "mean": 54.40412
+          },
+          "r2": {
+            "median": 0.047207,
+            "q25": 0.04641,
+            "q75": 0.051279,
+            "min": 0.036242,
+            "max": 0.060024,
+            "mean": 0.048232
+          },
+          "mae": {
+            "median": 11.57092,
+            "q25": 11.514984,
+            "q75": 11.577373,
+            "min": 11.467742,
+            "max": 11.617008,
+            "mean": 11.549605
+          },
+          "hi_lo_formula": {
+            "median": 54.3702,
+            "q25": 54.3529,
+            "q75": 54.5281,
+            "min": 54.0524,
+            "max": 54.717,
+            "mean": 54.40412
+          },
+          "hi_lo_empirical": {
+            "median": 59.7713,
+            "q25": 59.3555,
+            "q75": 60.2911,
+            "min": 58.0042,
+            "max": 60.6029,
+            "mean": 59.605
+          },
+          "within_10": {
+            "median": 51.1435,
+            "q25": 51.1435,
+            "q75": 51.2474,
+            "min": 49.896,
+            "max": 51.5593,
+            "mean": 50.99794
+          },
+          "within_15": {
+            "median": 69.7505,
+            "q25": 69.5426,
+            "q75": 69.9584,
+            "min": 68.9189,
+            "max": 69.9584,
+            "mean": 69.62576
+          },
+          "n_splits_r_gt_020": 5,
+          "n_splits_r_gt_000": 5,
+          "n_splits_r_ge_050": 0
+        },
+        "type_z": {
+          "n": 962,
+          "n_sites": 19,
+          "n_edges": 76636,
+          "n_reps": 5,
+          "r": {
+            "median": 0.154682,
+            "q25": 0.152074,
+            "q75": 0.171937,
+            "min": 0.144214,
+            "max": 0.20902,
+            "mean": 0.166385
+          },
+          "r_harmonized": {
+            "median": 0.237927,
+            "q25": 0.23333,
+            "q75": 0.250631,
+            "min": 0.224148,
+            "max": 0.253963,
+            "mean": 0.24
+          },
+          "hi_lo_formula_harmonized": {
+            "median": 54.3813,
+            "q25": 54.295,
+            "q75": 54.6202,
+            "min": 54.123,
+            "max": 54.683,
+            "mean": 54.4205
+          },
+          "r2": {
+            "median": -0.015915,
+            "q25": -0.022279,
+            "q75": -0.006723,
+            "min": -0.027972,
+            "max": 0.021088,
+            "mean": -0.01036
+          },
+          "mae": {
+            "median": 11.99776,
+            "q25": 11.953226,
+            "q75": 12.054377,
+            "min": 11.816286,
+            "max": 12.126239,
+            "mean": 11.989578
+          },
+          "hi_lo_formula": {
+            "median": 52.8324,
+            "q25": 52.7843,
+            "q75": 53.1514,
+            "min": 52.6394,
+            "max": 53.8404,
+            "mean": 53.04958
+          },
+          "hi_lo_empirical": {
+            "median": 55.4054,
+            "q25": 54.7817,
+            "q75": 55.4054,
+            "min": 54.3659,
+            "max": 57.7963,
+            "mean": 55.55094
+          },
+          "within_10": {
+            "median": 48.5447,
+            "q25": 48.3368,
+            "q75": 49.1684,
+            "min": 47.921,
+            "max": 49.2723,
+            "mean": 48.64864
+          },
+          "within_15": {
+            "median": 68.1913,
+            "q25": 67.9834,
+            "q75": 68.2952,
+            "min": 67.5676,
+            "max": 68.815,
+            "mean": 68.1705
+          },
+          "n_splits_r_gt_020": 1,
+          "n_splits_r_gt_000": 5,
+          "n_splits_r_ge_050": 0
+        },
+        "site_z": {
+          "n": 962,
+          "n_sites": 19,
+          "n_edges": 76636,
+          "n_reps": 5,
+          "r": {
+            "median": 0.228242,
+            "q25": 0.21849,
+            "q75": 0.237207,
+            "min": 0.213582,
+            "max": 0.244264,
+            "mean": 0.228357
+          },
+          "r_harmonized": {
+            "median": 0.246844,
+            "q25": 0.236225,
+            "q75": 0.248643,
+            "min": 0.235277,
+            "max": 0.254603,
+            "mean": 0.244318
+          },
+          "hi_lo_formula_harmonized": {
+            "median": 54.5489,
+            "q25": 54.3493,
+            "q75": 54.5828,
+            "min": 54.3316,
+            "max": 54.6951,
+            "mean": 54.50154
+          },
+          "r2": {
+            "median": 0.045534,
+            "q25": 0.038677,
+            "q75": 0.049866,
+            "min": 0.037151,
+            "max": 0.055737,
+            "mean": 0.045393
+          },
+          "mae": {
+            "median": 11.56946,
+            "q25": 11.523777,
+            "q75": 11.619665,
+            "min": 11.498414,
+            "max": 11.631291,
+            "mean": 11.568521
+          },
+          "hi_lo_formula": {
+            "median": 54.1997,
+            "q25": 54.0172,
+            "q75": 54.3678,
+            "min": 53.9255,
+            "max": 54.5004,
+            "mean": 54.20212
+          },
+          "hi_lo_empirical": {
+            "median": 58.8358,
+            "q25": 58.42,
+            "q75": 59.6674,
+            "min": 58.316,
+            "max": 60.0832,
+            "mean": 59.06448
+          },
+          "within_10": {
+            "median": 51.1435,
+            "q25": 50.8316,
+            "q75": 51.3514,
+            "min": 50.5198,
+            "max": 51.3514,
+            "mean": 51.03954
+          },
+          "within_15": {
+            "median": 69.7505,
+            "q25": 69.4387,
+            "q75": 69.7505,
+            "min": 69.2308,
+            "max": 69.8545,
+            "mean": 69.605
+          },
+          "n_splits_r_gt_020": 5,
+          "n_splits_r_gt_000": 5,
+          "n_splits_r_ge_050": 0
+        }
+      },
+      "gains_vs_raw_r": {
+        "type_z": -0.082654,
+        "site_z": -0.009094
+      }
+    },
+    "abide2_hcp": {
+      "label": "ABIDE II HCP2016",
+      "cohort": "abide2",
+      "n": 866,
+      "n_sites": 16,
+      "n_edges": 71631,
+      "n_reps": 5,
+      "results": {
+        "raw": {
+          "n": 866,
+          "n_sites": 16,
+          "n_edges": 71631,
+          "n_reps": 5,
+          "r": {
+            "median": 0.390556,
+            "q25": 0.389771,
+            "q75": 0.404378,
+            "min": 0.388652,
+            "max": 0.411639,
+            "mean": 0.396999
+          },
+          "r_harmonized": {
+            "median": 0.390556,
+            "q25": 0.389771,
+            "q75": 0.404378,
+            "min": 0.388652,
+            "max": 0.411639,
+            "mean": 0.396999
+          },
+          "hi_lo_formula_harmonized": {
+            "median": 57.3177,
+            "q25": 57.3021,
+            "q75": 57.5924,
+            "min": 57.28,
+            "max": 57.7374,
+            "mean": 57.44592
+          },
+          "r2": {
+            "median": 0.145278,
+            "q25": 0.144546,
+            "q75": 0.158632,
+            "min": 0.140678,
+            "max": 0.166627,
+            "mean": 0.151152
+          },
+          "mae": {
+            "median": 11.183595,
+            "q25": 11.068284,
+            "q75": 11.190017,
+            "min": 11.052486,
+            "max": 11.23006,
+            "mean": 11.144888
+          },
+          "hi_lo_formula": {
+            "median": 57.3177,
+            "q25": 57.3021,
+            "q75": 57.5924,
+            "min": 57.28,
+            "max": 57.7374,
+            "mean": 57.44592
+          },
+          "hi_lo_empirical": {
+            "median": 62.1247,
+            "q25": 61.3164,
+            "q75": 62.8176,
+            "min": 61.3164,
+            "max": 63.7413,
+            "mean": 62.26328
+          },
+          "within_10": {
+            "median": 52.6559,
+            "q25": 52.0785,
+            "q75": 52.6559,
+            "min": 51.6166,
+            "max": 52.8868,
+            "mean": 52.37874
+          },
+          "within_15": {
+            "median": 72.4018,
+            "q25": 72.2864,
+            "q75": 73.0947,
+            "min": 72.0554,
+            "max": 73.3256,
+            "mean": 72.63278
+          },
+          "n_splits_r_gt_020": 5,
+          "n_splits_r_gt_000": 5,
+          "n_splits_r_ge_050": 0
+        },
+        "type_z": {
+          "n": 866,
+          "n_sites": 16,
+          "n_edges": 71631,
+          "n_reps": 5,
+          "r": {
+            "median": 0.370586,
+            "q25": 0.368178,
+            "q75": 0.375917,
+            "min": 0.35416,
+            "max": 0.386137,
+            "mean": 0.370996
+          },
+          "r_harmonized": {
+            "median": 0.390793,
+            "q25": 0.390135,
+            "q75": 0.399361,
+            "min": 0.389529,
+            "max": 0.413367,
+            "mean": 0.396637
+          },
+          "hi_lo_formula_harmonized": {
+            "median": 57.3224,
+            "q25": 57.3093,
+            "q75": 57.4925,
+            "min": 57.2973,
+            "max": 57.772,
+            "mean": 57.4387
+          },
+          "r2": {
+            "median": 0.119335,
+            "q25": 0.110034,
+            "q75": 0.122295,
+            "min": 0.100359,
+            "max": 0.13941,
+            "mean": 0.118287
+          },
+          "mae": {
+            "median": 11.409516,
+            "q25": 11.262356,
+            "q75": 11.448704,
+            "min": 11.207627,
+            "max": 11.474613,
+            "mean": 11.360563
+          },
+          "hi_lo_formula": {
+            "median": 56.9238,
+            "q25": 56.8765,
+            "q75": 57.0286,
+            "min": 56.6024,
+            "max": 57.2302,
+            "mean": 56.9323
+          },
+          "hi_lo_empirical": {
+            "median": 62.3557,
+            "q25": 61.8938,
+            "q75": 63.164,
+            "min": 61.7783,
+            "max": 63.9723,
+            "mean": 62.63282
+          },
+          "within_10": {
+            "median": 52.3095,
+            "q25": 51.1547,
+            "q75": 52.6559,
+            "min": 51.1547,
+            "max": 52.6559,
+            "mean": 51.98614
+          },
+          "within_15": {
+            "median": 71.2471,
+            "q25": 71.1316,
+            "q75": 72.4018,
+            "min": 71.0162,
+            "max": 73.6721,
+            "mean": 71.89376
+          },
+          "n_splits_r_gt_020": 5,
+          "n_splits_r_gt_000": 5,
+          "n_splits_r_ge_050": 0
+        },
+        "site_z": {
+          "n": 866,
+          "n_sites": 16,
+          "n_edges": 71631,
+          "n_reps": 5,
+          "r": {
+            "median": 0.385671,
+            "q25": 0.385206,
+            "q75": 0.389007,
+            "min": 0.383496,
+            "max": 0.405362,
+            "mean": 0.389748
+          },
+          "r_harmonized": {
+            "median": 0.398849,
+            "q25": 0.397939,
+            "q75": 0.399619,
+            "min": 0.394889,
+            "max": 0.417419,
+            "mean": 0.401743
+          },
+          "hi_lo_formula_harmonized": {
+            "median": 57.4823,
+            "q25": 57.4642,
+            "q75": 57.4976,
+            "min": 57.4036,
+            "max": 57.8533,
+            "mean": 57.5402
+          },
+          "r2": {
+            "median": 0.142937,
+            "q25": 0.142801,
+            "q75": 0.147268,
+            "min": 0.140722,
+            "max": 0.161917,
+            "mean": 0.147129
+          },
+          "mae": {
+            "median": 11.150893,
+            "q25": 11.146691,
+            "q75": 11.161199,
+            "min": 11.07823,
+            "max": 11.239931,
+            "mean": 11.155389
+          },
+          "hi_lo_formula": {
+            "median": 57.221,
+            "q25": 57.2118,
+            "q75": 57.287,
+            "min": 57.178,
+            "max": 57.612,
+            "mean": 57.30196
+          },
+          "hi_lo_empirical": {
+            "median": 63.164,
+            "q25": 62.0092,
+            "q75": 63.5104,
+            "min": 61.4319,
+            "max": 63.9723,
+            "mean": 62.81756
+          },
+          "within_10": {
+            "median": 52.3095,
+            "q25": 52.194,
+            "q75": 52.4249,
+            "min": 51.5012,
+            "max": 53.2333,
+            "mean": 52.33258
+          },
+          "within_15": {
+            "median": 72.7483,
+            "q25": 72.7483,
+            "q75": 72.7483,
+            "min": 72.2864,
+            "max": 73.2102,
+            "mean": 72.7483
+          },
+          "n_splits_r_gt_020": 5,
+          "n_splits_r_gt_000": 5,
+          "n_splits_r_ge_050": 0
+        }
+      },
+      "gains_vs_raw_r": {
+        "type_z": -0.01997,
+        "site_z": -0.004885
+      }
+    },
+    "abide2_gordon": {
+      "label": "ABIDE II Gordon2014",
+      "cohort": "abide2",
+      "n": 866,
+      "n_sites": 16,
+      "n_edges": 61776,
+      "n_reps": 5,
+      "results": {
+        "raw": {
+          "n": 866,
+          "n_sites": 16,
+          "n_edges": 61776,
+          "n_reps": 5,
+          "r": {
+            "median": 0.378689,
+            "q25": 0.376027,
+            "q75": 0.390918,
+            "min": 0.37355,
+            "max": 0.392682,
+            "mean": 0.382373
+          },
+          "r_harmonized": {
+            "median": 0.378689,
+            "q25": 0.376027,
+            "q75": 0.390918,
+            "min": 0.37355,
+            "max": 0.392682,
+            "mean": 0.382373
+          },
+          "hi_lo_formula_harmonized": {
+            "median": 57.0832,
+            "q25": 57.0308,
+            "q75": 57.3248,
+            "min": 56.982,
+            "max": 57.3598,
+            "mean": 57.15612
+          },
+          "r2": {
+            "median": 0.136637,
+            "q25": 0.134912,
+            "q75": 0.150269,
+            "min": 0.130547,
+            "max": 0.151336,
+            "mean": 0.14074
+          },
+          "mae": {
+            "median": 11.305511,
+            "q25": 11.216756,
+            "q75": 11.336431,
+            "min": 11.184493,
+            "max": 11.400332,
+            "mean": 11.288705
+          },
+          "hi_lo_formula": {
+            "median": 57.0832,
+            "q25": 57.0308,
+            "q75": 57.3248,
+            "min": 56.982,
+            "max": 57.3598,
+            "mean": 57.15612
+          },
+          "hi_lo_empirical": {
+            "median": 62.5866,
+            "q25": 61.8938,
+            "q75": 63.164,
+            "min": 60.5081,
+            "max": 63.164,
+            "mean": 62.2633
+          },
+          "within_10": {
+            "median": 51.7321,
+            "q25": 51.1547,
+            "q75": 51.8476,
+            "min": 51.1547,
+            "max": 52.6559,
+            "mean": 51.709
+          },
+          "within_15": {
+            "median": 72.1709,
+            "q25": 71.5935,
+            "q75": 72.2864,
+            "min": 71.2471,
+            "max": 72.8637,
+            "mean": 72.03232
+          },
+          "n_splits_r_gt_020": 5,
+          "n_splits_r_gt_000": 5,
+          "n_splits_r_ge_050": 0
+        },
+        "type_z": {
+          "n": 866,
+          "n_sites": 16,
+          "n_edges": 61776,
+          "n_reps": 5,
+          "r": {
+            "median": 0.349475,
+            "q25": 0.349364,
+            "q75": 0.353133,
+            "min": 0.325237,
+            "max": 0.359415,
+            "mean": 0.347325
+          },
+          "r_harmonized": {
+            "median": 0.369816,
+            "q25": 0.367124,
+            "q75": 0.376026,
+            "min": 0.359274,
+            "max": 0.387608,
+            "mean": 0.37197
+          },
+          "hi_lo_formula_harmonized": {
+            "median": 56.9087,
+            "q25": 56.8559,
+            "q75": 57.0308,
+            "min": 56.7022,
+            "max": 57.2593,
+            "mean": 56.95138
+          },
+          "r2": {
+            "median": 0.096002,
+            "q25": 0.095487,
+            "q75": 0.099899,
+            "min": 0.069774,
+            "max": 0.116206,
+            "mean": 0.095474
+          },
+          "mae": {
+            "median": 11.564509,
+            "q25": 11.488877,
+            "q75": 11.645985,
+            "min": 11.412738,
+            "max": 11.737612,
+            "mean": 11.569944
+          },
+          "hi_lo_formula": {
+            "median": 56.5111,
+            "q25": 56.5089,
+            "q75": 56.5824,
+            "min": 56.0415,
+            "max": 56.705,
+            "mean": 56.46978
+          },
+          "hi_lo_empirical": {
+            "median": 61.7783,
+            "q25": 61.4319,
+            "q75": 62.5866,
+            "min": 60.0462,
+            "max": 63.5104,
+            "mean": 61.87068
+          },
+          "within_10": {
+            "median": 50.2309,
+            "q25": 49.5381,
+            "q75": 50.4619,
+            "min": 48.9607,
+            "max": 51.1547,
+            "mean": 50.06926
+          },
+          "within_15": {
+            "median": 70.4388,
+            "q25": 69.9769,
+            "q75": 70.7852,
+            "min": 69.8614,
+            "max": 70.7852,
+            "mean": 70.3695
+          },
+          "n_splits_r_gt_020": 5,
+          "n_splits_r_gt_000": 5,
+          "n_splits_r_ge_050": 0
+        },
+        "site_z": {
+          "n": 866,
+          "n_sites": 16,
+          "n_edges": 61776,
+          "n_reps": 5,
+          "r": {
+            "median": 0.370521,
+            "q25": 0.370392,
+            "q75": 0.372493,
+            "min": 0.368802,
+            "max": 0.381008,
+            "mean": 0.372643
+          },
+          "r_harmonized": {
+            "median": 0.385772,
+            "q25": 0.384702,
+            "q75": 0.387219,
+            "min": 0.37694,
+            "max": 0.394551,
+            "mean": 0.385837
+          },
+          "hi_lo_formula_harmonized": {
+            "median": 57.223,
+            "q25": 57.2018,
+            "q75": 57.2516,
+            "min": 57.0487,
+            "max": 57.3969,
+            "mean": 57.2244
+          },
+          "r2": {
+            "median": 0.133352,
+            "q25": 0.13308,
+            "q75": 0.134757,
+            "min": 0.131602,
+            "max": 0.143172,
+            "mean": 0.135193
+          },
+          "mae": {
+            "median": 11.332858,
+            "q25": 11.280212,
+            "q75": 11.341475,
+            "min": 11.263047,
+            "max": 11.357417,
+            "mean": 11.315002
+          },
+          "hi_lo_formula": {
+            "median": 56.9225,
+            "q25": 56.92,
+            "q75": 56.9613,
+            "min": 56.8888,
+            "max": 57.1289,
+            "mean": 56.9643
+          },
+          "hi_lo_empirical": {
+            "median": 62.1247,
+            "q25": 62.0092,
+            "q75": 62.2402,
+            "min": 60.2771,
+            "max": 62.7021,
+            "mean": 61.87066
+          },
+          "within_10": {
+            "median": 51.0393,
+            "q25": 50.5774,
+            "q75": 51.3857,
+            "min": 50.4619,
+            "max": 52.0785,
+            "mean": 51.10856
+          },
+          "within_15": {
+            "median": 72.0554,
+            "q25": 71.5935,
+            "q75": 72.2864,
+            "min": 71.3626,
+            "max": 72.6328,
+            "mean": 71.98614
+          },
+          "n_splits_r_gt_020": 5,
+          "n_splits_r_gt_000": 5,
+          "n_splits_r_ge_050": 0
+        }
+      },
+      "gains_vs_raw_r": {
+        "type_z": -0.029214,
+        "site_z": -0.008168
+      }
+    }
+  },
+  "type_splits": {
+    "cc200": {
+      "meta": {
+        "experiment": "Exp 4 - FIQ test-type split analysis",
+        "name": "cc200",
+        "cohort": "abide1",
+        "model": "Exp 2 fixed model on raw FIQ within test-type group",
+        "outer_cv": "5 site-grouped designs (n_folds=min(6, group sites)); first Exp 2 seeds",
+        "seed": 20261231,
+        "n": 962,
+        "n_sites": 19,
+        "n_edges": 19900,
+        "min_n": 30,
+        "min_sites": 3,
+        "runtime_s": 13.2
+      },
+      "groups": {
+        "family": {
+          "OTHER": {
+            "summary": {
+              "n": 92,
+              "n_sites": 3,
+              "n_edges": 19900,
+              "n_reps": 5,
+              "r": {
+                "median": -0.279107,
+                "q25": -0.279107,
+                "q75": -0.279107,
+                "min": -0.279107,
+                "max": -0.279107,
+                "mean": -0.279107
+              },
+              "r_harmonized": {
+                "median": -0.279107,
+                "q25": -0.279107,
+                "q75": -0.279107,
+                "min": -0.279107,
+                "max": -0.279107,
+                "mean": -0.279107
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 44.8412,
+                "q25": 44.8412,
+                "q75": 44.8412,
+                "min": 44.8412,
+                "max": 44.8412,
+                "mean": 44.8412
+              },
+              "r2": {
+                "median": -0.465511,
+                "q25": -0.465511,
+                "q75": -0.465511,
+                "min": -0.465511,
+                "max": -0.465511,
+                "mean": -0.465511
+              },
+              "mae": {
+                "median": 16.713437,
+                "q25": 16.713437,
+                "q75": 16.713437,
+                "min": 16.713437,
+                "max": 16.713437,
+                "mean": 16.713437
+              },
+              "hi_lo_formula": {
+                "median": 44.8412,
+                "q25": 44.8412,
+                "q75": 44.8412,
+                "min": 44.8412,
+                "max": 44.8412,
+                "mean": 44.8412
+              },
+              "hi_lo_empirical": {
+                "median": 65.2174,
+                "q25": 65.2174,
+                "q75": 65.2174,
+                "min": 65.2174,
+                "max": 65.2174,
+                "mean": 65.2174
+              },
+              "within_10": {
+                "median": 36.9565,
+                "q25": 36.9565,
+                "q75": 36.9565,
+                "min": 36.9565,
+                "max": 36.9565,
+                "mean": 36.9565
+              },
+              "within_15": {
+                "median": 48.913,
+                "q25": 48.913,
+                "q75": 48.913,
+                "min": 48.913,
+                "max": 48.913,
+                "mean": 48.913
+              },
+              "n_splits_r_gt_020": 0,
+              "n_splits_r_gt_000": 0,
+              "n_splits_r_ge_050": 0,
+              "group": "OTHER",
+              "grouping": "family"
+            },
+            "note": "n_sites <= 6: each site is its own fold; seeds only permute fold labels, so the repeated designs give identical OOF predictions"
+          },
+          "WAIS": {
+            "summary": {
+              "n": 59,
+              "n_sites": 6,
+              "n_edges": 19900,
+              "n_reps": 5,
+              "r": {
+                "median": -0.014126,
+                "q25": -0.014126,
+                "q75": -0.014126,
+                "min": -0.014126,
+                "max": -0.014126,
+                "mean": -0.014126
+              },
+              "r_harmonized": {
+                "median": -0.014126,
+                "q25": -0.014126,
+                "q75": -0.014126,
+                "min": -0.014126,
+                "max": -0.014126,
+                "mean": -0.014126
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 49.7424,
+                "q25": 49.7424,
+                "q75": 49.7424,
+                "min": 49.7424,
+                "max": 49.7424,
+                "mean": 49.7424
+              },
+              "r2": {
+                "median": -0.303621,
+                "q25": -0.303621,
+                "q75": -0.303621,
+                "min": -0.303621,
+                "max": -0.303621,
+                "mean": -0.303621
+              },
+              "mae": {
+                "median": 14.386879,
+                "q25": 14.386879,
+                "q75": 14.386879,
+                "min": 14.386879,
+                "max": 14.386879,
+                "mean": 14.386879
+              },
+              "hi_lo_formula": {
+                "median": 49.7424,
+                "q25": 49.7424,
+                "q75": 49.7424,
+                "min": 49.7424,
+                "max": 49.7424,
+                "mean": 49.7424
+              },
+              "hi_lo_empirical": {
+                "median": 57.6271,
+                "q25": 57.6271,
+                "q75": 57.6271,
+                "min": 57.6271,
+                "max": 57.6271,
+                "mean": 57.6271
+              },
+              "within_10": {
+                "median": 38.9831,
+                "q25": 38.9831,
+                "q75": 38.9831,
+                "min": 38.9831,
+                "max": 38.9831,
+                "mean": 38.9831
+              },
+              "within_15": {
+                "median": 62.7119,
+                "q25": 62.7119,
+                "q75": 62.7119,
+                "min": 62.7119,
+                "max": 62.7119,
+                "mean": 62.7119
+              },
+              "n_splits_r_gt_020": 0,
+              "n_splits_r_gt_000": 0,
+              "n_splits_r_ge_050": 0,
+              "group": "WAIS",
+              "grouping": "family"
+            },
+            "note": "n_sites <= 6: each site is its own fold; seeds only permute fold labels, so the repeated designs give identical OOF predictions"
+          },
+          "WASI": {
+            "summary": {
+              "n": 504,
+              "n_sites": 10,
+              "n_edges": 19900,
+              "n_reps": 5,
+              "r": {
+                "median": 0.157982,
+                "q25": 0.153517,
+                "q75": 0.168274,
+                "min": 0.140205,
+                "max": 0.180595,
+                "mean": 0.160115
+              },
+              "r_harmonized": {
+                "median": 0.157982,
+                "q25": 0.153517,
+                "q75": 0.168274,
+                "min": 0.140205,
+                "max": 0.180595,
+                "mean": 0.160115
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 52.8934,
+                "q25": 52.8109,
+                "q75": 53.0836,
+                "min": 52.5655,
+                "max": 53.3118,
+                "mean": 52.93304
+              },
+              "r2": {
+                "median": -7e-06,
+                "q25": -0.019291,
+                "q75": 0.000972,
+                "min": -0.027849,
+                "max": 0.014301,
+                "mean": -0.006375
+              },
+              "mae": {
+                "median": 11.569206,
+                "q25": 11.549097,
+                "q75": 11.604696,
+                "min": 11.495559,
+                "max": 11.631981,
+                "mean": 11.570108
+              },
+              "hi_lo_formula": {
+                "median": 52.8934,
+                "q25": 52.8109,
+                "q75": 53.0836,
+                "min": 52.5655,
+                "max": 53.3118,
+                "mean": 52.93304
+              },
+              "hi_lo_empirical": {
+                "median": 58.3333,
+                "q25": 58.1349,
+                "q75": 58.3333,
+                "min": 58.1349,
+                "max": 58.7302,
+                "mean": 58.33332
+              },
+              "within_10": {
+                "median": 52.1825,
+                "q25": 51.9841,
+                "q75": 52.1825,
+                "min": 51.3889,
+                "max": 52.5794,
+                "mean": 52.06348
+              },
+              "within_15": {
+                "median": 71.4286,
+                "q25": 71.0317,
+                "q75": 72.0238,
+                "min": 70.6349,
+                "max": 73.0159,
+                "mean": 71.62698
+              },
+              "n_splits_r_gt_020": 0,
+              "n_splits_r_gt_000": 5,
+              "n_splits_r_ge_050": 0,
+              "group": "WASI",
+              "grouping": "family"
+            },
+            "note": ""
+          },
+          "WISC": {
+            "summary": {
+              "n": 176,
+              "n_sites": 10,
+              "n_edges": 19900,
+              "n_reps": 5,
+              "r": {
+                "median": 0.073039,
+                "q25": 0.064785,
+                "q75": 0.091533,
+                "min": 0.050837,
+                "max": 0.116592,
+                "mean": 0.079357
+              },
+              "r_harmonized": {
+                "median": 0.073039,
+                "q25": 0.064785,
+                "q75": 0.091533,
+                "min": 0.050837,
+                "max": 0.116592,
+                "mean": 0.079357
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 51.3333,
+                "q25": 51.1824,
+                "q75": 51.6717,
+                "min": 50.9276,
+                "max": 52.1312,
+                "mean": 51.44924
+              },
+              "r2": {
+                "median": -0.237148,
+                "q25": -0.254283,
+                "q75": -0.225979,
+                "min": -0.278674,
+                "max": -0.159392,
+                "mean": -0.231095
+              },
+              "mae": {
+                "median": 13.345916,
+                "q25": 13.222447,
+                "q75": 13.370966,
+                "min": 12.813623,
+                "max": 13.484884,
+                "mean": 13.247567
+              },
+              "hi_lo_formula": {
+                "median": 51.3333,
+                "q25": 51.1824,
+                "q75": 51.6717,
+                "min": 50.9276,
+                "max": 52.1312,
+                "mean": 51.44924
+              },
+              "hi_lo_empirical": {
+                "median": 59.6591,
+                "q25": 59.0909,
+                "q75": 59.6591,
+                "min": 57.3864,
+                "max": 60.2273,
+                "mean": 59.20456
+              },
+              "within_10": {
+                "median": 45.4545,
+                "q25": 43.75,
+                "q75": 46.0227,
+                "min": 43.1818,
+                "max": 46.5909,
+                "mean": 44.99998
+              },
+              "within_15": {
+                "median": 63.6364,
+                "q25": 61.9318,
+                "q75": 64.2045,
+                "min": 60.7955,
+                "max": 64.7727,
+                "mean": 63.06818
+              },
+              "n_splits_r_gt_020": 0,
+              "n_splits_r_gt_000": 5,
+              "n_splits_r_ge_050": 0,
+              "group": "WISC",
+              "grouping": "family"
+            },
+            "note": "some sites are singleton groups; one-member folds make fold-level r undefined but pooled OOF metrics remain valid"
+          }
+        },
+        "raw_type": {
+          "WAIS_III": {
+            "summary": {
+              "n": 56,
+              "n_sites": 4,
+              "n_edges": 19900,
+              "n_reps": 5,
+              "r": {
+                "median": -0.052859,
+                "q25": -0.052859,
+                "q75": -0.052859,
+                "min": -0.052859,
+                "max": -0.052859,
+                "mean": -0.052859
+              },
+              "r_harmonized": {
+                "median": -0.052859,
+                "q25": -0.052859,
+                "q75": -0.052859,
+                "min": -0.052859,
+                "max": -0.052859,
+                "mean": -0.052859
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 49.0355,
+                "q25": 49.0355,
+                "q75": 49.0355,
+                "min": 49.0355,
+                "max": 49.0355,
+                "mean": 49.0355
+              },
+              "r2": {
+                "median": -0.339556,
+                "q25": -0.339556,
+                "q75": -0.339556,
+                "min": -0.339556,
+                "max": -0.339556,
+                "mean": -0.339556
+              },
+              "mae": {
+                "median": 14.794551,
+                "q25": 14.794551,
+                "q75": 14.794551,
+                "min": 14.794551,
+                "max": 14.794551,
+                "mean": 14.794551
+              },
+              "hi_lo_formula": {
+                "median": 49.0355,
+                "q25": 49.0355,
+                "q75": 49.0355,
+                "min": 49.0355,
+                "max": 49.0355,
+                "mean": 49.0355
+              },
+              "hi_lo_empirical": {
+                "median": 55.3571,
+                "q25": 55.3571,
+                "q75": 55.3571,
+                "min": 55.3571,
+                "max": 55.3571,
+                "mean": 55.3571
+              },
+              "within_10": {
+                "median": 41.0714,
+                "q25": 41.0714,
+                "q75": 41.0714,
+                "min": 41.0714,
+                "max": 41.0714,
+                "mean": 41.0714
+              },
+              "within_15": {
+                "median": 60.7143,
+                "q25": 60.7143,
+                "q75": 60.7143,
+                "min": 60.7143,
+                "max": 60.7143,
+                "mean": 60.7143
+              },
+              "n_splits_r_gt_020": 0,
+              "n_splits_r_gt_000": 0,
+              "n_splits_r_ge_050": 0,
+              "group": "WAIS_III",
+              "grouping": "raw_type"
+            },
+            "note": "n_sites <= 6: each site is its own fold; seeds only permute fold labels, so the repeated designs give identical OOF predictions"
+          },
+          "WASI": {
+            "summary": {
+              "n": 504,
+              "n_sites": 10,
+              "n_edges": 19900,
+              "n_reps": 5,
+              "r": {
+                "median": 0.157982,
+                "q25": 0.153517,
+                "q75": 0.168274,
+                "min": 0.140205,
+                "max": 0.180595,
+                "mean": 0.160115
+              },
+              "r_harmonized": {
+                "median": 0.157982,
+                "q25": 0.153517,
+                "q75": 0.168274,
+                "min": 0.140205,
+                "max": 0.180595,
+                "mean": 0.160115
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 52.8934,
+                "q25": 52.8109,
+                "q75": 53.0836,
+                "min": 52.5655,
+                "max": 53.3118,
+                "mean": 52.93304
+              },
+              "r2": {
+                "median": -7e-06,
+                "q25": -0.019291,
+                "q75": 0.000972,
+                "min": -0.027849,
+                "max": 0.014301,
+                "mean": -0.006375
+              },
+              "mae": {
+                "median": 11.569206,
+                "q25": 11.549097,
+                "q75": 11.604696,
+                "min": 11.495559,
+                "max": 11.631981,
+                "mean": 11.570108
+              },
+              "hi_lo_formula": {
+                "median": 52.8934,
+                "q25": 52.8109,
+                "q75": 53.0836,
+                "min": 52.5655,
+                "max": 53.3118,
+                "mean": 52.93304
+              },
+              "hi_lo_empirical": {
+                "median": 58.3333,
+                "q25": 58.1349,
+                "q75": 58.3333,
+                "min": 58.1349,
+                "max": 58.7302,
+                "mean": 58.33332
+              },
+              "within_10": {
+                "median": 52.1825,
+                "q25": 51.9841,
+                "q75": 52.1825,
+                "min": 51.3889,
+                "max": 52.5794,
+                "mean": 52.06348
+              },
+              "within_15": {
+                "median": 71.4286,
+                "q25": 71.0317,
+                "q75": 72.0238,
+                "min": 70.6349,
+                "max": 73.0159,
+                "mean": 71.62698
+              },
+              "n_splits_r_gt_020": 0,
+              "n_splits_r_gt_000": 5,
+              "n_splits_r_ge_050": 0,
+              "group": "WASI",
+              "grouping": "raw_type"
+            },
+            "note": ""
+          },
+          "WISC_IV_FULL": {
+            "summary": {
+              "n": 90,
+              "n_sites": 4,
+              "n_edges": 19900,
+              "n_reps": 5,
+              "r": {
+                "median": -0.18467,
+                "q25": -0.18467,
+                "q75": -0.18467,
+                "min": -0.18467,
+                "max": -0.18467,
+                "mean": -0.18467
+              },
+              "r_harmonized": {
+                "median": -0.18467,
+                "q25": -0.18467,
+                "q75": -0.18467,
+                "min": -0.18467,
+                "max": -0.18467,
+                "mean": -0.18467
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 46.6126,
+                "q25": 46.6126,
+                "q75": 46.6126,
+                "min": 46.6126,
+                "max": 46.6126,
+                "mean": 46.6126
+              },
+              "r2": {
+                "median": -0.666941,
+                "q25": -0.666941,
+                "q75": -0.666941,
+                "min": -0.666941,
+                "max": -0.666941,
+                "mean": -0.666941
+              },
+              "mae": {
+                "median": 16.814613,
+                "q25": 16.814613,
+                "q75": 16.814613,
+                "min": 16.814613,
+                "max": 16.814613,
+                "mean": 16.814613
+              },
+              "hi_lo_formula": {
+                "median": 46.6126,
+                "q25": 46.6126,
+                "q75": 46.6126,
+                "min": 46.6126,
+                "max": 46.6126,
+                "mean": 46.6126
+              },
+              "hi_lo_empirical": {
+                "median": 45.5556,
+                "q25": 45.5556,
+                "q75": 45.5556,
+                "min": 45.5556,
+                "max": 45.5556,
+                "mean": 45.5556
+              },
+              "within_10": {
+                "median": 27.7778,
+                "q25": 27.7778,
+                "q75": 27.7778,
+                "min": 27.7778,
+                "max": 27.7778,
+                "mean": 27.7778
+              },
+              "within_15": {
+                "median": 42.2222,
+                "q25": 42.2222,
+                "q75": 42.2222,
+                "min": 42.2222,
+                "max": 42.2222,
+                "mean": 42.2222
+              },
+              "n_splits_r_gt_020": 0,
+              "n_splits_r_gt_000": 0,
+              "n_splits_r_ge_050": 0,
+              "group": "WISC_IV_FULL",
+              "grouping": "raw_type"
+            },
+            "note": "n_sites <= 6: each site is its own fold; seeds only permute fold labels, so the repeated designs give identical OOF predictions"
+          }
+        }
+      },
+      "skipped": [
+        {
+          "group": "family:UNKNOWN",
+          "n": 131,
+          "sites": 2,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:DAS_II_SA",
+          "n": 55,
+          "sites": 1,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:GIT",
+          "n": 1,
+          "sites": 1,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:HAWIK_IV",
+          "n": 14,
+          "sites": 1,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:UNKNOWN",
+          "n": 131,
+          "sites": 2,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WAIS",
+          "n": 3,
+          "sites": 2,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WISC",
+          "n": 28,
+          "sites": 2,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WISC_III",
+          "n": 15,
+          "sites": 2,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WISC_IV_4_SUBTESTS",
+          "n": 29,
+          "sites": 2,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WST",
+          "n": 36,
+          "sites": 1,
+          "reason": "n<min_n or sites<min_sites"
+        }
+      ]
+    },
+    "cc400": {
+      "meta": {
+        "experiment": "Exp 4 - FIQ test-type split analysis",
+        "name": "cc400",
+        "cohort": "abide1",
+        "model": "Exp 2 fixed model on raw FIQ within test-type group",
+        "outer_cv": "5 site-grouped designs (n_folds=min(6, group sites)); first Exp 2 seeds",
+        "seed": 20261231,
+        "n": 962,
+        "n_sites": 19,
+        "n_edges": 76636,
+        "min_n": 30,
+        "min_sites": 3,
+        "runtime_s": 37.6
+      },
+      "groups": {
+        "family": {
+          "OTHER": {
+            "summary": {
+              "n": 92,
+              "n_sites": 3,
+              "n_edges": 76636,
+              "n_reps": 5,
+              "r": {
+                "median": -0.256885,
+                "q25": -0.256885,
+                "q75": -0.256885,
+                "min": -0.256885,
+                "max": -0.256885,
+                "mean": -0.256885
+              },
+              "r_harmonized": {
+                "median": -0.256885,
+                "q25": -0.256885,
+                "q75": -0.256885,
+                "min": -0.256885,
+                "max": -0.256885,
+                "mean": -0.256885
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 45.2619,
+                "q25": 45.2619,
+                "q75": 45.2619,
+                "min": 45.2619,
+                "max": 45.2619,
+                "mean": 45.2619
+              },
+              "r2": {
+                "median": -0.361838,
+                "q25": -0.361838,
+                "q75": -0.361838,
+                "min": -0.361838,
+                "max": -0.361838,
+                "mean": -0.361838
+              },
+              "mae": {
+                "median": 16.139592,
+                "q25": 16.139592,
+                "q75": 16.139592,
+                "min": 16.139592,
+                "max": 16.139592,
+                "mean": 16.139592
+              },
+              "hi_lo_formula": {
+                "median": 45.2619,
+                "q25": 45.2619,
+                "q75": 45.2619,
+                "min": 45.2619,
+                "max": 45.2619,
+                "mean": 45.2619
+              },
+              "hi_lo_empirical": {
+                "median": 66.3043,
+                "q25": 66.3043,
+                "q75": 66.3043,
+                "min": 66.3043,
+                "max": 66.3043,
+                "mean": 66.3043
+              },
+              "within_10": {
+                "median": 31.5217,
+                "q25": 31.5217,
+                "q75": 31.5217,
+                "min": 31.5217,
+                "max": 31.5217,
+                "mean": 31.5217
+              },
+              "within_15": {
+                "median": 51.087,
+                "q25": 51.087,
+                "q75": 51.087,
+                "min": 51.087,
+                "max": 51.087,
+                "mean": 51.087
+              },
+              "n_splits_r_gt_020": 0,
+              "n_splits_r_gt_000": 0,
+              "n_splits_r_ge_050": 0,
+              "group": "OTHER",
+              "grouping": "family"
+            },
+            "note": "n_sites <= 6: each site is its own fold; seeds only permute fold labels, so the repeated designs give identical OOF predictions"
+          },
+          "WAIS": {
+            "summary": {
+              "n": 59,
+              "n_sites": 6,
+              "n_edges": 76636,
+              "n_reps": 5,
+              "r": {
+                "median": 0.054102,
+                "q25": 0.054102,
+                "q75": 0.054102,
+                "min": 0.054102,
+                "max": 0.054102,
+                "mean": 0.054102
+              },
+              "r_harmonized": {
+                "median": 0.054102,
+                "q25": 0.054102,
+                "q75": 0.054102,
+                "min": 0.054102,
+                "max": 0.054102,
+                "mean": 0.054102
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 50.9872,
+                "q25": 50.9872,
+                "q75": 50.9872,
+                "min": 50.9872,
+                "max": 50.9872,
+                "mean": 50.9872
+              },
+              "r2": {
+                "median": -0.15299,
+                "q25": -0.15299,
+                "q75": -0.15299,
+                "min": -0.15299,
+                "max": -0.15299,
+                "mean": -0.15299
+              },
+              "mae": {
+                "median": 13.743567,
+                "q25": 13.743567,
+                "q75": 13.743567,
+                "min": 13.743567,
+                "max": 13.743567,
+                "mean": 13.743567
+              },
+              "hi_lo_formula": {
+                "median": 50.9872,
+                "q25": 50.9872,
+                "q75": 50.9872,
+                "min": 50.9872,
+                "max": 50.9872,
+                "mean": 50.9872
+              },
+              "hi_lo_empirical": {
+                "median": 57.6271,
+                "q25": 57.6271,
+                "q75": 57.6271,
+                "min": 57.6271,
+                "max": 57.6271,
+                "mean": 57.6271
+              },
+              "within_10": {
+                "median": 40.678,
+                "q25": 40.678,
+                "q75": 40.678,
+                "min": 40.678,
+                "max": 40.678,
+                "mean": 40.678
+              },
+              "within_15": {
+                "median": 62.7119,
+                "q25": 62.7119,
+                "q75": 62.7119,
+                "min": 62.7119,
+                "max": 62.7119,
+                "mean": 62.7119
+              },
+              "n_splits_r_gt_020": 0,
+              "n_splits_r_gt_000": 5,
+              "n_splits_r_ge_050": 0,
+              "group": "WAIS",
+              "grouping": "family"
+            },
+            "note": "n_sites <= 6: each site is its own fold; seeds only permute fold labels, so the repeated designs give identical OOF predictions"
+          },
+          "WASI": {
+            "summary": {
+              "n": 504,
+              "n_sites": 10,
+              "n_edges": 76636,
+              "n_reps": 5,
+              "r": {
+                "median": 0.177774,
+                "q25": 0.174805,
+                "q75": 0.180265,
+                "min": 0.15681,
+                "max": 0.193373,
+                "mean": 0.176605
+              },
+              "r_harmonized": {
+                "median": 0.177774,
+                "q25": 0.174805,
+                "q75": 0.180265,
+                "min": 0.15681,
+                "max": 0.193373,
+                "mean": 0.176605
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 53.2595,
+                "q25": 53.2045,
+                "q75": 53.3057,
+                "min": 52.8717,
+                "max": 53.5491,
+                "mean": 53.2381
+              },
+              "r2": {
+                "median": -0.011553,
+                "q25": -0.012917,
+                "q75": -0.010442,
+                "min": -0.024689,
+                "max": 0.014969,
+                "mean": -0.008926
+              },
+              "mae": {
+                "median": 11.591063,
+                "q25": 11.539906,
+                "q75": 11.59254,
+                "min": 11.445863,
+                "max": 11.64871,
+                "mean": 11.563616
+              },
+              "hi_lo_formula": {
+                "median": 53.2595,
+                "q25": 53.2045,
+                "q75": 53.3057,
+                "min": 52.8717,
+                "max": 53.5491,
+                "mean": 53.2381
+              },
+              "hi_lo_empirical": {
+                "median": 56.9444,
+                "q25": 56.5476,
+                "q75": 57.1429,
+                "min": 56.3492,
+                "max": 58.1349,
+                "mean": 57.0238
+              },
+              "within_10": {
+                "median": 51.3889,
+                "q25": 51.1905,
+                "q75": 51.3889,
+                "min": 50.7937,
+                "max": 51.7857,
+                "mean": 51.30954
+              },
+              "within_15": {
+                "median": 72.0238,
+                "q25": 70.4365,
+                "q75": 72.2222,
+                "min": 70.2381,
+                "max": 72.4206,
+                "mean": 71.46824
+              },
+              "n_splits_r_gt_020": 0,
+              "n_splits_r_gt_000": 5,
+              "n_splits_r_ge_050": 0,
+              "group": "WASI",
+              "grouping": "family"
+            },
+            "note": ""
+          },
+          "WISC": {
+            "summary": {
+              "n": 176,
+              "n_sites": 10,
+              "n_edges": 76636,
+              "n_reps": 5,
+              "r": {
+                "median": 0.085042,
+                "q25": 0.065468,
+                "q75": 0.08583,
+                "min": 0.059534,
+                "max": 0.119274,
+                "mean": 0.08303
+              },
+              "r_harmonized": {
+                "median": 0.085042,
+                "q25": 0.065468,
+                "q75": 0.08583,
+                "min": 0.059534,
+                "max": 0.119274,
+                "mean": 0.08303
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 51.5528,
+                "q25": 51.1949,
+                "q75": 51.5673,
+                "min": 51.0864,
+                "max": 52.1805,
+                "mean": 51.51638
+              },
+              "r2": {
+                "median": -0.217523,
+                "q25": -0.233368,
+                "q75": -0.216881,
+                "min": -0.241954,
+                "max": -0.141606,
+                "mean": -0.210266
+              },
+              "mae": {
+                "median": 13.315794,
+                "q25": 13.309217,
+                "q75": 13.359982,
+                "min": 12.88305,
+                "max": 13.486386,
+                "mean": 13.270886
+              },
+              "hi_lo_formula": {
+                "median": 51.5528,
+                "q25": 51.1949,
+                "q75": 51.5673,
+                "min": 51.0864,
+                "max": 52.1805,
+                "mean": 51.51638
+              },
+              "hi_lo_empirical": {
+                "median": 55.6818,
+                "q25": 54.5455,
+                "q75": 55.6818,
+                "min": 53.9773,
+                "max": 56.8182,
+                "mean": 55.34092
+              },
+              "within_10": {
+                "median": 46.0227,
+                "q25": 44.8864,
+                "q75": 46.5909,
+                "min": 43.1818,
+                "max": 46.5909,
+                "mean": 45.45454
+              },
+              "within_15": {
+                "median": 65.3409,
+                "q25": 63.6364,
+                "q75": 66.4773,
+                "min": 63.6364,
+                "max": 67.0455,
+                "mean": 65.2273
+              },
+              "n_splits_r_gt_020": 0,
+              "n_splits_r_gt_000": 5,
+              "n_splits_r_ge_050": 0,
+              "group": "WISC",
+              "grouping": "family"
+            },
+            "note": "some sites are singleton groups; one-member folds make fold-level r undefined but pooled OOF metrics remain valid"
+          }
+        },
+        "raw_type": {
+          "WAIS_III": {
+            "summary": {
+              "n": 56,
+              "n_sites": 4,
+              "n_edges": 76636,
+              "n_reps": 5,
+              "r": {
+                "median": 0.007777,
+                "q25": 0.007777,
+                "q75": 0.007777,
+                "min": 0.007777,
+                "max": 0.007777,
+                "mean": 0.007777
+              },
+              "r_harmonized": {
+                "median": 0.007777,
+                "q25": 0.007777,
+                "q75": 0.007777,
+                "min": 0.007777,
+                "max": 0.007777,
+                "mean": 0.007777
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 50.1418,
+                "q25": 50.1418,
+                "q75": 50.1418,
+                "min": 50.1418,
+                "max": 50.1418,
+                "mean": 50.1418
+              },
+              "r2": {
+                "median": -0.188918,
+                "q25": -0.188918,
+                "q75": -0.188918,
+                "min": -0.188918,
+                "max": -0.188918,
+                "mean": -0.188918
+              },
+              "mae": {
+                "median": 14.176696,
+                "q25": 14.176696,
+                "q75": 14.176696,
+                "min": 14.176696,
+                "max": 14.176696,
+                "mean": 14.176696
+              },
+              "hi_lo_formula": {
+                "median": 50.1418,
+                "q25": 50.1418,
+                "q75": 50.1418,
+                "min": 50.1418,
+                "max": 50.1418,
+                "mean": 50.1418
+              },
+              "hi_lo_empirical": {
+                "median": 62.5,
+                "q25": 62.5,
+                "q75": 62.5,
+                "min": 62.5,
+                "max": 62.5,
+                "mean": 62.5
+              },
+              "within_10": {
+                "median": 39.2857,
+                "q25": 39.2857,
+                "q75": 39.2857,
+                "min": 39.2857,
+                "max": 39.2857,
+                "mean": 39.2857
+              },
+              "within_15": {
+                "median": 60.7143,
+                "q25": 60.7143,
+                "q75": 60.7143,
+                "min": 60.7143,
+                "max": 60.7143,
+                "mean": 60.7143
+              },
+              "n_splits_r_gt_020": 0,
+              "n_splits_r_gt_000": 5,
+              "n_splits_r_ge_050": 0,
+              "group": "WAIS_III",
+              "grouping": "raw_type"
+            },
+            "note": "n_sites <= 6: each site is its own fold; seeds only permute fold labels, so the repeated designs give identical OOF predictions"
+          },
+          "WASI": {
+            "summary": {
+              "n": 504,
+              "n_sites": 10,
+              "n_edges": 76636,
+              "n_reps": 5,
+              "r": {
+                "median": 0.177774,
+                "q25": 0.174805,
+                "q75": 0.180265,
+                "min": 0.15681,
+                "max": 0.193373,
+                "mean": 0.176605
+              },
+              "r_harmonized": {
+                "median": 0.177774,
+                "q25": 0.174805,
+                "q75": 0.180265,
+                "min": 0.15681,
+                "max": 0.193373,
+                "mean": 0.176605
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 53.2595,
+                "q25": 53.2045,
+                "q75": 53.3057,
+                "min": 52.8717,
+                "max": 53.5491,
+                "mean": 53.2381
+              },
+              "r2": {
+                "median": -0.011553,
+                "q25": -0.012917,
+                "q75": -0.010442,
+                "min": -0.024689,
+                "max": 0.014969,
+                "mean": -0.008926
+              },
+              "mae": {
+                "median": 11.591063,
+                "q25": 11.539906,
+                "q75": 11.59254,
+                "min": 11.445863,
+                "max": 11.64871,
+                "mean": 11.563616
+              },
+              "hi_lo_formula": {
+                "median": 53.2595,
+                "q25": 53.2045,
+                "q75": 53.3057,
+                "min": 52.8717,
+                "max": 53.5491,
+                "mean": 53.2381
+              },
+              "hi_lo_empirical": {
+                "median": 56.9444,
+                "q25": 56.5476,
+                "q75": 57.1429,
+                "min": 56.3492,
+                "max": 58.1349,
+                "mean": 57.0238
+              },
+              "within_10": {
+                "median": 51.3889,
+                "q25": 51.1905,
+                "q75": 51.3889,
+                "min": 50.7937,
+                "max": 51.7857,
+                "mean": 51.30954
+              },
+              "within_15": {
+                "median": 72.0238,
+                "q25": 70.4365,
+                "q75": 72.2222,
+                "min": 70.2381,
+                "max": 72.4206,
+                "mean": 71.46824
+              },
+              "n_splits_r_gt_020": 0,
+              "n_splits_r_gt_000": 5,
+              "n_splits_r_ge_050": 0,
+              "group": "WASI",
+              "grouping": "raw_type"
+            },
+            "note": ""
+          },
+          "WISC_IV_FULL": {
+            "summary": {
+              "n": 90,
+              "n_sites": 4,
+              "n_edges": 76636,
+              "n_reps": 5,
+              "r": {
+                "median": -0.263534,
+                "q25": -0.263534,
+                "q75": -0.263534,
+                "min": -0.263534,
+                "max": -0.263534,
+                "mean": -0.263534
+              },
+              "r_harmonized": {
+                "median": -0.263534,
+                "q25": -0.263534,
+                "q75": -0.263534,
+                "min": -0.263534,
+                "max": -0.263534,
+                "mean": -0.263534
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 45.1363,
+                "q25": 45.1363,
+                "q75": 45.1363,
+                "min": 45.1363,
+                "max": 45.1363,
+                "mean": 45.1363
+              },
+              "r2": {
+                "median": -0.81786,
+                "q25": -0.81786,
+                "q75": -0.81786,
+                "min": -0.81786,
+                "max": -0.81786,
+                "mean": -0.81786
+              },
+              "mae": {
+                "median": 17.679135,
+                "q25": 17.679135,
+                "q75": 17.679135,
+                "min": 17.679135,
+                "max": 17.679135,
+                "mean": 17.679135
+              },
+              "hi_lo_formula": {
+                "median": 45.1363,
+                "q25": 45.1363,
+                "q75": 45.1363,
+                "min": 45.1363,
+                "max": 45.1363,
+                "mean": 45.1363
+              },
+              "hi_lo_empirical": {
+                "median": 44.4444,
+                "q25": 44.4444,
+                "q75": 44.4444,
+                "min": 44.4444,
+                "max": 44.4444,
+                "mean": 44.4444
+              },
+              "within_10": {
+                "median": 25.5556,
+                "q25": 25.5556,
+                "q75": 25.5556,
+                "min": 25.5556,
+                "max": 25.5556,
+                "mean": 25.5556
+              },
+              "within_15": {
+                "median": 40.0,
+                "q25": 40.0,
+                "q75": 40.0,
+                "min": 40.0,
+                "max": 40.0,
+                "mean": 40.0
+              },
+              "n_splits_r_gt_020": 0,
+              "n_splits_r_gt_000": 0,
+              "n_splits_r_ge_050": 0,
+              "group": "WISC_IV_FULL",
+              "grouping": "raw_type"
+            },
+            "note": "n_sites <= 6: each site is its own fold; seeds only permute fold labels, so the repeated designs give identical OOF predictions"
+          }
+        }
+      },
+      "skipped": [
+        {
+          "group": "family:UNKNOWN",
+          "n": 131,
+          "sites": 2,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:DAS_II_SA",
+          "n": 55,
+          "sites": 1,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:GIT",
+          "n": 1,
+          "sites": 1,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:HAWIK_IV",
+          "n": 14,
+          "sites": 1,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:UNKNOWN",
+          "n": 131,
+          "sites": 2,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WAIS",
+          "n": 3,
+          "sites": 2,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WISC",
+          "n": 28,
+          "sites": 2,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WISC_III",
+          "n": 15,
+          "sites": 2,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WISC_IV_4_SUBTESTS",
+          "n": 29,
+          "sites": 2,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WST",
+          "n": 36,
+          "sites": 1,
+          "reason": "n<min_n or sites<min_sites"
+        }
+      ]
+    },
+    "abide2_hcp": {
+      "meta": {
+        "experiment": "Exp 4 - FIQ test-type split analysis",
+        "name": "abide2_hcp",
+        "cohort": "abide2",
+        "model": "Exp 2 fixed model on raw FIQ within test-type group",
+        "outer_cv": "5 site-grouped designs (n_folds=min(6, group sites)); first Exp 2 seeds",
+        "seed": 20261231,
+        "n": 866,
+        "n_sites": 16,
+        "n_edges": 71631,
+        "min_n": 30,
+        "min_sites": 3,
+        "runtime_s": 21.3
+      },
+      "groups": {
+        "family": {
+          "OTHER": {
+            "summary": {
+              "n": 100,
+              "n_sites": 5,
+              "n_edges": 71631,
+              "n_reps": 5,
+              "r": {
+                "median": -0.234743,
+                "q25": -0.234743,
+                "q75": -0.234743,
+                "min": -0.234743,
+                "max": -0.234743,
+                "mean": -0.234743
+              },
+              "r_harmonized": {
+                "median": -0.234743,
+                "q25": -0.234743,
+                "q75": -0.234743,
+                "min": -0.234743,
+                "max": -0.234743,
+                "mean": -0.234743
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 45.6785,
+                "q25": 45.6785,
+                "q75": 45.6785,
+                "min": 45.6785,
+                "max": 45.6785,
+                "mean": 45.6785
+              },
+              "r2": {
+                "median": -31.759165,
+                "q25": -31.759165,
+                "q75": -31.759165,
+                "min": -31.759165,
+                "max": -31.759165,
+                "mean": -31.759165
+              },
+              "mae": {
+                "median": 59.835352,
+                "q25": 59.835352,
+                "q75": 59.835352,
+                "min": 59.835352,
+                "max": 59.835352,
+                "mean": 59.835352
+              },
+              "hi_lo_formula": {
+                "median": 45.6785,
+                "q25": 45.6785,
+                "q75": 45.6785,
+                "min": 45.6785,
+                "max": 45.6785,
+                "mean": 45.6785
+              },
+              "hi_lo_empirical": {
+                "median": 43.0,
+                "q25": 43.0,
+                "q75": 43.0,
+                "min": 43.0,
+                "max": 43.0,
+                "mean": 43.0
+              },
+              "within_10": {
+                "median": 21.0,
+                "q25": 21.0,
+                "q75": 21.0,
+                "min": 21.0,
+                "max": 21.0,
+                "mean": 21.0
+              },
+              "within_15": {
+                "median": 31.0,
+                "q25": 31.0,
+                "q75": 31.0,
+                "min": 31.0,
+                "max": 31.0,
+                "mean": 31.0
+              },
+              "n_splits_r_gt_020": 0,
+              "n_splits_r_gt_000": 0,
+              "n_splits_r_ge_050": 0,
+              "group": "OTHER",
+              "grouping": "family"
+            },
+            "note": "n_sites <= 6: each site is its own fold; seeds only permute fold labels, so the repeated designs give identical OOF predictions"
+          },
+          "WAIS": {
+            "summary": {
+              "n": 96,
+              "n_sites": 4,
+              "n_edges": 71631,
+              "n_reps": 5,
+              "r": {
+                "median": -0.039585,
+                "q25": -0.039585,
+                "q75": -0.039585,
+                "min": -0.039585,
+                "max": -0.039585,
+                "mean": -0.039585
+              },
+              "r_harmonized": {
+                "median": -0.039585,
+                "q25": -0.039585,
+                "q75": -0.039585,
+                "min": -0.039585,
+                "max": -0.039585,
+                "mean": -0.039585
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 49.2779,
+                "q25": 49.2779,
+                "q75": 49.2779,
+                "min": 49.2779,
+                "max": 49.2779,
+                "mean": 49.2779
+              },
+              "r2": {
+                "median": -0.149607,
+                "q25": -0.149607,
+                "q75": -0.149607,
+                "min": -0.149607,
+                "max": -0.149607,
+                "mean": -0.149607
+              },
+              "mae": {
+                "median": 12.870769,
+                "q25": 12.870769,
+                "q75": 12.870769,
+                "min": 12.870769,
+                "max": 12.870769,
+                "mean": 12.870769
+              },
+              "hi_lo_formula": {
+                "median": 49.2779,
+                "q25": 49.2779,
+                "q75": 49.2779,
+                "min": 49.2779,
+                "max": 49.2779,
+                "mean": 49.2779
+              },
+              "hi_lo_empirical": {
+                "median": 50.0,
+                "q25": 50.0,
+                "q75": 50.0,
+                "min": 50.0,
+                "max": 50.0,
+                "mean": 50.0
+              },
+              "within_10": {
+                "median": 46.875,
+                "q25": 46.875,
+                "q75": 46.875,
+                "min": 46.875,
+                "max": 46.875,
+                "mean": 46.875
+              },
+              "within_15": {
+                "median": 64.5833,
+                "q25": 64.5833,
+                "q75": 64.5833,
+                "min": 64.5833,
+                "max": 64.5833,
+                "mean": 64.5833
+              },
+              "n_splits_r_gt_020": 0,
+              "n_splits_r_gt_000": 0,
+              "n_splits_r_ge_050": 0,
+              "group": "WAIS",
+              "grouping": "family"
+            },
+            "note": "n_sites <= 6: each site is its own fold; seeds only permute fold labels, so the repeated designs give identical OOF predictions"
+          },
+          "WASI": {
+            "summary": {
+              "n": 344,
+              "n_sites": 11,
+              "n_edges": 71631,
+              "n_reps": 5,
+              "r": {
+                "median": 0.298828,
+                "q25": 0.284486,
+                "q75": 0.30111,
+                "min": 0.273869,
+                "max": 0.306685,
+                "mean": 0.292996
+              },
+              "r_harmonized": {
+                "median": 0.298828,
+                "q25": 0.284486,
+                "q75": 0.30111,
+                "min": 0.273869,
+                "max": 0.306685,
+                "mean": 0.292996
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 55.5345,
+                "q25": 55.2611,
+                "q75": 55.5781,
+                "min": 55.0594,
+                "max": 55.6849,
+                "mean": 55.4236
+              },
+              "r2": {
+                "median": 0.076214,
+                "q25": 0.065846,
+                "q75": 0.076941,
+                "min": 0.053723,
+                "max": 0.083887,
+                "mean": 0.071322
+              },
+              "mae": {
+                "median": 12.117993,
+                "q25": 12.028475,
+                "q75": 12.173579,
+                "min": 11.966946,
+                "max": 12.268248,
+                "mean": 12.111048
+              },
+              "hi_lo_formula": {
+                "median": 55.5345,
+                "q25": 55.2611,
+                "q75": 55.5781,
+                "min": 55.0594,
+                "max": 55.6849,
+                "mean": 55.4236
+              },
+              "hi_lo_empirical": {
+                "median": 63.9535,
+                "q25": 63.6628,
+                "q75": 64.2442,
+                "min": 63.6628,
+                "max": 65.6977,
+                "mean": 64.2442
+              },
+              "within_10": {
+                "median": 49.7093,
+                "q25": 49.1279,
+                "q75": 50.0,
+                "min": 47.3837,
+                "max": 50.2907,
+                "mean": 49.30232
+              },
+              "within_15": {
+                "median": 67.7326,
+                "q25": 67.7326,
+                "q75": 67.7326,
+                "min": 67.1512,
+                "max": 68.0233,
+                "mean": 67.67446
+              },
+              "n_splits_r_gt_020": 5,
+              "n_splits_r_gt_000": 5,
+              "n_splits_r_ge_050": 0,
+              "group": "WASI",
+              "grouping": "family"
+            },
+            "note": ""
+          },
+          "WISC": {
+            "summary": {
+              "n": 326,
+              "n_sites": 5,
+              "n_edges": 71631,
+              "n_reps": 5,
+              "r": {
+                "median": 0.334571,
+                "q25": 0.334571,
+                "q75": 0.334571,
+                "min": 0.334571,
+                "max": 0.334571,
+                "mean": 0.334571
+              },
+              "r_harmonized": {
+                "median": 0.334571,
+                "q25": 0.334571,
+                "q75": 0.334571,
+                "min": 0.334571,
+                "max": 0.334571,
+                "mean": 0.334571
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 56.2218,
+                "q25": 56.2218,
+                "q75": 56.2218,
+                "min": 56.2218,
+                "max": 56.2218,
+                "mean": 56.2218
+              },
+              "r2": {
+                "median": 0.076197,
+                "q25": 0.076197,
+                "q75": 0.076197,
+                "min": 0.076197,
+                "max": 0.076197,
+                "mean": 0.076197
+              },
+              "mae": {
+                "median": 11.257817,
+                "q25": 11.257817,
+                "q75": 11.257817,
+                "min": 11.257817,
+                "max": 11.257817,
+                "mean": 11.257817
+              },
+              "hi_lo_formula": {
+                "median": 56.2218,
+                "q25": 56.2218,
+                "q75": 56.2218,
+                "min": 56.2218,
+                "max": 56.2218,
+                "mean": 56.2218
+              },
+              "hi_lo_empirical": {
+                "median": 56.7485,
+                "q25": 56.7485,
+                "q75": 56.7485,
+                "min": 56.7485,
+                "max": 56.7485,
+                "mean": 56.7485
+              },
+              "within_10": {
+                "median": 50.0,
+                "q25": 50.0,
+                "q75": 50.0,
+                "min": 50.0,
+                "max": 50.0,
+                "mean": 50.0
+              },
+              "within_15": {
+                "median": 74.8466,
+                "q25": 74.8466,
+                "q75": 74.8466,
+                "min": 74.8466,
+                "max": 74.8466,
+                "mean": 74.8466
+              },
+              "n_splits_r_gt_020": 5,
+              "n_splits_r_gt_000": 5,
+              "n_splits_r_ge_050": 0,
+              "group": "WISC",
+              "grouping": "family"
+            },
+            "note": "n_sites <= 6: each site is its own fold; seeds only permute fold labels, so the repeated designs give identical OOF predictions"
+          }
+        },
+        "raw_type": {
+          "WASI": {
+            "summary": {
+              "n": 218,
+              "n_sites": 8,
+              "n_edges": 71631,
+              "n_reps": 5,
+              "r": {
+                "median": 0.202548,
+                "q25": 0.190832,
+                "q75": 0.2066,
+                "min": 0.18868,
+                "max": 0.217446,
+                "mean": 0.201221
+              },
+              "r_harmonized": {
+                "median": 0.202548,
+                "q25": 0.190832,
+                "q75": 0.2066,
+                "min": 0.18868,
+                "max": 0.217446,
+                "mean": 0.201221
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 53.7198,
+                "q25": 53.5018,
+                "q75": 53.7953,
+                "min": 53.4619,
+                "max": 53.9977,
+                "mean": 53.6953
+              },
+              "r2": {
+                "median": -0.002681,
+                "q25": -0.012344,
+                "q75": -7e-05,
+                "min": -0.014608,
+                "max": 0.008533,
+                "mean": -0.004234
+              },
+              "mae": {
+                "median": 12.539074,
+                "q25": 12.530714,
+                "q75": 12.546177,
+                "min": 12.455685,
+                "max": 12.558473,
+                "mean": 12.526025
+              },
+              "hi_lo_formula": {
+                "median": 53.7198,
+                "q25": 53.5018,
+                "q75": 53.7953,
+                "min": 53.4619,
+                "max": 53.9977,
+                "mean": 53.6953
+              },
+              "hi_lo_empirical": {
+                "median": 61.0092,
+                "q25": 61.0092,
+                "q75": 61.4679,
+                "min": 61.0092,
+                "max": 61.9266,
+                "mean": 61.28442
+              },
+              "within_10": {
+                "median": 54.1284,
+                "q25": 53.6697,
+                "q75": 55.0459,
+                "min": 53.211,
+                "max": 55.5046,
+                "mean": 54.31192
+              },
+              "within_15": {
+                "median": 69.2661,
+                "q25": 68.8073,
+                "q75": 69.2661,
+                "min": 68.8073,
+                "max": 70.1835,
+                "mean": 69.26606
+              },
+              "n_splits_r_gt_020": 3,
+              "n_splits_r_gt_000": 5,
+              "n_splits_r_ge_050": 0,
+              "group": "WASI",
+              "grouping": "raw_type"
+            },
+            "note": ""
+          },
+          "WASI-II": {
+            "summary": {
+              "n": 126,
+              "n_sites": 3,
+              "n_edges": 71631,
+              "n_reps": 5,
+              "r": {
+                "median": -0.196119,
+                "q25": -0.196119,
+                "q75": -0.196119,
+                "min": -0.196119,
+                "max": -0.196119,
+                "mean": -0.196119
+              },
+              "r_harmonized": {
+                "median": -0.196119,
+                "q25": -0.196119,
+                "q75": -0.196119,
+                "min": -0.196119,
+                "max": -0.196119,
+                "mean": -0.196119
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 46.3999,
+                "q25": 46.3999,
+                "q75": 46.3999,
+                "min": 46.3999,
+                "max": 46.3999,
+                "mean": 46.3999
+              },
+              "r2": {
+                "median": -0.37714,
+                "q25": -0.37714,
+                "q75": -0.37714,
+                "min": -0.37714,
+                "max": -0.37714,
+                "mean": -0.37714
+              },
+              "mae": {
+                "median": 13.503989,
+                "q25": 13.503989,
+                "q75": 13.503989,
+                "min": 13.503989,
+                "max": 13.503989,
+                "mean": 13.503989
+              },
+              "hi_lo_formula": {
+                "median": 46.3999,
+                "q25": 46.3999,
+                "q75": 46.3999,
+                "min": 46.3999,
+                "max": 46.3999,
+                "mean": 46.3999
+              },
+              "hi_lo_empirical": {
+                "median": 60.3175,
+                "q25": 60.3175,
+                "q75": 60.3175,
+                "min": 60.3175,
+                "max": 60.3175,
+                "mean": 60.3175
+              },
+              "within_10": {
+                "median": 42.8571,
+                "q25": 42.8571,
+                "q75": 42.8571,
+                "min": 42.8571,
+                "max": 42.8571,
+                "mean": 42.8571
+              },
+              "within_15": {
+                "median": 63.4921,
+                "q25": 63.4921,
+                "q75": 63.4921,
+                "min": 63.4921,
+                "max": 63.4921,
+                "mean": 63.4921
+              },
+              "n_splits_r_gt_020": 0,
+              "n_splits_r_gt_000": 0,
+              "n_splits_r_ge_050": 0,
+              "group": "WASI-II",
+              "grouping": "raw_type"
+            },
+            "note": "n_sites <= 6: each site is its own fold; seeds only permute fold labels, so the repeated designs give identical OOF predictions"
+          },
+          "WISC-IV": {
+            "summary": {
+              "n": 319,
+              "n_sites": 4,
+              "n_edges": 71631,
+              "n_reps": 5,
+              "r": {
+                "median": 0.356549,
+                "q25": 0.356549,
+                "q75": 0.356549,
+                "min": 0.356549,
+                "max": 0.356549,
+                "mean": 0.356549
+              },
+              "r_harmonized": {
+                "median": 0.356549,
+                "q25": 0.356549,
+                "q75": 0.356549,
+                "min": 0.356549,
+                "max": 0.356549,
+                "mean": 0.356549
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 56.649,
+                "q25": 56.649,
+                "q75": 56.649,
+                "min": 56.649,
+                "max": 56.649,
+                "mean": 56.649
+              },
+              "r2": {
+                "median": 0.093248,
+                "q25": 0.093248,
+                "q75": 0.093248,
+                "min": 0.093248,
+                "max": 0.093248,
+                "mean": 0.093248
+              },
+              "mae": {
+                "median": 11.171298,
+                "q25": 11.171298,
+                "q75": 11.171298,
+                "min": 11.171298,
+                "max": 11.171298,
+                "mean": 11.171298
+              },
+              "hi_lo_formula": {
+                "median": 56.649,
+                "q25": 56.649,
+                "q75": 56.649,
+                "min": 56.649,
+                "max": 56.649,
+                "mean": 56.649
+              },
+              "hi_lo_empirical": {
+                "median": 58.3072,
+                "q25": 58.3072,
+                "q75": 58.3072,
+                "min": 58.3072,
+                "max": 58.3072,
+                "mean": 58.3072
+              },
+              "within_10": {
+                "median": 49.8433,
+                "q25": 49.8433,
+                "q75": 49.8433,
+                "min": 49.8433,
+                "max": 49.8433,
+                "mean": 49.8433
+              },
+              "within_15": {
+                "median": 76.8025,
+                "q25": 76.8025,
+                "q75": 76.8025,
+                "min": 76.8025,
+                "max": 76.8025,
+                "mean": 76.8025
+              },
+              "n_splits_r_gt_020": 5,
+              "n_splits_r_gt_000": 5,
+              "n_splits_r_ge_050": 0,
+              "group": "WISC-IV",
+              "grouping": "raw_type"
+            },
+            "note": "n_sites <= 6: each site is its own fold; seeds only permute fold labels, so the repeated designs give identical OOF predictions"
+          }
+        }
+      },
+      "skipped": [
+        {
+          "group": "raw_type:DAS-II early year",
+          "n": 27,
+          "sites": 2,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:DAS-II school age",
+          "n": 15,
+          "sites": 2,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:DAS-PreSchool",
+          "n": 1,
+          "sites": 1,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:DAS-School",
+          "n": 1,
+          "sites": 1,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:KBIT-2",
+          "n": 55,
+          "sites": 1,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WAIS-III",
+          "n": 66,
+          "sites": 2,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WAIS-III-NL",
+          "n": 1,
+          "sites": 1,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WAIS-IV",
+          "n": 2,
+          "sites": 2,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WAIS-IV-NL",
+          "n": 26,
+          "sites": 1,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WAIS-IV-NL (10 subtests)",
+          "n": 1,
+          "sites": 1,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WISC-III",
+          "n": 3,
+          "sites": 2,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WISC-V",
+          "n": 4,
+          "sites": 1,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WPPSI-III",
+          "n": 1,
+          "sites": 1,
+          "reason": "n<min_n or sites<min_sites"
+        }
+      ]
+    },
+    "abide2_gordon": {
+      "meta": {
+        "experiment": "Exp 4 - FIQ test-type split analysis",
+        "name": "abide2_gordon",
+        "cohort": "abide2",
+        "model": "Exp 2 fixed model on raw FIQ within test-type group",
+        "outer_cv": "5 site-grouped designs (n_folds=min(6, group sites)); first Exp 2 seeds",
+        "seed": 20261231,
+        "n": 866,
+        "n_sites": 16,
+        "n_edges": 61776,
+        "min_n": 30,
+        "min_sites": 3,
+        "runtime_s": 19.6
+      },
+      "groups": {
+        "family": {
+          "OTHER": {
+            "summary": {
+              "n": 100,
+              "n_sites": 5,
+              "n_edges": 61776,
+              "n_reps": 5,
+              "r": {
+                "median": -0.235518,
+                "q25": -0.235518,
+                "q75": -0.235518,
+                "min": -0.235518,
+                "max": -0.235518,
+                "mean": -0.235518
+              },
+              "r_harmonized": {
+                "median": -0.235518,
+                "q25": -0.235518,
+                "q75": -0.235518,
+                "min": -0.235518,
+                "max": -0.235518,
+                "mean": -0.235518
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 45.6639,
+                "q25": 45.6639,
+                "q75": 45.6639,
+                "min": 45.6639,
+                "max": 45.6639,
+                "mean": 45.6639
+              },
+              "r2": {
+                "median": -35.276076,
+                "q25": -35.276076,
+                "q75": -35.276076,
+                "min": -35.276076,
+                "max": -35.276076,
+                "mean": -35.276076
+              },
+              "mae": {
+                "median": 62.771727,
+                "q25": 62.771727,
+                "q75": 62.771727,
+                "min": 62.771727,
+                "max": 62.771727,
+                "mean": 62.771727
+              },
+              "hi_lo_formula": {
+                "median": 45.6639,
+                "q25": 45.6639,
+                "q75": 45.6639,
+                "min": 45.6639,
+                "max": 45.6639,
+                "mean": 45.6639
+              },
+              "hi_lo_empirical": {
+                "median": 41.0,
+                "q25": 41.0,
+                "q75": 41.0,
+                "min": 41.0,
+                "max": 41.0,
+                "mean": 41.0
+              },
+              "within_10": {
+                "median": 19.0,
+                "q25": 19.0,
+                "q75": 19.0,
+                "min": 19.0,
+                "max": 19.0,
+                "mean": 19.0
+              },
+              "within_15": {
+                "median": 30.0,
+                "q25": 30.0,
+                "q75": 30.0,
+                "min": 30.0,
+                "max": 30.0,
+                "mean": 30.0
+              },
+              "n_splits_r_gt_020": 0,
+              "n_splits_r_gt_000": 0,
+              "n_splits_r_ge_050": 0,
+              "group": "OTHER",
+              "grouping": "family"
+            },
+            "note": "n_sites <= 6: each site is its own fold; seeds only permute fold labels, so the repeated designs give identical OOF predictions"
+          },
+          "WAIS": {
+            "summary": {
+              "n": 96,
+              "n_sites": 4,
+              "n_edges": 61776,
+              "n_reps": 5,
+              "r": {
+                "median": -0.09899,
+                "q25": -0.09899,
+                "q75": -0.09899,
+                "min": -0.09899,
+                "max": -0.09899,
+                "mean": -0.09899
+              },
+              "r_harmonized": {
+                "median": -0.09899,
+                "q25": -0.09899,
+                "q75": -0.09899,
+                "min": -0.09899,
+                "max": -0.09899,
+                "mean": -0.09899
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 48.1917,
+                "q25": 48.1917,
+                "q75": 48.1917,
+                "min": 48.1917,
+                "max": 48.1917,
+                "mean": 48.1917
+              },
+              "r2": {
+                "median": -0.19977,
+                "q25": -0.19977,
+                "q75": -0.19977,
+                "min": -0.19977,
+                "max": -0.19977,
+                "mean": -0.19977
+              },
+              "mae": {
+                "median": 13.216237,
+                "q25": 13.216237,
+                "q75": 13.216237,
+                "min": 13.216237,
+                "max": 13.216237,
+                "mean": 13.216237
+              },
+              "hi_lo_formula": {
+                "median": 48.1917,
+                "q25": 48.1917,
+                "q75": 48.1917,
+                "min": 48.1917,
+                "max": 48.1917,
+                "mean": 48.1917
+              },
+              "hi_lo_empirical": {
+                "median": 50.0,
+                "q25": 50.0,
+                "q75": 50.0,
+                "min": 50.0,
+                "max": 50.0,
+                "mean": 50.0
+              },
+              "within_10": {
+                "median": 41.6667,
+                "q25": 41.6667,
+                "q75": 41.6667,
+                "min": 41.6667,
+                "max": 41.6667,
+                "mean": 41.6667
+              },
+              "within_15": {
+                "median": 64.5833,
+                "q25": 64.5833,
+                "q75": 64.5833,
+                "min": 64.5833,
+                "max": 64.5833,
+                "mean": 64.5833
+              },
+              "n_splits_r_gt_020": 0,
+              "n_splits_r_gt_000": 0,
+              "n_splits_r_ge_050": 0,
+              "group": "WAIS",
+              "grouping": "family"
+            },
+            "note": "n_sites <= 6: each site is its own fold; seeds only permute fold labels, so the repeated designs give identical OOF predictions"
+          },
+          "WASI": {
+            "summary": {
+              "n": 344,
+              "n_sites": 11,
+              "n_edges": 61776,
+              "n_reps": 5,
+              "r": {
+                "median": 0.24721,
+                "q25": 0.234211,
+                "q75": 0.250801,
+                "min": 0.233881,
+                "max": 0.262204,
+                "mean": 0.245661
+              },
+              "r_harmonized": {
+                "median": 0.24721,
+                "q25": 0.234211,
+                "q75": 0.250801,
+                "min": 0.233881,
+                "max": 0.262204,
+                "mean": 0.245661
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 54.5558,
+                "q25": 54.3115,
+                "q75": 54.6234,
+                "min": 54.3054,
+                "max": 54.8386,
+                "mean": 54.52694
+              },
+              "r2": {
+                "median": 0.038983,
+                "q25": 0.027404,
+                "q75": 0.040037,
+                "min": 0.025472,
+                "max": 0.049171,
+                "mean": 0.036213
+              },
+              "mae": {
+                "median": 12.339193,
+                "q25": 12.247737,
+                "q75": 12.40707,
+                "min": 12.207117,
+                "max": 12.420416,
+                "mean": 12.324307
+              },
+              "hi_lo_formula": {
+                "median": 54.5558,
+                "q25": 54.3115,
+                "q75": 54.6234,
+                "min": 54.3054,
+                "max": 54.8386,
+                "mean": 54.52694
+              },
+              "hi_lo_empirical": {
+                "median": 62.5,
+                "q25": 61.6279,
+                "q75": 62.7907,
+                "min": 60.1744,
+                "max": 63.9535,
+                "mean": 62.2093
+              },
+              "within_10": {
+                "median": 46.8023,
+                "q25": 46.2209,
+                "q75": 47.3837,
+                "min": 44.4767,
+                "max": 47.3837,
+                "mean": 46.45346
+              },
+              "within_15": {
+                "median": 66.5698,
+                "q25": 66.5698,
+                "q75": 67.1512,
+                "min": 65.9884,
+                "max": 67.7326,
+                "mean": 66.80236
+              },
+              "n_splits_r_gt_020": 5,
+              "n_splits_r_gt_000": 5,
+              "n_splits_r_ge_050": 0,
+              "group": "WASI",
+              "grouping": "family"
+            },
+            "note": ""
+          },
+          "WISC": {
+            "summary": {
+              "n": 326,
+              "n_sites": 5,
+              "n_edges": 61776,
+              "n_reps": 5,
+              "r": {
+                "median": 0.384372,
+                "q25": 0.384372,
+                "q75": 0.384372,
+                "min": 0.384372,
+                "max": 0.384372,
+                "mean": 0.384372
+              },
+              "r_harmonized": {
+                "median": 0.384372,
+                "q25": 0.384372,
+                "q75": 0.384372,
+                "min": 0.384372,
+                "max": 0.384372,
+                "mean": 0.384372
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 57.1953,
+                "q25": 57.1953,
+                "q75": 57.1953,
+                "min": 57.1953,
+                "max": 57.1953,
+                "mean": 57.1953
+              },
+              "r2": {
+                "median": 0.123911,
+                "q25": 0.123911,
+                "q75": 0.123911,
+                "min": 0.123911,
+                "max": 0.123911,
+                "mean": 0.123911
+              },
+              "mae": {
+                "median": 10.882673,
+                "q25": 10.882673,
+                "q75": 10.882673,
+                "min": 10.882673,
+                "max": 10.882673,
+                "mean": 10.882673
+              },
+              "hi_lo_formula": {
+                "median": 57.1953,
+                "q25": 57.1953,
+                "q75": 57.1953,
+                "min": 57.1953,
+                "max": 57.1953,
+                "mean": 57.1953
+              },
+              "hi_lo_empirical": {
+                "median": 60.1227,
+                "q25": 60.1227,
+                "q75": 60.1227,
+                "min": 60.1227,
+                "max": 60.1227,
+                "mean": 60.1227
+              },
+              "within_10": {
+                "median": 52.454,
+                "q25": 52.454,
+                "q75": 52.454,
+                "min": 52.454,
+                "max": 52.454,
+                "mean": 52.454
+              },
+              "within_15": {
+                "median": 73.6196,
+                "q25": 73.6196,
+                "q75": 73.6196,
+                "min": 73.6196,
+                "max": 73.6196,
+                "mean": 73.6196
+              },
+              "n_splits_r_gt_020": 5,
+              "n_splits_r_gt_000": 5,
+              "n_splits_r_ge_050": 0,
+              "group": "WISC",
+              "grouping": "family"
+            },
+            "note": "n_sites <= 6: each site is its own fold; seeds only permute fold labels, so the repeated designs give identical OOF predictions"
+          }
+        },
+        "raw_type": {
+          "WASI": {
+            "summary": {
+              "n": 218,
+              "n_sites": 8,
+              "n_edges": 61776,
+              "n_reps": 5,
+              "r": {
+                "median": 0.15652,
+                "q25": 0.146043,
+                "q75": 0.158919,
+                "min": 0.145576,
+                "max": 0.173275,
+                "mean": 0.156067
+              },
+              "r_harmonized": {
+                "median": 0.15652,
+                "q25": 0.146043,
+                "q75": 0.158919,
+                "min": 0.145576,
+                "max": 0.173275,
+                "mean": 0.156067
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 52.8664,
+                "q25": 52.6731,
+                "q75": 52.9107,
+                "min": 52.6645,
+                "max": 53.1762,
+                "mean": 52.85818
+              },
+              "r2": {
+                "median": -0.036332,
+                "q25": -0.045387,
+                "q75": -0.035231,
+                "min": -0.046383,
+                "max": -0.0227,
+                "mean": -0.037207
+              },
+              "mae": {
+                "median": 12.821314,
+                "q25": 12.80837,
+                "q75": 12.851351,
+                "min": 12.716413,
+                "max": 12.85343,
+                "mean": 12.810176
+              },
+              "hi_lo_formula": {
+                "median": 52.8664,
+                "q25": 52.6731,
+                "q75": 52.9107,
+                "min": 52.6645,
+                "max": 53.1762,
+                "mean": 52.85818
+              },
+              "hi_lo_empirical": {
+                "median": 59.1743,
+                "q25": 58.7156,
+                "q75": 59.1743,
+                "min": 57.7982,
+                "max": 59.1743,
+                "mean": 58.80734
+              },
+              "within_10": {
+                "median": 54.1284,
+                "q25": 53.6697,
+                "q75": 55.0459,
+                "min": 53.6697,
+                "max": 55.0459,
+                "mean": 54.31192
+              },
+              "within_15": {
+                "median": 68.3486,
+                "q25": 68.3486,
+                "q75": 68.3486,
+                "min": 68.3486,
+                "max": 68.3486,
+                "mean": 68.3486
+              },
+              "n_splits_r_gt_020": 0,
+              "n_splits_r_gt_000": 5,
+              "n_splits_r_ge_050": 0,
+              "group": "WASI",
+              "grouping": "raw_type"
+            },
+            "note": ""
+          },
+          "WASI-II": {
+            "summary": {
+              "n": 126,
+              "n_sites": 3,
+              "n_edges": 61776,
+              "n_reps": 5,
+              "r": {
+                "median": -0.153717,
+                "q25": -0.153717,
+                "q75": -0.153717,
+                "min": -0.153717,
+                "max": -0.153717,
+                "mean": -0.153717
+              },
+              "r_harmonized": {
+                "median": -0.153717,
+                "q25": -0.153717,
+                "q75": -0.153717,
+                "min": -0.153717,
+                "max": -0.153717,
+                "mean": -0.153717
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 47.1854,
+                "q25": 47.1854,
+                "q75": 47.1854,
+                "min": 47.1854,
+                "max": 47.1854,
+                "mean": 47.1854
+              },
+              "r2": {
+                "median": -0.29186,
+                "q25": -0.29186,
+                "q75": -0.29186,
+                "min": -0.29186,
+                "max": -0.29186,
+                "mean": -0.29186
+              },
+              "mae": {
+                "median": 13.208541,
+                "q25": 13.208541,
+                "q75": 13.208541,
+                "min": 13.208541,
+                "max": 13.208541,
+                "mean": 13.208541
+              },
+              "hi_lo_formula": {
+                "median": 47.1854,
+                "q25": 47.1854,
+                "q75": 47.1854,
+                "min": 47.1854,
+                "max": 47.1854,
+                "mean": 47.1854
+              },
+              "hi_lo_empirical": {
+                "median": 62.6984,
+                "q25": 62.6984,
+                "q75": 62.6984,
+                "min": 62.6984,
+                "max": 62.6984,
+                "mean": 62.6984
+              },
+              "within_10": {
+                "median": 47.619,
+                "q25": 47.619,
+                "q75": 47.619,
+                "min": 47.619,
+                "max": 47.619,
+                "mean": 47.619
+              },
+              "within_15": {
+                "median": 62.6984,
+                "q25": 62.6984,
+                "q75": 62.6984,
+                "min": 62.6984,
+                "max": 62.6984,
+                "mean": 62.6984
+              },
+              "n_splits_r_gt_020": 0,
+              "n_splits_r_gt_000": 0,
+              "n_splits_r_ge_050": 0,
+              "group": "WASI-II",
+              "grouping": "raw_type"
+            },
+            "note": "n_sites <= 6: each site is its own fold; seeds only permute fold labels, so the repeated designs give identical OOF predictions"
+          },
+          "WISC-IV": {
+            "summary": {
+              "n": 319,
+              "n_sites": 4,
+              "n_edges": 61776,
+              "n_reps": 5,
+              "r": {
+                "median": 0.405514,
+                "q25": 0.405514,
+                "q75": 0.405514,
+                "min": 0.405514,
+                "max": 0.405514,
+                "mean": 0.405514
+              },
+              "r_harmonized": {
+                "median": 0.405514,
+                "q25": 0.405514,
+                "q75": 0.405514,
+                "min": 0.405514,
+                "max": 0.405514,
+                "mean": 0.405514
+              },
+              "hi_lo_formula_harmonized": {
+                "median": 57.615,
+                "q25": 57.615,
+                "q75": 57.615,
+                "min": 57.615,
+                "max": 57.615,
+                "mean": 57.615
+              },
+              "r2": {
+                "median": 0.140748,
+                "q25": 0.140748,
+                "q75": 0.140748,
+                "min": 0.140748,
+                "max": 0.140748,
+                "mean": 0.140748
+              },
+              "mae": {
+                "median": 10.787522,
+                "q25": 10.787522,
+                "q75": 10.787522,
+                "min": 10.787522,
+                "max": 10.787522,
+                "mean": 10.787522
+              },
+              "hi_lo_formula": {
+                "median": 57.615,
+                "q25": 57.615,
+                "q75": 57.615,
+                "min": 57.615,
+                "max": 57.615,
+                "mean": 57.615
+              },
+              "hi_lo_empirical": {
+                "median": 61.442,
+                "q25": 61.442,
+                "q75": 61.442,
+                "min": 61.442,
+                "max": 61.442,
+                "mean": 61.442
+              },
+              "within_10": {
+                "median": 53.605,
+                "q25": 53.605,
+                "q75": 53.605,
+                "min": 53.605,
+                "max": 53.605,
+                "mean": 53.605
+              },
+              "within_15": {
+                "median": 75.5486,
+                "q25": 75.5486,
+                "q75": 75.5486,
+                "min": 75.5486,
+                "max": 75.5486,
+                "mean": 75.5486
+              },
+              "n_splits_r_gt_020": 5,
+              "n_splits_r_gt_000": 5,
+              "n_splits_r_ge_050": 0,
+              "group": "WISC-IV",
+              "grouping": "raw_type"
+            },
+            "note": "n_sites <= 6: each site is its own fold; seeds only permute fold labels, so the repeated designs give identical OOF predictions"
+          }
+        }
+      },
+      "skipped": [
+        {
+          "group": "raw_type:DAS-II early year",
+          "n": 27,
+          "sites": 2,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:DAS-II school age",
+          "n": 15,
+          "sites": 2,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:DAS-PreSchool",
+          "n": 1,
+          "sites": 1,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:DAS-School",
+          "n": 1,
+          "sites": 1,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:KBIT-2",
+          "n": 55,
+          "sites": 1,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WAIS-III",
+          "n": 66,
+          "sites": 2,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WAIS-III-NL",
+          "n": 1,
+          "sites": 1,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WAIS-IV",
+          "n": 2,
+          "sites": 2,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WAIS-IV-NL",
+          "n": 26,
+          "sites": 1,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WAIS-IV-NL (10 subtests)",
+          "n": 1,
+          "sites": 1,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WISC-III",
+          "n": 3,
+          "sites": 2,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WISC-V",
+          "n": 4,
+          "sites": 1,
+          "reason": "n<min_n or sites<min_sites"
+        },
+        {
+          "group": "raw_type:WPPSI-III",
+          "n": 1,
+          "sites": 1,
+          "reason": "n<min_n or sites<min_sites"
+        }
+      ]
+    }
+  },
+  "test_types": {
+    "abide1": {
+      "n": 962,
+      "raw_counts": {
+        "WASI": 504,
+        "UNKNOWN": 131,
+        "WISC_IV_FULL": 90,
+        "WAIS_III": 56,
+        "DAS_II_SA": 55,
+        "WST": 36,
+        "WISC_IV_4_SUBTESTS": 29,
+        "WISC": 28,
+        "WISC_III": 15,
+        "HAWIK_IV": 14,
+        "WAIS": 3,
+        "GIT": 1
+      },
+      "family_counts": {
+        "WASI": 504,
+        "WISC": 176,
+        "UNKNOWN": 131,
+        "OTHER": 92,
+        "WAIS": 59
+      }
+    },
+    "abide2": {
+      "n": 866,
+      "raw_counts": {
+        "WISC-IV": 319,
+        "WASI": 218,
+        "WASI-II": 126,
+        "WAIS-III": 66,
+        "KBIT-2": 55,
+        "DAS-II early year": 27,
+        "WAIS-IV-NL": 26,
+        "DAS-II school age": 15,
+        "WISC-V": 4,
+        "WISC-III": 3,
+        "WAIS-IV": 2,
+        "WPPSI-III": 1,
+        "WAIS-III-NL": 1,
+        "WAIS-IV-NL (10 subtests)": 1,
+        "DAS-PreSchool": 1,
+        "DAS-School": 1
+      },
+      "family_counts": {
+        "WASI": 344,
+        "WISC": 326,
+        "OTHER": 100,
+        "WAIS": 96
+      }
+    }
+  },
+  "confounding": {
+    "abide1": {
+      "raw": {
+        "DAS_II_SA": {
+          "n": 55,
+          "n_sites": 1,
+          "sites": {
+            "YALE": 55
+          },
+          "top_site": "YALE",
+          "top_site_share": 1.0
+        },
+        "GIT": {
+          "n": 1,
+          "n_sites": 1,
+          "sites": {
+            "SBL": 1
+          },
+          "top_site": "SBL",
+          "top_site_share": 1.0
+        },
+        "HAWIK_IV": {
+          "n": 14,
+          "n_sites": 1,
+          "sites": {
+            "MAX_MUN": 14
+          },
+          "top_site": "MAX_MUN",
+          "top_site_share": 1.0
+        },
+        "UNKNOWN": {
+          "n": 131,
+          "n_sites": 2,
+          "sites": {
+            "UM_1": 102,
+            "UM_2": 29
+          },
+          "top_site": "UM_1",
+          "top_site_share": 0.7786
+        },
+        "WAIS": {
+          "n": 3,
+          "n_sites": 2,
+          "sites": {
+            "CALTECH": 1,
+            "UCLA_1": 2
+          },
+          "top_site": "UCLA_1",
+          "top_site_share": 0.6667
+        },
+        "WAIS_III": {
+          "n": 56,
+          "n_sites": 4,
+          "sites": {
+            "LEUVEN_1": 29,
+            "OLIN": 18,
+            "SBL": 4,
+            "USM": 5
+          },
+          "top_site": "LEUVEN_1",
+          "top_site_share": 0.5179
+        },
+        "WASI": {
+          "n": 504,
+          "n_sites": 10,
+          "sites": {
+            "CALTECH": 32,
+            "NYU": 175,
+            "PITT": 56,
+            "SDSU": 35,
+            "STANFORD": 39,
+            "TRINITY": 42,
+            "UCLA_1": 39,
+            "UCLA_2": 16,
+            "UM_2": 5,
+            "USM": 65
+          },
+          "top_site": "NYU",
+          "top_site_share": 0.3472
+        },
+        "WISC": {
+          "n": 28,
+          "n_sites": 2,
+          "sites": {
+            "CALTECH": 1,
+            "CMU": 27
+          },
+          "top_site": "CMU",
+          "top_site_share": 0.9643
+        },
+        "WISC_III": {
+          "n": 15,
+          "n_sites": 2,
+          "sites": {
+            "OLIN": 14,
+            "USM": 1
+          },
+          "top_site": "OLIN",
+          "top_site_share": 0.9333
+        },
+        "WISC_IV_4_SUBTESTS": {
+          "n": 29,
+          "n_sites": 2,
+          "sites": {
+            "OHSU": 25,
+            "TRINITY": 4
+          },
+          "top_site": "OHSU",
+          "top_site_share": 0.8621
+        },
+        "WISC_IV_FULL": {
+          "n": 90,
+          "n_sites": 4,
+          "sites": {
+            "KKI": 48,
+            "TRINITY": 1,
+            "UCLA_1": 31,
+            "UCLA_2": 10
+          },
+          "top_site": "KKI",
+          "top_site_share": 0.5333
+        },
+        "WST": {
+          "n": 36,
+          "n_sites": 1,
+          "sites": {
+            "MAX_MUN": 36
+          },
+          "top_site": "MAX_MUN",
+          "top_site_share": 1.0
+        }
+      },
+      "family": {
+        "OTHER": {
+          "n": 92,
+          "n_sites": 3,
+          "sites": {
+            "MAX_MUN": 36,
+            "SBL": 1,
+            "YALE": 55
+          },
+          "top_site": "YALE",
+          "top_site_share": 0.5978
+        },
+        "UNKNOWN": {
+          "n": 131,
+          "n_sites": 2,
+          "sites": {
+            "UM_1": 102,
+            "UM_2": 29
+          },
+          "top_site": "UM_1",
+          "top_site_share": 0.7786
+        },
+        "WAIS": {
+          "n": 59,
+          "n_sites": 6,
+          "sites": {
+            "CALTECH": 1,
+            "LEUVEN_1": 29,
+            "OLIN": 18,
+            "SBL": 4,
+            "UCLA_1": 2,
+            "USM": 5
+          },
+          "top_site": "LEUVEN_1",
+          "top_site_share": 0.4915
+        },
+        "WASI": {
+          "n": 504,
+          "n_sites": 10,
+          "sites": {
+            "CALTECH": 32,
+            "NYU": 175,
+            "PITT": 56,
+            "SDSU": 35,
+            "STANFORD": 39,
+            "TRINITY": 42,
+            "UCLA_1": 39,
+            "UCLA_2": 16,
+            "UM_2": 5,
+            "USM": 65
+          },
+          "top_site": "NYU",
+          "top_site_share": 0.3472
+        },
+        "WISC": {
+          "n": 176,
+          "n_sites": 10,
+          "sites": {
+            "CALTECH": 1,
+            "CMU": 27,
+            "KKI": 48,
+            "MAX_MUN": 14,
+            "OHSU": 25,
+            "OLIN": 14,
+            "TRINITY": 5,
+            "UCLA_1": 31,
+            "UCLA_2": 10,
+            "USM": 1
+          },
+          "top_site": "KKI",
+          "top_site_share": 0.2727
+        }
+      },
+      "site_n_families": {
+        "CALTECH": 3,
+        "CMU": 1,
+        "KKI": 1,
+        "LEUVEN_1": 1,
+        "MAX_MUN": 2,
+        "NYU": 1,
+        "OHSU": 1,
+        "OLIN": 2,
+        "PITT": 1,
+        "SBL": 2,
+        "SDSU": 1,
+        "STANFORD": 1,
+        "TRINITY": 2,
+        "UCLA_1": 3,
+        "UCLA_2": 2,
+        "UM_1": 1,
+        "UM_2": 2,
+        "USM": 3,
+        "YALE": 1
+      },
+      "site_families": {
+        "CALTECH": [
+          "WAIS",
+          "WASI",
+          "WISC"
+        ],
+        "CMU": [
+          "WISC"
+        ],
+        "KKI": [
+          "WISC"
+        ],
+        "LEUVEN_1": [
+          "WAIS"
+        ],
+        "MAX_MUN": [
+          "OTHER",
+          "WISC"
+        ],
+        "NYU": [
+          "WASI"
+        ],
+        "OHSU": [
+          "WISC"
+        ],
+        "OLIN": [
+          "WAIS",
+          "WISC"
+        ],
+        "PITT": [
+          "WASI"
+        ],
+        "SBL": [
+          "OTHER",
+          "WAIS"
+        ],
+        "SDSU": [
+          "WASI"
+        ],
+        "STANFORD": [
+          "WASI"
+        ],
+        "TRINITY": [
+          "WASI",
+          "WISC"
+        ],
+        "UCLA_1": [
+          "WAIS",
+          "WASI",
+          "WISC"
+        ],
+        "UCLA_2": [
+          "WASI",
+          "WISC"
+        ],
+        "UM_1": [
+          "UNKNOWN"
+        ],
+        "UM_2": [
+          "UNKNOWN",
+          "WASI"
+        ],
+        "USM": [
+          "WAIS",
+          "WASI",
+          "WISC"
+        ],
+        "YALE": [
+          "OTHER"
+        ]
+      },
+      "n_sites_mixed_family": 9
+    },
+    "abide2": {
+      "raw": {
+        "DAS-II early year": {
+          "n": 27,
+          "n_sites": 2,
+          "sites": {
+            "ABIDEII-NYU_1": 12,
+            "ABIDEII-NYU_2": 15
+          },
+          "top_site": "ABIDEII-NYU_2",
+          "top_site_share": 0.5556
+        },
+        "DAS-II school age": {
+          "n": 15,
+          "n_sites": 2,
+          "sites": {
+            "ABIDEII-NYU_1": 5,
+            "ABIDEII-NYU_2": 10
+          },
+          "top_site": "ABIDEII-NYU_2",
+          "top_site_share": 0.6667
+        },
+        "DAS-PreSchool": {
+          "n": 1,
+          "n_sites": 1,
+          "sites": {
+            "ABIDEII-USM_1": 1
+          },
+          "top_site": "ABIDEII-USM_1",
+          "top_site_share": 1.0
+        },
+        "DAS-School": {
+          "n": 1,
+          "n_sites": 1,
+          "sites": {
+            "ABIDEII-USM_1": 1
+          },
+          "top_site": "ABIDEII-USM_1",
+          "top_site_share": 1.0
+        },
+        "KBIT-2": {
+          "n": 55,
+          "n_sites": 1,
+          "sites": {
+            "ABIDEII-BNI_1": 55
+          },
+          "top_site": "ABIDEII-BNI_1",
+          "top_site_share": 1.0
+        },
+        "WAIS-III": {
+          "n": 66,
+          "n_sites": 2,
+          "sites": {
+            "ABIDEII-OILH_2": 54,
+            "ABIDEII-USM_1": 12
+          },
+          "top_site": "ABIDEII-OILH_2",
+          "top_site_share": 0.8182
+        },
+        "WAIS-III-NL": {
+          "n": 1,
+          "n_sites": 1,
+          "sites": {
+            "ABIDEII-KUL_3": 1
+          },
+          "top_site": "ABIDEII-KUL_3",
+          "top_site_share": 1.0
+        },
+        "WAIS-IV": {
+          "n": 2,
+          "n_sites": 2,
+          "sites": {
+            "ABIDEII-IP_1": 1,
+            "ABIDEII-USM_1": 1
+          },
+          "top_site": "ABIDEII-USM_1",
+          "top_site_share": 0.5
+        },
+        "WAIS-IV-NL": {
+          "n": 26,
+          "n_sites": 1,
+          "sites": {
+            "ABIDEII-KUL_3": 26
+          },
+          "top_site": "ABIDEII-KUL_3",
+          "top_site_share": 1.0
+        },
+        "WAIS-IV-NL (10 subtests)": {
+          "n": 1,
+          "n_sites": 1,
+          "sites": {
+            "ABIDEII-KUL_3": 1
+          },
+          "top_site": "ABIDEII-KUL_3",
+          "top_site_share": 1.0
+        },
+        "WASI": {
+          "n": 218,
+          "n_sites": 8,
+          "sites": {
+            "ABIDEII-ETH_1": 37,
+            "ABIDEII-GU_1": 62,
+            "ABIDEII-IP_1": 5,
+            "ABIDEII-NYU_1": 58,
+            "ABIDEII-NYU_2": 2,
+            "ABIDEII-TCD_1": 42,
+            "ABIDEII-UCLA_1": 2,
+            "ABIDEII-USM_1": 10
+          },
+          "top_site": "ABIDEII-GU_1",
+          "top_site_share": 0.2844
+        },
+        "WASI-II": {
+          "n": 126,
+          "n_sites": 3,
+          "sites": {
+            "ABIDEII-IU_1": 38,
+            "ABIDEII-SDSU_1": 56,
+            "ABIDEII-UCD_1": 32
+          },
+          "top_site": "ABIDEII-SDSU_1",
+          "top_site_share": 0.4444
+        },
+        "WISC-III": {
+          "n": 3,
+          "n_sites": 2,
+          "sites": {
+            "ABIDEII-IP_1": 1,
+            "ABIDEII-USM_1": 2
+          },
+          "top_site": "ABIDEII-USM_1",
+          "top_site_share": 0.6667
+        },
+        "WISC-IV": {
+          "n": 319,
+          "n_sites": 4,
+          "sites": {
+            "ABIDEII-GU_1": 8,
+            "ABIDEII-IP_1": 12,
+            "ABIDEII-KKI_1": 206,
+            "ABIDEII-OHSU_1": 93
+          },
+          "top_site": "ABIDEII-KKI_1",
+          "top_site_share": 0.6458
+        },
+        "WISC-V": {
+          "n": 4,
+          "n_sites": 1,
+          "sites": {
+            "ABIDEII-KKI_1": 4
+          },
+          "top_site": "ABIDEII-KKI_1",
+          "top_site_share": 1.0
+        },
+        "WPPSI-III": {
+          "n": 1,
+          "n_sites": 1,
+          "sites": {
+            "ABIDEII-IP_1": 1
+          },
+          "top_site": "ABIDEII-IP_1",
+          "top_site_share": 1.0
+        }
+      },
+      "family": {
+        "OTHER": {
+          "n": 100,
+          "n_sites": 5,
+          "sites": {
+            "ABIDEII-BNI_1": 55,
+            "ABIDEII-IP_1": 1,
+            "ABIDEII-NYU_1": 17,
+            "ABIDEII-NYU_2": 25,
+            "ABIDEII-USM_1": 2
+          },
+          "top_site": "ABIDEII-BNI_1",
+          "top_site_share": 0.55
+        },
+        "WAIS": {
+          "n": 96,
+          "n_sites": 4,
+          "sites": {
+            "ABIDEII-IP_1": 1,
+            "ABIDEII-KUL_3": 28,
+            "ABIDEII-OILH_2": 54,
+            "ABIDEII-USM_1": 13
+          },
+          "top_site": "ABIDEII-OILH_2",
+          "top_site_share": 0.5625
+        },
+        "WASI": {
+          "n": 344,
+          "n_sites": 11,
+          "sites": {
+            "ABIDEII-ETH_1": 37,
+            "ABIDEII-GU_1": 62,
+            "ABIDEII-IP_1": 5,
+            "ABIDEII-IU_1": 38,
+            "ABIDEII-NYU_1": 58,
+            "ABIDEII-NYU_2": 2,
+            "ABIDEII-SDSU_1": 56,
+            "ABIDEII-TCD_1": 42,
+            "ABIDEII-UCD_1": 32,
+            "ABIDEII-UCLA_1": 2,
+            "ABIDEII-USM_1": 10
+          },
+          "top_site": "ABIDEII-GU_1",
+          "top_site_share": 0.1802
+        },
+        "WISC": {
+          "n": 326,
+          "n_sites": 5,
+          "sites": {
+            "ABIDEII-GU_1": 8,
+            "ABIDEII-IP_1": 13,
+            "ABIDEII-KKI_1": 210,
+            "ABIDEII-OHSU_1": 93,
+            "ABIDEII-USM_1": 2
+          },
+          "top_site": "ABIDEII-KKI_1",
+          "top_site_share": 0.6442
+        }
+      },
+      "site_n_families": {
+        "ABIDEII-BNI_1": 1,
+        "ABIDEII-ETH_1": 1,
+        "ABIDEII-GU_1": 2,
+        "ABIDEII-IP_1": 4,
+        "ABIDEII-IU_1": 1,
+        "ABIDEII-KKI_1": 1,
+        "ABIDEII-KUL_3": 1,
+        "ABIDEII-NYU_1": 2,
+        "ABIDEII-NYU_2": 2,
+        "ABIDEII-OHSU_1": 1,
+        "ABIDEII-OILH_2": 1,
+        "ABIDEII-SDSU_1": 1,
+        "ABIDEII-TCD_1": 1,
+        "ABIDEII-UCD_1": 1,
+        "ABIDEII-UCLA_1": 1,
+        "ABIDEII-USM_1": 4
+      },
+      "site_families": {
+        "ABIDEII-BNI_1": [
+          "OTHER"
+        ],
+        "ABIDEII-ETH_1": [
+          "WASI"
+        ],
+        "ABIDEII-GU_1": [
+          "WASI",
+          "WISC"
+        ],
+        "ABIDEII-IP_1": [
+          "OTHER",
+          "WAIS",
+          "WASI",
+          "WISC"
+        ],
+        "ABIDEII-IU_1": [
+          "WASI"
+        ],
+        "ABIDEII-KKI_1": [
+          "WISC"
+        ],
+        "ABIDEII-KUL_3": [
+          "WAIS"
+        ],
+        "ABIDEII-NYU_1": [
+          "OTHER",
+          "WASI"
+        ],
+        "ABIDEII-NYU_2": [
+          "OTHER",
+          "WASI"
+        ],
+        "ABIDEII-OHSU_1": [
+          "WISC"
+        ],
+        "ABIDEII-OILH_2": [
+          "WAIS"
+        ],
+        "ABIDEII-SDSU_1": [
+          "WASI"
+        ],
+        "ABIDEII-TCD_1": [
+          "WASI"
+        ],
+        "ABIDEII-UCD_1": [
+          "WASI"
+        ],
+        "ABIDEII-UCLA_1": [
+          "WASI"
+        ],
+        "ABIDEII-USM_1": [
+          "OTHER",
+          "WAIS",
+          "WASI",
+          "WISC"
+        ]
+      },
+      "n_sites_mixed_family": 5
+    }
+  },
+  "summary": {
+    "best_target": {
+      "raw_median_r": {
+        "cc200": 0.252666,
+        "cc400": 0.237336,
+        "abide2_hcp": 0.390556,
+        "abide2_gordon": 0.378689
+      },
+      "type_z_median_r": {
+        "cc200": 0.154664,
+        "cc400": 0.154682,
+        "abide2_hcp": 0.370586,
+        "abide2_gordon": 0.349475
+      },
+      "site_z_median_r": {
+        "cc200": 0.244838,
+        "cc400": 0.228242,
+        "abide2_hcp": 0.385671,
+        "abide2_gordon": 0.370521
+      },
+      "type_z_harmonized_r": {
+        "cc200": 0.251668,
+        "cc400": 0.237927,
+        "abide2_hcp": 0.390793,
+        "abide2_gordon": 0.369816
+      },
+      "raw_harmonized_r": {
+        "cc200": 0.252666,
+        "cc400": 0.237336,
+        "abide2_hcp": 0.390556,
+        "abide2_gordon": 0.378689
+      },
+      "site_z_harmonized_r": {
+        "cc200": 0.270345,
+        "cc400": 0.246844,
+        "abide2_hcp": 0.398849,
+        "abide2_gordon": 0.385772
+      },
+      "best_mode_by_dataset": {
+        "cc200": "raw",
+        "cc400": "raw",
+        "abide2_hcp": "raw",
+        "abide2_gordon": "raw"
+      },
+      "gains_vs_raw": {
+        "cc200": {
+          "type_z": -0.098002,
+          "site_z": -0.007828
+        },
+        "cc400": {
+          "type_z": -0.082654,
+          "site_z": -0.009094
+        },
+        "abide2_hcp": {
+          "type_z": -0.01997,
+          "site_z": -0.004885
+        },
+        "abide2_gordon": {
+          "type_z": -0.029214,
+          "site_z": -0.008168
+        }
+      },
+      "any_target_beats_raw": {
+        "cc200": false,
+        "cc400": false,
+        "abide2_hcp": false,
+        "abide2_gordon": false
+      }
+    },
+    "best_type_group": {
+      "cc200:family": {
+        "group": "WASI",
+        "n": 504,
+        "n_sites": 10,
+        "median_r": 0.157982,
+        "raw_full_cohort_r": 0.252666,
+        "diff_vs_full": -0.094684,
+        "hi_lo_formula": 52.8934,
+        "hi_lo_empirical": 58.3333,
+        "n_splits_ge_050": 0,
+        "note": ""
+      },
+      "cc200:raw_type": {
+        "group": "WASI",
+        "n": 504,
+        "n_sites": 10,
+        "median_r": 0.157982,
+        "raw_full_cohort_r": 0.252666,
+        "diff_vs_full": -0.094684,
+        "hi_lo_formula": 52.8934,
+        "hi_lo_empirical": 58.3333,
+        "n_splits_ge_050": 0,
+        "note": ""
+      },
+      "cc400:family": {
+        "group": "WASI",
+        "n": 504,
+        "n_sites": 10,
+        "median_r": 0.177774,
+        "raw_full_cohort_r": 0.237336,
+        "diff_vs_full": -0.059562,
+        "hi_lo_formula": 53.2595,
+        "hi_lo_empirical": 56.9444,
+        "n_splits_ge_050": 0,
+        "note": ""
+      },
+      "cc400:raw_type": {
+        "group": "WASI",
+        "n": 504,
+        "n_sites": 10,
+        "median_r": 0.177774,
+        "raw_full_cohort_r": 0.237336,
+        "diff_vs_full": -0.059562,
+        "hi_lo_formula": 53.2595,
+        "hi_lo_empirical": 56.9444,
+        "n_splits_ge_050": 0,
+        "note": ""
+      },
+      "abide2_hcp:family": {
+        "group": "WISC",
+        "n": 326,
+        "n_sites": 5,
+        "median_r": 0.334571,
+        "raw_full_cohort_r": 0.390556,
+        "diff_vs_full": -0.055985,
+        "hi_lo_formula": 56.2218,
+        "hi_lo_empirical": 56.7485,
+        "n_splits_ge_050": 0,
+        "note": "n_sites <= 6: each site is its own fold; seeds only permute fold labels, so the repeated designs give identical OOF predictions"
+      },
+      "abide2_hcp:raw_type": {
+        "group": "WISC-IV",
+        "n": 319,
+        "n_sites": 4,
+        "median_r": 0.356549,
+        "raw_full_cohort_r": 0.390556,
+        "diff_vs_full": -0.034007,
+        "hi_lo_formula": 56.649,
+        "hi_lo_empirical": 58.3072,
+        "n_splits_ge_050": 0,
+        "note": "n_sites <= 6: each site is its own fold; seeds only permute fold labels, so the repeated designs give identical OOF predictions"
+      },
+      "abide2_gordon:family": {
+        "group": "WISC",
+        "n": 326,
+        "n_sites": 5,
+        "median_r": 0.384372,
+        "raw_full_cohort_r": 0.378689,
+        "diff_vs_full": 0.005683,
+        "hi_lo_formula": 57.1953,
+        "hi_lo_empirical": 60.1227,
+        "n_splits_ge_050": 0,
+        "note": "n_sites <= 6: each site is its own fold; seeds only permute fold labels, so the repeated designs give identical OOF predictions"
+      },
+      "abide2_gordon:raw_type": {
+        "group": "WISC-IV",
+        "n": 319,
+        "n_sites": 4,
+        "median_r": 0.405514,
+        "raw_full_cohort_r": 0.378689,
+        "diff_vs_full": 0.026825,
+        "hi_lo_formula": 57.615,
+        "hi_lo_empirical": 61.442,
+        "n_splits_ge_050": 0,
+        "note": "n_sites <= 6: each site is its own fold; seeds only permute fold labels, so the repeated designs give identical OOF predictions"
+      }
+    },
+    "target_choice": "raw FIQ (neither type_z nor site_z improved median r on any dataset; type_z hurt raw-scale r and site_z was slightly lower than raw)",
+    "owner_targets": {
+      "new_owner_target_r_ge_050": false,
+      "max_median_r": 0.390556,
+      "max_dataset": "abide2_hcp",
+      "best_type_split_median_r": 0.405514,
+      "checkpoint_high_lo_formula_65pct": false,
+      "goal_high_lo_formula_90pct": false
+    }
+  }
+}

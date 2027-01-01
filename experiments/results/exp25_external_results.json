@@ -1,0 +1,1622 @@
+{
+  "meta": {
+    "experiment": "Experiment 25 - external cohorts audit + fixed-parcel test on ds004796",
+    "built_utc": "2027-01-01T22:32:01Z",
+    "seed_cv": 20270125,
+    "seed_bootstrap": 20270126,
+    "n_boot": 1000,
+    "n_reps": 20,
+    "n_folds": 6,
+    "n_inner": 4,
+    "aggregate_only": true,
+    "record_unchanged": true
+  },
+  "dataset_audit": {
+    "cohorts": {
+      "ds007286": {
+        "name": "YaleNeuroConnect",
+        "license": "CC0",
+        "doi": "doi:10.18112/openneuro.ds007286.v1.0.8",
+        "n_participants": 410,
+        "task_score": "WAIS-IV subtest scaled scores (Symbol Search, Coding, Letter-Number Sequencing, Cancellation; population mean 10, SD 3; 4-subtest mean composite, n=403 complete) and WASI-II Vocabulary/Matrix Reasoning T-scores (mean 50, SD 10; n=410). No full-scale IQ column exists in the phenotype tables.",
+        "n_usable_fixed_parcel": 403,
+        "rest_coverage": "409/410 have 2 resting runs (819 bold files, 450.1 GB); 1 has 1 rest run.",
+        "task_coverage": "6 tasks (card, eyes, gradCPT, movies, nBack, SST): 407/410 have all 8 runs; nBack 410/410.",
+        "raw_size_needed_gb": {
+          "rest_only": 442.4,
+          "rest_plus_nback": 664.1,
+          "all_8_runs": 1770.9
+        },
+        "derivatives": "Shen-268/Shen-368 connectivity matrices and mean ROI time courses (not Schaefer-200/1000).",
+        "feasible_fixed_parcel": false,
+        "feasibility_note": "Not feasible: fixed Schaefer-200/1000 parcels require raw BOLD; rest alone is 442 GB (819 runs) and rest + nBack is 664 GB (1,208 runs), about 3-4 h download at measured ~45 MB/s plus per-run registration and motion correction for 403 subjects."
+      },
+      "ds005237": {
+        "name": "Transdiagnostic Connectome Project",
+        "license": "CC0",
+        "doi": "doi:10.18112/openneuro.ds005237.v1.1.3",
+        "n_participants": 241,
+        "task_score": "Test My Brain (TMB) Matrix Reasoning total score (tmb_matrix_score; fluid intelligence, raw 4-34; two test versions v1 n=89 mean 25.4 and v3 n=118 mean 20.0); Stroop percent accuracy available for 216; broad battery also includes CRT, TMB word/RT/choice/gradCPT.",
+        "n_usable_fixed_parcel": 196,
+        "rest_coverage": "4 resting runs (AP/PA run-01/02): 230/241 have all 4, 6 have 3, 5 have 2.",
+        "task_coverage": "3 task runs: 2 Stroop (AP/PA; 220/241 have both) and 1 Faces/Shapes (hammerAP; 219/241 have it); 207/241 have all 7 runs.",
+        "raw_size_needed_gb": {
+          "usable_196_rest_plus_task": 837.5,
+          "all_241_rest_plus_task": 999.8
+        },
+        "derivatives": "Clean denoised GSR parcellated time series at a 434-region atlas (2.79 GB, 241 subjects, 1,630 runs), not Schaefer-200/1000.",
+        "feasible_fixed_parcel": false,
+        "feasibility_note": "Not feasible: fixed Schaefer-200/1000 parcels require raw BOLD; 999.8 GB total (837.5 GB for 196 usable subjects), about 5.5-6 h download at measured ~45 MB/s plus extraction for 1,349 runs. The 2.79 GB parcellated derivatives use a 434-region atlas, so they cannot supply Schaefer-200/1000 scores."
+      },
+      "ds004796": {
+        "name": "PEARL-Neuro Database",
+        "license": "CC0",
+        "doi": "doi:10.18112/openneuro.ds004796.v1.1.0",
+        "n_participants": 192,
+        "n_second_phase": 79,
+        "n_with_fmri": 69,
+        "task_score": "Raven's Progressive Matrices (RPM, standard/classic version) total score; participants.tsv column RPM",
+        "n_usable_fixed_parcel": 69,
+        "rest_coverage": "2 resting runs per subject (dir-AP and dir-PA): 69/69 have both (138 runs, 70.2 GB).",
+        "task_coverage": "Sternberg (2 runs dir-AP/PA, 69/69, 64.8 GB) and MSIT (2 runs dir-AP/PA, 69/69, 41.4 GB); events for every task run.",
+        "raw_size_needed_gb": {
+          "rest": 70.2,
+          "sternberg": 64.8,
+          "msit": 41.4,
+          "all_6_runs": 176.4
+        },
+        "derivatives": "None (raw NIfTI only).",
+        "feasible_fixed_parcel": true,
+        "feasibility_note": "Feasible: 69 subjects x 6 runs = 176.4 GB streamed one run at a time (~1 h at ~50 MB/s) and processed with the compact registration + motion + parcel pipeline (~4-6 min/subject on 4 workers, ~1.5-2 h total)."
+      }
+    },
+    "chosen_dataset": {
+      "openneuro_id": "ds004796",
+      "name": "PEARL-Neuro Database (Polish Electroencephalography, Alzheimer's Risk-genes, Lifestyle and Neuroimaging)",
+      "doi": "doi:10.18112/openneuro.ds004796.v1.1.0",
+      "license": "CC0",
+      "why": "Only one of the three cohorts where fixed Schaefer-200/1000 parcels can be built within this environment: 69 fMRI subjects x 6 runs = 176.4 GB raw BOLD, all with Raven's Progressive Matrices (RPM), age and sex. The other two need 664 GB and 1,000 GB raw BOLD for fixed Schaefer parcels; their small derivatives use Shen-268/368 or a 434-region atlas, not Schaefer-200/1000.",
+      "http_verified_usable": 69,
+      "download_size_gb_all_6_runs": 176.43,
+      "raw_images_committed": false
+    },
+    "cohort_counts": {
+      "n": 69,
+      "sex_M": 35,
+      "sex_F": 34,
+      "age_mean_sd": [
+        55.57,
+        3.12
+      ],
+      "age_range": [
+        50.0,
+        63.0
+      ],
+      "target_mean_sd": [
+        53.13,
+        4.137
+      ],
+      "target_range": [
+        43.0,
+        60.0
+      ],
+      "n_sites": 1,
+      "n_scanners": 1,
+      "scanner": "3T Siemens Magnetom Prisma Fit, single site (PEARL-Neuro, Poland)"
+    }
+  },
+  "feature_recipe": {
+    "parcels": "fixed Schaefer-2018 7-network parcels at 200 and 1000 (FSL MNI152 2 mm atlas, nearest-neighbour resampled to each native EPI grid)",
+    "rest_runs": "two resting runs per subject (dir-AP and dir-PA); Schaefer-200 parcel FC per run after nuisance OLS (intercept, linear/quadratic trend, 6 motion + derivatives), 0.01-0.08 Hz Butterworth bandpass, Fisher z, 19,900 strict upper-triangle edges; AP/PA averaged in Fisher-z space",
+    "task_runs": "Sternberg (dir-AP/PA, 515 volumes, TR 0.8 s) and MSIT (dir-AP/PA, 330 volumes, TR 0.8 s); GLM on parcel time series with canonical-HRF condition regressors plus motion/trend nuisance; MSIT FS > 00 (event_type S  4 minus S  5); Sternberg high-demand > low-demand encoding (event_type S  4 minus S  3, with retention S 11 and probe S 12 also modelled); AP/PA contrast betas averaged",
+    "task_score_blocks": "two contrast maps concatenated per scale (Schaefer-200: 400 features; Schaefer-1000: 2000 features), each contrast block row-z-scored within subject over present parcels",
+    "rest_score_block": "Schaefer-200 rest edges row-z-scored within subject (19,900 features)",
+    "ceiling_concat": 22300,
+    "no_86_contrast_score": "ds004796 has two tasks (MSIT, Sternberg); an 86-contrast score like the HCP seven-task battery cannot be built, so the stack has three inputs (task200, task1000, rest200).",
+    "target": "Raven's Progressive Matrices (RPM, standard/classic version) total score; participants.tsv column RPM",
+    "target_units": "raw RPM points",
+    "covariates": "age and sex; task scores add MSIT and Sternberg mean FD; rest score adds rest mean FD; ceiling adds rest, MSIT and Sternberg mean FD",
+    "preprocessing": "Raw ds004796 BOLD only: affine MI EPI-to-MNI registration, per-volume rigid motion correction, parcel means; no T1w downloaded, no WM/CSF aCompCor, no slice-timing correction, no spatial smoothing. Simpler than HCP minimal preprocessing.",
+    "cohort_qc": {
+      "dataset": "ds004796",
+      "dataset_name": "PEARL-Neuro Database (Polish Electroencephalography, Alzheimer's Risk-genes, Lifestyle and Neuroimaging)",
+      "license": "CC0",
+      "doi": "doi:10.18112/openneuro.ds004796.v1.1.0",
+      "n_usable": 69,
+      "n_requested": 69,
+      "n_missing_parts": 0,
+      "sex_counts": {
+        "M": 35,
+        "F": 34
+      },
+      "age_mean": 55.57,
+      "age_sd": 3.12,
+      "age_range": [
+        50.0,
+        63.0
+      ],
+      "target_mean": 53.13,
+      "target_sd": 4.137,
+      "target_range": [
+        43.0,
+        60.0
+      ],
+      "fd_rest_mean": 0.208,
+      "fd_rest_range": [
+        0.092,
+        0.582
+      ],
+      "fd_msit_mean": 0.2315,
+      "fd_stern_mean": 0.2259,
+      "fd_task_mean": 0.2287,
+      "parcel_coverage": {
+        "rest_min_parcels": 200,
+        "task200_msit_min_present": 200,
+        "task200_stern_min_present": 200,
+        "task1000_msit_min_present": 1000,
+        "task1000_msit_mean_present": 1000.0,
+        "task1000_stern_min_present": 1000,
+        "task1000_stern_mean_present": 1000.0,
+        "task200_missing_parcel_cells": 0,
+        "task1000_missing_parcel_cells": 0
+      },
+      "qc_summary": {
+        "n_bad_motion_total": 0,
+        "affine_det_range": [
+          0.6354,
+          1.2917
+        ],
+        "mask_overlap_range": [
+          0.2104,
+          0.4035
+        ],
+        "reg_metric_range": [
+          -0.5399,
+          -0.3149
+        ],
+        "n_flat_rest_roi_cells_total": 0,
+        "runtime_s_total": 31691.0
+      }
+    }
+  },
+  "protocol": {
+    "outer_cv": "20 repeated 6-fold subject-unique splits, seeds 20270125 + 1000*rep; inner 4-fold subject-unique alpha tuning strictly inside each outer-training fold",
+    "alpha_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0,
+      100000.0
+    ],
+    "primary_point": "each subject's mean OOF prediction over the 20 repeats; 95% CI from 1,000 subject bootstrap resamples (seed 20270126)",
+    "paired_intervals": "2.5th-97.5th percentiles of the 20 per-repeat paired deltas (fresh-seed paired interval)",
+    "stack": "NNLS weights with free intercept fitted on inner 4-fold OOF base scores strictly inside each outer-training fold",
+    "single_scale_base": "Schaefer-1000 task score (pre-specified); task200 and rest200 also reported",
+    "fold_sizes": [
+      11,
+      11,
+      11,
+      12,
+      12,
+      12
+    ]
+  },
+  "models": {
+    "task200": {
+      "label": "Schaefer-200 task score (MSIT FS>00 + Sternberg high>low ridge)",
+      "covariates": [
+        "age",
+        "sex",
+        "mean_fd_msit",
+        "mean_fd_sternberg"
+      ],
+      "n_features_by_block": {
+        "task200_contrasts": 400
+      },
+      "primary_mean_oof_across_20_repeats": {
+        "n": 69,
+        "r": 0.119306,
+        "r2": -0.104594,
+        "mae": 3.587447,
+        "pred_mean": 53.129,
+        "pred_sd": 1.9057,
+        "target_mean": 53.1304,
+        "target_sd": 4.107,
+        "bootstrap": {
+          "n_boot": 1000,
+          "seed": 20270126,
+          "r": {
+            "median": 0.124796,
+            "mean": 0.121932,
+            "ci95_low": -0.15163,
+            "ci95_high": 0.399952
+          },
+          "r2": {
+            "median": -0.111387,
+            "mean": -0.129676,
+            "ci95_low": -0.476879,
+            "ci95_high": 0.148054
+          },
+          "mae": {
+            "median": 3.587617,
+            "mean": 3.59012,
+            "ci95_low": 3.057706,
+            "ci95_high": 4.158106
+          }
+        }
+      },
+      "bootstrap_ci": {
+        "n_boot": 1000,
+        "seed": 20270126,
+        "r": {
+          "median": 0.124796,
+          "mean": 0.121932,
+          "ci95_low": -0.15163,
+          "ci95_high": 0.399952
+        },
+        "r2": {
+          "median": -0.111387,
+          "mean": -0.129676,
+          "ci95_low": -0.476879,
+          "ci95_high": 0.148054
+        },
+        "mae": {
+          "median": 3.587617,
+          "mean": 3.59012,
+          "ci95_low": 3.057706,
+          "ci95_high": 4.158106
+        }
+      },
+      "repeats": {
+        "n_reps": 20,
+        "n_folds": 6,
+        "r": {
+          "median": 0.100391,
+          "mean": 0.101446,
+          "q25": 0.040347,
+          "q75": 0.172206,
+          "min": -0.108922,
+          "max": 0.222865,
+          "ci95_low": -0.080044,
+          "ci95_high": 0.219416
+        },
+        "r2": {
+          "median": -0.170662,
+          "mean": -0.202798,
+          "q25": -0.277397,
+          "q75": -0.139537,
+          "min": -0.525891,
+          "max": 0.001729,
+          "ci95_low": -0.476282,
+          "ci95_high": -0.018849
+        },
+        "mae": {
+          "median": 3.668671,
+          "mean": 3.682584,
+          "q25": 3.529728,
+          "q75": 3.741405,
+          "min": 3.424271,
+          "max": 4.097151,
+          "ci95_low": 3.448987,
+          "ci95_high": 4.030498
+        },
+        "per_rep": [
+          {
+            "rep": 0,
+            "r": 0.087462,
+            "r2": -0.188397,
+            "mae": 3.687506
+          },
+          {
+            "rep": 1,
+            "r": 0.11332,
+            "r2": -0.138146,
+            "mae": 3.529097
+          },
+          {
+            "rep": 2,
+            "r": -0.048126,
+            "r2": -0.270779,
+            "mae": 3.80842
+          },
+          {
+            "rep": 3,
+            "r": 0.068497,
+            "r2": -0.298969,
+            "mae": 3.956828
+          },
+          {
+            "rep": 4,
+            "r": 0.058769,
+            "r2": -0.351842,
+            "mae": 3.855839
+          },
+          {
+            "rep": 5,
+            "r": 0.222865,
+            "r2": 0.001729,
+            "mae": 3.424271
+          },
+          {
+            "rep": 6,
+            "r": 0.032618,
+            "r2": -0.247971,
+            "mae": 3.640784
+          },
+          {
+            "rep": 7,
+            "r": 0.134951,
+            "r2": -0.179983,
+            "mae": 3.710113
+          },
+          {
+            "rep": 8,
+            "r": 0.040448,
+            "r2": -0.144492,
+            "mae": 3.649835
+          },
+          {
+            "rep": 9,
+            "r": 0.078144,
+            "r2": -0.161342,
+            "mae": 3.691144
+          },
+          {
+            "rep": 10,
+            "r": 0.038288,
+            "r2": -0.42145,
+            "mae": 3.923599
+          },
+          {
+            "rep": 11,
+            "r": 0.185236,
+            "r2": -0.041594,
+            "mae": 3.476304
+          },
+          {
+            "rep": 12,
+            "r": 0.173359,
+            "r2": -0.049274,
+            "mae": 3.514077
+          },
+          {
+            "rep": 13,
+            "r": 0.215603,
+            "r2": -0.140001,
+            "mae": 3.529938
+          },
+          {
+            "rep": 14,
+            "r": 0.16789,
+            "r2": -0.181564,
+            "mae": 3.715153
+          },
+          {
+            "rep": 15,
+            "r": 0.171821,
+            "r2": -0.144688,
+            "mae": 3.606622
+          },
+          {
+            "rep": 16,
+            "r": 0.188935,
+            "r2": -0.112898,
+            "mae": 3.523153
+          },
+          {
+            "rep": 17,
+            "r": 0.167726,
+            "r2": -0.161155,
+            "mae": 3.592775
+          },
+          {
+            "rep": 18,
+            "r": -0.108922,
+            "r2": -0.525891,
+            "mae": 4.097151
+          },
+          {
+            "rep": 19,
+            "r": 0.040042,
+            "r2": -0.297252,
+            "mae": 3.719066
+          }
+        ]
+      },
+      "alpha_summary": {
+        "n_fits": 120,
+        "median": 1000.0,
+        "mean": 10779.9168,
+        "most_common": 1000.0,
+        "most_common_fraction": 0.517,
+        "counts": {
+          "0.01": 1,
+          "10.0": 9,
+          "100.0": 15,
+          "1000.0": 62,
+          "10000.0": 23,
+          "100000.0": 10
+        }
+      },
+      "result_label": "dead end"
+    },
+    "task1000": {
+      "label": "Schaefer-1000 task score (MSIT FS>00 + Sternberg high>low ridge)",
+      "covariates": [
+        "age",
+        "sex",
+        "mean_fd_msit",
+        "mean_fd_sternberg"
+      ],
+      "n_features_by_block": {
+        "task1000_contrasts": 2000
+      },
+      "primary_mean_oof_across_20_repeats": {
+        "n": 69,
+        "r": 0.073327,
+        "r2": -0.18644,
+        "mae": 3.685716,
+        "pred_mean": 53.1224,
+        "pred_sd": 2.0998,
+        "target_mean": 53.1304,
+        "target_sd": 4.107,
+        "bootstrap": {
+          "n_boot": 1000,
+          "seed": 20270126,
+          "r": {
+            "median": 0.076231,
+            "mean": 0.074449,
+            "ci95_low": -0.219392,
+            "ci95_high": 0.351251
+          },
+          "r2": {
+            "median": -0.198293,
+            "mean": -0.211268,
+            "ci95_low": -0.598888,
+            "ci95_high": 0.093138
+          },
+          "mae": {
+            "median": 3.676887,
+            "mean": 3.684744,
+            "ci95_low": 3.088719,
+            "ci95_high": 4.28703
+          }
+        }
+      },
+      "bootstrap_ci": {
+        "n_boot": 1000,
+        "seed": 20270126,
+        "r": {
+          "median": 0.076231,
+          "mean": 0.074449,
+          "ci95_low": -0.219392,
+          "ci95_high": 0.351251
+        },
+        "r2": {
+          "median": -0.198293,
+          "mean": -0.211268,
+          "ci95_low": -0.598888,
+          "ci95_high": 0.093138
+        },
+        "mae": {
+          "median": 3.676887,
+          "mean": 3.684744,
+          "ci95_low": 3.088719,
+          "ci95_high": 4.28703
+        }
+      },
+      "repeats": {
+        "n_reps": 20,
+        "n_folds": 6,
+        "r": {
+          "median": 0.060433,
+          "mean": 0.059292,
+          "q25": 0.029526,
+          "q75": 0.119287,
+          "min": -0.20148,
+          "max": 0.184704,
+          "ci95_low": -0.161272,
+          "ci95_high": 0.183111
+        },
+        "r2": {
+          "median": -0.319236,
+          "mean": -0.313887,
+          "q25": -0.379827,
+          "q75": -0.215054,
+          "min": -0.569748,
+          "max": -0.126392,
+          "ci95_low": -0.535193,
+          "ci95_high": -0.13158
+        },
+        "mae": {
+          "median": 3.902514,
+          "mean": 3.853141,
+          "q25": 3.68191,
+          "q75": 3.950023,
+          "min": 3.536792,
+          "max": 4.225802,
+          "ci95_low": 3.596504,
+          "ci95_high": 4.161397
+        },
+        "per_rep": [
+          {
+            "rep": 0,
+            "r": 0.037889,
+            "r2": -0.266329,
+            "mae": 3.778961
+          },
+          {
+            "rep": 1,
+            "r": -0.022721,
+            "r2": -0.407055,
+            "mae": 3.90922
+          },
+          {
+            "rep": 2,
+            "r": 0.02345,
+            "r2": -0.374774,
+            "mae": 3.90848
+          },
+          {
+            "rep": 3,
+            "r": 0.031551,
+            "r2": -0.313646,
+            "mae": 3.981399
+          },
+          {
+            "rep": 4,
+            "r": 0.053773,
+            "r2": -0.394984,
+            "mae": 3.94402
+          },
+          {
+            "rep": 5,
+            "r": 0.181351,
+            "r2": -0.126392,
+            "mae": 3.536792
+          },
+          {
+            "rep": 6,
+            "r": -0.116831,
+            "r2": -0.497001,
+            "mae": 4.090212
+          },
+          {
+            "rep": 7,
+            "r": 0.158201,
+            "r2": -0.326659,
+            "mae": 3.898949
+          },
+          {
+            "rep": 8,
+            "r": 0.034423,
+            "r2": -0.324172,
+            "mae": 3.937031
+          },
+          {
+            "rep": 9,
+            "r": 0.058549,
+            "r2": -0.366746,
+            "mae": 3.968031
+          },
+          {
+            "rep": 10,
+            "r": -0.007533,
+            "r2": -0.495305,
+            "mae": 4.073508
+          },
+          {
+            "rep": 11,
+            "r": 0.088563,
+            "r2": -0.314299,
+            "mae": 3.906079
+          },
+          {
+            "rep": 12,
+            "r": 0.062317,
+            "r2": -0.215887,
+            "mae": 3.727398
+          },
+          {
+            "rep": 13,
+            "r": 0.161437,
+            "r2": -0.163975,
+            "mae": 3.67695
+          },
+          {
+            "rep": 14,
+            "r": 0.11249,
+            "r2": -0.345169,
+            "mae": 3.823489
+          },
+          {
+            "rep": 15,
+            "r": 0.184704,
+            "r2": -0.164108,
+            "mae": 3.683563
+          },
+          {
+            "rep": 16,
+            "r": 0.139678,
+            "r2": -0.137315,
+            "mae": 3.662502
+          },
+          {
+            "rep": 17,
+            "r": 0.104598,
+            "r2": -0.212557,
+            "mae": 3.66535
+          },
+          {
+            "rep": 18,
+            "r": -0.20148,
+            "r2": -0.569748,
+            "mae": 4.225802
+          },
+          {
+            "rep": 19,
+            "r": 0.101425,
+            "r2": -0.261615,
+            "mae": 3.665082
+          }
+        ]
+      },
+      "alpha_summary": {
+        "n_fits": 120,
+        "median": 100.0,
+        "mean": 9188.9335,
+        "most_common": 100.0,
+        "most_common_fraction": 0.375,
+        "counts": {
+          "0.01": 2,
+          "1.0": 2,
+          "10.0": 17,
+          "100.0": 45,
+          "1000.0": 28,
+          "10000.0": 17,
+          "100000.0": 9
+        }
+      },
+      "result_label": "dead end"
+    },
+    "rest200": {
+      "label": "Schaefer-200 rest score (19,900 edges, AP+PA Fisher-z average ridge)",
+      "covariates": [
+        "age",
+        "sex",
+        "mean_fd_rest"
+      ],
+      "n_features_by_block": {
+        "rest200_edges": 19900
+      },
+      "primary_mean_oof_across_20_repeats": {
+        "n": 69,
+        "r": 0.097981,
+        "r2": -0.116323,
+        "mae": 3.664891,
+        "pred_mean": 53.1085,
+        "pred_sd": 1.8596,
+        "target_mean": 53.1304,
+        "target_sd": 4.107,
+        "bootstrap": {
+          "n_boot": 1000,
+          "seed": 20270126,
+          "r": {
+            "median": 0.108109,
+            "mean": 0.105978,
+            "ci95_low": -0.128527,
+            "ci95_high": 0.316406
+          },
+          "r2": {
+            "median": -0.124363,
+            "mean": -0.134881,
+            "ci95_low": -0.418367,
+            "ci95_high": 0.08175
+          },
+          "mae": {
+            "median": 3.658982,
+            "mean": 3.654561,
+            "ci95_low": 3.076039,
+            "ci95_high": 4.203143
+          }
+        }
+      },
+      "bootstrap_ci": {
+        "n_boot": 1000,
+        "seed": 20270126,
+        "r": {
+          "median": 0.108109,
+          "mean": 0.105978,
+          "ci95_low": -0.128527,
+          "ci95_high": 0.316406
+        },
+        "r2": {
+          "median": -0.124363,
+          "mean": -0.134881,
+          "ci95_low": -0.418367,
+          "ci95_high": 0.08175
+        },
+        "mae": {
+          "median": 3.658982,
+          "mean": 3.654561,
+          "ci95_low": 3.076039,
+          "ci95_high": 4.203143
+        }
+      },
+      "repeats": {
+        "n_reps": 20,
+        "n_folds": 6,
+        "r": {
+          "median": 0.086847,
+          "mean": 0.090808,
+          "q25": 0.042386,
+          "q75": 0.154942,
+          "min": -0.030696,
+          "max": 0.219932,
+          "ci95_low": -0.026703,
+          "ci95_high": 0.210934
+        },
+        "r2": {
+          "median": -0.162976,
+          "mean": -0.174059,
+          "q25": -0.238234,
+          "q75": -0.098668,
+          "min": -0.371088,
+          "max": -0.001595,
+          "ci95_low": -0.362446,
+          "ci95_high": -0.014595
+        },
+        "mae": {
+          "median": 3.708042,
+          "mean": 3.710032,
+          "q25": 3.571004,
+          "q75": 3.832993,
+          "min": 3.444841,
+          "max": 4.043904,
+          "ci95_low": 3.459782,
+          "ci95_high": 3.996005
+        },
+        "per_rep": [
+          {
+            "rep": 0,
+            "r": -0.021006,
+            "r2": -0.371088,
+            "mae": 4.043904
+          },
+          {
+            "rep": 1,
+            "r": 0.05688,
+            "r2": -0.26062,
+            "mae": 3.753911
+          },
+          {
+            "rep": 2,
+            "r": 0.103758,
+            "r2": -0.161772,
+            "mae": 3.667657
+          },
+          {
+            "rep": 3,
+            "r": 0.154552,
+            "r2": -0.059396,
+            "mae": 3.535234
+          },
+          {
+            "rep": 4,
+            "r": -0.022289,
+            "r2": -0.352894,
+            "mae": 3.943064
+          },
+          {
+            "rep": 5,
+            "r": 0.167651,
+            "r2": -0.102514,
+            "mae": 3.633262
+          },
+          {
+            "rep": 6,
+            "r": -0.030696,
+            "r2": -0.23304,
+            "mae": 3.761758
+          },
+          {
+            "rep": 7,
+            "r": 0.219932,
+            "r2": -0.001595,
+            "mae": 3.444841
+          },
+          {
+            "rep": 8,
+            "r": 0.045212,
+            "r2": -0.273208,
+            "mae": 3.879578
+          },
+          {
+            "rep": 9,
+            "r": 0.076766,
+            "r2": -0.16418,
+            "mae": 3.740477
+          },
+          {
+            "rep": 10,
+            "r": 0.142029,
+            "r2": -0.156162,
+            "mae": 3.60983
+          },
+          {
+            "rep": 11,
+            "r": 0.042122,
+            "r2": -0.23585,
+            "mae": 3.813309
+          },
+          {
+            "rep": 12,
+            "r": 0.113508,
+            "r2": -0.135139,
+            "mae": 3.56634
+          },
+          {
+            "rep": 13,
+            "r": 0.0362,
+            "r2": -0.223854,
+            "mae": 3.891107
+          },
+          {
+            "rep": 14,
+            "r": 0.081417,
+            "r2": -0.214231,
+            "mae": 3.817982
+          },
+          {
+            "rep": 15,
+            "r": 0.092278,
+            "r2": -0.136494,
+            "mae": 3.675607
+          },
+          {
+            "rep": 16,
+            "r": 0.156113,
+            "r2": -0.087131,
+            "mae": 3.572559
+          },
+          {
+            "rep": 17,
+            "r": 0.200989,
+            "r2": -0.037663,
+            "mae": 3.495903
+          },
+          {
+            "rep": 18,
+            "r": 0.042474,
+            "r2": -0.245387,
+            "mae": 3.878025
+          },
+          {
+            "rep": 19,
+            "r": 0.158278,
+            "r2": -0.028964,
+            "mae": 3.476295
+          }
+        ]
+      },
+      "alpha_summary": {
+        "n_fits": 120,
+        "median": 10000.0,
+        "mean": 50367.667,
+        "most_common": 100000.0,
+        "most_common_fraction": 0.492,
+        "counts": {
+          "0.01": 4,
+          "10.0": 2,
+          "100.0": 21,
+          "1000.0": 22,
+          "10000.0": 12,
+          "100000.0": 59
+        }
+      },
+      "result_label": "dead end"
+    },
+    "external_stack": {
+      "label": "Stack rebuilt on ds004796 folds (NNLS of task200, task1000, rest200)",
+      "covariates": [
+        "age",
+        "sex",
+        "mean_fd_rest",
+        "mean_fd_msit",
+        "mean_fd_sternberg"
+      ],
+      "n_features_by_block": {
+        "task200_contrasts": 400,
+        "task1000_contrasts": 2000,
+        "rest200_edges": 19900
+      },
+      "primary_mean_oof_across_20_repeats": {
+        "n": 69,
+        "r": -0.160958,
+        "r2": -0.06693,
+        "mae": 3.64979,
+        "pred_mean": 53.1587,
+        "pred_sd": 0.59,
+        "target_mean": 53.1304,
+        "target_sd": 4.107,
+        "bootstrap": {
+          "n_boot": 1000,
+          "seed": 20270126,
+          "r": {
+            "median": -0.154151,
+            "mean": -0.151339,
+            "ci95_low": -0.349273,
+            "ci95_high": 0.063825
+          },
+          "r2": {
+            "median": -0.078607,
+            "mean": -0.083991,
+            "ci95_low": -0.198916,
+            "ci95_high": -0.006541
+          },
+          "mae": {
+            "median": 3.640424,
+            "mean": 3.650062,
+            "ci95_low": 3.14574,
+            "ci95_high": 4.199219
+          }
+        }
+      },
+      "bootstrap_ci": {
+        "n_boot": 1000,
+        "seed": 20270126,
+        "r": {
+          "median": -0.154151,
+          "mean": -0.151339,
+          "ci95_low": -0.349273,
+          "ci95_high": 0.063825
+        },
+        "r2": {
+          "median": -0.078607,
+          "mean": -0.083991,
+          "ci95_low": -0.198916,
+          "ci95_high": -0.006541
+        },
+        "mae": {
+          "median": 3.640424,
+          "mean": 3.650062,
+          "ci95_low": 3.14574,
+          "ci95_high": 4.199219
+        }
+      },
+      "repeats": {
+        "n_reps": 20,
+        "n_folds": 6,
+        "r": {
+          "median": -0.110229,
+          "mean": -0.105342,
+          "q25": -0.156335,
+          "q75": -0.05797,
+          "min": -0.285419,
+          "max": 0.073775,
+          "ci95_low": -0.272268,
+          "ci95_high": 0.046946
+        },
+        "r2": {
+          "median": -0.096963,
+          "mean": -0.091584,
+          "q25": -0.115884,
+          "q75": -0.045189,
+          "min": -0.277096,
+          "max": -0.001111,
+          "ci95_low": -0.222571,
+          "ci95_high": -0.006771
+        },
+        "mae": {
+          "median": 3.665099,
+          "mean": 3.671224,
+          "q25": 3.622217,
+          "q75": 3.7144,
+          "min": 3.530289,
+          "max": 3.923329,
+          "ci95_low": 3.54635,
+          "ci95_high": 3.849438
+        },
+        "per_rep": [
+          {
+            "rep": 0,
+            "r": -0.18277,
+            "r2": -0.277096,
+            "mae": 3.923329
+          },
+          {
+            "rep": 1,
+            "r": -0.038547,
+            "r2": -0.068324,
+            "mae": 3.628873
+          },
+          {
+            "rep": 2,
+            "r": -0.185905,
+            "r2": -0.101924,
+            "mae": 3.6777
+          },
+          {
+            "rep": 3,
+            "r": -0.113578,
+            "r2": -0.113269,
+            "mae": 3.645258
+          },
+          {
+            "rep": 4,
+            "r": -0.161036,
+            "r2": -0.117971,
+            "mae": 3.711188
+          },
+          {
+            "rep": 5,
+            "r": -0.10688,
+            "r2": -0.024791,
+            "mae": 3.577244
+          },
+          {
+            "rep": 6,
+            "r": -0.257732,
+            "r2": -0.162307,
+            "mae": 3.76558
+          },
+          {
+            "rep": 7,
+            "r": -0.050063,
+            "r2": -0.0258,
+            "mae": 3.564101
+          },
+          {
+            "rep": 8,
+            "r": -0.119949,
+            "r2": -0.115188,
+            "mae": 3.736684
+          },
+          {
+            "rep": 9,
+            "r": -0.285419,
+            "r2": -0.151842,
+            "mae": 3.767768
+          },
+          {
+            "rep": 10,
+            "r": -0.154768,
+            "r2": -0.108422,
+            "mae": 3.724036
+          },
+          {
+            "rep": 11,
+            "r": -0.07521,
+            "r2": -0.103047,
+            "mae": 3.651522
+          },
+          {
+            "rep": 12,
+            "r": -0.085867,
+            "r2": -0.048024,
+            "mae": 3.602248
+          },
+          {
+            "rep": 13,
+            "r": 0.016608,
+            "r2": -0.036684,
+            "mae": 3.65876
+          },
+          {
+            "rep": 14,
+            "r": -0.077014,
+            "r2": -0.061418,
+            "mae": 3.675618
+          },
+          {
+            "rep": 15,
+            "r": -0.11867,
+            "r2": -0.092002,
+            "mae": 3.69699
+          },
+          {
+            "rep": 16,
+            "r": 0.017293,
+            "r2": -0.013027,
+            "mae": 3.565986
+          },
+          {
+            "rep": 17,
+            "r": 0.073775,
+            "r2": -0.001111,
+            "mae": 3.530289
+          },
+          {
+            "rep": 18,
+            "r": -0.060606,
+            "r2": -0.083127,
+            "mae": 3.671438
+          },
+          {
+            "rep": 19,
+            "r": -0.140495,
+            "r2": -0.126316,
+            "mae": 3.649862
+          }
+        ]
+      },
+      "alpha_summary": {
+        "n_fits": 0
+      },
+      "stacks": {
+        "n_outer_folds": 120,
+        "inputs": [
+          "task200",
+          "task1000",
+          "rest200"
+        ],
+        "recipe": "NNLS weights + free intercept fitted on inner 4-fold OOF base scores strictly inside each outer-training fold; base ridge models use the exp11/exp18 recipe (training-fold covariate residualisation, standardisation, inner 4-fold subject-unique alpha tuning, covariate add-back). No 86-contrast input exists because ds004796 has only two tasks (MSIT and Sternberg).",
+        "weights_summary": {
+          "task200": {
+            "median": 0.0,
+            "mean": 0.053788,
+            "q25": 0.0,
+            "q75": 0.019912,
+            "min": 0.0,
+            "max": 0.508489,
+            "ci95_low": 0.0,
+            "ci95_high": 0.424625
+          },
+          "task1000": {
+            "median": 0.0,
+            "mean": 0.038121,
+            "q25": 0.0,
+            "q75": 0.003642,
+            "min": 0.0,
+            "max": 0.455182,
+            "ci95_low": 0.0,
+            "ci95_high": 0.320693
+          },
+          "rest200": {
+            "median": 0.071358,
+            "mean": 0.139617,
+            "q25": 0.0,
+            "q75": 0.209673,
+            "min": 0.0,
+            "max": 0.840442,
+            "ci95_low": 0.0,
+            "ci95_high": 0.570116
+          },
+          "intercept": {
+            "median": 44.423653,
+            "mean": 40.845724,
+            "q25": 32.70169,
+            "q75": 51.087794,
+            "min": 5.614174,
+            "max": 53.684211,
+            "ci95_low": 16.765083,
+            "ci95_high": 53.355263
+          },
+          "fraction_positive": {
+            "task200": 0.2917,
+            "task1000": 0.25,
+            "rest200": 0.675
+          }
+        }
+      },
+      "result_label": "dead end"
+    },
+    "within_cohort_ceiling": {
+      "label": "Within-cohort ceiling (direct ridge on 22,300 parcel features)",
+      "covariates": [
+        "age",
+        "sex",
+        "mean_fd_rest",
+        "mean_fd_msit",
+        "mean_fd_sternberg"
+      ],
+      "n_features_by_block": {
+        "task200_contrasts": 400,
+        "task1000_contrasts": 2000,
+        "rest200_edges": 19900
+      },
+      "primary_mean_oof_across_20_repeats": {
+        "n": 69,
+        "r": 0.038275,
+        "r2": -0.259523,
+        "mae": 3.876108,
+        "pred_mean": 53.099,
+        "pred_sd": 2.2551,
+        "target_mean": 53.1304,
+        "target_sd": 4.107,
+        "bootstrap": {
+          "n_boot": 1000,
+          "seed": 20270126,
+          "r": {
+            "median": 0.048415,
+            "mean": 0.046515,
+            "ci95_low": -0.169078,
+            "ci95_high": 0.256292
+          },
+          "r2": {
+            "median": -0.264347,
+            "mean": -0.280852,
+            "ci95_low": -0.675396,
+            "ci95_high": 0.002894
+          },
+          "mae": {
+            "median": 3.855077,
+            "mean": 3.86228,
+            "ci95_low": 3.258572,
+            "ci95_high": 4.461765
+          }
+        }
+      },
+      "bootstrap_ci": {
+        "n_boot": 1000,
+        "seed": 20270126,
+        "r": {
+          "median": 0.048415,
+          "mean": 0.046515,
+          "ci95_low": -0.169078,
+          "ci95_high": 0.256292
+        },
+        "r2": {
+          "median": -0.264347,
+          "mean": -0.280852,
+          "ci95_low": -0.675396,
+          "ci95_high": 0.002894
+        },
+        "mae": {
+          "median": 3.855077,
+          "mean": 3.86228,
+          "ci95_low": 3.258572,
+          "ci95_high": 4.461765
+        }
+      },
+      "repeats": {
+        "n_reps": 20,
+        "n_folds": 6,
+        "r": {
+          "median": 0.032504,
+          "mean": 0.037223,
+          "q25": -0.020701,
+          "q75": 0.107212,
+          "min": -0.108475,
+          "max": 0.175218,
+          "ci95_low": -0.084437,
+          "ci95_high": 0.159436
+        },
+        "r2": {
+          "median": -0.335681,
+          "mean": -0.323987,
+          "q25": -0.416231,
+          "q75": -0.21982,
+          "min": -0.522001,
+          "max": -0.103119,
+          "ci95_low": -0.519217,
+          "ci95_high": -0.128794
+        },
+        "mae": {
+          "median": 3.932875,
+          "mean": 3.945486,
+          "q25": 3.768835,
+          "q75": 4.108591,
+          "min": 3.598292,
+          "max": 4.267741,
+          "ci95_low": 3.657753,
+          "ci95_high": 4.254039
+        },
+        "per_rep": [
+          {
+            "rep": 0,
+            "r": -0.045983,
+            "r2": -0.41518,
+            "mae": 4.087185
+          },
+          {
+            "rep": 1,
+            "r": 0.019681,
+            "r2": -0.319085,
+            "mae": 3.824954
+          },
+          {
+            "rep": 2,
+            "r": 0.078749,
+            "r2": -0.232813,
+            "mae": 3.851071
+          },
+          {
+            "rep": 3,
+            "r": 0.141993,
+            "r2": -0.193181,
+            "mae": 3.765507
+          },
+          {
+            "rep": 4,
+            "r": -0.108475,
+            "r2": -0.522001,
+            "mae": 4.238894
+          },
+          {
+            "rep": 5,
+            "r": 0.119966,
+            "r2": -0.218057,
+            "mae": 3.74336
+          },
+          {
+            "rep": 6,
+            "r": -0.019278,
+            "r2": -0.401804,
+            "mae": 4.045995
+          },
+          {
+            "rep": 7,
+            "r": 0.134111,
+            "r2": -0.220408,
+            "mae": 3.769944
+          },
+          {
+            "rep": 8,
+            "r": -0.057868,
+            "r2": -0.516141,
+            "mae": 4.267741
+          },
+          {
+            "rep": 9,
+            "r": 0.109432,
+            "r2": -0.213235,
+            "mae": 3.723473
+          },
+          {
+            "rep": 10,
+            "r": -0.024969,
+            "r2": -0.386195,
+            "mae": 4.034101
+          },
+          {
+            "rep": 11,
+            "r": -0.05645,
+            "r2": -0.419385,
+            "mae": 4.104838
+          },
+          {
+            "rep": 12,
+            "r": 0.062531,
+            "r2": -0.28438,
+            "mae": 3.861535
+          },
+          {
+            "rep": 13,
+            "r": 0.014367,
+            "r2": -0.39207,
+            "mae": 4.119851
+          },
+          {
+            "rep": 14,
+            "r": -0.016499,
+            "r2": -0.420797,
+            "mae": 4.134998
+          },
+          {
+            "rep": 15,
+            "r": 0.106472,
+            "r2": -0.157172,
+            "mae": 3.812234
+          },
+          {
+            "rep": 16,
+            "r": 0.07781,
+            "r2": -0.26989,
+            "mae": 3.748567
+          },
+          {
+            "rep": 17,
+            "r": 0.175218,
+            "r2": -0.103119,
+            "mae": 3.598292
+          },
+          {
+            "rep": 18,
+            "r": -0.011671,
+            "r2": -0.442544,
+            "mae": 4.172964
+          },
+          {
+            "rep": 19,
+            "r": 0.045328,
+            "r2": -0.352278,
+            "mae": 4.004215
+          }
+        ]
+      },
+      "alpha_summary": {
+        "n_fits": 120,
+        "median": 100.0,
+        "mean": 11959.8438,
+        "most_common": 100.0,
+        "most_common_fraction": 0.425,
+        "counts": {
+          "0.01": 25,
+          "1.0": 1,
+          "10.0": 8,
+          "100.0": 51,
+          "1000.0": 20,
+          "10000.0": 1,
+          "100000.0": 14
+        }
+      },
+      "result_label": "dead end"
+    }
+  },
+  "primary_tests": {
+    "paired": {
+      "external_stack_minus_task1000_single_scale_base": {
+        "first": "external_stack",
+        "second": "task1000",
+        "median_delta_r_first_minus_second": -0.159073,
+        "delta_r_ci95": [
+          -0.324686,
+          0.066441
+        ],
+        "delta_r_mean_oof": -0.234285,
+        "n_reps_first_better_r": 1,
+        "n_reps_tied_r": 0,
+        "interval_excludes_zero": false,
+        "delta_r2_median": 0.211349,
+        "delta_mae_median": -0.200305
+      },
+      "external_stack_minus_task200": {
+        "first": "external_stack",
+        "second": "task200",
+        "median_delta_r_first_minus_second": -0.196025,
+        "delta_r_ci95": [
+          -0.347499,
+          -0.019261
+        ],
+        "delta_r_mean_oof": -0.280264,
+        "n_reps_first_better_r": 1,
+        "n_reps_tied_r": 0,
+        "interval_excludes_zero": true,
+        "delta_r2_median": 0.101594,
+        "delta_mae_median": 0.059728
+      },
+      "external_stack_minus_rest200": {
+        "first": "external_stack",
+        "second": "rest200",
+        "median_delta_r_first_minus_second": -0.182268,
+        "delta_r_ci95": [
+          -0.332064,
+          -0.055614
+        ],
+        "delta_r_mean_oof": -0.258939,
+        "n_reps_first_better_r": 0,
+        "n_reps_tied_r": 0,
+        "interval_excludes_zero": true,
+        "delta_r2_median": 0.075913,
+        "delta_mae_median": -0.001375
+      },
+      "within_cohort_ceiling_minus_external_stack": {
+        "first": "within_cohort_ceiling",
+        "second": "external_stack",
+        "median_delta_r_first_minus_second": 0.133293,
+        "delta_r_ci95": [
+          0.007734,
+          0.333007
+        ],
+        "delta_r_mean_oof": 0.199233,
+        "n_reps_first_better_r": 19,
+        "n_reps_tied_r": 0,
+        "interval_excludes_zero": true,
+        "delta_r2_median": -0.237926,
+        "delta_mae_median": 0.232565
+      },
+      "within_cohort_ceiling_minus_task1000_single_scale_base": {
+        "first": "within_cohort_ceiling",
+        "second": "task1000",
+        "median_delta_r_first_minus_second": -0.040094,
+        "delta_r_ci95": [
+          -0.155038,
+          0.15211
+        ],
+        "delta_r_mean_oof": -0.035051,
+        "n_reps_first_better_r": 8,
+        "n_reps_tied_r": 0,
+        "interval_excludes_zero": false,
+        "delta_r2_median": -0.030779,
+        "delta_mae_median": 0.107368
+      }
+    },
+    "primary_external_paired_comparison": {
+      "first": "external_stack",
+      "second": "task1000",
+      "median_delta_r_first_minus_second": -0.159073,
+      "delta_r_ci95": [
+        -0.324686,
+        0.066441
+      ],
+      "delta_r_mean_oof": -0.234285,
+      "n_reps_first_better_r": 1,
+      "n_reps_tied_r": 0,
+      "interval_excludes_zero": false,
+      "delta_r2_median": 0.211349,
+      "delta_mae_median": -0.200305
+    },
+    "summary": {
+      "within_cohort_ceiling": {
+        "r": 0.038275,
+        "r_ci95": [
+          -0.169078,
+          0.256292
+        ],
+        "r2": -0.259523,
+        "mae": 3.876108
+      },
+      "external_stack": {
+        "r": -0.160958,
+        "r_ci95": [
+          -0.349273,
+          0.063825
+        ],
+        "r2": -0.06693,
+        "mae": 3.64979
+      },
+      "single_scale_base_task1000": {
+        "r": 0.073327,
+        "r_ci95": [
+          -0.219392,
+          0.351251
+        ],
+        "r2": -0.18644,
+        "mae": 3.685716
+      }
+    }
+  },
+  "correlations_among_mean_oof": {
+    "task200_vs_task1000": 0.882898,
+    "task200_vs_rest200": 0.676931,
+    "task200_vs_external_stack": 0.825571,
+    "task200_vs_within_cohort_ceiling": 0.661377,
+    "task200_vs_y": 0.119306,
+    "task1000_vs_rest200": 0.556653,
+    "task1000_vs_external_stack": 0.738259,
+    "task1000_vs_within_cohort_ceiling": 0.582033,
+    "task1000_vs_y": 0.073327,
+    "rest200_vs_external_stack": 0.86026,
+    "rest200_vs_within_cohort_ceiling": 0.962703,
+    "rest200_vs_y": 0.097981,
+    "external_stack_vs_within_cohort_ceiling": 0.865574,
+    "external_stack_vs_y": -0.160958,
+    "within_cohort_ceiling_vs_y": 0.038275
+  },
+  "record_decision": {
+    "rule": "Set the record only if a fresh-seed paired interval excludes zero on an external cohort. Primary external paired comparison: stack rebuilt on ds004796 folds minus the pre-specified single-scale base model (Schaefer-1000 task score); the record is set only if the interval excludes zero, the median delta is positive, and the external r is above the 0.68 bar across any scan type.",
+    "record_bar_r": 0.6802,
+    "above_record_bar": false,
+    "primary_comparison": "external_stack_minus_task1000_single_scale_base",
+    "result_label": "dead end",
+    "interval_excludes_zero": false,
+    "positive": false,
+    "record_set": false,
+    "record_after": "0.6802 (HCP Young Adult, n=960, within-cohort seven-input stack); unchanged. External ds004796 stack r = -0.1610 [-0.3493, 0.0638] is labelled dead end.",
+    "bar_rule": "The bar to beat is r = 0.68 across any scan type. Anything at or below 0.68 is a tie or replication, not an improvement.",
+    "plain_statement": "The bar to beat is r = 0.68 across any scan type. The external stack r = -0.1610 is below 0.68 and its bootstrap 95% CI includes zero, so this result is a dead end, not an improvement."
+  },
+  "verdict": {
+    "dataset_audit_one_line_each": {
+      "ds007286": "Not feasible: fixed Schaefer-200/1000 parcels require raw BOLD; rest alone is 442 GB (819 runs) and rest + nBack is 664 GB (1,208 runs), about 3-4 h download at measured ~45 MB/s plus per-run registration and motion correction for 403 subjects.",
+      "ds005237": "Not feasible: fixed Schaefer-200/1000 parcels require raw BOLD; 999.8 GB total (837.5 GB for 196 usable subjects), about 5.5-6 h download at measured ~45 MB/s plus extraction for 1,349 runs. The 2.79 GB parcellated derivatives use a 434-region atlas, so they cannot supply Schaefer-200/1000 scores.",
+      "ds004796": "Feasible: 69 subjects x 6 runs = 176.4 GB streamed one run at a time (~1 h at ~50 MB/s) and processed with the compact registration + motion + parcel pipeline (~4-6 min/subject on 4 workers, ~1.5-2 h total)."
+    },
+    "honest_ceiling": "The honest ceiling for HCP Young Adult with these open task, rest and 86-contrast features remains about r = 0.68 (record 0.6802). ds004796 gives an independent external point estimate. The bar to beat is r = 0.68 across any scan type; an external r at or below 0.68 is a tie or replication, not an improvement. On ds004796 every model is near zero: the external stack is a dead end and the within-cohort ceiling does not beat the single-scale base.",
+    "result_labels": {
+      "task200": "dead end",
+      "task1000": "dead end",
+      "rest200": "dead end",
+      "external_stack": "dead end",
+      "within_cohort_ceiling": "dead end"
+    },
+    "label_rule": "Each model is labelled record, tie or replication, or dead end. Record: external r above 0.68 with a positive fresh-seed paired interval that excludes zero. Tie or replication: r at or below 0.68 but bootstrap CI above zero. Dead end: bootstrap 95% CI includes zero (no signal).",
+    "plain_summary": "All ds004796 results are dead ends: every model r is near zero with a bootstrap CI that includes zero, well below the r = 0.68 bar. The stack rebuilt on ds004796 folds is worse than its single-scale base (paired interval includes zero) and is reliably worse than task200 and rest200.",
+    "needs_from_owner": "No action needed on the HCP record unless an external paired interval excludes zero. To strengthen external validity, a larger open cohort with preprocessed MNI BOLD, more than one site/scanner, full-scale IQ and a seven-task battery would give a weight-level zero-shot test; ds004796 has 69 fMRI subjects, one site, RPM raw scores (43-60 range) and two tasks, so no 86-contrast score and no multi-site breakdown."
+  },
+  "runtime_s": 13.1
+}

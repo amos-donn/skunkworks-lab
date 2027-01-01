@@ -1716,3 +1716,151 @@ Rule: remove one contrast (998 features), refit exact ridge on the remaining 85 
 **Aggregate JSON:** `experiments/results/exp13_contrasts_results.json` (also served at `/exp13_contrasts_results.json`; intermediate aggregate files `exp13_contrasts_core.json`, `exp13_contrasts_loo.json`, `exp13_contrasts_lean.json`). Contains split-level metrics, paired split-design summaries, alpha/weight summaries and contrast metadata only; no subject rows, subject IDs, raw data or credentials.
 
 <!-- EXP13C_NOTE_END -->
+
+<!-- EXP14N_NOTE_START -->
+
+## Experiment 14 - Nested validation of the lean contrast set at Schaefer-1000
+
+**Date:** 2027-01-01. **Status:** complete. **Target:** CogTotalComp_AgeAdj. **Cohort:** n=960 all-7-task-complete HCP Young Adult subjects, same rows as Experiments 11–13. **Feature set:** 86 task contrast maps × 998 Schaefer-1000 parcels = 85,828 features; baseline = exp11 7 contrasts (6,986 features); rest block = Glasser-360 64,620 edges. **Headline CV:** 20 original family-batch-grouped split designs (seeds 20261231+1000·r) and 20 fresh split designs (seeds 20270101+1000·r), 10 folds each. **Question:** does the exp13 lean estimate r = 0.6790 survive nested selection inside each outer-training fold only, and does it repeat on fresh seeds?
+
+**Protocol.**
+
+- **Nested selection (outer-test fold never seen):** inside each outer-training fold only, use inner 4-fold subject-unique CV. Fit the full 86-contrast ridge (own inner-selected alpha) and each leave-one-contrast-out model (remove its 998 features, own inner-selected alpha); compare inner-OOF r on the outer-training rows. Keep a contrast if removing it lowers inner-OOF r (Δr removed − full < 0). Then fit the lean ridge on the selected contrasts with the same inner folds and outer-fold preprocessing, and score the held-out outer fold. Selection, scaling, covariate fitting and alpha tuning never see the outer test fold.
+- **Baseline:** exp11 seven selected contrasts recomputed on the same rows and folds. Original baseline check vs exp13: max |Δr| = 0.000000; median r = 0.6444 (reference 0.6444).
+- **Fresh splits:** seeds 20270101+1000·r (r=0–19), disjoint from exp11–13 seeds 20261231+1000·r. Same 960 subjects, rows, target and covariates; fresh splits test split-design variability, not new subjects or external replication.
+- **Conditional stack:** if nested lean holds above baseline, NNLS stack of nested-lean task ridge OOF score and a rest-only ridge score on the exp8/exp12 Glasser-360 rest block (64,620 edges, row-z per subject), free intercept; weights/intercept learned on inner-OOF scores inside each outer-training fold only. Same covariates (age, sex, 7 task motions); no motion_rest; covariate question not rerun. All deltas are paired over the 20 split designs within each split set; aggregate only (no subject rows, IDs, raw features or credentials).
+
+### Honest answer and record-line number
+
+- **Plain answer:** The honest nested-lean estimate is r = 0.6487 on the 20 original split designs and r = 0.6485 on the 20 fresh split designs. The exp13 0.6790 did not survive nested selection: it was mostly selection optimism, with at most a small uncertain residual above the 0.6444 baseline.
+- **Where the honest number lands:** Nested lean lands at 0.649 on both split sets: original r = 0.6487 [0.6367, 0.6603], fresh r = 0.6485 [0.6382, 0.6586]. Versus the same-fold baseline (original 0.6444, fresh 0.6436), paired Δr = +0.0065 [-0.0070, +0.0164] original (15/20 improved), and +0.0083 [-0.0068, +0.0156] fresh (15/20 improved). ΔR² = +0.0089 original and +0.0120 fresh; ΔMAE = +0.093 and +0.021 (slightly worse error on original). Both paired intervals include zero.
+- **Was 0.6790 selection optimism?:** 0.6790 was mostly selection optimism, not fully real. The drop from 0.6790 to the nested 0.6487 is 0.0303 r, about the size of the apparent exp13 gain over baseline. The nested estimate is only +0.0065 above the 0.6444 baseline, only 15/20 split designs improve, and the paired interval includes zero. At most a small part of the gain is real, but this experiment does not establish a gain above baseline; MAE is slightly worse and empirical high/low agreement is lower than baseline.
+- **Number for the record line:** Nested lean r = 0.6487 (95% CI 0.6367–0.6603); Δr = +0.0065 [-0.0070, +0.0164] vs baseline 0.6444, 15/20 improved; fresh splits r = 0.6485 (Δr = +0.0083 [-0.0068, +0.0156], 15/20). Use 0.649, not 0.679, with baseline 0.644 and the paired interval.
+- **Needs from the owner:** No new data, service or implementation is needed from the owner. The decision needed is whether to replace the exp13 0.6790 lean number in any record line with the nested 0.649 (baseline 0.644, paired interval includes zero). Do not claim a reliable task-only gain over baseline on this cohort. The conditional NNLS stack with the rest block adds +0.0042 r [+0.0020, +0.0060] original and +0.0042 [+0.0026, +0.0057] fresh vs nested lean alone, but the nested lean base itself is not clearly above baseline. No motion_rest was used; the covariate question stays with the other chat.
+
+### 1. Nested lean vs same-fold baseline, original and fresh splits side by side
+
+ΔR² and ΔMAE are nested lean minus baseline (negative ΔMAE = lower error); 95% ranges are 2.5–97.5 percentiles across 20 split designs. Nested-lean feature count varies by fold because selection is redone inside every outer-training fold.
+
+| Split set | Model | Features | r | 95% CI | R² | MAE | Formula high/low | Empirical high/low | Δr vs baseline | Δr 95% range | Improved | ΔR² | ΔMAE |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Original 20 exp13 seeds | Exp11 7-contrast baseline | 6,986 | 0.6444 | [0.6309, 0.6526] | 0.4133 | 12.40 | 62.77% | 72.71% | — | — | — | — | — |
+| Original 20 exp13 seeds | Nested lean ridge (selection inside outer-training fold only) | median 37,924 (range 25,948–60,878) | 0.6487 | [0.6367, 0.6603] | 0.4188 | 12.49 | 62.87% | 71.88% | +0.0065 | [-0.0070, +0.0164] | 15/20 | +0.0089 | +0.093 |
+| Fresh 20 seeds | Exp11 7-contrast baseline | 6,986 | 0.6436 | [0.6345, 0.6469] | 0.4109 | 12.39 | 62.75% | 72.50% | — | — | — | — | — |
+| Fresh 20 seeds | Nested lean ridge (selection inside outer-training fold only) | median 37,924 (range 29,940–60,878) | 0.6485 | [0.6382, 0.6586] | 0.4193 | 12.44 | 62.87% | 71.93% | +0.0083 | [-0.0068, +0.0156] | 15/20 | +0.0120 | +0.021 |
+
+| Split set | n paired | Baseline median r | Nested-lean median r | Δr | Δr 95% range | Improved | ΔR² | ΔMAE |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Original 20 exp13 seeds | 20 | 0.6444 | 0.6487 | +0.0065 | [-0.0070, +0.0164] | 15/20 | +0.0089 | +0.093 |
+| Fresh 20 seeds | 20 | 0.6436 | 0.6485 | +0.0083 | [-0.0068, +0.0156] | 15/20 | +0.0120 | +0.021 |
+
+### 2. NNLS stack of nested-lean task score with the rest block
+
+NNLS stack of nested-lean task ridge OOF score and rest-only ridge score (exp8/exp12 Glasser-360 rest block, 64,620 edges, row-z per subject), free intercept; weights/intercept learned on inner-OOF scores inside each outer-training fold. Deltas are stack minus nested lean alone. Same covariates (age, sex, 7 task motions); no motion_rest.
+
+| Split set | Model | Features | r | 95% CI | R² | MAE | Formula high/low | Empirical high/low | Δr vs nested lean | Δr 95% range | Improved | ΔR² | ΔMAE |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Original 20 exp13 seeds | Nested lean ridge alone | median 37,924 (range 25,948–60,878) | 0.6487 | [0.6367, 0.6603] | 0.4188 | 12.49 | 62.87% | 71.88% | — | — | — | — | — |
+| Original 20 exp13 seeds | NNLS stack: nested lean + rest block | 2 scores (nested lean median 37,924 features + rest 64,620 edges) | 0.6526 | [0.6410, 0.6636] | 0.4219 | 12.42 | 62.97% | 72.24% | +0.0042 | [+0.0020, +0.0060] | 20/20 | +0.0040 | -0.054 |
+| Fresh 20 seeds | Nested lean ridge alone | median 37,924 (range 29,940–60,878) | 0.6485 | [0.6382, 0.6586] | 0.4193 | 12.44 | 62.87% | 71.93% | — | — | — | — | — |
+| Fresh 20 seeds | NNLS stack: nested lean + rest block | 2 scores (nested lean median 37,924 features + rest 64,620 edges) | 0.6516 | [0.6437, 0.6625] | 0.4209 | 12.40 | 62.94% | 72.34% | +0.0042 | [+0.0026, +0.0057] | 20/20 | +0.0040 | -0.051 |
+
+**Stack weights (median over outer folds).**
+
+| Split set | Task score weight median | Task mean | Task nonzero fraction | Rest weight median | Rest mean | Rest nonzero fraction | Intercept median |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Original 20 exp13 seeds | +0.9645 | +0.9746 | 1.000 | +0.1494 | +0.1511 | 1.000 | -14.400 |
+| Fresh 20 seeds | +0.9709 | +0.9806 | 1.000 | +0.1480 | +0.1454 | 1.000 | -14.299 |
+
+### 3. How often each of the 31 exp13 carrier contrasts is picked by nested selection
+
+Counts are outer folds where a contrast survives the carrier rule inside that fold's training data: 200 original folds, 200 fresh folds, 400 combined. Median contrasts selected per fold: original 38 (range 26–61), fresh 38 (range 30–61). Rows sorted by combined pick rate; all 86 contrasts are in the JSON.
+
+| Contrast (task cope number name) | Original picked | Original pick rate | Fresh picked | Fresh pick rate | Combined picked | Combined pick rate |
+| --- | --- | --- | --- | --- | --- | --- |
+| wm cope11 2BK-0BK | 200/200 | 100.0% | 200/200 | 100.0% | 400/400 | 100.0% |
+| wm cope14 0BK-2BK | 200/200 | 100.0% | 200/200 | 100.0% | 400/400 | 100.0% |
+| relational cope3 MATCH-REL | 200/200 | 100.0% | 200/200 | 100.0% | 400/400 | 100.0% |
+| relational cope4 REL-MATCH | 200/200 | 100.0% | 200/200 | 100.0% | 400/400 | 100.0% |
+| wm cope9 2BK | 200/200 | 100.0% | 199/200 | 99.5% | 399/400 | 99.8% |
+| wm cope12 neg_2BK | 200/200 | 100.0% | 199/200 | 99.5% | 399/400 | 99.8% |
+| language cope3 MATH-STORY | 198/200 | 99.0% | 199/200 | 99.5% | 397/400 | 99.2% |
+| language cope4 STORY-MATH | 198/200 | 99.0% | 199/200 | 99.5% | 397/400 | 99.2% |
+| language cope2 STORY | 197/200 | 98.5% | 197/200 | 98.5% | 394/400 | 98.5% |
+| language cope6 neg_STORY | 197/200 | 98.5% | 197/200 | 98.5% | 394/400 | 98.5% |
+| wm cope4 2BK_TOOL | 193/200 | 96.5% | 193/200 | 96.5% | 386/400 | 96.5% |
+| motor cope8 CUE-AVG | 192/200 | 96.0% | 194/200 | 97.0% | 386/400 | 96.5% |
+| motor cope21 AVG-CUE | 192/200 | 96.0% | 194/200 | 97.0% | 386/400 | 96.5% |
+| wm cope2 2BK_FACE | 192/200 | 96.0% | 192/200 | 96.0% | 384/400 | 96.0% |
+| language cope1 MATH | 192/200 | 96.0% | 191/200 | 95.5% | 383/400 | 95.8% |
+| language cope5 neg_MATH | 192/200 | 96.0% | 191/200 | 95.5% | 383/400 | 95.8% |
+| social cope2 TOM | 186/200 | 93.0% | 190/200 | 95.0% | 376/400 | 94.0% |
+| social cope5 neg_TOM | 186/200 | 93.0% | 190/200 | 95.0% | 376/400 | 94.0% |
+| relational cope2 REL | 181/200 | 90.5% | 186/200 | 93.0% | 367/400 | 91.8% |
+| relational cope6 neg_REL | 181/200 | 90.5% | 186/200 | 93.0% | 367/400 | 91.8% |
+| wm cope1 2BK_BODY | 176/200 | 88.0% | 184/200 | 92.0% | 360/400 | 90.0% |
+| wm cope7 0BK_PLACE | 175/200 | 87.5% | 183/200 | 91.5% | 358/400 | 89.5% |
+| wm cope20 FACE-AVG | 173/200 | 86.5% | 172/200 | 86.0% | 345/400 | 86.2% |
+| wm cope28 AVG-FACE | 173/200 | 86.5% | 172/200 | 86.0% | 345/400 | 86.2% |
+| wm cope5 0BK_BODY | 171/200 | 85.5% | 171/200 | 85.5% | 342/400 | 85.5% |
+| wm cope21 PLACE-AVG | 147/200 | 73.5% | 140/200 | 70.0% | 287/400 | 71.8% |
+| wm cope29 AVG-PLACE | 147/200 | 73.5% | 140/200 | 70.0% | 287/400 | 71.8% |
+| wm cope19 BODY-AVG | 131/200 | 65.5% | 122/200 | 61.0% | 253/400 | 63.2% |
+| wm cope27 AVG-BODY | 131/200 | 65.5% | 122/200 | 61.0% | 253/400 | 63.2% |
+| motor cope11 RF-AVG | 90/200 | 45.0% | 112/200 | 56.0% | 202/400 | 50.5% |
+| motor cope24 AVG-RF | 90/200 | 45.0% | 112/200 | 56.0% | 202/400 | 50.5% |
+
+**Instability summary.** 0/31 exp13 carriers are never picked in any of the 400 folds; 0/31 are picked in fewer than 25% of folds; 25/31 in at least 75%; 21/31 in at least 90%. Median pick rate over the 31 carriers = 95.8% (min 50.5%, max 100.0%, q25 86.2%, q75 98.9%). 3 of the 55 non-carrier contrasts are picked more often than the least-picked exp13 carrier.
+
+**Top 10 most-picked contrasts across 400 nested folds.**
+
+| Contrast | Was an exp13 carrier? | Original rate | Fresh rate | Combined rate |
+| --- | --- | --- | --- | --- |
+| wm cope11 2BK-0BK | yes | 100.0% | 100.0% | 100.0% |
+| wm cope14 0BK-2BK | yes | 100.0% | 100.0% | 100.0% |
+| relational cope3 MATCH-REL | yes | 100.0% | 100.0% | 100.0% |
+| relational cope4 REL-MATCH | yes | 100.0% | 100.0% | 100.0% |
+| wm cope9 2BK | yes | 100.0% | 99.5% | 99.8% |
+| wm cope12 neg_2BK | yes | 100.0% | 99.5% | 99.8% |
+| language cope3 MATH-STORY | yes | 99.0% | 99.5% | 99.2% |
+| language cope4 STORY-MATH | yes | 99.0% | 99.5% | 99.2% |
+| language cope2 STORY | yes | 98.5% | 98.5% | 98.5% |
+| language cope6 neg_STORY | yes | 98.5% | 98.5% | 98.5% |
+
+**Least-picked 10 of the 31 exp13 carriers.**
+
+| Contrast | Original rate | Fresh rate | Combined rate |
+| --- | --- | --- | --- |
+| motor cope11 RF-AVG | 45.0% | 56.0% | 50.5% |
+| motor cope24 AVG-RF | 45.0% | 56.0% | 50.5% |
+| wm cope19 BODY-AVG | 65.5% | 61.0% | 63.2% |
+| wm cope27 AVG-BODY | 65.5% | 61.0% | 63.2% |
+| wm cope21 PLACE-AVG | 73.5% | 70.0% | 71.8% |
+| wm cope29 AVG-PLACE | 73.5% | 70.0% | 71.8% |
+| wm cope5 0BK_BODY | 85.5% | 85.5% | 85.5% |
+| wm cope20 FACE-AVG | 86.5% | 86.0% | 86.2% |
+| wm cope28 AVG-FACE | 86.5% | 86.0% | 86.2% |
+| wm cope7 0BK_PLACE | 87.5% | 91.5% | 89.5% |
+
+### 4. Alpha and stack diagnostics
+
+Alpha grid 0.01–100,000, tuned by inner 4-fold subject-unique CV inside each outer-training fold.
+
+| Split set | Baseline alpha median (most common) | Nested-lean alpha median (most common) | Rest alpha median (most common) |
+| --- | --- | --- | --- |
+| Original 20 exp13 seeds | 1000 (1000, 98% of folds) | 1000 (1000, 76% of folds) | 100000 (100000, 100% of folds) |
+| Fresh 20 seeds | 1000 (1000, 98% of folds) | 1000 (1000, 70% of folds) | 100000 (100000, 100% of folds) |
+
+### 5. Caveats and what remains unconfirmed
+
+- Single cohort (HCP Young Adult, n=960). The fresh split seeds test split-design variability, not subject-sampling or external-cohort replication.
+- The nested selection uses inner 4-fold CV inside each outer-training fold; it never uses the outer test fold, but it uses the same inner folds for alpha tuning and the carrier-rule comparison, and it is still an exploratory procedure with 86 collinear contrasts.
+- The 31 exp13 contrasts were selected on the original 20 split designs in exp13; exp14 selection frequencies show how unstable that set is across outer folds and fresh splits.
+- All intervals are paired split-design intervals over 20 family-batch-grouped folds of the same subjects, not external-validation intervals; no multiplicity adjustment; no record claim on one cohort.
+- The rest block is the same exp8/exp12 Glasser-360 rest FC block (64,620 edges) used in the block-stack experiment; no individual Schaefer-1000 rest connectome exists in the open release. Rest preprocessing caveat from exp12 applies.
+- No motion_rest was used; covariates stay age, sex and seven task motions as in exp11-13. The covariate question belongs to the other chat and was not rerun here.
+- Some contrasts are sign reversals or linear combinations of others; selected counts and coefficients are not unique biological importance.
+
+**Aggregate JSON:** `experiments/results/exp14_nested_results.json` (also served at `/exp14_nested_results.json`). Contains split-level metrics, paired split-design summaries, selection counts for all 86 contrasts, alpha summaries and stack weights only; no subject rows, subject IDs, raw data or credentials.
+
+<!-- EXP14N_NOTE_END -->

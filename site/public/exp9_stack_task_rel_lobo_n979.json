@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "experiment": "Exp 9 - Family-grouped folds, rest gap, SOCIAL task, Schaefer-200 atlas",
+    "model": "stack_task_rel",
+    "description": "WM task activation + RELATIONAL REL-MATCH activation, concatenated features",
+    "target": "CogTotalComp_AgeAdj",
+    "alpha_tuning": "inner 4-fold subject-unique CV inside each outer-training fold, MSE, alphas 0.01..100000",
+    "outer_cv": "leave_one_family_batch_out",
+    "outer_cv_description": "leave-one-family-batch-out (20 folds, one deterministic design)",
+    "seed": 20261231,
+    "n": 979,
+    "n_features": 720,
+    "feature_blocks": [
+      360,
+      360
+    ],
+    "covariates": [
+      "age",
+      "sex",
+      "motion_task",
+      "motion_rel"
+    ],
+    "subset": "rel",
+    "subset_rule": "rel-complete 979 in sorted order",
+    "target_mean": 114.2213,
+    "target_sd": 20.0692,
+    "age_mean": 28.84,
+    "male_fraction": 0.468,
+    "motion_task_mean": 0.0878,
+    "motion_rest_mean": 0.0871,
+    "family_grouping_source": "MedARC-AI/Brainmarks hcpya_subject_batch_splits.json (MIT; commit 02c2fbdfbd699afa90a48c3335b0e2a90f0d098d; 20 family-disjoint batches built from HCP restricted Pedigree_ID)",
+    "family_batch_summary": {
+      "n_batches": 20,
+      "batch_size_min": 40,
+      "batch_size_max": 58,
+      "batch_size_median": 48.5,
+      "n_subjects_mapped": 979
+    }
+  },
+  "summary": {
+    "n": 979,
+    "n_features": 720,
+    "n_reps": 1,
+    "r": {
+      "median": 0.545671,
+      "q25": 0.545671,
+      "q75": 0.545671,
+      "min": 0.545671,
+      "max": 0.545671,
+      "mean": 0.545671,
+      "ci95_low": 0.545671,
+      "ci95_high": 0.545671
+    },
+    "r2": {
+      "median": 0.294061,
+      "q25": 0.294061,
+      "q75": 0.294061,
+      "min": 0.294061,
+      "max": 0.294061,
+      "mean": 0.294061
+    },
+    "mae": {
+      "median": 13.509204,
+      "q25": 13.509204,
+      "q75": 13.509204,
+      "min": 13.509204,
+      "max": 13.509204,
+      "mean": 13.509204
+    },
+    "hi_lo_formula": {
+      "median": 60.5267,
+      "q25": 60.5267,
+      "q75": 60.5267,
+      "min": 60.5267,
+      "max": 60.5267,
+      "mean": 60.5267
+    },
+    "hi_lo_empirical": {
+      "median": 69.8672,
+      "q25": 69.8672,
+      "q75": 69.8672,
+      "min": 69.8672,
+      "max": 69.8672,
+      "mean": 69.8672
+    },
+    "within_10": {
+      "median": 45.2503,
+      "q25": 45.2503,
+      "q75": 45.2503,
+      "min": 45.2503,
+      "max": 45.2503,
+      "mean": 45.2503
+    },
+    "within_15": {
+      "median": 62.7171,
+      "q25": 62.7171,
+      "q75": 62.7171,
+      "min": 62.7171,
+      "max": 62.7171,
+      "mean": 62.7171
+    },
+    "pred_sd": {
+      "median": 12.1556,
+      "q25": 12.1556,
+      "q75": 12.1556,
+      "min": 12.1556,
+      "max": 12.1556,
+      "mean": 12.1556
+    },
+    "n_splits_r_gt_020": 1,
+    "n_splits_r_gt_000": 1,
+    "n_splits_r_ge_050": 1,
+    "runtime_s": 6.5
+  },
+  "replicates": [
+    {
+      "rep": 0,
+      "r": 0.545671,
+      "r2": 0.294061,
+      "mae": 13.509204,
+      "hi_lo_formula": 60.5267,
+      "hi_lo_empirical": 69.8672,
+      "within_10": 45.2503,
+      "within_15": 62.7171,
+      "pred_sd": 12.1556,
+      "alphas": [
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0
+      ]
+    }
+  ]
+}

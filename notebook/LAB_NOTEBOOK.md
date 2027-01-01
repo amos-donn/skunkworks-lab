@@ -648,3 +648,126 @@ Values are medians across 20 random subject-unique 10-fold splits; 95% CI is the
 - **Experiment 8 complete:** scaled to all 996 complete HCP Young Adults, added structural MRI (all 996) and relational task activation (n=979), and tested regularised concatenated-feature stacks. Full-cohort WM task activation median r = 0.5411; rest = 0.4371; structural alone = 0.3396; task+structural stack = 0.5119; relational activation = 0.4311; best regularised stack = 0.5507.
 - **Experiment 6 - Better graph features** remains queued on ABIDE.
 - **Next for HCP/task:** check secondary NIH Toolbox composites, other task contrasts/parcellations, calibrated stacking and independent-cohort replication; NNLS prediction stacking at full n was not rerun.
+
+
+## Experiment 9 - Family-grouped folds, rest gap, SOCIAL task and Schaefer-200 atlas
+
+**Date:** 2027-01-01. **Status:** complete. **Cohort:** HCP Young Adults — WM task activation n=996, relational stack n=979, SOCIAL n=987 complete cases. **Target:** CogTotalComp_AgeAdj (NIH Toolbox total cognition, age-adjusted). **Design:** identical pre-registered ridge recipe; alpha tuned strictly inside outer-training folds; no leakage; no subject IDs or data committed.
+
+**Question.** Address the two Experiment 8 weaknesses and widen: (1) rerun full-cohort WM task activation (996) and WM + relational stack (979) with family-grouped / leave-one-family-out folds and compare with subject-unique results; (2) fit rest FC on the same nested prefixes (300, 500, 750, 996) with the identical design to explain the 0.4371 vs 0.2268 gap; (3) add SOCIAL TOM−RANDOM contrasts for as many subjects as files allow, run SOCIAL alone and SOCIAL + WM stack, and compare with WM alone on the same subjects; (4) repeat WM task activation on a second parcellation (Schaefer-200).
+
+#### Data and protocol
+
+- **Family grouping:** exact HCP family IDs / Pedigree_ID and twin/zygosity metadata are Tier 1 restricted and are absent from the open behavioral CSV (1,206 rows, 499 columns) and open session-summary CSVs. We use the public MIT-licensed MedARC-AI/Brainmarks file `datasets/HCP-YA/metadata/hcpya_subject_batch_splits.json` at commit `02c2fbdfbd699afa90a48c3335b0e2a90f0d098d`: 20 family-disjoint batches built from restricted Pedigree_ID with GroupKFold. All 996 cohort subjects and all 979 rel-complete subjects map to all 20 batches (batch sizes 41–58 in this cohort; 46–60 across the 1,098 subjects in the public file). Whole batches are held out together. **Exact leave-one-family-out could not be run; this is the strongest public family-disjoint proxy.**
+- **Outer CV variants:** subject-unique reference (Exp 8: 20 random subject-unique 10-fold partitions); family-batch-grouped 10-fold CV (whole family-disjoint batches assigned to 10 folds with greedy size balancing, 20 random designs, seed = SEED + 1000 × rep); leave-one-family-batch-out (20 folds, one deterministic design, point estimate only). Family CV changes only outer folds; inner alpha tuning remains subject-unique 4-fold CV inside outer-training folds, identical to the pre-registered design.
+- **Rest gap:** four-run resting-state FC (64,620 Glasser edges) fit on nested prefixes n=300, 500, 750, 996 of the sorted complete cohort with the identical Exp 8 design and seed. n=500/750/996 are the Experiment 8 reference runs; n=300 was rerun in Experiment 9 and reproduced Experiment 7's median r=0.2268 exactly. Disjoint contiguous row blocks (0–300, 300–500, 500–750, 750–996) are fit with the same design as a heterogeneity diagnostic, not part of the main curve.
+- **SOCIAL task (n=987):** `tfMRI_SOCIAL` level-2 MSMAll contrast TOM−RANDOM (contrast list line 6, cope6), mean over 360 Glasser cortical parcels; `contrast 6 = cope6 = TOM-RANDOM`. Motion covariate is the mean relative RMS of `tfMRI_SOCIAL_LR` and `tfMRI_SOCIAL_RL`. 9 of 996 cohort subjects lacked complete SOCIAL cope/motion data and were excluded from SOCIAL models only. Models: SOCIAL alone, SOCIAL + WM stack (concatenated per-block z-scored features, one ridge), and WM alone on the same 987 subjects.
+- **Schaefer-200 atlas:** Schaefer 2018 200 parcels, 7 networks (CBIG `fslr32k` dlabel, `Schaefer2018_200Parcels_7Networks_order.dlabel.nii`). HCP cortical grayordinate order is left atlasroi 29,696 vertices then right atlasroi 29,716. 803 cortex vertices with label 0 were assigned the nearest labelled vertex on the same hemisphere using public HCP reference subject midthickness coordinates (subject ID not stored). The atlas matches the Glasser-360 grayordinate order; WM cope11 parcel averages reproduce the Glasser-360 values exactly (max abs diff 0). All 996 subjects refit with the same covariates, alpha tuning and outer splits.
+- **Data hygiene:** new S3 reads were streamed over Range requests; only small per-subject vectors stayed in cache outside git (`~/hcp_cache/exp9/`); raw files were never saved. No subject IDs, raw data, matrices or credentials are committed.
+
+#### Pre-registered model (unchanged)
+
+- Per-block subject z-score → inside each outer-training split residualise features and target on covariates with an intercept and add the covariate part back → ridge alpha tuned by inner 4-fold subject-unique CV (MSE, alphas 0.01–100000) → outer CV. No scaling, confound fit, target residualisation or alpha tuning uses outer-test subjects.
+- Covariates: WM task / Schaefer WM: age, sex, motion_task; rest FC: age, sex, motion_rest; SOCIAL alone: age, sex, motion_social; SOCIAL + WM stack: age, sex, motion_task, motion_social; WM on SOCIAL subset: age, sex, motion_task; WM + relational stack: age, sex, motion_task, motion_rel.
+- Metrics: median r across split designs; 95% CI is the 2.5–97.5 percentile across split designs (leave-one-family-batch-out has one deterministic design, so no split-design CI); R², MAE, high/low accuracy by formula and empirical median threshold, within 10 and 15 points.
+
+#### Results
+
+##### 1. Family-grouped fold check
+
+Exact family IDs / Pedigree_ID and twin metadata are Tier 1 restricted and absent from the open behavioral and session CSVs. The public 20 family-disjoint batches are the strongest available proxy. Family-batch-grouped 10-fold CV puts whole batches in each outer fold; leave-one-family-batch-out holds out each batch in turn. Inner alpha tuning stays subject-unique inside outer training, identical to the pre-registered design.
+
+| Model | n | Outer CV | Features | median r | 95% CI r | R² | MAE | high/low formula | high/low empirical | within 10 | within 15 | splits r≥0.50 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| WM task activation — subject-unique (Exp 8 reference) | 996 | subject-unique 10-fold, 20 designs | 360 | 0.5411 | [0.5338, 0.5484] | 0.2928 | 13.67 | 60.43% | 68.47% | 42.8% | 61.3% | 20/20 |
+| WM task activation — family-batch-grouped 10-fold | 996 | whole family-disjoint batches, 20 designs | 360 | 0.5336 | [0.5281, 0.5435] | 0.2846 | 13.78 | 60.26% | 68.57% | 42.4% | 61.4% | 20/20 |
+| WM task activation — leave-one-family-batch-out | 996 | 20 folds, one deterministic design | 360 | 0.5366 | single design | 0.2879 | 13.75 | 60.33% | 68.78% | 42.7% | 61.2% | 1/1 |
+| WM + relational stack — subject-unique (Exp 8 reference) | 979 | subject-unique 10-fold, 20 designs | 720 | 0.5507 | [0.5393, 0.5593] | 0.3004 | 13.46 | 60.64% | 69.77% | 44.8% | 62.5% | 20/20 |
+| WM + relational stack — family-batch-grouped 10-fold | 979 | whole family-disjoint batches, 20 designs | 720 | 0.5443 | [0.5334, 0.5508] | 0.2926 | 13.51 | 60.50% | 69.51% | 44.5% | 62.1% | 20/20 |
+| WM + relational stack — leave-one-family-batch-out | 979 | 20 folds, one deterministic design | 720 | 0.5457 | single design | 0.2941 | 13.51 | 60.53% | 69.87% | 45.3% | 62.7% | 1/1 |
+
+##### 2. Rest connectivity gap: nested prefixes and disjoint row blocks
+
+| Model | n | Features | median r | 95% CI r | R² | MAE | high/low formula | high/low empirical | within 10 | within 15 | splits r≥0.50 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Rest FC n=300 (n=300 rerun reproduces Exp 7 exactly) | 300 | 64,620 | 0.2268 | [0.1885, 0.2595] | 0.0379 | 16.94 | 54.17% | 57.00% | 35.3% | 51.8% | 0/20 |
+| Rest FC n=500 (Exp 8 reference) | 500 | 64,620 | 0.4121 | [0.3850, 0.4350] | 0.1698 | 15.62 | 57.75% | 62.20% | 38.0% | 54.7% | 0/20 |
+| Rest FC n=750 (Exp 8 reference) | 750 | 64,620 | 0.4188 | [0.3980, 0.4300] | 0.1753 | 15.40 | 57.88% | 63.60% | 37.0% | 55.1% | 0/20 |
+| Rest FC n=996 (Exp 8 reference) | 996 | 64,620 | 0.4371 | [0.4251, 0.4548] | 0.1908 | 14.80 | 58.25% | 64.71% | 39.6% | 56.9% | 0/20 |
+
+| Model | n | Features | median r | 95% CI r | R² | MAE | high/low formula | high/low empirical | within 10 | within 15 | splits r≥0.50 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Rest FC rows 0–300 (disjoint block, diagnostic) | 300 | 64,620 | 0.2268 | [0.1885, 0.2595] | 0.0379 | 16.94 | 54.17% | 57.00% | 35.3% | 51.8% | 0/20 |
+| Rest FC rows 300–500 (disjoint block, diagnostic) | 200 | 64,620 | 0.5302 | [0.4933, 0.5724] | 0.2698 | 14.22 | 60.19% | 65.50% | 38.8% | 59.8% | 19/20 |
+| Rest FC rows 500–750 (disjoint block, diagnostic) | 250 | 64,620 | 0.3058 | [0.2608, 0.3386] | 0.0860 | 15.64 | 55.67% | 60.80% | 39.2% | 56.8% | 0/20 |
+| Rest FC rows 750–996 (disjoint block, diagnostic) | 246 | 64,620 | 0.2244 | [0.1962, 0.2703] | 0.0402 | 14.27 | 54.13% | 60.16% | 42.7% | 60.4% | 0/20 |
+
+| Set | Rows | n | target mean | target SD | age mean | male fraction | motion_rest mean | corr(target, motion_rest) | corr(target, age) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Nested prefix | 0–300 | 300 | 112.91 | 21.24 | 28.96 | 0.470 | 0.0897 | -0.191 | -0.038 |
+| Nested prefix | 0–500 | 500 | 112.35 | 20.87 | 28.90 | 0.452 | 0.0885 | -0.268 | -0.037 |
+| Nested prefix | 0–750 | 750 | 112.96 | 20.70 | 28.90 | 0.451 | 0.0877 | -0.235 | -0.015 |
+| Nested prefix | 0–996 | 996 | 114.00 | 20.22 | 28.84 | 0.464 | 0.0873 | -0.214 | -0.036 |
+| Disjoint block | 0–300 | 300 | 112.91 | 21.24 | 28.96 | 0.470 | 0.0897 | -0.191 | -0.038 |
+| Disjoint block | 300–500 | 200 | 111.50 | 20.27 | 28.81 | 0.425 | 0.0866 | -0.405 | -0.036 |
+| Disjoint block | 500–750 | 250 | 114.20 | 20.32 | 28.90 | 0.448 | 0.0861 | -0.162 | +0.029 |
+| Disjoint block | 750–996 | 246 | 117.14 | 18.32 | 28.65 | 0.504 | 0.0861 | -0.128 | -0.093 |
+
+##### 3. SOCIAL (TOM−RANDOM) alone and SOCIAL + WM stack (n=987)
+
+| Model | n | Features | median r | 95% CI r | R² | MAE | high/low formula | high/low empirical | within 10 | within 15 | splits r≥0.50 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| WM task activation alone — same SOCIAL subset | 987 | 360 | 0.5372 | [0.5262, 0.5426] | 0.2885 | 13.73 | 60.34% | 67.93% | 42.5% | 60.9% | 20/20 |
+| SOCIAL TOM−RANDOM alone (contrast 6, cope6) | 987 | 360 | 0.3793 | [0.3618, 0.3904] | 0.1409 | 15.16 | 57.09% | 61.85% | 38.6% | 56.9% | 0/20 |
+| SOCIAL + WM stack | 987 | 720 | 0.5362 | [0.5281, 0.5449] | 0.2842 | 13.67 | 60.32% | 67.98% | 43.7% | 61.7% | 20/20 |
+
+##### 4. Second parcellation: Schaefer-200 WM task activation
+
+| Model | n | Features | median r | 95% CI r | R² | MAE | high/low formula | high/low empirical | within 10 | within 15 | splits r≥0.50 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Glasser-360 WM task activation (Exp 8 reference) | 996 | 360 | 0.5411 | [0.5338, 0.5484] | 0.2928 | 13.67 | 60.43% | 68.47% | 42.8% | 61.3% | 20/20 |
+| Schaefer-200 WM task activation (same 996, same folds) | 996 | 200 | 0.5605 | [0.5553, 0.5653] | 0.3128 | 13.50 | 60.85% | 69.83% | 44.3% | 62.4% | 20/20 |
+
+#### What we found
+
+- **Family-grouped WM task activation:** On the same 996 complete subjects, family-batch-grouped 10-fold CV gives median r = 0.5336 (95% CI [0.5281, 0.5435]) versus 0.5411 (95% CI [0.5338, 0.5484]) for the subject-unique folds (Δr = -0.0075); R² = 0.2846, MAE = 13.78, high/low formula 60.26% and empirical 68.57%, within 10 points 42.4% and within 15 points 61.4%. All 20/20 family-grouped split designs had r >= 0.50. Leave-one-family-batch-out (one deterministic design, point estimate only) gives median r = 0.5366. The family-grouped estimate is slightly lower than the subject-unique estimate; the split-design intervals overlap, so the drop is small relative to split-design spread. The headline number stands with a modest family-grouping optimism of 0.0075 r.
+- **Family-grouped WM + relational stack:** On the 979 rel-complete subjects, WM + relational task activation with family-batch-grouped 10-fold CV gives median r = 0.5443 (95% CI [0.5334, 0.5508]) versus 0.5507 (95% CI [0.5393, 0.5593]) with subject-unique folds (Δr = -0.0064); R² = 0.2926, MAE = 13.51, high/low formula 60.50% and empirical 69.51%, within 10 points 44.5% and within 15 points 62.1%. All 20/20 family-grouped split designs had r >= 0.50. Leave-one-family-batch-out gives median r = 0.5457 (single design). The family-grouped stack estimate is close to the subject-unique estimate; the split-design CIs overlap.
+- **Family-grouping caveat:** Exact HCP family IDs and twin metadata are restricted (Tier 1) and absent from the open behavioral and session CSVs, so exact leave-one-family-out could not be run. The 20 public family-disjoint batches from MedARC-AI/Brainmarks (MIT; built from restricted Pedigree_ID) map all 996 cohort subjects and are the strongest available proxy: whole batches are held out together in both family-batch-grouped 10-fold CV and leave-one-family-batch-out. Inner alpha tuning remains subject-unique inside outer-training folds, identical to the pre-registered design.
+- **Rest curve with the identical design:** Rest FC median r on nested prefixes of the sorted complete cohort: n=300: 0.2268 (95% CI [0.1885, 0.2595]); n=500: 0.4121 (95% CI [0.3850, 0.4350]); n=750: 0.4188 (95% CI [0.3980, 0.4300]); n=996: 0.4371 (95% CI [0.4251, 0.4548]). The n=300 rerun reproduces Experiment 7's 0.2268 exactly (same values, design, and seed), so the gap to n=996 is not a pipeline, feature, or alpha-tuning difference. The curve jumps from 0.2268 at n=300 to 0.4121 at n=500, then is nearly flat at n=750 and n=996.
+- **Rest disjoint row blocks:** The same design on disjoint contiguous cohort rows: rows 0–300 (n=300): r = 0.2268 [0.1885, 0.2595]; rows 300–500 (n=200): r = 0.5302 [0.4933, 0.5724]; rows 500–750 (n=250): r = 0.3058 [0.2608, 0.3386]; rows 750–996 (n=246): r = 0.2244 [0.1962, 0.2703]. Rows 300–500 alone carry a high rest r, while the first 300 rows are low; this non-monotone block pattern is sample heterogeneity across sorted subject IDs, not a smooth sample-size effect.
+- **Rest composition context:** Across the nested prefixes, target SD ranges 20.22–21.24, mean age 28.84–28.96, and corr(target, motion_rest) ranges -0.268 to -0.191. Disjoint-block target/motion correlations: 0–300 r(target,motion)=-0.191, target mean 112.91, SD 21.24; 300–500 r(target,motion)=-0.405, target mean 111.50, SD 20.27; 500–750 r(target,motion)=-0.162, target mean 114.20, SD 20.32; 750–996 r(target,motion)=-0.128, target mean 117.14, SD 18.32. The earlier n=300 sample was the first 300 sorted complete subjects, not a random sample; the 0.2268 estimate is therefore a non-representative small-prefix estimate, not a stable full-cohort rest result. No subject was selected or removed by outcome.
+- **SOCIAL alone and SOCIAL + WM stack (n=987):** On the 987 subjects with complete SOCIAL TOM-RANDOM (contrast 6, cope6) and SOCIAL motion: WM task activation alone median r = 0.5372 (95% CI [0.5262, 0.5426]); SOCIAL alone median r = 0.3793 (95% CI [0.3618, 0.3904]) (R² = 0.1409, MAE = 15.16, high/low formula 57.09% and empirical 61.85%, within 10 points 38.6% and within 15 points 56.9%); SOCIAL + WM stack median r = 0.5362 (95% CI [0.5281, 0.5449]) (R² = 0.2842, MAE = 13.67, high/low formula 60.32% and empirical 67.98%, within 10 points 43.7% and within 15 points 61.7%). Paired stack − WM Δr = +0.0016 (95% interval across 20 paired split designs [-0.0070, +0.0079]), improved in 11/20 split designs; ΔR² = -0.0017, ΔMAE = -0.066. The point estimate is positive (Δr = +0.0016) but the paired split-design interval [-0.0070, +0.0079] includes zero and only 11/20 split designs improve; the added signal is small and not consistent across split designs, so the multi-task route is not confirmed.
+- **SOCIAL availability:** SOCIAL TOM minus RANDOM is contrast 6 (cope6) in tfMRI_SOCIAL level-2 MSMAll; 987 of the 996 cohort subjects had both cope6 and both SOCIAL motion files; 9 lacked complete SOCIAL data and were excluded from SOCIAL models only. Motion covariate is the mean relative RMS of the SOCIAL LR and RL runs.
+- **Schaefer-200 atlas check (n=996):** Repeating WM task activation (same subjects, covariates, alpha tuning, and outer splits) with 200 Schaefer-7Network parcels gives median r = 0.5605 (95% CI [0.5553, 0.5653]) versus Glasser-360 0.5411 (95% CI [0.5338, 0.5484]) (Δr = +0.0194); R² = 0.3128, MAE = 13.50, high/low formula 60.85% and empirical 69.83%, within 10 points 44.3% and within 15 points 62.4% versus R² = 0.2928, MAE = 13.67, high/low formula 60.43% and empirical 68.47%, within 10 points 42.8% and within 15 points 61.3%. Schaefer-200 is close to Glasser-360 (Δr = +0.0194; paired split-design interval [+0.0142, +0.0244]; 20/20 paired split designs favour Schaefer-200). Schaefer-200 reproduces the result and is slightly higher, so the WM task-activation result is not a Glasser-360-only parcellation artefact.
+- **Schaefer-200 construction:** Schaefer 2018 200 parcels, 7 networks (CBIG fslr32k dlabel); 803 cortex vertices with label 0 were assigned the nearest labelled vertex on the same hemisphere using public HCP reference subject midthickness coordinates (subject ID not stored); the atlas matches the Glasser-360 grayordinate order and the WM cope11 parcel average reproduces the Glasser-360 values exactly.
+
+#### Confirmed vs left
+
+- Confirmed on this HCP cohort: the family-batch-grouped WM task activation and WM + relational stack estimates, the rest nested-prefix curve and row-block heterogeneity, the SOCIAL-alone and SOCIAL + WM results on the 987 complete cases, and the Schaefer-200 WM activation result. All use the same pre-registered ridge design with alpha tuned strictly inside outer-training folds.
+- Rest gap: the n=300 rerun reproduces 0.2268 exactly, and the n=500/750/996 curve plus disjoint row blocks show sample composition across sorted subject IDs; the earlier 0.2268 was a small-prefix estimate, not evidence of a pipeline selection bug.
+- Family grouping: exact family-disjoint batches from the public Brainmarks split are a proxy for exact leave-one-family-out because HCP family identifiers are restricted. The proxy does not collapse the WM activation result; exact leave-one-family-out remains unavailable.
+- SOCIAL: n=987, not 996; 9 subjects lacked complete SOCIAL cope/motion data. SOCIAL alone (median r = 0.3793) did not add reliable signal over WM on the same subjects (WM alone 0.5372; SOCIAL + WM stack 0.5362; paired Δr = +0.0016, improved in 11/20 split designs, interval [-0.0070, +0.0079]). The multi-task route is not confirmed; the WM + relational stack from Experiment 8 remains the strongest task stack on the overlapping cohort.
+- Not confirmed / left: exact leave-one-family-out with HCP restricted Pedigree_ID; Tian S2 atlas (Schaefer-200 was used instead); external independent-cohort replication; sampling-uncertainty CIs (all CIs are split-design percentiles); 17 subjects without relational cope and 9 without SOCIAL; secondary NIH Toolbox composites and site harmonisation were not run; no subject IDs, raw data, matrices, or credentials are committed.
+
+#### Caveats and honesty notes
+
+- **No leakage:** feature scaling, confound residualisation, target residualisation and alpha tuning use outer-training subjects only; family-batch-grouped folds exclude every subject of a held-out batch from outer training.
+- **Exact leave-one-family-out not run:** HCP family IDs / Pedigree_ID and twin metadata are Tier 1 restricted and absent from the open behavioral and session CSVs. Public MedARC-AI/Brainmarks family-disjoint batches (MIT; commit `02c2fbdfbd699afa90a48c3335b0e2a90f0d098d`; 20 batches built from restricted Pedigree_ID) map all 996 cohort subjects and are the strongest public proxy; whole batches are held out in both family-batch-grouped 10-fold CV and leave-one-family-batch-out. This is not exact leave-one-family-out.
+- **Split-design CI only:** 95% CIs are 2.5–97.5 percentiles across 20 random split designs on the same people, not sampling uncertainty; leave-one-family-batch-out is one deterministic design and has no split-design CI.
+- **Rest gap:** nested prefixes overlap; disjoint row blocks are diagnostics only and are not part of the main curve. The n=300 rerun reproduces Experiment 7's 0.2268 exactly, so the gap is sample composition/cohort ordering across sorted subject IDs, not a pipeline or alpha-tuning difference. No subject was selected or removed by outcome.
+- **SOCIAL:** n=987 of 996; 9 subjects lacked complete SOCIAL cope6 or motion files and were excluded from SOCIAL models only. Contrast is TOM−RANDOM (cope6), 360 Glasser parcels; motion_social is the mean relative RMS of the LR and RL runs.
+- **Schaefer-200:** CBIG Schaefer 2018 200 parcels, 7 networks (fslr32k dlabel); 803 cortex vertices with label 0 filled by the nearest labelled vertex on the same hemisphere using public HCP reference subject midthickness coordinates (subject ID not stored); same 996 subjects, covariates, alpha tuning and outer splits as Glasser-360. Tian S2 was not run.
+- **Single site / external limits:** all HCP Young Adults; no external cohort replication, site harmonisation or external 0.60 confirmation; 17 subjects lack relational cope.
+- **Not run / left:** exact restricted-family leave-one-family-out, Tian S2 atlas, secondary NIH Toolbox composites, NNLS/calibrated prediction stacking at full n, independent-cohort replication. No subject IDs, raw data, matrices or credentials are committed.
+
+#### Artifacts
+
+- Scripts: `experiments/exp9_hcp/exp9_common.py`, `prepare_exp9.py`, `extract_exp9.py`, `run_model_exp9.py`, `rest_diagnostics_exp9.py`, `aggregate_exp9.py`, `exp9_report_common.py`, `site_update_exp9.py`, `notebook_update_exp9.py`.
+- Results JSON: `experiments/results/exp9_results.json` and `experiments/results/exp9_*.json`; reference `experiments/results/exp8_results.json` and `exp8_*.json`.
+- Site: `site/public/index.html` (Experiment 9 section, tables and curves), JSON copies in `site/public/exp9_*.json`.
+
+## Queue update after Experiment 9
+
+- **Experiment 9 — Family-grouped folds, rest gap, SOCIAL task and Schaefer-200 atlas (complete).** WM task activation family-batch-grouped median r = 0.5336 (95% CI [0.5281, 0.5435]) vs subject-unique 0.5411; leave-one-family-batch-out point estimate 0.5366; WM + relational stack family-batch-grouped 0.5443 vs subject-unique 0.5507 (LOBO 0.5457); rest curve 0.2268/0.4121/0.4188/0.4371 at n=300/500/750/996 (n=300 exact Exp 7 rerun); SOCIAL alone 0.3793; SOCIAL + WM stack 0.5362 vs WM alone 0.5372 on n=987; Schaefer-200 WM task activation 0.5605.
+- **Exact leave-one-family-out remains unavailable** because HCP family identifiers are restricted; public family-disjoint batches are a proxy, not exact family IDs.
+- **Experiment 6 - Better graph features** remains queued on ABIDE. Next for HCP/task: exact restricted-family validation if access permits, Tian S2 or other parcellations, additional SOCIAL/task contrasts, secondary NIH Toolbox composites, calibrated stacking and independent-cohort replication.

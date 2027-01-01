@@ -2042,3 +2042,95 @@ Median inner-selected ridge alphas across 200 outer folds: Schaefer-100/200/400 
 **Aggregate JSON:** `experiments/results/exp16_multiatlas_results.json` (also served at `/exp16_multiatlas_results.json`). Contains split-level metrics, paired split-design summaries, per-fold NNLS weights and alpha summaries only; no subject rows, subject IDs, raw data or credentials.
 
 <!-- EXP16MA_NOTE_END -->
+
+<!-- EXP17FS_NOTE_START -->
+
+## Experiment 17 - Fresh-seed validation of the seven-input multi-atlas stack
+
+**Date:** 2027-01-01. **Status:** complete. **Target:** CogTotalComp_AgeAdj. **Cohort:** n=960 all-7-task-complete HCP Young Adult subjects, same rows as Experiments 11–16. **Headline CV:** 20 fresh family-batch-grouped 10-fold split designs (base 20270103+1000·r; 200 outer folds). **Question:** Experiment 16 found a seven-input nested NNLS stack (five Schaefer task scales + rest block + 86-contrast ridge score) at median r = 0.6725 on the original 20 split seeds. Does it hold on 20 fresh family-batch-grouped split seeds that played no part in Experiments 11–16?
+
+**Protocol.**
+
+- **Fresh seeds:** base 20270103 + 1000·r (20270103–20289103), 10 folds each. Overlap with original exp11–13/15–16 seeds: 0; overlap with exp14 fresh seeds: 0. Same 960 subjects, target and covariates.
+- **Base scores:** five Schaefer 7-network task ridge scores (100, 200, 400, 600, 1000 parcels; 700, 1,400, 2,800, 4,200, 6,986 features) rebuilt from exp11 raw matrices with the same row-z, covariates, outer-training residualisation and inner 4-fold alpha tuning; rest block from exp8/exp12 Glasser-360 rest FC (64,620 edges); 86-contrast score from the exp13 all-contrast Schaefer-1000 matrix (85,828 features). Same protocol as exp11–16.
+- **Same-fold task baseline:** Schaefer-1000 all-7-task ridge score rebuilt from scratch on the fresh folds (exp11 baseline recipe; original-seed median r = 0.6444).
+- **Nested NNLS stacks:** for each fresh outer fold, base scores give inner-OOF predictions on outer-training rows and outer-test predictions from fits on the full outer-training fold. NNLS (non-negative weights, free intercept) is learned on inner-OOF scores inside the outer-training fold only, then applied to outer-test scores. Six-input stack = five scales + rest; seven-input stack = five scales + rest + 86-contrast score (six task scores plus rest). Outer test folds never enter scaling, alpha tuning, weights or intercept.
+- **Fold bootstrap:** within each of the 20 fresh split designs, resample its 10 outer folds with replacement (10 draws per design; 200 folds per draw), pool predictions and targets, compute pooled OOF Pearson r; 1,000 draws, RNG seed 20270103. Unstratified 200-fold and split-design median bootstraps are sensitivity checks.
+- **No motion_rest and aggregate only:** covariates stay age, sex and seven task motions; no motion_rest was used. Results are aggregate only: split-level metrics, paired deltas, per-fold weights and bootstrap summaries; no subject rows, IDs, raw features or credentials.
+
+### Plain answer and record decision
+
+- **Plain answer:** On 20 new fresh family-batch-grouped split seeds (disjoint from exp11-16), the seven-input nested stack gives median r = 0.6711 [95% CI 0.6608, 0.6775], R² = 0.4494, MAE = 12.05. Against the same-fold task baseline (r = 0.6433): Δr = +0.0280 [+0.0224, +0.0321], improved 20/20, ΔR² = +0.0379, ΔMAE = -0.365. Against the same-fold five-scale + rest stack (r = 0.6497): Δr = +0.0216 [+0.0178, +0.0259], improved 20/20, ΔR² = +0.0285, ΔMAE = -0.247. Both fresh-seed paired intervals exclude zero; the fresh-seed check holds.
+- **Record decision:** Record line now uses the seven-input nested stack (five Schaefer task scales + rest block + 86-contrast ridge score) on 20 fresh family-batch-grouped split seeds not used in exp11-16: median r = 0.6711 (95% CI 0.6608–0.6775); same-fold task baseline r = 0.6433 (original exp11 baseline 0.6444); paired Δr = +0.0280 [+0.0224, +0.0321], 20/20 improved; outer-fold bootstrap 95% interval 0.6630–0.6772. Uses one cohort (HCP Young Adult, n=960); no cross-cohort claim.
+- **Outer-fold bootstrap:** Outer-fold bootstrap on the fresh seven-input stack: pooled OOF r = 0.6704; 95% interval 0.6630–0.6772 (1,000 stratified draws of the 200 outer folds).
+- **Stack weights:** Fresh seven-input stack weights: schaefer100_task median 0.0000, nonzero 0/200; schaefer200_task median 0.0367, nonzero 128/200; schaefer400_task median 0.1008, nonzero 141/200; schaefer600_task median 0.0000, nonzero 22/200; schaefer1000_task median 0.2328, nonzero 183/200; rest_block median 0.1124, nonzero 200/200; full86_contrast median 0.5665, nonzero 200/200. Fresh consistent nonzero scales: schaefer1000_task (exp16 original: schaefer1000_task).
+- **Needs from the owner:** No new data or service is needed. The fresh-seed check held, so the record line moves from nested lean 0.649 to the fresh seven-input stack. Record wording must state that it uses one cohort (HCP Young Adult, n=960). If budget remains, an external cohort is the next validation step; no more tuning on these same-cohort scores.
+
+### 1. Fresh scores and stacks (n=960, 20 fresh split designs)
+
+Every model is rebuilt on all 20 fresh family-batch-grouped split designs. 95% CIs are 2.5–97.5 percentiles across the 20 fresh split designs.
+
+| Model | Inputs | r | 95% CI | R² | MAE | Formula high/low | Empirical high/low |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Task baseline: Schaefer-1000 all-7-task ridge score (same-fold) | 1 score (6,986 features) | 0.6433 | [0.6319, 0.6501] | 0.4111 | 12.40 | 62.74% | 72.50% |
+| Schaefer-100 task ridge score alone | 1 score (700 features) | 0.6027 | [0.5934, 0.6106] | 0.3625 | 12.97 | 61.80% | 69.95% |
+| Schaefer-200 task ridge score alone | 1 score (1,400 features) | 0.6373 | [0.6280, 0.6435] | 0.4047 | 12.47 | 62.60% | 72.24% |
+| Schaefer-400 task ridge score alone | 1 score (2,800 features) | 0.6352 | [0.6254, 0.6444] | 0.3990 | 12.50 | 62.55% | 72.45% |
+| Schaefer-600 task ridge score alone | 1 score (4,200 features) | 0.6304 | [0.6178, 0.6379] | 0.3920 | 12.59 | 62.44% | 72.34% |
+| Rest-block ridge score alone | 1 score (64,620 edges) | 0.4182 | [0.4030, 0.4286] | 0.1742 | 14.75 | 57.87% | 63.59% |
+| 86-contrast full task ridge score alone | 1 score (85,828 features) | 0.6529 | [0.6423, 0.6600] | 0.4262 | 12.46 | 62.97% | 71.98% |
+| NNLS stack: five Schaefer scales + rest block (6 inputs) | 6 inputs | 0.6497 | [0.6377, 0.6556] | 0.4210 | 12.28 | 62.90% | 72.76% |
+| NNLS stack: five scales + 86-contrast score + rest block (7 inputs) | 7 inputs | 0.6711 | [0.6608, 0.6775] | 0.4494 | 12.05 | 63.42% | 73.33% |
+
+### 2. Required fresh-seed comparisons side by side
+
+All deltas are model minus reference over the same 20 fresh split designs; ΔMAE negative means lower error than the reference. 95% ranges are paired intervals across split designs. Improved counts split designs with higher r than the reference.
+
+| Comparison | Reference median r | Stack median r | Δr | 95% interval | Improved | ΔR² | ΔMAE |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Seven-input stack vs same-fold task baseline | 0.6433 | 0.6711 | +0.0280 | [+0.0224, +0.0321] | 20/20 | +0.0379 | -0.365 |
+| Seven-input stack vs five-scale + rest stack | 0.6497 | 0.6711 | +0.0216 | [+0.0178, +0.0259] | 20/20 | +0.0285 | -0.247 |
+| Six-input five-scale + rest stack vs task baseline (context) | 0.6433 | 0.6497 | +0.0054 | [+0.0033, +0.0091] | 20/20 | +0.0086 | -0.100 |
+
+**Original exp16 seeds and fresh exp17 seeds side by side.**
+
+| Comparison | Seed set | Reference median r | Stack median r | Δr | 95% interval | Improved | ΔR² | ΔMAE |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Seven-input stack vs same-fold task baseline | Original exp16 seeds (20) | 0.6444 | 0.6725 | +0.0283 | [+0.0222, +0.0330] | 20/20 | +0.0387 | -0.347 |
+| Seven-input stack vs same-fold task baseline | Fresh exp17 seeds (20) | 0.6433 | 0.6711 | +0.0280 | [+0.0224, +0.0321] | 20/20 | +0.0379 | -0.365 |
+| Seven-input stack vs five-scale + rest stack | Original exp16 seeds (20) | 0.6512 | 0.6725 | +0.0209 | [+0.0173, +0.0256] | 20/20 | +0.0275 | -0.243 |
+| Seven-input stack vs five-scale + rest stack | Fresh exp17 seeds (20) | 0.6497 | 0.6711 | +0.0216 | [+0.0178, +0.0259] | 20/20 | +0.0285 | -0.247 |
+
+Original seed medians: task baseline 0.6444, five-scale + rest 0.6512, seven-input 0.6725. Fresh seed medians: task baseline 0.6433, five-scale + rest 0.6497, seven-input 0.6711.
+
+### 3. Fresh seven-input stack weights per input and stability
+
+NNLS weights across all 200 fresh outer folds. IQR is 25th–75th percentile across folds. A scale has a consistent nonzero weight if its weight is > 0 in at least 90% of folds and its median weight is at least 0.01. Exp16 original weights are shown beside the fresh weights.
+
+| Input | Fresh median [IQR] | Fresh nonzero folds | Fresh weight >= 0.01 | Exp16 median | Exp16 nonzero folds | Median change |
+| --- | --- | --- | --- | --- | --- | --- |
+| Schaefer-100 task score | 0.0000 [0.0000, 0.0000] | 0/200 (0%) | 0/200 | 0.0000 | 0/200 (0%) | +0.0000 |
+| Schaefer-200 task score | 0.0367 [0.0000, 0.1502] | 128/200 (64%) | 119/200 | 0.0703 | 139/200 (70%) | -0.0336 |
+| Schaefer-400 task score | 0.1008 [0.0000, 0.1992] | 141/200 (70%) | 132/200 | 0.0999 | 145/200 (72%) | +0.0009 |
+| Schaefer-600 task score | 0.0000 [0.0000, 0.0000] | 22/200 (11%) | 22/200 | 0.0000 | 25/200 (12%) | +0.0000 |
+| Schaefer-1000 task score | 0.2328 [0.1410, 0.3889] | 183/200 (92%) | 183/200 | 0.2380 | 190/200 (95%) | -0.0052 |
+| Rest block | 0.1124 [0.0793, 0.1419] | 200/200 (100%) | 199/200 | 0.1146 | 200/200 (100%) | -0.0022 |
+| 86-contrast ridge score | 0.5665 [0.5296, 0.6157] | 200/200 (100%) | 200/200 | 0.5514 | 200/200 (100%) | +0.0151 |
+
+Fresh seven-input intercept median -17.70 (IQR -19.87 to -16.16); sum of weights median 1.155. Consistent nonzero scales — fresh: schaefer1000_task; exp16 original: schaefer1000_task.
+
+### 4. Outer-fold bootstrap and caveats
+
+**Outer-fold bootstrap (headline stability check):** Within each of the 20 fresh split designs, resample its 10 outer folds with replacement (10 draws per design, 200 folds per draw); pool all resampled outer-fold predictions and targets and compute pooled OOF Pearson r. 1,000 draws, fixed RNG seed. Pooled OOF r on the actual 200 folds = 0.6704; bootstrap median = 0.6704; 95% interval = 0.6630–0.6772. Unstratified sensitivity: 95% interval 0.6629–0.6780. Split-design median bootstrap sensitivity: 0.6690–0.6733.
+
+- Single cohort (HCP Young Adult, n=960). All split-design intervals are paired intervals over 20 fresh family-batch-grouped split designs of the same subjects; the outer-fold bootstrap resamples the 200 outer folds and is not an external-cohort or subject-sampling interval.
+- The 20 fresh seeds are new (base 20270103 + 1000*r) and disjoint from original exp11-13/15-16 seeds and exp14 fresh seeds. They are not new subjects or new data.
+- The five scale task scores are built from the same seven contrast maps at different Schaefer parcellation scales; the 86-contrast score includes those maps. The seven-input stack is still same-cohort task activation plus rest FC, not a new task or external cohort.
+- NNLS weights and intercept are learned on inner-OOF scores inside each outer-training fold only; outer-test folds never enter feature scaling, alpha tuning, stack weights or the intercept. All fresh base scores were rebuilt from raw matrices on the fresh folds, not copied from exp16.
+- The outer-fold bootstrap pools resampled outer folds; because the same subjects appear in different split designs, it measures fold-level stability and is not a subject-level confidence interval.
+- No motion_rest was used; covariates stay age, sex and seven task motions as in exp11-16. The covariate question belongs to the other chat and was not rerun here.
+- No cross-cohort claim. If the record is set, it is a within-cohort record line and states that it uses one cohort.
+
+**Aggregate JSON:** `experiments/results/exp17_freshseeds_results.json` (also served at `/exp17_freshseeds_results.json`). Contains split-level metrics, paired split-design summaries, per-fold NNLS weights, bootstrap summaries and alpha summaries only; no subject rows, subject IDs, raw data or credentials.
+
+<!-- EXP17FS_NOTE_END -->

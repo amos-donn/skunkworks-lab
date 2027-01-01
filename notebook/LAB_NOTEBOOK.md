@@ -1411,3 +1411,95 @@ Each model has 20 random subsets of 500 subjects without replacement, each with 
 - **Experiment 11 — Resolution sweep, Schaefer vs Glasser explanation, non-task blocks and n=500 robustness (complete).** New best family-grouped all-7-task concat ridge at Schaefer-1000 (998 populated parcels): r = 0.6444 (95% CI [0.6309, 0.6526]; subject-unique 0.6558) on n=960; +0.0053 over Experiment 10 Schaefer-200 (0.6391). Resolution family10 curve: 100 0.6041, 200 0.6391, 400 0.6380, 600 0.6311, 1000 0.6444. Glasser gap: Glasser-360 0.5659, matched 200 parcels 0.5671, Schaefer-200 0.6391; same alpha grid and fixed-alpha curves leave a 0.049–0.079 gap at the best fixed alpha (Glasser-360 0.5903, matched200 0.5695, Schaefer-200 0.6391, Schaefer-1000 0.6486), so the main gap is atlas/parcel geometry rather than feature count or the grid; per-fold alpha tuning adds about 0.024 for Glasser-360. Blocks n=954: task baseline 0.6434, task + structural 0.6228, task + structural + diffusion 0.4882 (diffusion native Glasser-360 64,620 edges; naive concat dilution). 20× n=500 subset medians reported beside every full number. Schaefer-1000 has two empty labels (533, 903); 998 populated parcels used. Results on site and notebook.
 - **Unconfirmed:** exact anatomical cause of the atlas gap; diffusion connectivity at Schaefer-1000 (no individual open connectome); block-weighted stacking/diffusion feature engineering; independent-cohort replication; exact leave-one-family-out (restricted family IDs).
 - **Experiment 6 - Better graph features** remains queued on ABIDE. Next for HCP/task: block-weighted or regularised diffusion stacks, other parcellations (e.g. Tian S2), external replication, secondary NIH Toolbox composites.
+
+## Experiment 12 - Does resting-state FC add anything on top of the all-7-task Schaefer-200 task stack?
+
+**Date:** 2027-01-01. **Status:** complete. **Cohort:** HCP Young Adults, n=960 (all 7 task families complete, all four extracted rest runs, finite CogTotalComp_AgeAdj). **Target:** CogTotalComp_AgeAdj. **Features:** 7 task activation blocks at Schaefer-200 (1,400 features) + 19,900 resting-state Schaefer-200 upper-triangle edges + one structural block (617 features: thickness, surface area, myelin, 17 subcortical volumes). **Outer CV:** 20 random family-batch-grouped 10-fold partitions (whole family-disjoint batches per fold), seeds 20261231 + 1000×rep. **No subject rows, matrices or credentials are committed.**
+
+**Question.** Experiment 10's all-7-task Schaefer-200 concatenated task stack reached family-batch-grouped median r = 0.6391 on 960 HCP subjects. Does resting-state FC add anything on top of that stack? Test three forms — (a) plain feature concat, (b) per-block ridge scores blended, (c) NNLS stack of the task score and rest score — plus a rest-only reverse check on the same rows and one structural block on the winning combination, with paired deltas against the task-only reference.
+
+**Cohort selection and reference.** The 1,079-subject rest cohort contains 990 subjects complete on all 7 tasks; 960 of them have all four extracted resting runs. Those 960 match Exp 10's 960-row reference cohort (target mean 114.2097, SD 20.1132; age mean 28.80; male fraction 0.471) and reproduce the Experiment 10 task-only reference on the same rows.
+
+Exp 10 published all-7-task Schaefer-200 family-batch reference (n=960): median r = 0.6391; Exp 12 task-only reference on the same 960 rows: median r = 0.6391 (95% split-design range 0.6243 to 0.6431); Δr vs Exp 10 = +0.000000. The 1,079-subject rest cohort has 990 subjects complete on all 7 task families; 960 of them also have all four extracted resting-state runs. Those 960 match the Exp 10 reference cohort (target mean/SD, age mean and male fraction match to the reported precision) and the task-only reference is recomputed on those exact 960 rows with the Experiment 10 protocol. Exp 10's subject list is not stored (aggregate only); the match is verified by reproducing the reference metrics.
+
+**Protocol.** Each feature block is z-scored within subject (row-wise) before modelling; the four structural measurement blocks are z-scored separately. Inside each outer-training fold, features and target are residualised on covariates (age, sex, 7 task motion summaries) with an intercept (training rows only), residual features are standardised on training rows, ridge is fitted on the residual target with alpha chosen by inner 4-fold subject-unique CV (MSE, alphas 0.01–100,000), and the linear covariate part is added back. No outer-test subject enters scaling, residualisation, alpha tuning, stack weights or calibration.
+
+**Rest data and caveat.** Rest edges come from the public LLNL/UCSD Derived Products from HCP-YA fMRI release (Schaefer parcellation 200, non-GSR), first 200 cortical rows/cols of the 214×214 release matrices. Per-run Pearson r was clipped to ±0.9999, Fisher-z transformed, averaged over available runs and reduced to the upper triangle (19,900 edges) — the same post-correlation edge treatment as Experiment 11. Run counts in the release: 4 run(s): 957, 3 run(s): 3. Spot-check on 2 subjects against exact S3 MSMAll hp2000_clean extraction: edge Pearson r = 0.9572; mean |edge difference| = 0.0970; mean Fisher-z 0.2322 in the public release vs 0.1678 exact. The release's extra bandpass changes edge magnitudes, so this rest block is not identical to an Experiment 11-style raw extraction. The release adds a 0.009–0.08 Hz bandpass filter that Experiment 11 did not use; this is a preprocessing difference, not just an edge-treatment difference.
+
+**Structural block.** Exp 8 structural recipe remapped from Glasser-360 to Schaefer-200 parcels: cortical thickness (200), midthickness surface area (200), T1w/T2w myelin (200), 17 FreeSurfer aseg subcortical volumes.
+
+**Three forms and reverse check:**
+- **Form (a) plain feature concat:** ridge on summed residualised block Grams of the 7 task blocks + 19,900 rest edges (one shared alpha, inner 4-fold CV).
+- **Form (b) per-block ridge scores blended:** base ridge score for each of the 7 task blocks and for rest alone; nonnegative simplex blend weights plus linear slope/intercept calibration fitted on inner out-of-fold scores inside each outer-training fold.
+- **Form (c) NNLS stack:** nonnegative least-squares blend of the task-stack ridge score and the rest-only ridge score, with a free intercept, fitted on inner out-of-fold scores inside each outer-training fold.
+- **Rest-only reverse check:** ridge on rest edges alone with the same 960 rows, same covariates (age, sex, 7 task motion summaries), same edge treatment and same 20 split designs.
+- **Structural add-on:** the winning rest+task form gets the structural block using the same nested protocol.
+
+### Table 1 — Task-only reference, rest forms, reverse check and structural add-on (medians over 20 family-batch-grouped split designs)
+
+95% range is the 2.5–97.5 percentile across the 20 split designs (split-design spread, not a subject-sampling CI). Formula high/low accuracy = 50% + arcsin(r)/π computed from each split's r; empirical high/low uses the fold-training median threshold.
+
+| Model | Features | median r (95% split-design range) | R² | MAE | high/low formula | high/low empirical |
+|---|---:|---:|---:|---:|---:|---:|
+| All-7-task stack (reference, Schaefer-200 ridge concat) | 1,400 | 0.6391 (0.6243 to 0.6431) | 0.4070 | 12.46 | 62.65% | 72.50% |
+| Rest-only on same 960 rows (reverse check) | 19,900 | 0.4898 (0.4853 to 0.5001) | 0.2317 | 14.18 | 59.34% | 67.55% |
+| Form (a) plain feature concat: task stack + rest edges | 21,300 | 0.5938 (0.5882 to 0.6030) | 0.3525 | 13.11 | 61.59% | 70.52% |
+| Form (b) per-block ridge scores blended | 21,300 | 0.6141 (0.6074 to 0.6198) | 0.3764 | 12.74 | 62.06% | 71.41% |
+| Form (c) NNLS stack: task score + rest score | 21,300 | 0.6577 (0.6480 to 0.6635) | 0.4322 | 12.20 | 63.09% | 72.50% |
+| Winning rest+task form + structural block | 21,917 | 0.6577 (0.6480 to 0.6632) | 0.4322 | 12.20 | 63.09% | 72.45% |
+
+### Table 2 — Paired comparisons across the 20 split designs
+
+Positive Δr/ΔR²/Δ high-low means the second named model is higher/better; negative ΔMAE means lower error. Paired by identical split design.
+
+| Contrast (B − A) | paired designs | median Δr | 95% split-design interval Δr | B better | median ΔR² (95% range) | median ΔMAE (95% range) | Δ high/low formula (95% range) | Δ high/low empirical (95% range) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Form (a) concat − task-only reference | 20 | -0.0416 | -0.0505 to -0.0316 | 0/20 | -0.0502 (-0.0614 to -0.0375) | +0.600 (+0.466 to +0.737) | -0.97 (-1.17 to -0.73) | -1.77 (-2.93 to -0.67) |
+| Form (b) per-block blend − task-only reference | 20 | -0.0223 | -0.0303 to -0.0119 | 0/20 | -0.0276 (-0.0376 to -0.0128) | +0.233 (+0.110 to +0.351) | -0.52 (-0.71 to -0.28) | -0.94 (-2.50 to +0.42) |
+| Form (c) NNLS stack − task-only reference | 20 | +0.0199 | +0.0163 to +0.0240 | 20/20 | +0.0270 (+0.0218 to +0.0323) | -0.270 (-0.328 to -0.215) | +0.48 (+0.39 to +0.57) | +0.10 (-0.73 to +1.46) |
+| Rest-only − task-only reference (reverse check) | 20 | -0.1456 | -0.1524 to -0.1344 | 0/20 | -0.1706 (-0.1794 to -0.1553) | +1.707 (+1.553 to +1.830) | -3.22 (-3.38 to -2.97) | -4.69 (-6.26 to -3.74) |
+| Winning form + structural − task-only reference | 20 | +0.0198 | +0.0161 to +0.0240 | 20/20 | +0.0269 (+0.0214 to +0.0323) | -0.269 (-0.328 to -0.207) | +0.48 (+0.39 to +0.57) | +0.10 (-0.78 to +1.51) |
+| Winning form + structural − winning form | 20 | +0.0000 | -0.0006 to +0.0000 | 0/20 | +0.0000 (-0.0008 to +0.0000) | +0.000 (+0.000 to +0.009) | +0.00 (-0.01 to +0.00) | +0.00 (-0.21 to +0.10) |
+
+### Table 3 — Blend and NNLS weights (mean over 200 outer folds)
+
+- **Form (b) per-block ridge scores blended mean weights:** wm 0.450, relational 0.047, social 0.003, motor 0.002, language 0.222, emotion 0.003, gambling 0.006, rest 0.267.
+- **Form (b) per-block ridge scores blended calibration (mean slope/intercept):** 1.418 / -47.750.
+- **Form (c) NNLS stack: task score + rest score mean weights:** task_stack 0.795, rest 0.360.
+- **Form (c) NNLS stack: task score + rest score mean intercept:** -17.639.
+- **Winning rest+task form + structural block mean weights:** task_stack 0.794, rest 0.359, structural 0.002.
+- **Winning rest+task form + structural block mean intercept:** -17.765.
+
+### Plain reading
+
+- **Rest on top of the task stack:** Rest does not uniformly help or hurt; the result depends on how it is combined with the task stack. Form (a) concat -0.0416 r (95% interval -0.0505 to -0.0316, better in 0/20 designs); Form (b) per-block calibrated blend -0.0223 r (95% interval -0.0303 to -0.0119, better in 0/20 designs); Form (c) NNLS stack +0.0199 r (95% interval +0.0163 to +0.0240, better in 20/20 designs). All three paired intervals exclude zero. Winner form: `nnls_task_rest` (median r = 0.6577).
+- **Form (a) concat vs task-only:** paired median Δr = -0.0416 (95% split-design interval -0.0505 to -0.0316); lower in 0/20 split designs; interval excludes zero; ΔR² = -0.0502, ΔMAE = +0.600, Δ high/low formula = -0.97 points, Δ high/low empirical = -1.77 points.
+- **Form (b) per-block blend vs task-only:** paired median Δr = -0.0223 (95% split-design interval -0.0303 to -0.0119); lower in 0/20 split designs; interval excludes zero; ΔR² = -0.0276, ΔMAE = +0.233, Δ high/low formula = -0.52 points, Δ high/low empirical = -0.94 points.
+- **Form (c) NNLS task+rest vs task-only:** paired median Δr = +0.0199 (95% split-design interval +0.0163 to +0.0240); higher in 20/20 split designs; interval excludes zero; ΔR² = +0.0270, ΔMAE = -0.270, Δ high/low formula = +0.48 points, Δ high/low empirical = +0.10 points.
+- **Rest-only reverse check:** median r = 0.4898 vs task-only 0.6391; **Rest-only vs task-only:** paired median Δr = -0.1456 (95% split-design interval -0.1524 to -0.1344); lower in 0/20 split designs; interval excludes zero; ΔR² = -0.1706, ΔMAE = +1.707, Δ high/low formula = -3.22 points, Δ high/low empirical = -4.69 points.
+- **Structural add-on to winning form:** winner+structural median r = 0.6577; **Winning form + structural vs winning form:** paired median Δr = +0.0000 (95% split-design interval -0.0006 to +0.0000); lower in 0/20 split designs; interval includes zero; ΔR² = +0.0000, ΔMAE = +0.000, Δ high/low formula = +0.00 points, Δ high/low empirical = +0.00 points. **Winning form + structural vs task-only:** paired median Δr = +0.0198 (95% split-design interval +0.0161 to +0.0240); higher in 20/20 split designs; interval excludes zero; ΔR² = +0.0269, ΔMAE = -0.269, Δ high/low formula = +0.48 points, Δ high/low empirical = +0.10 points.
+- **Interval check:** any rest form interval excluding zero = True; per form {'concat': True, 'blend': True, 'nnls': True}. Structural add-on interval excluding zero = False.
+- **No record claim:** one HCP-YA cohort only, no external replication; results are not a record.
+
+### What is confirmed and what is still unconfirmed
+
+- Row set: 960 of the 990 all-7-task-complete subjects in the 1,079-subject rest cohort have all four extracted resting runs; the other 30 have 1-3 runs and were excluded to match Exp 10's 960-row reference. Exp 10's subject list is not stored (aggregate only); the match is supported by identical target mean/SD, age mean, male fraction and task-only reproduction.
+- Rest FC source is the public LLNL/UCSD HCP-YA Schaefer-200 connectome release (non-GSR), which adds a 0.009-0.08 Hz bandpass filter; Experiment 11 used HCP MSMAll ICA-FIX hp2000_clean without that extra bandpass. Same post-correlation edge treatment (clip +/-0.9999, Fisher-z, average over runs, upper triangle) was applied, but upstream preprocessing differs. Spot-check versus exact S3 extraction is recorded in meta.rest_source.spot_check_vs_exact_s3_pipeline.
+- The public rest release supplies all four rest runs for 957 of the 960 subjects and three runs for 3 subjects; all available runs were averaged in Fisher-z (the three subjects were kept to preserve the Exp 10 960-row cohort).
+- One HCP Young Adult cohort only; no external replication. No record claim is made.
+- Exact leave-one-family-out / twin-pair validation: HCP Pedigree_ID is restricted; the public 20 family-disjoint batches are a proxy.
+- The 20 split designs share the same subjects and the same 20 family batches; the 95% ranges measure split-design spread, not sampling uncertainty across people.
+- Structural block is the Experiment 8 structural recipe remapped to Schaefer-200 parcels, not the original Glasser-360 structural block; only one structural recipe was tested.
+- Rest-only reverse check uses the task-stack covariate set (age, sex, 7 task motion summaries), so it isolates feature-block differences under identical covariates; it is not the Experiment 11 rest model (which used rest motion).
+- All rest block edges were z-scored per subject like the task blocks, and only ridge-based models were tested; elastic net, kernel ridge, nonlinear models and diffusion blocks were not tested here.
+
+#### Artifacts
+
+- Scripts: `experiments/exp12_hcp_rest_stack/exp12_common.py`, `extract_exp12.py`, `run_exp12.py`, `aggregate_exp12.py`, `site_update_exp12.py`, `notebook_update_exp12.py`.
+- Results JSON (aggregate only): `experiments/results/exp12_results.json`.
+- Site: `site/public/index.html` (Experiment 12 section, tables and paired comparisons); JSON copy in `site/public/exp12_results.json`.
+- Runtime data and matrices stay in `~/hcp_cache/exp12` outside the repository.
+
+## Queue update after Experiment 12
+
+- **Experiment 12 — Rest FC on top of the all-7-task Schaefer-200 task stack (complete).** n=960, target CogTotalComp_AgeAdj, 20 family-batch-grouped 10-fold split designs. Task-only reference median r = 0.6391; winning rest form (nnls_task_rest) median r = 0.6577; rest forms vs task-only paired Δr: concat -0.0416, blend -0.0223, NNLS +0.0199; rest-only reverse check median r = 0.4898; structural add-on Δr vs winner = +0.0000 (95% interval -0.0006 to +0.0000). Single cohort only; rest preprocessing caveat noted; no record claim.

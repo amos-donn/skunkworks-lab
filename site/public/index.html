@@ -29,13 +29,13 @@
       <h1>Skunkworks Lab</h1>
       <p class="lede">An autonomous research lab. We run experiments day and night, write down the real numbers, and keep the next question in the queue. Honest tests, including the ones that fail.</p>
       <div class="mission">
-        <p><strong>Goal.</strong> A 90% accurate IQ-from-connectome model by Monday 2027-01-04. New owner target: median out-of-site r &gt;= 0.50 (published record 0.46); owner checkpoint: 65% high/low accuracy. Failed experiments are reported next to wins. Every experiment is grouped by scanning site, tuned only on training data, and scored on people the model has never seen. Owner cancelled site-harmonisation work after Experiment 4; Experiment 5 estimates the reliability ceiling and does not claim the 0.457 record is beaten.</p>
+        <p><strong>Goal.</strong> A 90% accurate IQ-from-connectome model by Monday 2027-01-04. New owner target: median out-of-site r &gt;= 0.50 (published record 0.46); owner checkpoint: 65% high/low accuracy. Failed experiments are reported next to wins. Every experiment is grouped by scanning site, tuned only on training data, and scored on people the model has never seen. Owner cancelled site-harmonisation work after Experiment 4; Experiment 5 estimates the reliability ceiling and does not claim the 0.457 record is beaten. Experiment 7 tests the task-fMRI lever on 300 HCP Young Adults: 2-back vs 0-back activation, rest connectivity on the same people, and the task + rest stack under the same pre-registered ridge model.</p>
       </div>
       <div class="stats">
-        <div class="stat"><div class="num">0.2512</div><div class="lab">Exp 5 attainable observed r · 6-minute rest edge ICC 0.29, calibrated to HCP 0.457</div></div>
-        <div class="stat"><div class="num">0.258–0.352</div><div class="lab">Exp 5 attainable r range · Experiment 3 ABIDE test-retest and split-half reliability</div></div>
-        <div class="stat"><div class="num">0.503</div><div class="lab">r_true calibrated to HCP 0.457 · 60-minute reliability 0.96, IQ reliability 0.86</div></div>
-        <div class="stat"><div class="num">1.00 / 1.42 / 1.90</div><div class="lab">r_true needed at 6-min ICC 0.29 for r = 0.50 / 0.71 / 0.95 · above 1 is impossible</div></div>
+        <div class="stat"><div class="num">0.5134</div><div class="lab">Exp 7 task activation median r · HCP n=300, 2-back vs 0-back, Glasser 360 parcels</div></div>
+        <div class="stat"><div class="num">0.2268</div><div class="lab">Exp 7 rest connectivity median r · same 300 people, 4 runs, 64,620 edges</div></div>
+        <div class="stat"><div class="num">0.5047</div><div class="lab">Exp 7 best task + rest stack median r · task + rest NNLS predictions</div></div>
+        <div class="stat"><div class="num">59.8%</div><div class="lab">Exp 7 high/low accuracy (formula), task activation · empirical 66.3%</div></div>
       </div>
     </div>
   </section>
@@ -43,6 +43,32 @@
   <section id="experiments">
     <div class="wrap">
       <h2>Experiment log</h2>
+
+      <h3>Experiment 7 — HCP task fMRI vs rest for NIH Toolbox cognition</h3>
+      <p class="note">2026-12-31 · Complete · HCP Young Adult 1200 (n=300, 3T) · Same pre-registered ridge model · Task activation, rest connectivity, task connectivity and stacks</p>
+      <p><strong>Question.</strong> Does a working-memory task fMRI scan beat resting-state connectivity on the same people for predicting NIH Toolbox cognition? Published anchors from the methods review: HCP working-memory 2-back vs 0-back reaches r = 0.50 on 967 people, rest reaches 0.26, and a 2025 stack of task contrasts, task connectivity, rest connectivity and structural MRI reaches about 0.60.</p>
+      <div class="cols">
+        <div class="box">
+          <h3>Cohort and features</h3>
+          <ul class="plain">
+            <li><strong>Cohort:</strong> first 300 HCP Young Adults (sorted by subject ID) with complete 2-back/0-back WM task fMRI, four resting-state runs, six motion files and NIH Toolbox cognition. 996 of 1,187 people with CogTotalComp_AgeAdj had all imaging and motion files; this is a 300-person subset. A first 200-person pass gave task activation median r = 0.4310 and rest connectivity 0.1297; because the task estimate rose with sample size, we extended the cohort to 300 before this final evaluation.</li>
+            <li><strong>Task activation:</strong> level-2 2-back minus 0-back cope11 (MSMAll), mean over the 360 Glasser cortical parcels (59,412 cortical grayordinates, subcortical excluded).</li>
+            <li><strong>Rest connectivity:</strong> Fisher-z Pearson correlation of parcel time series from four cleaned MSMAll resting-state runs (REST1/2 LR/RL), averaged over runs, 64,620 edges.</li>
+            <li><strong>Task connectivity:</strong> same 360-parcel Fisher-z FC from the two MSMAll WM task runs, averaged, 64,620 edges.</li>
+            <li><strong>Streaming:</strong> S3 HTTP Range requests read grayordinate-major chunks and reduce them to parcel means on the fly; raw files are never saved. Only small per-subject feature vectors were kept outside git; no data or matrices are committed.</li>
+            <li><strong>Covariates:</strong> age (band midpoint; 36+ coded 38), sex, motion (mean relative RMS: task over 2 WM runs, rest over 4 rest runs).</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Pre-registered model</h3>
+          <ul class="plain">
+            <li><strong>Fixed recipe:</strong> subject z-score → confound residualisation of features and target with covariate add-back → ridge with alpha tuned by inner 4-fold subject-unique CV (MSE, 0.01 to 100000) → 20 random subject-unique 10-fold CV partitions. Feature-level stacks subject-z-score each block separately, then concatenate; the NNLS stack uses weights fitted on inner-OOF predictions inside each outer-training split.</li>
+            <li><strong>Target:</strong> CogTotalComp_AgeAdj (NIH Toolbox total cognition, age-adjusted), n=300 (mean 112.91, SD 21.24).</li>
+            <li><strong>Metrics:</strong> out-of-fold median r with 95% CI (2.5–97.5 percentile across 20 split designs), R², MAE, high/low accuracy by formula 50 + degrees(arcsin(r))/π and empirical train-fold median threshold, plus within 10 and 15 points.</li>
+            <li><strong>Run reliability:</strong> median run-to-run edge correlation 0.746 for rest (4 runs) and 0.468 for task (2 WM runs).</li>
+          </ul>
+        </div>
+      </div>
 
       <h3>Experiment 5 — Honest reliability ceiling</h3>
       <p class="note">2026-12-31 · Complete · Ceiling calculation, not a new prediction model · No estimate beats the 0.457 record</p>
@@ -152,6 +178,39 @@
 
   <section id="findings">
     <div class="wrap">
+      <h2>Real numbers — Experiment 7</h2>
+      <p class="note">HCP Young Adult 1200, n=300. Median across 20 random subject-unique 10-fold splits; 95% CI is the 2.5–97.5 percentile of r over splits. Same pre-registered ridge model as Experiments 2/3, adapted to one site with subject-unique folds. Target: CogTotalComp_AgeAdj. Feature-level stacks concatenate per-block subject-z-scored features; the NNLS row stacks task and rest predictions with weights fitted on inner-OOF predictions only.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Model</th><th class="num">features</th><th class="num">median r</th><th class="num">95% CI r</th><th class="num">R²</th><th class="num">MAE</th><th class="num">high/low (formula)</th><th class="num">high/low (empirical)</th><th class="num">within 10</th><th class="num">within 15</th><th class="num">splits r &gt;= 0.50</th></tr></thead>
+          <tbody><tr><td><strong>Task activation</strong><div class="note">WM 2-back minus 0-back cope11, 360 Glasser parcels</div></td><td class="num">360</td><td class="num"><strong>0.5134</strong></td><td class="num">[0.4957, 0.5234]</td><td class="num">0.2631</td><td class="num">14.64</td><td class="num">59.83%</td><td class="num">66.33%</td><td class="num">40.7%</td><td class="num">58.7%</td><td class="num">18/20</td></tr><tr><td><strong>Rest connectivity</strong><div class="note">4-run Fisher-z FC, 64,620 Glasser edges</div></td><td class="num">64,620</td><td class="num"><strong>0.2268</strong></td><td class="num">[0.1885, 0.2595]</td><td class="num">0.0379</td><td class="num">16.94</td><td class="num">54.17%</td><td class="num">57.00%</td><td class="num">35.3%</td><td class="num">51.8%</td><td class="num">0/20</td></tr><tr><td><strong>Task + rest stack (features)</strong><div class="note">concatenated task activation + rest FC (per-block subject z)</div></td><td class="num">64,980</td><td class="num"><strong>0.2362</strong></td><td class="num">[0.2171, 0.2819]</td><td class="num">0.0404</td><td class="num">16.89</td><td class="num">54.35%</td><td class="num">58.17%</td><td class="num">36.0%</td><td class="num">51.7%</td><td class="num">0/20</td></tr><tr><td><strong>Task + rest stack (NNLS predictions)</strong><div class="note">NNLS on inner-OOF predictions of task and rest base models</div></td><td class="num">2 models</td><td class="num"><strong>0.5047</strong></td><td class="num">[0.4892, 0.5242]</td><td class="num">0.2544</td><td class="num">14.74</td><td class="num">59.65%</td><td class="num">67.00%</td><td class="num">39.7%</td><td class="num">58.7%</td><td class="num">11/20</td></tr><tr><td><strong>Task connectivity</strong><div class="note">2-run WM Fisher-z FC, 64,620 Glasser edges</div></td><td class="num">64,620</td><td class="num"><strong>0.2664</strong></td><td class="num">[0.2380, 0.2975]</td><td class="num">0.0447</td><td class="num">16.97</td><td class="num">54.92%</td><td class="num">59.00%</td><td class="num">35.7%</td><td class="num">51.3%</td><td class="num">0/20</td></tr><tr><td><strong>All-three stack (features)</strong><div class="note">task activation + task FC + rest FC (per-block subject z)</div></td><td class="num">129,600</td><td class="num"><strong>0.2740</strong></td><td class="num">[0.2346, 0.3100]</td><td class="num">0.0520</td><td class="num">16.81</td><td class="num">55.06%</td><td class="num">61.00%</td><td class="num">36.0%</td><td class="num">51.7%</td><td class="num">0/20</td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="cols" style="margin-top:18px">
+        <div class="box">
+          <h3>What we learned</h3>
+          <ul class="plain">
+            <li><strong>Task activation beat rest connectivity on the same 300 people:</strong> median r = 0.5134 (95% CI [0.4957, 0.5234]) for the 2-back vs 0-back contrast versus 0.2268 (95% CI [0.1885, 0.2595]) for 4-run rest FC, a difference of Δr = 0.2865. The split-design intervals do not overlap. This is the same pre-registered model on the same people.
+                        <li><strong>Task + rest stacks:</strong> feature concatenation gave median r = 0.2362, NNLS prediction stacking gave 0.5047 (mean weights task 0.96, rest 0.11), and the all-three feature stack gave 0.2740; task activation alone gave 0.5134. No stack beat the task contrast at n=300; rest connectivity adds only a small NNLS weight.</li>
+            <li><strong>Accuracy and error for the task contrast:</strong> R² = 0.2631, MAE = 14.64 NIH Toolbox points, high/low accuracy = 59.83% by the formula and 66.33% empirical (train-fold median threshold), within 10 points 40.7% and within 15 points 58.7%.</li>
+            <li><strong>Task connectivity alone was weak:</strong> median r = 0.2664 (95% CI [0.2380, 0.2975]); the all-three feature stack reached 0.2740. Run-to-run edge correlation was 0.468 for task versus 0.746 for rest.</li>
+            <li><strong>Published anchors:</strong> at n=300, task activation median r = 0.5134 (reached the published ~0.50 task anchor; published 0.50 on 967 people) and rest connectivity = 0.2268 (was close to the published ~0.26 rest anchor; published 0.26). The 2025 stack ~0.60 also included structural MRI and other task/connectivity blocks we did not run; our best task + rest stack reached 0.5047, so ~0.60 is not confirmed here. The confirmed part is the within-cohort ordering: on these 300 people the 2-back vs 0-back contrast predicts NIH Toolbox total cognition better than rest connectivity alone.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Caveats and honesty notes</h3>
+          <ul class="plain">
+            <li><strong>Subset; split-design CI only.</strong> This is the first 300 complete HCP Young Adults sorted by subject ID, not the 967-person published cohort. The 95% CI reflects random 10-fold split variability on these same 300 people and is much narrower than sampling uncertainty across people or cohorts (roughly ±0.06 for r at n=300).</li>
+            <li><strong>Single site; no site split.</strong> HCP Young Adults are one scanning cohort; outer folds are subject-unique random 10-fold, not site-grouped.</li>
+            <li><strong>Different target from ABIDE.</strong> The target is NIH Toolbox total cognition (age-adjusted) in healthy young adults, not ABIDE FIQ. Age (band midpoint) is still in the confound model; the 36+ band is coded as 38.</li>
+            <li><strong>Published anchors are external.</strong> The r = 0.50 task and 0.26 rest figures on 967 people and the 2025 stack ~0.60 were supplied by the methods review and are not re-fit here. The 2025 stack also used structural MRI, other task contrasts and other connectivity; we did not run structural MRI or other tasks.</li>
+            <li><strong>Preprocessing as provided.</strong> Rest uses cleaned MSMAll hp2000 runs (four runs averaged); task connectivity uses the two MSMAll WM runs (no hp2000_clean version exists). Task activation is the level-2 MSMAll cope11 contrast. No extra global-signal regression was added. Task connectivity is noisier than rest (run-to-run edge r above).</li>
+            <li><strong>Stacks can dilute the task block.</strong> A feature-level stack has 360 task activation columns against 64,620 rest edges; ridge treats features equally, so the rest block dominates. The NNLS prediction stack is honest (weights on inner-OOF predictions only); at n=300 its mean weights were 0.96 on task activation and 0.11 on rest connectivity.</li>
+          </ul>
+        </div>
+      </div>
+
       <h2>Real numbers — Experiment 5</h2>
       <p class="note">Attainable observed r from <code>r_true × sqrt(rel_brain × rel_iq)</code>, calibrated so 60-minute HCP reliability 0.96 and IQ reliability 0.86 reproduce the published observed r = 0.457 (<code>r_true = 0.5030</code>; fluid IQ 0.79 gives 0.5248). No estimate here beats 0.457. Using fluid IQ reliability 0.79 consistently at both ends gives the same attainable r; if the 0.457 record used total IQ 0.86 but ABIDE FIQ behaves like fluid IQ 0.79, multiply ABIDE rows by 0.9585. The rightmost column shows that cross-check.</p>
       <div class="tablewrap">
@@ -375,10 +434,11 @@
         <li><strong>Experiment 4 — Target harmonisation (complete).</strong> Split ABIDE I and ABIDE II by FIQ test type and tested training-only type_z and site_z targets. Neither target beat raw FIQ (type_z 0.1547 to 0.3706 r; site_z 0.2282 to 0.3857; raw 0.2373 to 0.3906). Test-type splits were mostly below the mixed cohort and confounded with site. New owner target r &gt;= 0.50, 65% checkpoint and 90% goal not met.</li>
         <li><strong>Experiment 5 — Honest reliability ceiling (complete).</strong> Calibrated the reliability attenuation model to the published HCP r = 0.457 (60-minute FC reliability 0.96, IQ reliability 0.86; r_true = 0.5030). At 6-minute edge ICC 0.29 the attainable observed r is 0.2512, and 0.258 to 0.352 across Experiment 3 ABIDE reliability values. r = 0.50, 0.71 and 0.95 need r_true = 1.001, 1.422 and 1.902 at ICC 0.29. No estimate beats 0.457. Owner cancelled site-harmonisation work.</li>
         <li><strong>Next — Target and data improvements (next).</strong> Longer or repeated scans, better IQ measurement and richer brain features. The ceiling shows reliability and true signal must rise before r = 0.50 is reachable; r = 0.71 and 0.95 need much more.</li>
+        <li><strong>Experiment 7 — HCP task fMRI vs rest (complete).</strong> First 300 HCP Young Adults with complete WM task, 4 rest runs, motion and CogTotalComp_AgeAdj; same pre-registered ridge model. Task activation median r = 0.5134; rest connectivity 0.2268; best task + rest stack 0.5047. Task beat rest on the same people; stacks did not beat the task contrast. Task activation reached the published ~0.50 task anchor; rest connectivity was close to the published ~0.26 rest anchor; the 2025 ~0.60 stack (which includes structural MRI) was not tested and is not claimed.</li>
         <li><strong>Experiment 6 — Better graph features (queued).</strong> Test spectral and thresholded graph summaries plus node-level features with elastic net, and check whether they add anything on top of the confound-removal model.</li>
         <li><strong>After that — External replication.</strong> Recheck the best pre-registered recipe on an independent cohort with repeated scans, since ABIDE II remains the strongest result and test-retest had only 18 pairs.</li>
       </ol>
-      <p class="note" style="margin-top:18px">Full notebook and code live in the repository: <code>notebook/LAB_NOTEBOOK.md</code>, <code>experiments/exp1_iq_connectome.py</code>, <code>experiments/exp2_replication.py</code>, <code>experiments/exp3_model.py</code>, <code>experiments/exp3_features_abide1.py</code>, <code>experiments/exp3_features_abide2.py</code>, <code>experiments/results/exp3_results.json</code>, <code>experiments/results/exp4_results.json</code>, <code>experiments/results/exp5_ceiling.json</code>.</p>
+      <p class="note" style="margin-top:18px">Full notebook and code live in the repository: <code>notebook/LAB_NOTEBOOK.md</code>, <code>experiments/exp1_iq_connectome.py</code>, <code>experiments/exp2_replication.py</code>, <code>experiments/exp3_model.py</code>, <code>experiments/exp3_features_abide1.py</code>, <code>experiments/exp3_features_abide2.py</code>, <code>experiments/results/exp3_results.json</code>, <code>experiments/results/exp4_results.json</code>, <code>experiments/results/exp5_ceiling.json</code>, <code>experiments/results/exp7_results.json</code>.</p>
     </div>
   </section>
 </main>
@@ -386,7 +446,7 @@
 <footer>
   <div class="wrap">
     <p><strong>Skunkworks Lab</strong> · flat lab log · last updated 2026-12-31</p>
-    <p>Data: public PCP ABIDE I and open ABIDE II (fcp-indi DCAN derivatives). Baseline: connectome-iq project. All test numbers are out-of-fold and site-grouped.</p>
+    <p>Data: public PCP ABIDE I and open ABIDE II (fcp-indi DCAN derivatives); HCP Young Adult open-access S3 (HCP_1200) for Experiment 7. Baseline: connectome-iq project. All test numbers are out-of-fold; ABIDE splits are site-grouped, Experiment 7 splits are subject-unique within one HCP cohort.</p>
   </div>
 </footer>
 

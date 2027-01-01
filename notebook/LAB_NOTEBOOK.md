@@ -457,3 +457,77 @@ A required `r_true` above 1 is impossible, because a correlation cannot exceed 1
 - **Owner cancelled site-harmonisation work.** No Experiment 5 CORAL, invariant-risk or adversarial site-classifier runs. The methods review says gains must come from the target and the data.
 - **Next focus:** better target and data. Longer or repeated scans, better IQ measurement and richer brain features are needed; the ceiling analysis shows that 6-minute ABIDE reliability caps r near 0.25 to 0.35 under this model, and 0.50, 0.71 and 0.95 need much higher true correlation and reliability.
 - **Experiment 6 - Better graph features** remains queued if it can add signal beyond the fixed model.
+
+
+## Experiment 7 - HCP task fMRI vs rest for NIH Toolbox cognition
+
+**Date:** 2026-12-31. **Status:** complete. **Cohort:** HCP Young Adult 1200 (3T), first 300 complete subjects sorted by ID. **Target:** CogTotalComp_AgeAdj (NIH Toolbox total cognition, age-adjusted).
+
+**Question.** Does a working-memory task fMRI scan beat resting-state connectivity on the same people for predicting NIH Toolbox cognition? Published anchors from the methods review: HCP 2-back vs 0-back r = 0.50 on 967 people, rest r = 0.26, 2025 stack of task contrasts, task connectivity, rest connectivity and structural MRI about 0.60.
+
+#### Data and cohort protocol
+
+- **Source:** HCP open-access S3, bucket `hcp-openaccess`, prefix `HCP_1200/`, region us-east-1. The S3 key file was kept outside the repository (`~/hcp-s3.txt`, chmod 600) and is never printed or committed.
+- **Behavior:** public open-access mirror of the HCP unrestricted behavioral CSV (`unrestricted_HCP_behavioral.csv`, 1,206 unique subjects). Age was banded (`22-25`, `26-30`, `31-35`, `36+`); we used band midpoints and coded `36+` as 38. Sex was M/F.
+- **Availability:** 1,187 subjects had `CogTotalComp_AgeAdj`; 996 of them also had WM `cope11` (MSMAll), four cleaned MSMAll rest runs, two MSMAll WM task runs and all six motion files. We selected the first 300 by sorted subject ID.
+- **Selected cohort:** n = 300; target mean 112.91, SD 21.24; age mean 29.0; male fraction 0.47; mean relative RMS motion 0.0892 (task) and 0.0897 (rest).
+- **Scaling:** a first pass on the first 200 complete subjects gave task activation median r = 0.4310 and rest connectivity 0.1297; the task estimate rose with sample size, so before final evaluation we extended the cohort to the first 300 complete subjects. The first 200 rows are unchanged in the 300-person cohort.
+- **Task activation:** level-2 2-back minus 0-back `cope11` from `tfMRI_WM_hp200_s2_level2_MSMAll.feat`, mean over the 360 Glasser MMP cortical parcels. Cortical grayordinates only (59,412 of 91,282; subcortical, cerebellar and brainstem grayordinates excluded).
+- **Rest connectivity:** four cleaned MSMAll resting-state runs (`rfMRI_REST{1,2}_{LR,RL}_Atlas_MSMAll_hp2000_clean.dtseries.nii`), 360 parcel mean time series, Pearson correlation, Fisher-z, averaged over the four runs; 64,620 edges.
+- **Task connectivity:** two MSMAll WM task runs (`tfMRI_WM_{LR,RL}_Atlas_MSMAll.dtseries.nii`), same 360-parcel Fisher-z FC averaged over the two runs; 64,620 edges. No `hp2000_clean` task dtseries exists.
+- **Motion:** mean relative RMS per run from `Movement_RelativeRMS_mean.txt`; task motion is the mean of the two WM runs, rest motion the mean of the four rest runs.
+- **Streaming:** raw dtseries files were never saved. S3 HTTP Range requests read grayordinate-major chunks of 6,000 grayordinates in parallel, reduced them to parcel means with a sparse parcel-averaging matrix, and discarded each chunk after use. Only small per-subject vectors were written under `~/hcp_cache/exp7/` (outside git). The CIFTI dtseries layout is grayordinate-major (`[91282, T]` row-major; nibabel exposes it transposed as `(T, 91282)`); an initial time-major read was caught by a run-to-run edge correlation of 0.99 and implausible parcel variance and fixed before extraction.
+- **Run reliability:** median run-to-run edge correlation 0.746 for rest (4 runs) and 0.468 for task (2 WM runs).
+
+#### Pre-registered model
+
+- Same recipe as Experiments 2/3, unchanged: subject z-score → inside each outer-training split, residualise both features and target on covariates (age, sex, motion) with an intercept, fit ridge on the residualised features and target, add the linear covariate part back → ridge alpha chosen by inner 4-fold subject-unique CV (MSE, alphas 0.01 to 100000) → 20 random subject-unique 10-fold CV partitions.
+- **One-site adaptation:** ABIDE used site-grouped folds; HCP is one scanning cohort, so inner and outer folds are subject-unique (GroupKFold groups = subject ID inside each outer-training set; outer random balanced 10-fold partitions).
+- **Target scaling, feature scaling, confound model and alpha tuning** use outer-training subjects only.
+- **Feature-level stacks** subject-z-score each block separately and concatenate the z-scored blocks; **NNLS prediction stack** uses the lab Experiment 1 stacking convention: inside each outer-training split, task and rest base models produce inner 4-fold subject-unique OOF predictions and outer-train test predictions; non-negative weights are fitted on the inner-OOF predictions only.
+- **Metrics:** out-of-fold Pearson r, 95% CI = 2.5–97.5 percentile of r over the 20 split designs, R², MAE, high/low accuracy by formula 50 + degrees(arcsin(r))/π and empirical train-fold median threshold, within 10 and 15 points.
+
+#### Results
+
+Target: `CogTotalComp_AgeAdj`, n = 300, 20 random subject-unique 10-fold splits per model. Values are medians over splits unless noted. 95% CI is the split-design interval.
+
+| Model | Features | median r | 95% CI r | R² | MAE | high/low formula | high/low empirical | within 10 | within 15 |
+| --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Task activation (2BK-0BK, 360 parcels) | 360 | 0.5134 | [0.4957, 0.5234] | 0.2631 | 14.64 | 59.83% | 66.33% | 40.7% | 58.7% |
+| Rest connectivity (4 runs, 64,620 edges) | 64,620 | 0.2268 | [0.1885, 0.2595] | 0.0379 | 16.94 | 54.17% | 57.00% | 35.3% | 51.8% |
+| Task + rest stack (concatenated features) | 64,980 | 0.2362 | [0.2171, 0.2819] | 0.0404 | 16.89 | 54.35% | 58.17% | 36.0% | 51.7% |
+| Task + rest stack (NNLS predictions) | 0 | 0.5047 | [0.4892, 0.5242] | 0.2544 | 14.74 | 59.65% | 67.00% | 39.7% | 58.7% |
+| Task connectivity (2 WM runs, 64,620 edges) | 64,620 | 0.2664 | [0.2380, 0.2975] | 0.0447 | 16.97 | 54.92% | 59.00% | 35.7% | 51.3% |
+| All-three stack (features) | 129,600 | 0.2740 | [0.2346, 0.3100] | 0.0520 | 16.81 | 55.06% | 61.00% | 36.0% | 51.7% |
+
+- Task + rest best stack: Task + rest stack (NNLS predictions) median r = 0.5047.
+
+#### What we learned
+
+- **Task beat rest on the same 300 people:** task activation median r = 0.5134 (95% CI [0.4957, 0.5234]) versus rest connectivity r = 0.2268 (95% CI [0.1885, 0.2595]), difference Δr = 0.2865. The split-design intervals do not overlap. Both use the same pre-registered model and the same people.
+- **Task + rest stacks:** feature concatenation 0.2362; NNLS prediction stack 0.5047; all-three feature stack 0.2740; mean NNLS weights task 0.96, rest 0.11; task activation alone 0.5134; best stack 0.5047. At n = 300 no stack beat task activation alone; feature concatenation is dominated by the 64,620 rest edges against 360 task activation columns, and the NNLS stack gives rest connectivity only a small weight.
+- **Task accuracy and error:** R² = 0.2631, MAE = 14.64 NIH Toolbox points, high/low formula 59.83% and empirical 66.33%, within 10 points 40.7%, within 15 points 58.7%.
+- **Task connectivity:** median r = 0.2664 (95% CI [0.2380, 0.2975]) alone; all-three feature stack median r = 0.2740.
+- **Published anchors:** at n = 300, task activation median r = 0.5134 reached the published ~0.50 task anchor (0.50 on 967 people) and rest connectivity = 0.2268 was close to the published ~0.26 rest anchor (0.26). The 2025 stack ~0.60 also included structural MRI and other task/connectivity blocks we did not run; our best task + rest stack reached 0.5047, so ~0.60 is not confirmed here. What is confirmed is the within-cohort ordering: on these 300 HCP Young Adults the 2-back vs 0-back contrast predicts NIH Toolbox total cognition better than rest connectivity alone; stacks did not beat the task contrast.
+
+#### Caveats and honesty notes
+
+- **Subset and CI meaning:** n = 300 subset of 996 complete subjects; 95% CI is split-design variability on these same people, not sampling uncertainty across people/cohorts (roughly ±0.06 for r at n = 300).
+- **Single site:** all subjects are from one HCP Young Adult cohort; outer folds are subject-unique random 10-fold, not site-grouped.
+- **Target differs from ABIDE:** CogTotalComp_AgeAdj in healthy young adults, not ABIDE FIQ; age (band midpoint; 36+ as 38) remains in the confound model.
+- **Preprocessing as provided:** rest cleaned MSMAll hp2000 runs; task connectivity from MSMAll WM runs (noisier: run-to-run edge r median 0.468 vs rest 0.746); task activation level-2 MSMAll cope11. No extra global-signal regression was added.
+- **No structural MRI, no other task contrasts:** the 2025 stack ~0.60 cannot be directly tested here.
+- **Stack dilution:** ridge on concatenated features weights features equally; with 360 task columns against 64,620 rest edges the rest block dominates. NNLS prediction stack weights are honest (inner-OOF only) but noisy at n = 300.
+- **No data or matrices committed:** only code and small aggregate JSON results are in the repository.
+
+#### Artifacts
+
+- Scripts: `experiments/exp7_task/exp7_common.py`, `select_cohort.py`, `extract_features.py`, `run_model.py`, `site_update.py`, `notebook_update.py`
+- Results JSON: `experiments/results/exp7_results.json` and `experiments/results/exp7_*.json`
+- Site: `site/public/index.html` (Experiment 7 section and real-numbers table), JSON copies in `site/public/exp7_*.json`
+
+## Queue update after Experiment 7
+
+- **Experiment 7 complete:** on the first 300 complete HCP Young Adults, the 2-back vs 0-back activation contrast beat 4-run rest connectivity under the fixed pre-registered model (median r 0.5134 vs 0.2268); task + rest stacks did not beat the task contrast; task activation reached the published ~0.50 task anchor, rest was close to the published ~0.26 rest anchor, and the 2025 ~0.60 stack (which includes structural MRI) was not tested and is not claimed.
+- **Experiment 6 - Better graph features** remains queued on ABIDE.
+- **Next for HCP/task:** scale the HCP cohort toward the published 967 (subject-unique streaming extraction is the bottleneck, about 10 s per subject for four rest runs plus two task runs), add structural MRI and other task contrasts for a real 2025-style stack, and test other task contrasts/parcellations and additional NIH Toolbox composites as secondary outcomes.

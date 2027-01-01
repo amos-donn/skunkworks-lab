@@ -1946,3 +1946,99 @@ All tuning and early stopping use inner 4-fold splits of the outer-training rows
 **Aggregate JSON:** `experiments/results/exp15_nonlinear_results.json` (also served at `/exp15_nonlinear_results.json`). Contains split-level metrics, paired split-design summaries and hyperparameter summaries only; no subject rows, subject IDs, raw data or credentials.
 
 <!-- EXP15NL_NOTE_END -->
+
+<!-- EXP16MA_NOTE_START -->
+
+## Experiment 16 - Stacking the five Schaefer atlas scales plus the rest block
+
+**Date:** 2027-01-01. **Status:** complete. **Target:** CogTotalComp_AgeAdj. **Cohort:** n=960 all-7-task-complete HCP Young Adult subjects, same rows as Experiments 11–15. **Headline CV:** 20 original family-batch-grouped 10-fold split designs (seeds 20261231+1000·r; 200 outer folds). **Question:** rebuild the five Schaefer task scales from exp11 (100, 200, 400, 600 and 1000 parcels) on the same 960 rows with the same covariates, learn an NNLS stack of the five scale scores plus the rest block on inner folds only (nested), pair it against the exp14 task + rest stack (0.6526) and nested lean (0.6487), then repeat with the 86-contrast ridge score added.
+
+**Protocol.**
+
+- **Rows, target and folds:** same 960 all-7-task-complete HCP Young Adult subjects, target and covariates as Experiments 11–15. 20 original exp13/exp14 family-batch-grouped split designs (10 folds each; 200 outer folds). Fresh split seeds were not rerun.
+- **Rebuilt per-scale task scores:** for each Schaefer 7-network atlas (100, 200, 400, 600, 1000; 998 populated parcels at 1000), 7 task blocks are row-z-scored within each subject and concatenated (700, 1,400, 2,800, 4,200 and 6,986 features). Inside each outer fold, age, sex and seven task motions are residualised from features and target on outer-training rows only, columns are standardised, and ridge alpha is chosen by inner 4-fold subject-unique CV on the exp11 grid 0.01–100,000. Same protocol and seeds as exp11.
+- **Rest block and 86-contrast score:** rest is the exp8/exp12 Glasser-360 rest FC block (64,620 edges, row-z per subject), same folds, covariates and inner alpha tuning as exp14. The 86-contrast score is the exp13 all-contrast matrix (85,828 features), same folds, covariates and inner alpha tuning as exp13–15.
+- **Nested NNLS stack:** for each outer fold, every base score gives inner-OOF predictions on outer-training rows and outer-test predictions from fits on the full outer-training fold. NNLS with non-negative weights and a free intercept is learned on the inner-OOF scores and target of outer-training rows only, then applied to outer-test scores. Stack 1 (6 inputs): five scale scores + rest block. Stack 2 (7 inputs): five scale scores + rest block + 86-contrast score (six task scores plus rest). The outer-test fold never enters scaling, alpha tuning, stack weights or the intercept.
+- **No motion_rest and aggregate only:** covariates stay age, sex and seven task motions; no motion_rest was used. Results are aggregate only: split-level metrics, paired deltas and per-fold weights; no subject rows, subject IDs, raw features or credentials.
+
+### Plain answer, weights and whether another pass is worth it
+
+- **Plain answer:** The five-scale + rest stack does not beat 0.6526 with a paired 95% interval excluding zero (median r = 0.6512; Δr vs exp14 stack = -0.0043, 95% interval [-0.0123, +0.0079], 7/20 improved). Adding the 86-contrast ridge score does beat it: median r = 0.6725, Δr vs exp14 stack = +0.0167, 95% interval [+0.0112, +0.0261], 20/20 improved; ΔR² = +0.0245, ΔMAE = -0.355. The 86-contrast score adds on top of the five scales + rest: Δr = +0.0209 [+0.0173, +0.0256], 20/20 improved.
+- **Stack weights and consistent nonzero scales:** Five scales + rest stack weights across 200 outer folds: schaefer100_task median 0.000, nonzero 0% of folds; schaefer200_task median 0.118, nonzero 81% of folds; schaefer400_task median 0.063, nonzero 62% of folds; schaefer600_task median 0.000, nonzero 18% of folds; schaefer1000_task median 0.664, nonzero 100% of folds. Consistent nonzero scales (weight > 0 in >=90% of folds and median >= 0.01): schaefer1000_task. With the 86-contrast score added: schaefer100_task median 0.000, nonzero 0% of folds; schaefer200_task median 0.070, nonzero 70% of folds; schaefer400_task median 0.100, nonzero 72% of folds; schaefer600_task median 0.000, nonzero 12% of folds; schaefer1000_task median 0.238, nonzero 95% of folds; rest_block median 0.115, nonzero 100% of folds; full86_contrast median 0.551, nonzero 100% of folds. Consistent nonzero scales in the seven-input stack: schaefer1000_task.
+- **Does anything beat 0.6526 with an interval excluding zero?** Five scales + rest: no. Five scales + 86-contrast score + rest: yes. Does the 86-contrast score add on top of the five scales + rest? yes.
+- **Is another pass worth it?** Yes, this is worth a focused follow-up before any record change. The positive stack result uses the same single HCP Young Adult cohort and the 20 original split designs, and the 86-contrast score is the main added ingredient. Next check it on fresh family-batch-grouped split seeds and then an external cohort; do not promote it as a record from this run alone.
+- **Needs from the owner:** No new data or service is needed for this run. Owner review is needed before adopting the new stack as a record figure. The published record line stays at nested lean r = 0.649 with baseline 0.644 and paired interval; exp14 conditional stack remains 0.6526. If budget remains, validate the seven-input stack on fresh split seeds and an external cohort.
+
+### 1. Rebuilt scores and stacks (n=960, original 20 split designs)
+
+Per-scale scores are rebuilt on the same 960 rows and folds as exp11; rest matches exp14 and the 86-contrast score matches exp15 exactly (validation below). 95% CIs are 2.5–97.5 percentiles across the 20 split designs.
+
+| Model | Inputs | r | 95% CI | R² | MAE | Formula high/low | Empirical high/low |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Exp14 NNLS stack: nested-lean task + rest block (target to beat) | 2 inputs | 0.6526 | [0.6410, 0.6636] | 0.4219 | 12.42 | 62.97% | 72.24% |
+| Exp14 nested-lean task score alone (comparison) | 1 inputs | 0.6487 | [0.6367, 0.6603] | 0.4188 | 12.49 | 62.87% | 71.88% |
+| Schaefer-100 task ridge score alone | 1 score (700 features) | 0.6041 | [0.5940, 0.6119] | 0.3643 | 12.97 | 61.83% | 69.79% |
+| Schaefer-200 task ridge score alone | 1 score (1,400 features) | 0.6391 | [0.6243, 0.6431] | 0.4070 | 12.46 | 62.65% | 72.50% |
+| Schaefer-400 task ridge score alone | 1 score (2,800 features) | 0.6380 | [0.6255, 0.6438] | 0.4029 | 12.46 | 62.62% | 72.50% |
+| Schaefer-600 task ridge score alone | 1 score (4,200 features) | 0.6311 | [0.6183, 0.6392] | 0.3932 | 12.56 | 62.45% | 72.60% |
+| Schaefer-1000 task ridge score alone | 1 score (6,986 features) | 0.6444 | [0.6309, 0.6526] | 0.4133 | 12.40 | 62.77% | 72.71% |
+| Rest-block ridge score alone | 1 score (64,620 edges) | 0.4151 | [0.4051, 0.4280] | 0.1713 | 14.76 | 57.81% | 63.18% |
+| 86-contrast full task ridge score alone | 1 score (85,828 features) | 0.6507 | [0.6436, 0.6580] | 0.4234 | 12.49 | 62.92% | 71.88% |
+| NNLS stack: five Schaefer scales + rest block (6 inputs) | 6 inputs | 0.6512 | [0.6404, 0.6576] | 0.4228 | 12.27 | 62.93% | 72.92% |
+| NNLS stack: five scales + 86-contrast score + rest block (7 inputs) | 7 inputs | 0.6725 | [0.6626, 0.6761] | 0.4513 | 12.03 | 63.45% | 73.02% |
+
+**Paired comparisons against the two exp14 references.**
+
+All deltas are model minus reference over the same 20 split designs; ΔMAE negative means lower error than the reference. 95% ranges are 2.5–97.5 percentiles across split designs. Improved counts split designs with higher r than the reference.
+
+| Model | vs 0.6526 stack Δr | 95% interval | Improved | ΔR² | ΔMAE | vs 0.6487 lean Δr | 95% interval | Improved | ΔR² | ΔMAE |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Schaefer-100 task ridge score alone | -0.0505 | [-0.0618, -0.0356] | 0/20 | -0.0600 | +0.548 | -0.0461 | [-0.0583, -0.0304] | 0/20 | -0.0549 | +0.504 |
+| Schaefer-200 task ridge score alone | -0.0176 | [-0.0258, -0.0040] | 0/20 | -0.0203 | +0.093 | -0.0134 | [-0.0223, +0.0012] | 1/20 | -0.0173 | +0.030 |
+| Schaefer-400 task ridge score alone | -0.0172 | [-0.0255, -0.0048] | 0/20 | -0.0225 | +0.059 | -0.0133 | [-0.0225, +0.0004] | 2/20 | -0.0184 | -0.001 |
+| Schaefer-600 task ridge score alone | -0.0251 | [-0.0314, -0.0107] | 0/20 | -0.0316 | +0.190 | -0.0201 | [-0.0279, -0.0063] | 0/20 | -0.0262 | +0.125 |
+| Schaefer-1000 task ridge score alone | -0.0104 | [-0.0195, +0.0022] | 3/20 | -0.0118 | -0.037 | -0.0065 | [-0.0164, +0.0070] | 5/20 | -0.0089 | -0.093 |
+| Rest-block ridge score alone | -0.2369 | [-0.2479, -0.2228] | 0/20 | -0.2500 | +2.340 | -0.2326 | [-0.2451, -0.2173] | 0/20 | -0.2467 | +2.287 |
+| 86-contrast full task ridge score alone | -0.0026 | [-0.0108, +0.0055] | 6/20 | -0.0002 | +0.069 | +0.0016 | [-0.0076, +0.0098] | 15/20 | +0.0038 | +0.003 |
+| NNLS stack: five Schaefer scales + rest block (6 inputs) | -0.0043 | [-0.0123, +0.0079] | 7/20 | -0.0031 | -0.121 | -0.0001 | [-0.0096, +0.0135] | 10/20 | +0.0013 | -0.165 |
+| NNLS stack: five scales + 86-contrast score + rest block (7 inputs) | +0.0167 | [+0.0112, +0.0261] | 20/20 | +0.0245 | -0.355 | +0.0212 | [+0.0142, +0.0313] | 20/20 | +0.0293 | -0.409 |
+
+### 2. Median stack weights per scale across outer folds
+
+NNLS weights (non-negative) across all 200 outer folds. IQR is the 25th–75th percentile across folds. Weights are on the score scale; predictions are weight × score plus intercept. A scale has a consistent nonzero weight if its weight is > 0 in at least 90% of folds and its median weight is at least 0.01.
+
+| Input | Stack 1 median [IQR] | Stack 1 nonzero folds | Stack 1 weight >= 0.01 | Stack 2 median [IQR] | Stack 2 nonzero folds | Stack 2 weight >= 0.01 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Schaefer-100 task score | 0.0000 [0.0000, 0.0000] | 0/200 (0%) | 0/200 | 0.0000 [0.0000, 0.0000] | 0/200 (0%) | 0/200 |
+| Schaefer-200 task score | 0.1184 [0.0329, 0.1911] | 162/200 (81%) | 162/200 | 0.0703 [0.0000, 0.1456] | 139/200 (70%) | 136/200 |
+| Schaefer-400 task score | 0.0632 [0.0000, 0.1932] | 123/200 (62%) | 120/200 | 0.0999 [0.0000, 0.2094] | 145/200 (72%) | 141/200 |
+| Schaefer-600 task score | 0.0000 [0.0000, 0.0000] | 37/200 (18%) | 35/200 | 0.0000 [0.0000, 0.0000] | 25/200 (12%) | 23/200 |
+| Schaefer-1000 task score | 0.6643 [0.5571, 0.7458] | 200/200 (100%) | 200/200 | 0.2380 [0.1678, 0.3570] | 190/200 (95%) | 190/200 |
+| Rest block | 0.2294 [0.1922, 0.2641] | 200/200 (100%) | 200/200 | 0.1146 [0.0845, 0.1471] | 200/200 (100%) | 199/200 |
+| 86-contrast ridge score | — | — | — | 0.5514 [0.5276, 0.6041] | 200/200 (100%) | 200/200 |
+
+Stack 1 intercept median -15.14 (IQR -17.17 to -13.10); sum of weights median 1.133. Stack 2 intercept median -18.03 (IQR -19.73 to -16.48); sum of weights median 1.158. Consistent nonzero scales: Stack 1 — schaefer1000_task; Stack 2 — schaefer1000_task.
+
+Median inner-selected ridge alphas across 200 outer folds: Schaefer-100/200/400 1,000; Schaefer-600 1,000 (range 1,000–10,000); Schaefer-1000 1,000 (range 1,000–10,000); rest 100,000; 86-contrast score 10,000 (range 100–10,000).
+
+### 3. Rebuild validation against exp11, exp14 and exp15
+
+- **Shared design check:** Schaefer-1000 rebuilt design versus exp13 selected-7 matrix max |Δ| = 0.00000000.
+- **Per-scale rebuilds versus exp11:** across all five scales and 20 split designs, max |Δr| = 0.000000, max |ΔR²| = 0.000000, max |ΔMAE| = 0.000000, max |Δalpha| = 0.000000. Rebuilt medians: Schaefer-100 0.6041, Schaefer-200 0.6391, Schaefer-400 0.6380, Schaefer-600 0.6311, Schaefer-1000 0.6444.
+- **86-contrast score versus exp15 reference:** max |Δr| = 0.000000, max |ΔR²| = 0.000000, max |ΔMAE| = 0.000000, max |Δalpha| = 0.000000.
+- **Rest block alpha:** max |Δalpha| versus exp14 = 0.000000; versus exp15 = 0.000000. Reference medians from exp14 parts: stack 0.6526, nested lean 0.6487.
+
+### 4. Caveats and what remains unconfirmed
+
+- Single cohort (HCP Young Adult, n=960). All intervals are paired split-design intervals over 20 family-batch-grouped folds of the same subjects, not subject-sampling or external-validation intervals.
+- The five scale task scores are built from the same seven contrast maps at different Schaefer parcellation scales; they are highly correlated and share subjects, covariates and folds. The 86-contrast score uses all 86 contrast maps at Schaefer-1000 and includes the seven selected maps.
+- NNLS weights and intercept are learned on inner-OOF scores inside each outer-training fold only; the outer-test fold never enters feature scaling, alpha tuning, stack weights or the intercept. All scores are rebuilt from raw features, not copied from published per-rep files.
+- Per-scale rebuilt scores are validated against the exp11 published replicates; the 86-contrast score is validated against the exp15 reference. Exact agreement checks are reported in validation.
+- Schaefer-1000 uses 998 populated parcels (labels 533 and 903 are empty in the public CBIG file); all other scales use all requested parcels.
+- Scale stacking compares different atlases of the same task contrasts, not new task information. The 86-contrast score adds contrast maps but is still same-cohort task activation.
+- No motion_rest was used; covariates stay age, sex and seven task motions as in exp11-15. The covariate question belongs to the other chat and was not rerun here.
+- No cross-cohort or record claim on one cohort; any positive stack result needs fresh-seed and external-cohort validation before a record decision.
+
+**Aggregate JSON:** `experiments/results/exp16_multiatlas_results.json` (also served at `/exp16_multiatlas_results.json`). Contains split-level metrics, paired split-design summaries, per-fold NNLS weights and alpha summaries only; no subject rows, subject IDs, raw data or credentials.
+
+<!-- EXP16MA_NOTE_END -->

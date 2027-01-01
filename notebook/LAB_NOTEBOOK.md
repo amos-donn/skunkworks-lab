@@ -2813,3 +2813,92 @@ There is only **one site and one scanner** (UNAM Juriquilla 3T Philips Achieva),
 **Aggregate JSON:** `experiments/results/exp23_largen_results.json` (also served at `/exp23_largen_results.json`). Aggregate metrics, intervals, weights and protocol metadata only; no subject rows, subject IDs, raw images or credentials.
 
 <!-- EXP23LG_NOTE_END -->
+
+## Experiment 6 - Nonlinear models and compact interpretable features
+
+**Date:** 2026-12-31  
+**Question:** Do RBF kernel ridge, elastic net, gradient boosting or a small MLP beat the fixed ridge model on out-of-site IQ prediction on ABIDE II HCP2016 (ridge about 0.39) and ABIDE I CC200 (ridge about 0.25)? Does a compact interpretable feature set (functional network block means, node strength, global efficiency, modularity, top edge principal components) carry the signal? New owner target: median out-of-site r >= 0.50 (published record 0.46).  
+**Status:** Complete. No nonlinear model beat the ridge reference on either dataset on median r. Elastic net, a linear model, edged above ridge on ABIDE I CC200 only (0.2633 vs 0.2527) but lost on ABIDE II HCP2016 (0.3407 vs 0.3906). No model reached r >= 0.50, the published record 0.46, the 65% checkpoint or the 90% goal. The compact interpretable feature set carried weaker signal than full edges.
+
+#### Pre-registered design
+
+- **Fixed pipeline:** the Experiment 2/3 model pipeline, unchanged. Subject-level edge z-scoring -> inside each outer-training split, linear residualisation of features and FIQ on covariates (age, sex, mean FD, autism diagnosis, intercept; missing FD uses the training median; covariates standardised on training) -> training standardisation of residualised features -> model fitted on residualised FIQ -> linear covariate part added back. This is the same pipeline as Experiments 2, 3 and 4.
+- **Splits:** the first 5 random site-grouped 6-fold designs from Experiment 2 (`SEED + 1000 * rep`, reps 0-4), identical folds for every model and feature set on both datasets. Only 5 designs were used because of the compute cost of inner-CV tuning for 10 models on two datasets.
+- **Honesty rules:** every scaler, covariate model, confound model, target residualisation, network assignment, PCA basis and hyperparameter is fitted on the outer-training sites only. Hyperparameters are chosen by inner 4-fold site-grouped CV on MSE inside each outer-training set. No test-site labels and no test-fold tuning.
+- **Metrics:** out-of-fold Pearson r, R², MAE, high/low accuracy by formula `50% + arcsin(r)/pi` at median r and empirical high/low using the outer-training median FIQ, within ±10 and ±15 IQ points, and the count of splits with r >= 0.50. 95% CI is a subject bootstrap and a site-cluster bootstrap (2,000 resamples) on the median-r replicate's out-of-fold predictions.
+
+#### Feature sets and models
+
+- **Full edges:** all Fisher-z edges after the fixed pipeline (19,900 on CC200; 71,631 on HCP2016). Ridge reference: alpha grid `[0.01, 0.1, 1, 10, 100, 1000, 10000, 100000]`. RBF kernel ridge: `K(x,x') = exp(-gamma * ||x-x'||^2)` on the standardised residualised edge vector; gamma grid `[0.25, 1, 4] * (1 / median training squared distance)`, alpha grid `[0.001, 0.01, 0.1, 1, 10, 100]`. Elastic net: all edges; `l1_ratio` in `{0.1, 0.5, 0.9}`, 8 log-spaced alphas from `alpha_max(l1_ratio)` to `1e-3 * alpha_max` computed on outer-training data.
+- **Gradient boosting and MLP on the edge side:** 2-config histogram gradient boosting and a small MLP (one hidden layer of 32 ReLU units, Adam, batch 64, `max_iter` 200, L2 alpha in `{0.01, 0.1, 1.0}`) use the top 100 training-only edge PCs, not all 19,900 / 71,631 edges. Direct tree/MLP fits on 71,631 edges were not tractable on this VM (one histogram gradient boosting fit took about 160 s on 71,631 features, against about 0.4 s on 100 PCs). This is stated in every table row.
+- **Compact interpretable feature set** (built inside each outer fold, training subjects only): (1) **functional network block means**: 8 data-driven networks from KMeans (`k=8, n_init=10, random_state=0`) on the rows of the outer-training mean raw Fisher-z ROI connectivity matrix, giving 36 within/between-network block means of the subject-z-scored edges; (2) **node strength**: one sum of subject-z edges per ROI (200 or 379 features); (3) **global efficiency**: unweighted efficiency of the binary graph holding the top 10% strongest edges by subject-z value, computed once per person; (4) **modularity**: weighted Newman modularity of the positive part of the subject-z edges under the training network partition; (5) **top 20 edge PCs** of the residualised standardised edge matrix (training-only basis). Non-PC graph features are residualised on covariates and standardised on outer-training only; PCs are standardised on outer-training only. Total 258 features on CC200 and 437 on HCP2016. All five model families and grids above were also run on this compact set.
+
+#### Results
+
+Median across the 5 random site-grouped 6-fold designs. The 95% CI columns are subject and site-cluster bootstrap intervals (2,000 resamples) on the median-r replicate's out-of-fold predictions. IQR and range show the spread across the 5 split designs. High/low formula is `50% + arcsin(r)/pi` at median r; empirical high/low uses each outer-training fold's median FIQ. The full-edge ridge row reproduces the Experiments 3/4 fixed-model reference on these same 5 splits.
+
+**ABIDE I CC200** (n=962, 19 sites, 19,900 edges, compact features=258)
+
+| Model | Median r | 95% CI (subject) | 95% CI (site cluster) | IQR r | Range r | R² | MAE | Within ±10 | High/low formula | High/low empirical | Splits r >= 0.50 |
+|---|---:|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| Ridge (full edges) - reference | 0.2527 | 0.1930 to 0.3116 | 0.2004 to 0.3054 | 0.2475 to 0.2624 | 0.2396 to 0.2628 | 0.0632 | 11.49 | 51.35% | 54.66% | 60.40% | 0/5 |
+| RBF kernel ridge (full edges) | 0.2393 | 0.1790 to 0.2992 | 0.1889 to 0.2874 | 0.2259 to 0.2504 | 0.2243 to 0.2566 | 0.0555 | 11.54 | 51.35% | 54.41% | 59.67% | 0/5 |
+| Elastic net (full edges) | **0.2633** | 0.2048 to 0.3207 | 0.2160 to 0.3101 | 0.2424 to 0.2652 | 0.2407 to 0.2757 | 0.0689 | 11.43 | 51.56% | 54.86% | 60.81% | 0/5 |
+| Gradient boosting (top 100 edge PCs) | 0.1561 | 0.0931 to 0.2170 | 0.1022 to 0.2198 | 0.1550 to 0.1678 | 0.1371 to 0.1871 | -0.0220 | 11.97 | 49.79% | 52.86% | 57.38% | 0/5 |
+| Small MLP (top 100 edge PCs) | 0.1494 | 0.0861 to 0.2072 | 0.0887 to 0.1965 | 0.1263 to 0.1591 | 0.1120 to 0.1688 | -0.1403 | 12.69 | 45.74% | 52.73% | 56.34% | 0/5 |
+| Ridge (compact features) | 0.2142 | 0.1501 to 0.2791 | 0.1602 to 0.2731 | 0.2025 to 0.2166 | 0.1984 to 0.2175 | 0.0449 | 11.59 | 51.14% | 53.94% | 58.11% | 0/5 |
+| RBF kernel ridge (compact features) | 0.2046 | 0.1418 to 0.2673 | 0.1429 to 0.2679 | 0.2042 to 0.2060 | 0.1786 to 0.2102 | 0.0398 | 11.61 | 51.04% | 53.76% | 57.38% | 0/5 |
+| Elastic net (compact features) | 0.2074 | 0.1448 to 0.2701 | 0.1555 to 0.2635 | 0.1982 to 0.2109 | 0.1862 to 0.2115 | 0.0415 | 11.64 | 50.31% | 53.81% | 57.07% | 0/5 |
+| Gradient boosting (compact features) | 0.1809 | 0.1221 to 0.2370 | 0.1153 to 0.2271 | 0.1692 to 0.1811 | 0.1477 to 0.1874 | -0.0076 | 11.97 | 49.17% | 53.32% | 57.07% | 0/5 |
+| Small MLP (compact features) | 0.1159 | 0.0538 to 0.1812 | 0.0678 to 0.1569 | 0.1060 to 0.1202 | 0.1004 to 0.1234 | -0.3779 | 13.82 | 43.66% | 52.12% | 54.57% | 0/5 |
+
+**ABIDE II HCP2016** (n=866, 16 sites, 71,631 edges, compact features=437)
+
+| Model | Median r | 95% CI (subject) | 95% CI (site cluster) | IQR r | Range r | R² | MAE | Within ±10 | High/low formula | High/low empirical | Splits r >= 0.50 |
+|---|---:|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| Ridge (full edges) - reference | **0.3906** | 0.3336 to 0.4476 | 0.3244 to 0.4614 | 0.3898 to 0.4044 | 0.3887 to 0.4116 | 0.1453 | 11.18 | 52.66% | 57.32% | 62.12% | 0/5 |
+| RBF kernel ridge (full edges) | 0.3900 | 0.3326 to 0.4474 | 0.3107 to 0.4629 | 0.3862 to 0.3982 | 0.3849 to 0.4072 | 0.1484 | 11.15 | 52.66% | 57.31% | 62.82% | 0/5 |
+| Elastic net (full edges) | 0.3407 | 0.2825 to 0.3980 | 0.2656 to 0.4247 | 0.3339 to 0.3440 | 0.3287 to 0.3582 | 0.1026 | 11.45 | 50.58% | 56.34% | 60.85% | 0/5 |
+| Gradient boosting (top 100 edge PCs) | 0.2805 | 0.2171 to 0.3440 | 0.2218 to 0.3313 | 0.2791 to 0.3013 | 0.2244 to 0.3022 | 0.0686 | 11.61 | 51.85% | 55.19% | 59.24% | 0/5 |
+| Small MLP (top 100 edge PCs) | 0.3266 | 0.2630 to 0.3857 | 0.2383 to 0.4025 | 0.3185 to 0.3298 | 0.3083 to 0.3413 | 0.0663 | 11.63 | 51.73% | 56.07% | 61.09% | 0/5 |
+| Ridge (compact features) | 0.2229 | 0.1561 to 0.2895 | 0.0931 to 0.3284 | 0.2207 to 0.2246 | 0.2051 to 0.2279 | 0.0448 | 11.76 | 50.12% | 54.10% | 60.16% | 0/5 |
+| RBF kernel ridge (compact features) | 0.2197 | 0.1566 to 0.2841 | 0.0990 to 0.3208 | 0.2159 to 0.2251 | 0.1989 to 0.2258 | 0.0367 | 11.82 | 50.35% | 54.04% | 58.43% | 0/5 |
+| Elastic net (compact features) | 0.2246 | 0.1605 to 0.2901 | 0.0863 to 0.3390 | 0.2238 to 0.2278 | 0.2074 to 0.2383 | 0.0456 | 11.75 | 50.81% | 54.13% | 60.05% | 0/5 |
+| Gradient boosting (compact features) | 0.1939 | 0.1315 to 0.2559 | 0.0944 to 0.2698 | 0.1896 to 0.2144 | 0.1796 to 0.2176 | -0.0050 | 12.05 | 48.85% | 53.56% | 57.74% | 0/5 |
+| Small MLP (compact features) | 0.1389 | 0.0750 to 0.2027 | 0.0662 to 0.2081 | 0.1285 to 0.1481 | 0.1282 to 0.1540 | -0.3771 | 13.87 | 45.61% | 52.54% | 55.66% | 0/5 |
+
+#### What we learned
+
+1. **Ridge on full edges reproduces the reference on both datasets and stays best on ABIDE II HCP2016.** ABIDE II HCP2016: ridge median r = 0.3906 (95% CI subject 0.3336 to 0.4476; R² = 0.1453; MAE = 11.18; high/low 57.32% formula, 62.12% empirical). ABIDE I CC200: ridge median r = 0.2527 (95% CI subject 0.1930 to 0.3116; R² = 0.0632; MAE = 11.49; high/low 54.66% formula, 60.40% empirical). These rows reproduce the Experiment 3/4 first-5-split reference values exactly (0.3906 and 0.2527). On CC200, elastic net on full edges is the only row above ridge: median r = 0.2633 vs 0.2527 (+0.0106), it beat ridge in 4/5 split designs, and its R² = 0.0689 and MAE = 11.43 are slightly better than ridge. But the paired median delta is small (+0.0023), the CIs overlap widely, and the same elastic net falls to 0.3407 vs ridge 0.3906 on HCP2016.
+2. **RBF kernel ridge is close to ridge but does not beat it.** On ABIDE II HCP2016 its median r is 0.3900 (delta -0.0005 vs ridge; it beat ridge in 0/5 split designs), while R² = 0.1484 and MAE = 11.15 are essentially the same as ridge. On ABIDE I CC200 its median r is 0.2393 (delta -0.0133 vs ridge; it beat ridge in 0/5 split designs). On HCP2016 the kernel chose the smallest gamma multiplier (0.25) in 30/30 folds and the smallest alpha (0.001) in 15/30 folds, so there it sat at the smoothest corner of its pre-registered grid and behaved almost like the linear ridge. On CC200 it chose interior values (gamma multiplier 1.0 in 24/30 folds, alpha 1.0 in 25/30 folds) and still came in below ridge. So the absence of nonlinear gain is not only a grid-boundary effect. The grid was not extended after seeing results.
+3. **Gradient boosting and the MLP trail ridge; elastic net is mixed.** Gradient boosting on 100 edge PCs gives median r = 0.2805 on HCP2016 and 0.1561 on CC200; the small MLP on 100 edge PCs gives 0.3266 and 0.1494. Both are clearly below ridge on both datasets and beat ridge on no split design. Elastic net gives 0.3407 on HCP2016 (below ridge 0.3906) and 0.2633 on CC200 (slightly above ridge 0.2527). Elastic net preferred `l1_ratio = 0.1` in 30/30 HCP2016 folds, while on CC200 it split between 0.1 (13/30), 0.5 (13/30) and 0.9 (4/30). The MLP chose its largest weight decay (1.0) in 29 to 30 of 30 folds for every model and dataset.
+4. **The compact interpretable set carries signal, but much less than full edges.** Best compact models: Elastic net (compact features) on HCP2016, median r = 0.2246; Ridge (compact features) on CC200, median r = 0.2142. All compact rows sit well below ridge on full edges (0.3906 and 0.2527). The compact set is only 258 / 437 coarse features and uses data-driven networks fitted on training data; it summarizes the connectome but loses most of the weak edge-level signal the linear model uses.
+5. **No owner target is met, and the result matches the Experiment 5 ceiling.** No model reached median r >= 0.50 or beat the published record 0.46 on either dataset. Only 0 of 100 model-split evaluations reached r >= 0.50; the best single split in any row is 0.4116. Best high/low accuracy is 57.32% by the formula and 62.82% empirically, below the 65% checkpoint and far below the 90% goal. This is what the Experiment 5 reliability calculation expects: 6-minute ABIDE scans point to an attainable r near 0.25 to 0.35, and stronger function classes do not change the limit.
+
+#### Caveats and honesty notes
+
+- **5 splits, not 20.** Experiment 6 uses the first 5 Experiment 2 site-grouped 6-fold designs. Medians over 5 designs are noisier than the 20-split Experiment 2 medians. The full-edge ridge reference reproduces the Experiment 3/4 first-5 reference exactly (CC200 0.2527, HCP2016 0.3906), so the comparison is on identical people, folds and tuning rules.
+- **Edge input for trees and the MLP.** Gradient boosting and the MLP on the edge side use the top 100 training-only edge PCs, not all edges. RBF kernel ridge and elastic net use all edges. This is a practical compute choice stated in every table row; the compact feature set also includes 20 edge PCs.
+- **KRR grid boundaries differ by dataset.** On HCP2016 RBF kernel ridge selected the smallest gamma multiplier (0.25) in 30/30 folds and alpha 0.001 in 15/30 folds, the smoothest corner of the pre-registered grid. On CC200 it selected interior values (gamma multiplier 1.0 in 24/30, alpha 1.0 in 25/30). The pre-registered grids were not extended after seeing results, so a different grid was not tested.
+- **Compact feature definitions were fixed in advance.** The 8 networks come from KMeans on outer-training mean raw Fisher-z ROI profiles. Block means, node strength and modularity use subject-z-scored edges. Global efficiency uses the top 10% strongest edges per person as an unweighted binary graph. Top-20 PCs come from the training residualised standardised edge matrix. Different definitions could give different numbers.
+- **No test leakage.** Feature scaling, covariate models, target residualisation, network assignment, PCA bases and all inner 4-fold CV tuning use outer-training subjects only. Test sites never enter any fit or hyperparameter choice.
+- **Bootstrap CIs describe the median replicate.** The 5 split designs resample the same cohort; their range measures sensitivity to random site grouping, not independent-sample uncertainty. Subject and site-cluster bootstrap CIs (2,000 resamples) are computed on the median-r replicate's out-of-fold predictions.
+- **Stochastic learners.** Gradient boosting and the MLP use fixed `random_state=0`; other seeds may move them slightly. The ablation and denoising variants from Experiments 3/4 were not re-run for these models.
+- **No data, matrices or caches are committed.** The ABIDE I CC200 and ABIDE II HCP2016 files were built with `experiments/data_prepare.py` and `experiments/data_prepare_abide2.py` into `/tmp/abide_exp`; only code and result JSONs are in the repository.
+
+#### Artifacts
+
+- Shared helpers and pre-registered design: `experiments/exp6_common.py`
+- Graph feature cache builder: `experiments/exp6_features.py`
+- Fold evaluator: `experiments/exp6_nonlinear.py`
+- Combiner: `experiments/exp6_combine.py`
+- Site updater: `experiments/exp6_site_update.py`
+- Combined results: `experiments/results/exp6_results.json`
+- Per-dataset results: `experiments/results/exp6_cc200.json`, `experiments/results/exp6_abide2_hcp.json`
+- Runtime: ABIDE II HCP2016 2269.5 s, ABIDE I CC200 784.6 s on the 4-core VM (4 fold workers; the CC200 run was resumed from cached folds after one runner restart).
+
+## Queue update after Experiment 6
+
+- **Experiment 6 complete: nonlinear and compact-feature negative.** RBF kernel ridge, gradient boosting and a small MLP did not beat the fixed linear ridge on either dataset; elastic net edged above ridge on ABIDE I CC200 only (0.2633 vs 0.2527) but lost on ABIDE II HCP2016 (0.3407 vs 0.3906). The compact interpretable feature set carried weaker signal. No model reached r >= 0.50, 65% high/low accuracy or the 90% goal.
+- **Next focus remains the target and the data.** Longer or repeated scans, better IQ measurement and richer brain features are needed. Experiment 5 showed that 6-minute ABIDE reliability limits observed r to about 0.25 to 0.35; stronger model classes do not remove that limit.
+- **External replication stays queued.** Recheck the best pre-registered recipe on an independent cohort with repeated scans; ABIDE II remains the strongest result and test-retest had only 18 pairs.

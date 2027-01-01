@@ -1,0 +1,43 @@
+name: Publish Experiment 15 nonlinear results
+
+on:
+  push:
+    paths:
+      - exp15_nonlinear_ready.txt
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download, verify and extract bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL -A 'Mozilla/5.0' -o /tmp/exp15_nonlinear_bundle.tar.xz "https://knukworks-lab-5wmjsg-preview.freebuff.site/exp15_nonlinear_bundle_tmp.tar.xz"
+          echo "839e5a8c59c79c0819ffada4d82a96eee783cc0ec4f16cf0eaf0760de1fa85bb  /tmp/exp15_nonlinear_bundle.tar.xz" | sha256sum -c -
+          tar -xJf /tmp/exp15_nonlinear_bundle.tar.xz -C .
+      - name: Refresh site and notebook sections
+        run: |
+          set -euo pipefail
+          python3 experiments/exp15_nonlinear/exp15_nonlinear_site_update.py
+          python3 experiments/exp15_nonlinear/exp15_nonlinear_notebook_update.py
+      - name: Commit results, record wording, site and notebook
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/exp15_nonlinear/exp15_nonlinear_common.py experiments/exp15_nonlinear/exp15_nonlinear_run.py experiments/exp15_nonlinear/exp15_nonlinear_aggregate.py experiments/exp15_nonlinear/exp15_nonlinear_site_update.py experiments/exp15_nonlinear/exp15_nonlinear_notebook_update.py experiments/results/exp15_nonlinear_results.json site/public/exp15_nonlinear_results.json experiments/results/exp14_nested_results.json site/public/exp14_nested_results.json experiments/exp13_contrasts/exp13_contrasts_site_update.py experiments/exp14_nested/exp14_nested_aggregate.py experiments/exp14_nested/exp14_nested_site_update.py site/public/index.html notebook/LAB_NOTEBOOK.md
+          git pull --rebase --autostash origin main
+          git commit -m "Add Experiment 15 nonlinear results, update record wording and hero [skip ci]"
+          git push origin main
+      - name: Remove publish trigger and workflow
+        run: |
+          set -euo pipefail
+          git rm -q -f exp15_nonlinear_ready.txt .github/workflows/exp15_nonlinear_publish.yml
+          git commit -m "Remove exp15 nonlinear publish trigger [skip ci]"
+          git push origin main

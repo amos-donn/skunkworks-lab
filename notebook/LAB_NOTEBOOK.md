@@ -2220,3 +2220,72 @@ Positive Δr/ΔR²/Δ high-low means the second named model is higher/better; ne
 ## Queue update after Experiment 13
 
 - **Experiment 13 — Exact S3 rest FC re-extraction (complete).** n=960, 20 family-batch-grouped 10-fold split designs, exact Experiment 11 S3 pipeline at Schaefer-200 (no extra bandpass). Task-only reference median r = 0.6391; winner (nnls_task_rest) median r = 0.6588; NNLS Δr vs task-only = +0.0210 (95% interval +0.0176 to +0.0246, 20/20 better); concat -0.0345, blend -0.0224; rest-only r = 0.4895; structural add-on Δr vs winner = +0.0000. NNLS gain survives on exact S3 hp2000_clean rest FC: paired delta r = +0.0210 (95% interval +0.0176 to +0.0246, 20/20 designs better) vs Exp 12 public-release +0.0199; change +0.0011. Single cohort only; no record claim.
+
+<!-- EXP18EX_NOTE_START -->
+## Experiment 18 - External-cohort transfer check on ABIDE II
+
+**Date:** 2027-01-01. **Status:** complete. **Question:** does the HCP rest-only model with the exp11 recipe transfer to an independent cohort (ABIDE II) with no refitting, and how much of the change is cohort shift? **Training cohort:** HCP Young Adult, n=996 with paired 4-run rest FC and Glasser-360 thickness (the exp11 n=1,079 rest matrix was not retained in this workspace; same exp11 recipe and target). **External cohort:** ABIDE II DCAN derivatives, n=866, 16 sites, 360 Glasser cortical parcels. **Record line:** unchanged (external check only). **Aggregate-only JSON:** `experiments/results/exp18_external_results.json`.
+
+### Plain answer
+
+- **Does the signal transfer?** No clear resting-signal transfer: cross-cohort z-form r = 0.0576 (subject-bootstrap 95% CI -0.0143 to 0.1296 includes zero), versus within-ABIDE site-held-out median r = 0.3330; gap -0.2754.
+- **Honest comparison:** Use the Z-standardised within-cohort form for R² and MAE because HCP CogTotalComp_AgeAdj and ABIDE FIQ use different IQ scales and cohort means/SDs. Both forms give the same r = 0.0576, so the transfer answer does not depend on the form. The raw form shows poor absolute calibration (predicted mean 101.51 vs true ABIDE mean 110.61 FIQ points).
+- **Record line:** Unchanged. Experiment 18 is an external transfer check and does not set or alter the hero record line.
+- **Needs from the owner:** No new data or action needed for this check. The result is one external cohort with mismatched HCP vs ABIDE preprocessing; if stronger transfer is wanted, the next step is harmonised resting preprocessing or site-level calibration, not another same-cohort record claim.
+
+### Protocol
+
+- **HCP rest model:** Glasser MMP1.0 360 cortical parcels, 64,620 edges; target CogTotalComp_AgeAdj (mean 114.00, SD 20.22); covariates age, sex, motion_rest. Subject edge z-scoring, training-fold covariate residualisation of edges and target, training standardisation, ridge alpha tuned by inner 4-fold subject-unique CV (MSE; alphas 0.01..100000; selected alpha raw=100000, z=100000), covariate add-back. Training n=996 because the retained HCP cache has 996 subjects with complete 4-run rest FC and paired thickness.
+- **ABIDE II:** public fcp-indi DCAN derivatives (no private key needed). Phenotype handling follows the earlier ABIDE pipeline: FIQ > 50, age present, baseline-preferred scan, at least 100 frames, fewer than 20 flat ROIs, motion mask available. HCP2016FreeSurferSubcortical has 379 ROIs (180 right cortical, 180 left cortical, 19 subcortical); the 360 cortical parcels were reordered by parcel name to the HCP Glasser feature order, and 19 subcortical ROIs excluded. Covariates were matched to the HCP transferable set (age, sex, mean FD proxy); autism diagnosis was not used because HCP has no diagnosis variable. HCP covariate means/SDs, feature residualisation and feature standardisation were fixed from HCP training and applied to ABIDE with no refitting.
+- **Within-ABIDE reference:** same 360 cortical edges and exp11 recipe (age, sex, mean FD; no diagnosis), 20 random site-grouped 6-fold outer designs (whole sites held out) with inner 4-fold site-grouped alpha tuning. Earlier exp2 anchor 0.3902 used 379 ROIs and included autism diagnosis, so it is not the like-for-like reference here.
+- **IQ forms:** quantified IQ = train HCP on raw CogTotalComp_AgeAdj and evaluate raw ABIDE FIQ in IQ points; Z within cohort = z-score target within each cohort (HCP mean/SD for training, ABIDE mean/SD for evaluation). The Z form is the honest comparison for R²/MAE; Pearson r is invariant to linear target rescaling.
+- **Bootstrap:** 1,000 subject resamples of the ABIDE evaluation cohort, fixed seed 20270104; 2.5–97.5 percentile intervals for r, R² and MAE. This is subject-sampling uncertainty for the evaluation cohort, not HCP training or scanner uncertainty.
+
+### 1. Cross-cohort HCP → ABIDE rest-only model (no refitting)
+
+n = 866 ABIDE subjects, 16 sites. Target mean/SD: HCP 114.00/20.22; ABIDE 110.61/15.16. Predicted mean/SD on ABIDE raw scale: 101.51/4.80; calibration slope (FIQ on prediction) 0.182. The HCP model predicts a narrow HCP-scale range.
+
+| Form | n | r | Bootstrap 95% CI r | R² | Bootstrap 95% CI R² | MAE | Bootstrap 95% CI MAE |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Quantified IQ (raw HCP → raw ABIDE FIQ) | 866 | 0.0576 | [-0.0143, 0.1296] | -0.4244 | [-0.5401, -0.3196] | 14.73 FIQ points | [14.00 to 15.41] |
+| Z-standardised within cohort (honest form) | 866 | 0.0576 | [-0.0143, 0.1296] | -0.4102 | [-0.5252, -0.3094] | 0.971 ABIDE SD | [0.923 to 1.015] |
+
+Z-form point values: r = 0.0576, R² = -0.4102, MAE = 0.971 ABIDE SD (1 SD = 15.16 FIQ points). Raw-form MAE is in FIQ points. The cross-cohort r bootstrap interval includes zero.
+
+### 2. Within-ABIDE reference: same features, site-held-out folds
+
+n = 866, 16 sites, 360 cortical edges. 20 random site-grouped 6-fold designs; whole sites held out in each outer fold; inner 4-fold alpha tuning also holds out whole sites. Intervals below are 2.5–97.5 percentiles across the 20 split designs, not a subject bootstrap.
+
+| Form | Median r [95% split interval] | R² [95% split interval] | MAE [95% split interval] |
+| --- | --- | --- | --- |
+| Quantified IQ (raw FIQ) | 0.3330 [0.3029, 0.3607] | 0.1007 [0.0761, 0.1253] | 11.401 [11.241, 11.547] FIQ points |
+| Z-standardised within ABIDE | 0.3330 [0.3029, 0.3607] | 0.1007 [0.0761, 0.1253] | 0.752 [0.742, 0.762] ABIDE SD |
+
+**Drop from cohort shift:** cross-cohort Z-form r = 0.0576 vs within-ABIDE median r = 0.3330 (gap -0.2754); cross-cohort Z R² = -0.4102 vs within-ABIDE Z R² = 0.1007. The same recipe works inside ABIDE (r = 0.3330), so the loss is cohort shift and preprocessing/covariate mismatch, not an absent ABIDE signal or a broken model recipe.
+
+### 3. Overlapping HCP blocks: rest FC + cortical thickness stack
+
+ABIDE II DCAN has resting-state ROI timeseries in the HCP2016 atlas (360 cortical Glasser parcels match the HCP rest block) and fsLR32k cortical thickness parcellated with the same 360 Glasser parcel matrix. It has no task contrast maps, diffusion connectomes, surface area, myelin or subcortical volumes. The exp12 best four-block stack (task + structural + diffusion + rest, r = 0.6478) therefore cannot be applied; rest FC + thickness is the best stack built from overlapping blocks.
+
+HCP stack trained on n=996: rest block OOF r = 0.4144, thickness block OOF r = 0.2767; NNLS weights rest 0.9485, thickness 0.1291, intercept -8.905 (weights fitted on HCP out-of-fold block scores only; descriptive HCP OOF stack r = 0.4153, not an independent test). Final HCP block models were applied to ABIDE n=866 with no refitting.
+
+| Model | r [bootstrap 95% CI r] | Raw FIQ R² / MAE | Z-form R² / MAE | Z r bootstrap 95% CI |
+| --- | --- | --- | --- | --- |
+| Rest FC alone (Glasser-360) | 0.0576 [-0.0143, 0.1296] | -0.4244 / 14.73 | -0.4102 / 0.971 | [-0.0143, 0.1296] |
+| Cortical thickness alone (Glasser-360) | 0.0699 [-0.0014, 0.1398] | -0.1265 / 12.76 | -0.0816 / 0.825 | [-0.0014, 0.1398] |
+| HCP NNLS stack: rest FC + thickness | 0.0625 [-0.0085, 0.1314] | -0.4175 / 14.65 | -0.4019 / 0.967 | [-0.0085, 0.1314] |
+
+All bootstrap r intervals include zero. The stack Z-form r = 0.0625 [-0.0085, 0.1314] and thickness-only r = 0.0699 [-0.0014, 0.1398]; the stack does not rescue cross-cohort transfer.
+
+### 4. Caveats
+
+- HCP model trained on the 996-subject exp8 complete-4-run cohort; the exp11 n=1,079 rest matrix was not retained in this workspace. Recipe and target are the exp11 recipe; HCP rest-only CV was not rerun here.
+- HCP rest features use MSMAll ICA-FIX cleaned timeseries (no GSR); ABIDE II DCAN filtered ROI timeseries use a different preprocessing stream and a motion proxy (remaining-frame mean FD at 0.5 mm), so cohort shift includes preprocessing and covariate-scale shift beyond scanner/site.
+- ABIDE within-ABIDE reference excludes autism diagnosis to match the transferable HCP covariate set; earlier exp2 full-379-ROI reference with diagnosis was 0.3902.
+- ABIDE II DCAN has no task contrast maps, diffusion connectomes, surface area, myelin or subcortical volumes; only resting FC (360 cortical parcels) and cortical thickness overlap the HCP blocks. The exp12 best four-block stack cannot be transferred; rest + thickness is the best transferable two-block stack.
+- Thickness parcellation uses the HCP-MMP 360 cortical averaging matrix on the fsLR32k dscalar; both cohorts are single-cohort structural features and require matching HCP/ABIDE thickness preprocessing differences.
+- Subject-bootstrap intervals resample ABIDE subjects and measure subject-sampling uncertainty of the cross-cohort evaluation; they do not include HCP training-sample uncertainty or scanner/site sampling uncertainty.
+
+**Aggregate JSON:** `experiments/results/exp18_external_results.json` (also served at `/exp18_external_results.json`). Contains aggregate metrics, bootstrap intervals, block weights and protocol metadata only; no subject rows, subject IDs, raw features or credentials.
+
+<!-- EXP18EX_NOTE_END -->

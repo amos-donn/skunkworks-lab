@@ -1,0 +1,1028 @@
+{
+  "meta": {
+    "experiment": "Experiment 18 - External-cohort transfer check on ABIDE II",
+    "built_utc": "2027-01-01T10:59:57Z",
+    "date": "2027-01-01",
+    "hcp_cohort": "HCP Young Adult (996 subjects with paired 4-run rest FC and Glasser-360 thickness in the exp8 cache)",
+    "abide_cohort": "ABIDE II DCAN derivatives; public fcp-indi bucket; HCP2016 cortical 360 parcels and fsLR32k thickness",
+    "n_hcp_train": 996,
+    "n_abide_rest": 866,
+    "n_abide_sites": 16,
+    "n_abide_thickness": 866,
+    "feature_match": "360 Glasser cortical parcels reordered by name to HCP order; resting edges computed as Fisher-z Pearson from DCAN filtered HCP2016 parcel timeseries; thickness parcellated into the same 360 HCP-MMP parcels",
+    "bootstrap": "1000 subject bootstrap resamples, fixed seed 20270104; 95% percentile interval",
+    "record_line_changed": false,
+    "aggregate_only": true,
+    "subject_overlap_hcp_abide": 0
+  },
+  "cross_cohort_rest": {
+    "stage": "rest",
+    "hcp_model": {
+      "recipe": "exp11 rest-only Glasser-360 ridge: subject edge z-score, training-fold covariate residualisation (age, sex, motion_rest), training standardisation, ridge alpha tuned by inner 4-fold subject-unique CV, MSE, alphas 0.01..100000, covariate add-back",
+      "n_train": 996,
+      "n_features": 64620,
+      "target": "CogTotalComp_AgeAdj",
+      "target_mean": 113.9956,
+      "target_sd": 20.2219,
+      "covariates": [
+        "age",
+        "sex",
+        "motion_rest"
+      ],
+      "alpha_raw": 100000.0,
+      "alpha_z": 100000.0,
+      "inner_residual_r_raw": 0.3567,
+      "inner_residual_r_z": 0.3567,
+      "n_train_note": "996 HCP subjects with complete 4-run rest FC and paired Glasser-360 thickness in the exp8 cache; the exp11 n=1,079 rest matrix was not retained in this workspace. Same exp11 recipe and target."
+    },
+    "abide_cohort": {
+      "n": 866,
+      "n_sites": 16,
+      "n_edges": 64620,
+      "target": "FIQ",
+      "target_mean": 110.612,
+      "target_sd": 15.1574,
+      "covariates": [
+        "age",
+        "sex",
+        "mean_fd_proxy"
+      ],
+      "age_mean": 15.45,
+      "male_fraction": 0.776,
+      "fd_median": 0.1249,
+      "target_filter": "FIQ > 50, age present, baseline-preferred resting scan, >=100 frames, <20 flat ROIs, motion mask available"
+    },
+    "quantified_iq": {
+      "form": "train HCP on raw CogTotalComp_AgeAdj; evaluate ABIDE raw FIQ in IQ points",
+      "point": {
+        "r": 0.057618,
+        "r2": -0.424359,
+        "mae": 14.733769,
+        "n": 866,
+        "pred_mean": 101.5117,
+        "pred_sd": 4.8029,
+        "target_mean": 110.612,
+        "target_sd": 15.1574
+      },
+      "bootstrap": {
+        "n_boot": 1000,
+        "seed": 20270104,
+        "point": {
+          "r": 0.057618,
+          "r2": -0.424359,
+          "mae": 14.733769,
+          "n": 866,
+          "pred_mean": 101.5117,
+          "pred_sd": 4.8029,
+          "target_mean": 110.612,
+          "target_sd": 15.1574
+        },
+        "r": {
+          "median": 0.056211,
+          "ci95_low": -0.014316,
+          "ci95_high": 0.129602
+        },
+        "r2": {
+          "median": -0.423699,
+          "ci95_low": -0.540148,
+          "ci95_high": -0.319572
+        },
+        "mae": {
+          "median": 14.714308,
+          "ci95_low": 13.997054,
+          "ci95_high": 15.405022
+        }
+      },
+      "calibration": {
+        "slope_y_on_pred": 0.1818,
+        "intercept_y_on_pred": 92.1536,
+        "pred_mean": 101.5117,
+        "pred_sd": 4.8029,
+        "target_mean": 110.612,
+        "target_sd": 15.1574
+      }
+    },
+    "z_within_cohort": {
+      "form": "z-score target within each cohort: HCP z for training, ABIDE z for evaluation (cohort mean/SD used for target transform only, not model fitting)",
+      "point": {
+        "r": 0.057618,
+        "r2": -0.410153,
+        "mae": 0.971237,
+        "n": 866,
+        "pred_mean": -0.6173,
+        "pred_sd": 0.2375,
+        "target_mean": 0.0,
+        "target_sd": 1.0
+      },
+      "bootstrap": {
+        "n_boot": 1000,
+        "seed": 20270104,
+        "point": {
+          "r": 0.057618,
+          "r2": -0.410153,
+          "mae": 0.971237,
+          "n": 866,
+          "pred_mean": -0.6173,
+          "pred_sd": 0.2375,
+          "target_mean": 0.0,
+          "target_sd": 1.0
+        },
+        "r": {
+          "median": 0.056211,
+          "ci95_low": -0.014316,
+          "ci95_high": 0.129602
+        },
+        "r2": {
+          "median": -0.409918,
+          "ci95_low": -0.525211,
+          "ci95_high": -0.309435
+        },
+        "mae": {
+          "median": 0.970271,
+          "ci95_low": 0.922547,
+          "ci95_high": 1.014787
+        }
+      },
+      "calibration": {
+        "slope_y_on_pred": 0.2426,
+        "intercept_y_on_pred": 0.1498,
+        "pred_mean": -0.6173,
+        "pred_sd": 0.2375,
+        "target_mean": 0.0,
+        "target_sd": 1.0
+      },
+      "target_transform": {
+        "abide_mean": 110.612,
+        "abide_sd": 15.1574
+      }
+    },
+    "runtime_s": 3.7
+  },
+  "within_abide_rest": {
+    "stage": "within",
+    "n": 866,
+    "n_sites": 16,
+    "n_features": 64620,
+    "protocol": "same 360 Glasser cortical edges as the HCP rest model; exp11-style ridge recipe (subject edge z-score, training-fold covariate residualisation on age, sex, mean FD; training standardisation; alpha tuned inner 4-fold site-grouped CV; covariate add-back). Outer CV: 20 random site-grouped 6-fold partitions (same seed/design sequence as exp2); whole sites held out. No autism-diagnosis covariate so the model matches the transferable HCP model; earlier exp2 anchor 0.3902 used 379 ROIs and included diagnosis.",
+    "n_reps": 20,
+    "n_folds": 6,
+    "alpha_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0,
+      100000.0
+    ],
+    "quantified_iq": {
+      "aggregate": {
+        "r": {
+          "median": 0.333032,
+          "mean": 0.331119,
+          "q25": 0.315846,
+          "q75": 0.341688,
+          "min": 0.29634,
+          "max": 0.36464,
+          "ci95_low": 0.302873,
+          "ci95_high": 0.360674
+        },
+        "r2": {
+          "median": 0.100748,
+          "mean": 0.099348,
+          "q25": 0.08887,
+          "q75": 0.108064,
+          "min": 0.073199,
+          "max": 0.127843,
+          "ci95_low": 0.076149,
+          "ci95_high": 0.125316
+        },
+        "mae": {
+          "median": 11.401338,
+          "mean": 11.399594,
+          "q25": 11.346405,
+          "q75": 11.456726,
+          "min": 11.22609,
+          "max": 11.571909,
+          "ci95_low": 11.240852,
+          "ci95_high": 11.546655
+        }
+      },
+      "replicates": [
+        {
+          "r": 0.339145,
+          "r2": 0.103698,
+          "mae": 11.379393,
+          "n": 866,
+          "pred_mean": 110.2462,
+          "pred_sd": 6.7113,
+          "target_mean": 110.612,
+          "target_sd": 15.1574,
+          "rep": 0
+        },
+        {
+          "r": 0.33275,
+          "r2": 0.098951,
+          "mae": 11.43174,
+          "n": 866,
+          "pred_mean": 109.9321,
+          "pred_sd": 6.541,
+          "target_mean": 110.612,
+          "target_sd": 15.1574,
+          "rep": 1
+        },
+        {
+          "r": 0.32674,
+          "r2": 0.093738,
+          "mae": 11.455995,
+          "n": 866,
+          "pred_mean": 110.6695,
+          "pred_sd": 6.6812,
+          "target_mean": 110.612,
+          "target_sd": 15.1574,
+          "rep": 2
+        },
+        {
+          "r": 0.355389,
+          "r2": 0.122524,
+          "mae": 11.271721,
+          "n": 866,
+          "pred_mean": 110.091,
+          "pred_sd": 6.159,
+          "target_mean": 110.612,
+          "target_sd": 15.1574,
+          "rep": 3
+        },
+        {
+          "r": 0.340608,
+          "r2": 0.107314,
+          "mae": 11.389731,
+          "n": 866,
+          "pred_mean": 110.319,
+          "pred_sd": 6.5458,
+          "target_mean": 110.612,
+          "target_sd": 15.1574,
+          "rep": 4
+        },
+        {
+          "r": 0.35629,
+          "r2": 0.121893,
+          "mae": 11.257168,
+          "n": 866,
+          "pred_mean": 110.1919,
+          "pred_sd": 6.3922,
+          "target_mean": 110.612,
+          "target_sd": 15.1574,
+          "rep": 5
+        },
+        {
+          "r": 0.310093,
+          "r2": 0.082676,
+          "mae": 11.458919,
+          "n": 866,
+          "pred_mean": 110.592,
+          "pred_sd": 6.4601,
+          "target_mean": 110.612,
+          "target_sd": 15.1574,
+          "rep": 6
+        },
+        {
+          "r": 0.337149,
+          "r2": 0.103025,
+          "mae": 11.348156,
+          "n": 866,
+          "pred_mean": 110.0093,
+          "pred_sd": 6.5533,
+          "target_mean": 110.612,
+          "target_sd": 15.1574,
+          "rep": 7
+        },
+        {
+          "r": 0.321185,
+          "r2": 0.092415,
+          "mae": 11.451665,
+          "n": 866,
+          "pred_mean": 109.9196,
+          "pred_sd": 6.2787,
+          "target_mean": 110.612,
+          "target_sd": 15.1574,
+          "rep": 8
+        },
+        {
+          "r": 0.328763,
+          "r2": 0.100825,
+          "mae": 11.403963,
+          "n": 866,
+          "pred_mean": 110.2579,
+          "pred_sd": 6.2252,
+          "target_mean": 110.612,
+          "target_sd": 15.1574,
+          "rep": 9
+        },
+        {
+          "r": 0.31381,
+          "r2": 0.083673,
+          "mae": 11.502463,
+          "n": 866,
+          "pred_mean": 109.5816,
+          "pred_sd": 6.2861,
+          "target_mean": 110.612,
+          "target_sd": 15.1574,
+          "rep": 10
+        },
+        {
+          "r": 0.316525,
+          "r2": 0.090602,
+          "mae": 11.449701,
+          "n": 866,
+          "pred_mean": 110.3594,
+          "pred_sd": 6.2601,
+          "target_mean": 110.612,
+          "target_sd": 15.1574,
+          "rep": 11
+        },
+        {
+          "r": 0.36464,
+          "r2": 0.127843,
+          "mae": 11.22609,
+          "n": 866,
+          "pred_mean": 110.388,
+          "pred_sd": 6.5881,
+          "target_mean": 110.612,
+          "target_sd": 15.1574,
+          "rep": 12
+        },
+        {
+          "r": 0.344926,
+          "r2": 0.111159,
+          "mae": 11.279388,
+          "n": 866,
+          "pred_mean": 110.091,
+          "pred_sd": 6.4627,
+          "target_mean": 110.612,
+          "target_sd": 15.1574,
+          "rep": 13
+        },
+        {
+          "r": 0.346471,
+          "r2": 0.110314,
+          "mae": 11.35066,
+          "n": 866,
+          "pred_mean": 109.7387,
+          "pred_sd": 6.4649,
+          "target_mean": 110.612,
+          "target_sd": 15.1574,
+          "rep": 14
+        },
+        {
+          "r": 0.311545,
+          "r2": 0.079816,
+          "mae": 11.518742,
+          "n": 866,
+          "pred_mean": 110.2507,
+          "pred_sd": 6.6795,
+          "target_mean": 110.612,
+          "target_sd": 15.1574,
+          "rep": 15
+        },
+        {
+          "r": 0.336529,
+          "r2": 0.103214,
+          "mae": 11.341154,
+          "n": 866,
+          "pred_mean": 110.043,
+          "pred_sd": 6.5088,
+          "target_mean": 110.612,
+          "target_sd": 15.1574,
+          "rep": 16
+        },
+        {
+          "r": 0.333314,
+          "r2": 0.100672,
+          "mae": 11.398713,
+          "n": 866,
+          "pred_mean": 110.6772,
+          "pred_sd": 6.5985,
+          "target_mean": 110.612,
+          "target_sd": 15.1574,
+          "rep": 17
+        },
+        {
+          "r": 0.29634,
+          "r2": 0.073199,
+          "mae": 11.571909,
+          "n": 866,
+          "pred_mean": 110.2243,
+          "pred_sd": 6.2829,
+          "target_mean": 110.612,
+          "target_sd": 15.1574,
+          "rep": 18
+        },
+        {
+          "r": 0.310163,
+          "r2": 0.079409,
+          "mae": 11.504605,
+          "n": 866,
+          "pred_mean": 110.3597,
+          "pred_sd": 6.6492,
+          "target_mean": 110.612,
+          "target_sd": 15.1574,
+          "rep": 19
+        }
+      ]
+    },
+    "z_within_cohort": {
+      "aggregate": {
+        "r": {
+          "median": 0.333032,
+          "mean": 0.331119,
+          "q25": 0.315846,
+          "q75": 0.341688,
+          "min": 0.29634,
+          "max": 0.36464,
+          "ci95_low": 0.302873,
+          "ci95_high": 0.360674
+        },
+        "r2": {
+          "median": 0.100748,
+          "mean": 0.099348,
+          "q25": 0.08887,
+          "q75": 0.108064,
+          "min": 0.073199,
+          "max": 0.127843,
+          "ci95_low": 0.076149,
+          "ci95_high": 0.125316
+        },
+        "mae": {
+          "median": 0.752198,
+          "mean": 0.752083,
+          "q25": 0.748574,
+          "q75": 0.755852,
+          "min": 0.740636,
+          "max": 0.763452,
+          "ci95_low": 0.74161,
+          "ci95_high": 0.761786
+        }
+      },
+      "replicates": [
+        {
+          "r": 0.339145,
+          "r2": 0.103698,
+          "mae": 0.75075,
+          "n": 866,
+          "pred_mean": -0.0241,
+          "pred_sd": 0.4428,
+          "target_mean": 0.0,
+          "target_sd": 1.0,
+          "rep": 0
+        },
+        {
+          "r": 0.33275,
+          "r2": 0.098951,
+          "mae": 0.754204,
+          "n": 866,
+          "pred_mean": -0.0449,
+          "pred_sd": 0.4315,
+          "target_mean": 0.0,
+          "target_sd": 1.0,
+          "rep": 1
+        },
+        {
+          "r": 0.32674,
+          "r2": 0.093738,
+          "mae": 0.755804,
+          "n": 866,
+          "pred_mean": 0.0038,
+          "pred_sd": 0.4408,
+          "target_mean": 0.0,
+          "target_sd": 1.0,
+          "rep": 2
+        },
+        {
+          "r": 0.355389,
+          "r2": 0.122524,
+          "mae": 0.743647,
+          "n": 866,
+          "pred_mean": -0.0344,
+          "pred_sd": 0.4063,
+          "target_mean": 0.0,
+          "target_sd": 1.0,
+          "rep": 3
+        },
+        {
+          "r": 0.340608,
+          "r2": 0.107314,
+          "mae": 0.751432,
+          "n": 866,
+          "pred_mean": -0.0193,
+          "pred_sd": 0.4319,
+          "target_mean": 0.0,
+          "target_sd": 1.0,
+          "rep": 4
+        },
+        {
+          "r": 0.35629,
+          "r2": 0.121893,
+          "mae": 0.742687,
+          "n": 866,
+          "pred_mean": -0.0277,
+          "pred_sd": 0.4217,
+          "target_mean": 0.0,
+          "target_sd": 1.0,
+          "rep": 5
+        },
+        {
+          "r": 0.310093,
+          "r2": 0.082676,
+          "mae": 0.755997,
+          "n": 866,
+          "pred_mean": -0.0013,
+          "pred_sd": 0.4262,
+          "target_mean": 0.0,
+          "target_sd": 1.0,
+          "rep": 6
+        },
+        {
+          "r": 0.337149,
+          "r2": 0.103025,
+          "mae": 0.748689,
+          "n": 866,
+          "pred_mean": -0.0398,
+          "pred_sd": 0.4324,
+          "target_mean": 0.0,
+          "target_sd": 1.0,
+          "rep": 7
+        },
+        {
+          "r": 0.321185,
+          "r2": 0.092415,
+          "mae": 0.755518,
+          "n": 866,
+          "pred_mean": -0.0457,
+          "pred_sd": 0.4142,
+          "target_mean": 0.0,
+          "target_sd": 1.0,
+          "rep": 8
+        },
+        {
+          "r": 0.328763,
+          "r2": 0.100825,
+          "mae": 0.752371,
+          "n": 866,
+          "pred_mean": -0.0234,
+          "pred_sd": 0.4107,
+          "target_mean": 0.0,
+          "target_sd": 1.0,
+          "rep": 9
+        },
+        {
+          "r": 0.31381,
+          "r2": 0.083673,
+          "mae": 0.75887,
+          "n": 866,
+          "pred_mean": -0.068,
+          "pred_sd": 0.4147,
+          "target_mean": 0.0,
+          "target_sd": 1.0,
+          "rep": 10
+        },
+        {
+          "r": 0.316525,
+          "r2": 0.090602,
+          "mae": 0.755389,
+          "n": 866,
+          "pred_mean": -0.0167,
+          "pred_sd": 0.413,
+          "target_mean": 0.0,
+          "target_sd": 1.0,
+          "rep": 11
+        },
+        {
+          "r": 0.36464,
+          "r2": 0.127843,
+          "mae": 0.740636,
+          "n": 866,
+          "pred_mean": -0.0148,
+          "pred_sd": 0.4346,
+          "target_mean": 0.0,
+          "target_sd": 1.0,
+          "rep": 12
+        },
+        {
+          "r": 0.344926,
+          "r2": 0.111159,
+          "mae": 0.744153,
+          "n": 866,
+          "pred_mean": -0.0344,
+          "pred_sd": 0.4264,
+          "target_mean": 0.0,
+          "target_sd": 1.0,
+          "rep": 13
+        },
+        {
+          "r": 0.346471,
+          "r2": 0.110314,
+          "mae": 0.748855,
+          "n": 866,
+          "pred_mean": -0.0576,
+          "pred_sd": 0.4265,
+          "target_mean": 0.0,
+          "target_sd": 1.0,
+          "rep": 14
+        },
+        {
+          "r": 0.311545,
+          "r2": 0.079816,
+          "mae": 0.759944,
+          "n": 866,
+          "pred_mean": -0.0238,
+          "pred_sd": 0.4407,
+          "target_mean": 0.0,
+          "target_sd": 1.0,
+          "rep": 15
+        },
+        {
+          "r": 0.336529,
+          "r2": 0.103214,
+          "mae": 0.748228,
+          "n": 866,
+          "pred_mean": -0.0375,
+          "pred_sd": 0.4294,
+          "target_mean": 0.0,
+          "target_sd": 1.0,
+          "rep": 16
+        },
+        {
+          "r": 0.333314,
+          "r2": 0.100672,
+          "mae": 0.752025,
+          "n": 866,
+          "pred_mean": 0.0043,
+          "pred_sd": 0.4353,
+          "target_mean": 0.0,
+          "target_sd": 1.0,
+          "rep": 17
+        },
+        {
+          "r": 0.29634,
+          "r2": 0.073199,
+          "mae": 0.763452,
+          "n": 866,
+          "pred_mean": -0.0256,
+          "pred_sd": 0.4145,
+          "target_mean": 0.0,
+          "target_sd": 1.0,
+          "rep": 18
+        },
+        {
+          "r": 0.310163,
+          "r2": 0.079409,
+          "mae": 0.759011,
+          "n": 866,
+          "pred_mean": -0.0166,
+          "pred_sd": 0.4387,
+          "target_mean": 0.0,
+          "target_sd": 1.0,
+          "rep": 19
+        }
+      ]
+    },
+    "runtime_s": 80.1
+  },
+  "block_stack": {
+    "stage": "stack",
+    "overlap_check": {
+      "resting_fc": "available: ABIDE II DCAN HCP2016 atlas ROI timeseries (360 cortical Glasser parcels match HCP rest block; 19 subcortical excluded)",
+      "thickness": "available: ABIDE II DCAN fsLR32k cortical thickness dscalar, parcellated into the same 360 Glasser parcels",
+      "missing_hcp_blocks": [
+        "task activation contrast maps (no task cope derivatives in the DCAN ABIDE II release)",
+        "diffusion streamline-count connectome",
+        "cortical surface area",
+        "T1w/T2w myelin",
+        "FreeSurfer subcortical volumes"
+      ],
+      "note": "The best exp12 four-block stack (task + structural + diffusion + rest, r=0.6478) cannot be transferred because ABIDE II DCAN lacks task contrast maps and diffusion connectomes, and has only thickness among the four structural measurements. The best stack from overlapping blocks is rest FC + cortical thickness."
+    },
+    "hcp_stack": {
+      "blocks": [
+        "rest_fc_glasser360",
+        "cortical_thickness_glasser360"
+      ],
+      "recipe": "each block row-z-scored; exp11 ridge recipe per block (alpha tuned inner 4-fold subject-unique CV); NNLS nonnegative weights + free intercept learned on 4-fold subject OOF block scores on HCP only; final block models trained on all HCP and combined; applied to ABIDE without refitting",
+      "n_train": 996,
+      "n_abide_with_thickness": 866,
+      "rest_alpha": 100000.0,
+      "thickness_alpha": 10000.0,
+      "nnls_weights": {
+        "rest_fc": 0.9485213660677189,
+        "cortical_thickness": 0.12914188354107647
+      },
+      "nnls_intercept": -8.905187864778327,
+      "hcp_oof_r_rest": 0.414419,
+      "hcp_oof_r_thickness": 0.2767,
+      "hcp_oof_r_stack": 0.415337,
+      "hcp_oof_note": "descriptive HCP OOF block/stack scores; NNLS weights were fitted on these OOF scores, so the OOF stack r is not an independent test."
+    },
+    "abide_stack_subset": {
+      "n": 866,
+      "n_without_thickness": 0,
+      "target_mean": 110.612,
+      "target_sd": 15.1574
+    },
+    "models": {
+      "rest_only": {
+        "quantified_iq": {
+          "point": {
+            "r": 0.057618,
+            "r2": -0.424359,
+            "mae": 14.733769,
+            "n": 866,
+            "pred_mean": 101.5117,
+            "pred_sd": 4.8029,
+            "target_mean": 110.612,
+            "target_sd": 15.1574
+          },
+          "bootstrap": {
+            "n_boot": 1000,
+            "seed": 20270104,
+            "point": {
+              "r": 0.057618,
+              "r2": -0.424359,
+              "mae": 14.733769,
+              "n": 866,
+              "pred_mean": 101.5117,
+              "pred_sd": 4.8029,
+              "target_mean": 110.612,
+              "target_sd": 15.1574
+            },
+            "r": {
+              "median": 0.056211,
+              "ci95_low": -0.014316,
+              "ci95_high": 0.129602
+            },
+            "r2": {
+              "median": -0.423699,
+              "ci95_low": -0.540148,
+              "ci95_high": -0.319572
+            },
+            "mae": {
+              "median": 14.714308,
+              "ci95_low": 13.997054,
+              "ci95_high": 15.405022
+            }
+          }
+        },
+        "z_within_cohort": {
+          "point": {
+            "r": 0.057618,
+            "r2": -0.410153,
+            "mae": 0.971237,
+            "n": 866,
+            "pred_mean": -0.6173,
+            "pred_sd": 0.2375,
+            "target_mean": 0.0,
+            "target_sd": 1.0
+          },
+          "bootstrap": {
+            "n_boot": 1000,
+            "seed": 20270104,
+            "point": {
+              "r": 0.057618,
+              "r2": -0.410153,
+              "mae": 0.971237,
+              "n": 866,
+              "pred_mean": -0.6173,
+              "pred_sd": 0.2375,
+              "target_mean": 0.0,
+              "target_sd": 1.0
+            },
+            "r": {
+              "median": 0.056211,
+              "ci95_low": -0.014316,
+              "ci95_high": 0.129602
+            },
+            "r2": {
+              "median": -0.409918,
+              "ci95_low": -0.525211,
+              "ci95_high": -0.309435
+            },
+            "mae": {
+              "median": 0.970271,
+              "ci95_low": 0.922547,
+              "ci95_high": 1.014787
+            }
+          }
+        }
+      },
+      "thickness_only": {
+        "quantified_iq": {
+          "point": {
+            "r": 0.069924,
+            "r2": -0.126501,
+            "mae": 12.756081,
+            "n": 866,
+            "pred_mean": 110.98,
+            "pred_sd": 6.5417,
+            "target_mean": 110.612,
+            "target_sd": 15.1574
+          },
+          "bootstrap": {
+            "n_boot": 1000,
+            "seed": 20270104,
+            "point": {
+              "r": 0.069924,
+              "r2": -0.126501,
+              "mae": 12.756081,
+              "n": 866,
+              "pred_mean": 110.98,
+              "pred_sd": 6.5417,
+              "target_mean": 110.612,
+              "target_sd": 15.1574
+            },
+            "r": {
+              "median": 0.069909,
+              "ci95_low": -0.0014,
+              "ci95_high": 0.139822
+            },
+            "r2": {
+              "median": -0.127478,
+              "ci95_low": -0.193128,
+              "ci95_high": -0.062315
+            },
+            "mae": {
+              "median": 12.765669,
+              "ci95_low": 12.11223,
+              "ci95_high": 13.406146
+            }
+          }
+        },
+        "z_within_cohort": {
+          "point": {
+            "r": 0.069924,
+            "r2": -0.081647,
+            "mae": 0.825271,
+            "n": 866,
+            "pred_mean": -0.1491,
+            "pred_sd": 0.3235,
+            "target_mean": 0.0,
+            "target_sd": 1.0
+          },
+          "bootstrap": {
+            "n_boot": 1000,
+            "seed": 20270104,
+            "point": {
+              "r": 0.069924,
+              "r2": -0.081647,
+              "mae": 0.825271,
+              "n": 866,
+              "pred_mean": -0.1491,
+              "pred_sd": 0.3235,
+              "target_mean": 0.0,
+              "target_sd": 1.0
+            },
+            "r": {
+              "median": 0.069909,
+              "ci95_low": -0.0014,
+              "ci95_high": 0.139822
+            },
+            "r2": {
+              "median": -0.082469,
+              "ci95_low": -0.139787,
+              "ci95_high": -0.030824
+            },
+            "mae": {
+              "median": 0.825344,
+              "ci95_low": 0.781925,
+              "ci95_high": 0.866517
+            }
+          }
+        }
+      },
+      "rest_plus_thickness": {
+        "quantified_iq": {
+          "point": {
+            "r": 0.062486,
+            "r2": -0.417535,
+            "mae": 14.649879,
+            "n": 866,
+            "pred_mean": 101.713,
+            "pred_sd": 5.1461,
+            "target_mean": 110.612,
+            "target_sd": 15.1574
+          },
+          "bootstrap": {
+            "n_boot": 1000,
+            "seed": 20270104,
+            "point": {
+              "r": 0.062486,
+              "r2": -0.417535,
+              "mae": 14.649879,
+              "n": 866,
+              "pred_mean": 101.713,
+              "pred_sd": 5.1461,
+              "target_mean": 110.612,
+              "target_sd": 15.1574
+            },
+            "r": {
+              "median": 0.061137,
+              "ci95_low": -0.008526,
+              "ci95_high": 0.131372
+            },
+            "r2": {
+              "median": -0.417711,
+              "ci95_low": -0.535921,
+              "ci95_high": -0.311773
+            },
+            "mae": {
+              "median": 14.631308,
+              "ci95_low": 13.904848,
+              "ci95_high": 15.313806
+            }
+          }
+        },
+        "z_within_cohort": {
+          "point": {
+            "r": 0.062486,
+            "r2": -0.401877,
+            "mae": 0.966593,
+            "n": 866,
+            "pred_mean": -0.6074,
+            "pred_sd": 0.2545,
+            "target_mean": 0.0,
+            "target_sd": 1.0
+          },
+          "bootstrap": {
+            "n_boot": 1000,
+            "seed": 20270104,
+            "point": {
+              "r": 0.062486,
+              "r2": -0.401877,
+              "mae": 0.966593,
+              "n": 866,
+              "pred_mean": -0.6074,
+              "pred_sd": 0.2545,
+              "target_mean": 0.0,
+              "target_sd": 1.0
+            },
+            "r": {
+              "median": 0.061137,
+              "ci95_low": -0.008526,
+              "ci95_high": 0.131372
+            },
+            "r2": {
+              "median": -0.401433,
+              "ci95_low": -0.516136,
+              "ci95_high": -0.300515
+            },
+            "mae": {
+              "median": 0.965582,
+              "ci95_low": 0.917541,
+              "ci95_high": 1.01048
+            }
+          }
+        }
+      }
+    },
+    "runtime_s": 5.9
+  },
+  "comparison": {
+    "within_abide_median_r": 0.333032,
+    "within_abide_z_median_r": 0.333032,
+    "cross_cohort_raw_r": 0.057618,
+    "cross_cohort_z_r": 0.057618,
+    "drop_cross_minus_within_r": -0.2754,
+    "drop_note": "Cross-cohort z-form r minus within-ABIDE site-held-out median r. The within-ABIDE reference uses the same 360 cortical edges, subject-z preprocessing, age/sex/motion covariates and exp11 ridge recipe, with outer site-held-out folds and inner site-grouped alpha tuning. Earlier exp2 anchor (0.3902) used 379 ROIs and included autism diagnosis as a covariate.",
+    "honest_form": "z_within_cohort",
+    "honest_form_reason": "HCP CogTotalComp_AgeAdj and ABIDE FIQ use different IQ scales and cohort means/SDs. The z-standardised within-cohort form puts both targets on each cohort's own SD scale and is the honest comparison for R2 and MAE; raw quantified IQ is reported beside it to show absolute calibration. Pearson r is invariant to linear target rescaling, so raw and z forms give the same ranking correlation apart from tiny alpha-grid differences.",
+    "signal_transfer": "no_clear_transfer",
+    "plain_answer": "No clear resting-signal transfer: cross-cohort z-form r = 0.0576 (subject-bootstrap 95% CI -0.0143 to 0.1296 includes zero), versus within-ABIDE site-held-out median r = 0.3330; gap -0.2754."
+  },
+  "verdict": {
+    "signal_transfers": "no_clear_transfer",
+    "plain_answer": "No clear resting-signal transfer: cross-cohort z-form r = 0.0576 (subject-bootstrap 95% CI -0.0143 to 0.1296 includes zero), versus within-ABIDE site-held-out median r = 0.3330; gap -0.2754.",
+    "record_line": "Unchanged. Experiment 18 is an external transfer check and does not set or alter the hero record line.",
+    "owner_needs": "No new data or action needed for this check. The result is one external cohort with mismatched HCP vs ABIDE preprocessing; if stronger transfer is wanted, the next step is harmonised resting preprocessing or site-level calibration, not another same-cohort record claim."
+  },
+  "caveats": [
+    "HCP model trained on the 996-subject exp8 complete-4-run cohort; the exp11 n=1,079 rest matrix was not retained in this workspace. Recipe and target are the exp11 recipe; HCP rest-only CV was not rerun here.",
+    "HCP rest features use MSMAll ICA-FIX cleaned timeseries (no GSR); ABIDE II DCAN filtered ROI timeseries use a different preprocessing stream and a motion proxy (remaining-frame mean FD at 0.5 mm), so cohort shift includes preprocessing and covariate-scale shift beyond scanner/site.",
+    "ABIDE within-ABIDE reference excludes autism diagnosis to match the transferable HCP covariate set; earlier exp2 full-379-ROI reference with diagnosis was 0.3902.",
+    "ABIDE II DCAN has no task contrast maps, diffusion connectomes, surface area, myelin or subcortical volumes; only resting FC (360 cortical parcels) and cortical thickness overlap the HCP blocks. The exp12 best four-block stack cannot be transferred; rest + thickness is the best transferable two-block stack.",
+    "Thickness parcellation uses the HCP-MMP 360 cortical averaging matrix on the fsLR32k dscalar; both cohorts are single-cohort structural features and require matching HCP/ABIDE thickness preprocessing differences.",
+    "Subject-bootstrap intervals resample ABIDE subjects and measure subject-sampling uncertainty of the cross-cohort evaluation; they do not include HCP training-sample uncertainty or scanner/site sampling uncertainty."
+  ],
+  "artifacts": {
+    "results_json_repo": "experiments/results/exp18_external_results.json",
+    "results_json_site": "site/public/exp18_external_results.json",
+    "scripts": [
+      "experiments/exp18_external/exp18_external_common.py",
+      "experiments/exp18_external/exp18_external_prepare.py",
+      "experiments/exp18_external/exp18_external_models.py",
+      "experiments/exp18_external/exp18_external_run.py",
+      "experiments/exp18_external/exp18_external_aggregate.py",
+      "experiments/exp18_external/exp18_external_site_update.py",
+      "experiments/exp18_external/exp18_external_notebook_update.py"
+    ]
+  }
+}

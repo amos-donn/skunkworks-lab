@@ -1,0 +1,36 @@
+name: Publish Experiment 10
+on:
+  push:
+    branches: [main]
+    paths:
+      - exp10_ready.txt
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download and unpack Experiment 10 files
+        run: |
+          curl -fsSL https://knukworks-lab-5wmjsg-preview.freebuff.site/exp10_bundle_tmp.tar.xz -o /tmp/exp10_bundle.tar.xz
+          echo "0a0e65f5b98173330880dab87921948276aa4453e428c5ea4e34d53ba19aac3a  /tmp/exp10_bundle.tar.xz" | sha256sum -c -
+          tar -xJf /tmp/exp10_bundle.tar.xz -C .
+      - name: Update site and notebook
+        run: |
+          python3 experiments/exp10_hcp/site_update_exp10.py
+          python3 experiments/exp10_hcp/notebook_update_exp10.py
+      - name: Commit Experiment 10 and clean up
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q -f exp10_ready.txt .github/workflows/exp10-publish.yml || true
+          git add experiments/exp10_hcp experiments/results site/public notebook/LAB_NOTEBOOK.md
+          git commit -m "Add Experiment 10: stack gap, multi-task stacks and all HCP task families [skip ci]" -m "All-7-task Schaefer-200 stack family-batch-grouped median r = 0.6391 (subject-unique 0.6477) vs previous best WM single 0.5548/0.5605; WM+relational full n=979 Schaefer 0.5781/0.5878. Gap: prefix n=500 0.5882 vs random-500 median 0.5206 and full n=979 0.5443; cohort composition, not feature scaling. NNLS/nested blend improve Glasser stacks but not Schaefer all-task concat; LOTO removes WM worst (-0.0586 family10)." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freffbuff.com>"
+          for i in 1 2 3; do
+            git push origin HEAD:main && break
+            sleep 3
+            git pull --rebase origin main || exit 1
+          done

@@ -2703,3 +2703,113 @@ There is only **one site and one scanner** (UNAM Juriquilla 3T Philips Achieva),
 **Aggregate JSON:** `experiments/results/exp22_external_results.json` (also served at `/exp22_external_results.json`). Contains aggregate metrics, bootstrap intervals, weights and protocol metadata only; no subject rows, subject IDs, raw images or credentials.
 
 <!-- EXP22EX_NOTE_END -->
+
+<!-- EXP23LG_NOTE_START -->
+## Experiment 23 - Larger-n HCP Young Adult stack (n=979)
+
+**Date:** 2027-01-01. **Status:** complete. **Cohort:** HCP Young Adult open access, n = 979 (960 original all-7-task-complete + 19 with WM and relational usable but 1-2 other tasks missing). **Stack:** five Schaefer task scales + 86-contrast score + exact-S3 Schaefer-200 rest. **Record line:** unchanged at 0.6802. **Aggregate-only JSON:** `experiments/results/exp23_largen_results.json`.
+
+### Plain answer
+
+- HCP Young Adult set with quantified IQ, cleaned rest and usable WM + relational tasks: n = 979 (960 all-7-task + 19 with WM and relational but 1-2 other tasks missing). Task coverage: wm 979, relational 979, social 976, motor 973, language 976, emotion 975, gambling 975. Full n=979 stack median r = 0.6799 [95% CI 0.6689, 0.6837] vs published 960-subject 0.6802; paired delta r = -0.0003 [-0.0056, +0.0041], 9/20 seeds with full 979 better. Against a resampled 960-of-979 subset, paired delta r = -0.0008 [-0.0079, +0.0054], 7/20 seeds with full 979 better; interval excludes zero: False. Learning curve stack r: n=480 0.6900, n=700 0.6799, n=960 0.6802, full n=979 0.6799. More subjects did not buy measurable accuracy here: the full 979-subject stack did not beat the published 960-subject 0.6802 result or the resampled 960-of-979 subset (both paired intervals include zero). The curve is flat from n=700 through n=979 (0.6799, 0.6802, 0.6799), while the n=480 prefix is higher (0.6900), so stack r does not rise with sample size here. Record line: unchanged at 0.6802.
+- **Needs from the owner:** No action on the record. To test accuracy beyond the HCP ceiling, a larger external cohort behind a data agreement with preprocessed MNI BOLD (or fMRIPrep derivatives), resting + working-memory task, full-scale IQ, and more than one site/scanner is needed. Adding 19 HCP subjects cannot settle whether more subjects buy accuracy; only 17 otherwise usable HCP subjects lack relational and 191 of the 1,187 behavioral-target subjects lack the cleaned rest/WM/motion base.
+
+### 1. Full cohort definition and task coverage
+
+- **Rule:** HCP Young Adults with quantified IQ (`CogTotalComp_AgeAdj`, y_total in the exp8 cohort JSON), a cleaned resting set (four MSMAll ICA-FIX hp2000_clean runs, exact-S3 extraction) and usable task maps for at least working memory (`wm`, cope11 2BK-0BK) and relational (`relational`, cope4 REL-MATCH). No outcome-based filtering.
+- **Exact n = 979:** base pool 996 subjects with IQ + cleaned rest + usable WM; 17 of those lack a usable relational task, leaving 979. Original 960 all-7-task-complete subjects are all inside this set; 19 subjects are added. Of 1,187 behavioral-target HCP subjects, 191 lack the cleaned rest/WM/motion base in the exp8 cohort.
+
+**Task coverage counts among the 979:** wm 979/979; relational 979/979; social 976/979; motor 973/979; language 976/979; emotion 975/979; gambling 975/979.
+
+| WM,Rel,Soc,Mot,Lan,Emo,Gam pattern | n | Missing tasks |
+| --- | --- | --- |
+| 1111111 | 960 | none |
+| 1110111 | 5 | motor |
+| 1111101 | 4 | emotion |
+| 1101111 | 3 | social |
+| 1111011 | 3 | language |
+| 1111110 | 3 | gambling |
+| 1110110 | 1 | motor, gambling |
+
+- **Missing cells:** 20 missing subject-task cells out of 6,853 (979 x 7; 18 subjects miss one non-WM/relational task, one misses motor and gambling). Scale-1000 missing feature cells 19960; 86-contrast missing scalar cells 239520 (240 contrast rows x 998 parcels); rest edges missing 0. Missing feature cells are filled by per-feature medians of observed outer-training rows only; outer-test features and outer-fold targets never enter imputation. Missing task motion covariates are median-imputed from outer-training values by the existing prepare_outer() recipe.
+- **Extraction:** 19 extra subjects; exact-S3 rest from four runs per subject (streamed; no raw images written); 86-contrast maps for the tasks each subject has (Schaefer-1000, 998 populated parcels). Validation: 960 rest row-z vs exp20 max abs 0.0; extra scale-1000 selected-7 vs 86-contrast max abs 9.5e-07.
+
+### 2. Features, missingness and nested protocol
+
+- **Base scores:** five Schaefer task scales (100, 200, 400, 600, 1000 parcels; seven selected task contrasts concatenated, per-subject row-z within each observed task block, training-fold covariate residualisation and standardisation, ridge with inner 4-fold subject-unique alpha tuning on the 0.01-100000 grid); the 86-contrast Schaefer-1000 ridge score; and the exact-S3 Schaefer-200 resting FC score (19,900 edges, four cleaned runs).
+- **Stack:** NNLS with free intercept learned on inner-OOF base scores inside each outer-training fold only; inputs are the five scale scores + exact-S3 rest + 86-contrast score, applied to outer-test base scores. Same 20 fresh family-batch-grouped split seeds as exp17/exp20 (20270103 + 1000*r, 10 folds each), same inner 4-fold alpha tuning, same covariates (age, sex, seven task motions).
+- **Training-fold-only missingness:** all missing task feature cells (scale and 86-contrast) use a per-feature median computed from observed rows in that outer-training fold; the same training medians fill outer-test missing cells before residualisation and standardisation. No outer-fold target and no outer-test feature statistic is used.
+- **Learning curve subsets:** n=480 and n=700 are nested prefixes (sorted subject IDs) of the original 960 all-7-task-complete subset; n=960 is the published exp20 0.6802 result on that exact subset; full n=979 is the new larger set. Each point uses the same 20 fresh seed designs, recomputed on its sample.
+- **Resampled 960 control:** one pre-specified random 960-of-979 subset without replacement (numpy default_rng seed 20270123), rerun with the same 20 seeds and missing-cell handling.
+
+### 3. Results
+
+| Config | n | Definition | Stack median r | 95% CI across 20 seeds | Mean r | R² median | MAE median (IQ pts) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| n480 | 480 | first 480 sorted subjects of original 960 all-7-task subset | 0.6900 | [0.6833, 0.6997] | 0.6899 | 0.4757 | 12.228 |
+| n700 | 700 | first 700 sorted subjects of original 960 all-7-task subset | 0.6799 | [0.6718, 0.6850] | 0.6792 | 0.4615 | 12.340 |
+| n960_published | 960 | original 960 all-7-task subset (published exp20 0.6802) | 0.6802 | [0.6706, 0.6853] | 0.6796 | 0.4619 | 11.916 |
+| full979 | 979 | all 979 IQ + cleaned rest + WM & relational usable subjects | 0.6799 | [0.6689, 0.6837] | 0.6788 | 0.4617 | 11.896 |
+
+**Full n=979 vs published 0.6802 (960):** paired seed Δr = -0.0003 [-0.0056, +0.0041] (9/20 first named config better; excludes zero: False); bootstrap median Δr 95% CI [-0.0029, 0.0015].
+
+**Full n=979 vs resampled 960-of-979:** paired seed Δr = -0.0008 [-0.0079, +0.0054] (7/20 first named config better; excludes zero: False); bootstrap median Δr 95% CI [-0.004, 0.0003].
+
+**Paired fresh-seed comparisons (all on the 20 shared seeds):**
+
+Δr = first named config minus second named config.
+
+| Comparison | Median Δr | Paired 95% interval | Seeds first better/20 | Excludes zero |
+| --- | --- | --- | --- | --- |
+| Full 979 minus published 960 (0.6802) | -0.0003 | [-0.0056, +0.0041] | 9 | False |
+| Full 979 minus resampled 960-of-979 | -0.0008 | [-0.0079, +0.0054] | 7 | False |
+| Resampled 960 minus published 960 | +0.0000 | [-0.0040, +0.0090] | 10 | False |
+| Full 979 minus n=700 prefix | -0.0012 | [-0.0090, +0.0092] | 9 | False |
+| Full 979 minus n=480 prefix | -0.0106 | [-0.0228, -0.0009] | 1 | True |
+| Published 960 minus n=700 prefix | +0.0005 | [-0.0097, +0.0096] | 11 | False |
+| n=700 prefix minus n=480 prefix | -0.0099 | [-0.0265, -0.0003] | 1 | True |
+
+### 4. Full n=979 base scores and stack weights
+
+| Model (full n=979) | Median r [95% CI across 20 seeds] |
+| --- | --- |
+| Schaefer-100 task score | 0.6059 [0.5969, 0.6125] |
+| Schaefer-200 task score | 0.6380 [0.6316, 0.6476] |
+| Schaefer-400 task score | 0.6372 [0.6266, 0.6478] |
+| Schaefer-600 task score | 0.6260 [0.6156, 0.6350] |
+| Schaefer-1000 task score | 0.6425 [0.6307, 0.6520] |
+| 86-contrast Schaefer-1000 score | 0.6483 [0.6412, 0.6542] |
+| Exact-S3 Schaefer-200 rest score | 0.4924 [0.4777, 0.5006] |
+| Seven-input NNLS stack | 0.6799 [0.6689, 0.6837] |
+
+| Stack input | Median weight | Mean | Q25–Q75 | Nonzero across folds |
+| --- | --- | --- | --- | --- |
+| schaefer100_task | 0.0000 | 0.0000 | 0.0000–0.0000 | 0.0% |
+| schaefer200_task | 0.0444 | 0.0748 | 0.0000–0.1298 | 67.5% |
+| schaefer400_task | 0.1066 | 0.1195 | 0.0000–0.2044 | 72.0% |
+| schaefer600_task | 0.0000 | 0.0034 | 0.0000–0.0000 | 4.5% |
+| schaefer1000_task | 0.2443 | 0.2506 | 0.1580–0.3527 | 92.0% |
+| rest_block_exact_s3_schaefer200 | 0.2453 | 0.2430 | 0.2191–0.2690 | 100.0% |
+| full86_contrast | 0.5118 | 0.5068 | 0.4673–0.5408 | 100.0% |
+| intercept | -22.764 | -22.625 | — | — |
+
+### 5. Record decision
+
+- **Record set:** NO. Rule: Set record to full n=979 median r only if full beats BOTH the published 960-subject 0.6802 stack and a resampled 960-of-979 subset on the same 20 fresh seeds, with both paired 95% intervals above zero. Otherwise keep 0.6802.
+- **Record line:** before 0.6802; after 0.6802.
+- **What was found:** HCP Young Adult set with quantified IQ, cleaned rest and usable WM + relational tasks: n = 979 (960 all-7-task + 19 with WM and relational but 1-2 other tasks missing). Task coverage: wm 979, relational 979, social 976, motor 973, language 976, emotion 975, gambling 975. Full n=979 stack median r = 0.6799 [95% CI 0.6689, 0.6837] vs published 960-subject 0.6802; paired delta r = -0.0003 [-0.0056, +0.0041], 9/20 seeds with full 979 better. Against a resampled 960-of-979 subset, paired delta r = -0.0008 [-0.0079, +0.0054], 7/20 seeds with full 979 better; interval excludes zero: False. Learning curve stack r: n=480 0.6900, n=700 0.6799, n=960 0.6802, full n=979 0.6799. More subjects did not buy measurable accuracy here: the full 979-subject stack did not beat the published 960-subject 0.6802 result or the resampled 960-of-979 subset (both paired intervals include zero). The curve is flat from n=700 through n=979 (0.6799, 0.6802, 0.6799), while the n=480 prefix is higher (0.6900), so stack r does not rise with sample size here. Record line: unchanged at 0.6802.
+- **Needs from the owner:** No action on the record. To test accuracy beyond the HCP ceiling, a larger external cohort behind a data agreement with preprocessed MNI BOLD (or fMRIPrep derivatives), resting + working-memory task, full-scale IQ, and more than one site/scanner is needed. Adding 19 HCP subjects cannot settle whether more subjects buy accuracy; only 17 otherwise usable HCP subjects lack relational and 191 of the 1,187 behavioral-target subjects lack the cleaned rest/WM/motion base.
+
+### 6. Caveats
+
+- The larger set adds only 19 subjects to the original 960 all-7-task-complete set; all 19 have WM and relational but 1-2 of the other five tasks missing (20 missing subject-task cells across 979). Missing task feature cells and motion covariates are handled by training-fold medians only; no outer-fold target is used.
+- The n=480 prefix gives a higher stack r (0.6900) than n=700-979 (~0.680); this matches the cohort-composition effects seen for sorted HCP prefixes in exp10 and is not evidence that fewer subjects are better. The curve does not rise with n; it drops from 480 to 700 and then is flat.
+- The 86-contrast ridge score and per-scale task ridge scores are rebuilt on the larger cohort with the added missingness; base scores for complete 960 subjects are not identical to exp20 because those 19 subjects can enter training folds and missing-cell handling changes the feature matrix for all folds where the 19 subjects are in training/test.
+- Task coverage counts: social 976, motor 973, language 976, emotion 975, gambling 975 of 979; WM and relational are 979/979. One subject is missing two tasks (motor and gambling); 18 are missing one non-WM/relational task.
+- The learning curve n=480/n=700 points use sorted-ID prefixes of the original 960 complete subset, not random subsets; n=960 is the published exp20 run on the same 960, and full n=979 is a different sample (adds 19 subjects and missing-cell handling). Points are descriptive; only paired fresh-seed tests are reported as intervals.
+- The resampled 960 control is one pre-specified random subset (seed 20270123), not a full resampling distribution over all 960-of-979 draws; the interval covers fresh-seed pairing conditional on that subset.
+- All numbers are one cohort (HCP Young Adult) with open-access data; no cross-cohort or out-of-site claim is made.
+
+**Aggregate JSON:** `experiments/results/exp23_largen_results.json` (also served at `/exp23_largen_results.json`). Aggregate metrics, intervals, weights and protocol metadata only; no subject rows, subject IDs, raw images or credentials.
+
+<!-- EXP23LG_NOTE_END -->

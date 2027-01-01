@@ -1,0 +1,74 @@
+{
+  "experiment": "Experiment 0 - HCP Open Access Data Use Terms compliance pass",
+  "date": "2027-01-01",
+  "acknowledgment_text": "Data were provided [in part] by the Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657) funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research; and by the McDonnell Center for Systems Neuroscience at Washington University.",
+  "checks": {
+    "site_footer_ack_exact": true,
+    "readme_ack_exact": true,
+    "notebook_header_ack_exact": true,
+    "readme_data_use_link": true,
+    "site_footer_data_use_link": true,
+    "data_use_md_exists": true,
+    "site_data_use_md_exists_and_identical": true
+  },
+  "data_use": {
+    "root": "DATA_USE.md",
+    "site_copy": "site/public/DATA_USE.md",
+    "served_path": "/DATA_USE.md",
+    "terms": "same HCP Open Access Data Use Terms",
+    "no_raw_hcp_images": true,
+    "no_subject_identifiers": true,
+    "users_must_not_identify_participants": true
+  },
+  "cleanup": {
+    "hcp_csv_ids_removed": 960,
+    "csv_rows": 960,
+    "hcp_code_comment_ids_removed": 1,
+    "abide_json_subject_keys_anonymized": 18,
+    "abide_pairs": 18,
+    "abide_prose_files_cleaned": 4
+  },
+  "scan": {
+    "tracked_files": 609,
+    "worktree_files_scanned": 614,
+    "site_public_files": 218,
+    "hcp_cohort_ids_checked": 960,
+    "hcp_cohort_id_token_matches": 0,
+    "hcp_sub_prefix_matches": 0,
+    "hcp_id_match_files": [],
+    "abide_subject_identifier_matches": 0,
+    "abide_station_id_matches": 0,
+    "abide_five_digit_json_key_matches": 0,
+    "abide_json_token_matches": 0,
+    "site_public_hcp_id_matches": 0,
+    "site_public_hcp_sub_matches": 0,
+    "site_public_abide_identifier_matches": 0,
+    "raw_mri_or_matrix_files": [],
+    "repo_raster_image_files": [
+      "site_exp2_preview.png",
+      "site_preview.png"
+    ],
+    "site_public_raw_mri_or_matrix_files": [],
+    "site_public_raster_image_files": [],
+    "raw_hcp_images_found": 0,
+    "access_key_matches": 0,
+    "access_key_match_files": [],
+    "sensitive_credential_files": [],
+    "subject_identifiers_found": 0
+  },
+  "site": {
+    "site_footer_credit": true,
+    "site_footer_data_use_link": true,
+    "layout_change": "one small credit line in the footer; no CSS or layout change",
+    "raw_images_on_site": [],
+    "subject_identifiers_on_site": 0,
+    "access_keys_on_site": 0
+  },
+  "all_checks_pass": true,
+  "notes": [
+    "No raw HCP images, NIfTI/DICOM files, connectivity matrices, subject identifiers or access keys are in the repository or site/public.",
+    "The repository keeps two non-data site screenshot PNGs at its root (site_preview.png and site_exp2_preview.png) and the site keeps its vector favicon.svg; none are raw data images.",
+    "Scripts read HCP S3 access credentials from an external credentials file at runtime; no literal key is committed.",
+    "Subject identifiers were removed from the old per-subject rest-score CSV (kept as anonymous row labels), two old reliability result JSON copies (keys mapped to pair_01..pair_18) and old prose/code comments."
+  ]
+}

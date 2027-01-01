@@ -33,7 +33,7 @@ os.makedirs(EXP13_CACHE, exist_ok=True)
 
 # HCP task contrast (cope) names, in cope-number order, exactly as listed in
 # each task's level-2 Contrasts.txt (line c = cope c). Verified from the S3
-# release for HCP subject 100307; filenames are
+# release for one HCP subject; filenames are
 # tfMRI_<TASK>_hp200_s2_level2_MSMAll.feat/GrayordinatesStats/cope<c>.feat/cope1.dtseries.nii
 CONTRASTS_BY_TASK = {
     "wm": [

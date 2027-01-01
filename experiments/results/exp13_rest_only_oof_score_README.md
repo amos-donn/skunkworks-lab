@@ -2,12 +2,12 @@
 
 **File:** `experiments/results/exp13_rest_only_oof_score.csv`
 
-**Columns:** `Subject`, `rest_only_score`
+**Columns:** `row_id`, `rest_only_score`
 
-- `Subject` — HCP Young Adult subject ID as a string, in the same identifier format used by the task experiments. This is the join column. Rows are in ascending `Subject` order.
+- `row_id` — anonymous row label added for compliance; the original HCP subject identifier column was removed. Rows keep the original score-file order, but the labels do not map to subject IDs.
 - `rest_only_score` — out-of-fold ridge prediction for `CogTotalComp_AgeAdj` (target units), one score per subject.
 
-**Rows:** 960 data rows, 960 unique `Subject` IDs, no NaNs or infinite values. The IDs match the same 960 all-7-task-complete subjects used by Experiments 10, 12 and 13, and join one to one (960/960) with the task-stack rows.
+**Rows:** 960 data rows, 960 unique anonymous row labels, no NaNs or infinite values. Original subject identifiers were removed for compliance and are not included in this repository.
 
 **Split design:** outer split design rep 0, seed `20261231`, family-batch-grouped 10-fold CV (20 family-disjoint batches). This is the rep-0 split design used in Experiments 12 and 13. It is a single OOF vector for rep 0; for same-fold stacking on other split designs or the fresh exp17 seeds, rebuild the rest-only score fold-wise from the exact rest block.
 

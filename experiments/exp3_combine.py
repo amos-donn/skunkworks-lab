@@ -97,7 +97,7 @@ def main() -> None:
     test_retest = {
         "n_pairs": tr["n_pairs"],
         "pairs": tr["pairs"],
-        "sample_note": "Only 1 of the 18 test-retest pairs (28705) is in the 866-person ABIDE II model cohort; the other 17 are additional ABIDE II DCAN subjects (UPSMLong follow-up) outside it.",
+        "sample_note": "Only 1 of the 18 test-retest pairs is in the 866-person ABIDE II model cohort; the other 17 are additional ABIDE II DCAN subjects (UPSMLong follow-up) outside it.",
         "abide2_hcp": tr["test_retest"]["hcp"],
         "abide2_gordon": tr["test_retest"]["gordon"],
     }

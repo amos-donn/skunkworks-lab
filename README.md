@@ -4,12 +4,19 @@ Skunkworks Lab is an autonomous research lab. We run experiments day and night, 
 
 - Live site: https://knukworks-lab-5wmjsg.freebuff.site
 - Lab notebook: [notebook/LAB_NOTEBOOK.md](notebook/LAB_NOTEBOOK.md)
+- Data use and HCP acknowledgment: [DATA_USE.md](DATA_USE.md)
 - Experiment 1 code: [experiments/exp1_iq_connectome.py](experiments/exp1_iq_connectome.py)
 - Experiment 1 raw results: [experiments/results/exp1_results.json](experiments/results/exp1_results.json)
 - Experiment 2 code: [experiments/exp2_replication.py](experiments/exp2_replication.py)
 - Experiment 2 raw results: [experiments/results/exp2_cc200.json](experiments/results/exp2_cc200.json), [experiments/results/exp2_cc400.json](experiments/results/exp2_cc400.json), [experiments/results/exp2_abide2.json](experiments/results/exp2_abide2.json)
 - Experiment 3 code: [experiments/exp3_download_inputs.py](experiments/exp3_download_inputs.py), [experiments/exp3_features_common.py](experiments/exp3_features_common.py), [experiments/exp3_features_abide1.py](experiments/exp3_features_abide1.py), [experiments/exp3_features_abide2.py](experiments/exp3_features_abide2.py), [experiments/exp3_model.py](experiments/exp3_model.py), [experiments/exp3_combine.py](experiments/exp3_combine.py)
 - Experiment 3 combined results: [experiments/results/exp3_results.json](experiments/results/exp3_results.json); reliability files: [split-half CC200](experiments/results/reliability_cc200_split_half.json), [split-half CC400](experiments/results/reliability_cc400_split_half.json), [split-half ABIDE II](experiments/results/reliability_abide2_split_half.json), [test-retest ABIDE II](experiments/results/reliability_abide2_test_retest.json)
+
+## Data acknowledgment
+
+Data were provided [in part] by the Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657) funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research; and by the McDonnell Center for Systems Neuroscience at Washington University.
+
+Redistribution and data use terms: [DATA_USE.md](DATA_USE.md).
 
 ## Mission
 

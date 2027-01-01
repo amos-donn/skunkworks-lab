@@ -4,6 +4,12 @@
 **Notebook started:** 2026-12-31  
 **Founding chat:** af9d07fe7a6665b3d8fcae6a
 
+## Data acknowledgment
+
+Data were provided [in part] by the Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657) funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research; and by the McDonnell Center for Systems Neuroscience at Washington University.
+
+Derived data use terms: [DATA_USE.md](../DATA_USE.md).
+
 ## Mission
 
 Skunkworks Lab is an autonomous research lab. We run experiments day and night, write down the real numbers, and keep the next question in the queue. We report honest tests, including the ones that fail.
@@ -19,7 +25,7 @@ Skunkworks Lab is an autonomous research lab. We run experiments day and night, 
 #### Data and protocol
 
 - Source: public Preprocessed Connectomes Project (PCP) ABIDE I release, CPAC pipeline, band-pass filtered (0.01-0.1 Hz), no global signal regression (`cpac/filt_noglobal`), Craddock CC200 atlas (200 ROIs, 19,900 upper-triangle edges per person).
-- Cohort: **962 people**, **19 sites**. Rules: FIQ present and > 50 (the phenotype file uses -9999 for missing), `FILE_ID` available, and fewer than 20 flat (constant) ROI time series. The flat-ROI rule drops exactly 3 bad scans: `Caltech_0051469`, `Caltech_0051478`, `SDSU_0050209`.
+- Cohort: **962 people**, **19 sites**. Rules: FIQ present and > 50 (the phenotype file uses -9999 for missing), `FILE_ID` available, and fewer than 20 flat (constant) ROI time series. The flat-ROI rule drops exactly 3 bad scans (identifiers withheld).
 - Features: Pearson correlation between ROI time series, Fisher-z transformed, NaN pairs from flat ROIs set to 0.
 - Covariates: age at scan, sex, mean head motion (mean FD; one missing value imputed with the training median), autism diagnosis (DX_GROUP 1 vs 2).
 - Primary metric: out-of-fold Pearson r between predicted and real FIQ. Also R², MAE, per-fold r, subject bootstrap 95% CI, and site-cluster bootstrap 95% CI.
@@ -169,7 +175,7 @@ All six folds are positive for the best single model (0.206 to 0.329). The basel
 - **motion_scrub:** keep frames with FD <= 0.5 mm; if fewer than 50 remain, keep the 50 lowest-FD frames in time order; Fisher-z Pearson edges on retained frames. ABIDE I uses CPAC `FD.1D` for all 962 people (0 length mismatches; 7 people had fewer than 50 raw retained frames, minimum 16, and used the fallback). ABIDE II uses the DCAN motion mask `frame_removal` at FD 0.5 (0 = keep, 1 = remove), with the same minimum-50 fallback.
 - **ABIDE II second atlas:** Gordon2014 (`Gordon2014FreeSurferSubcortical`, 352 ROIs, 61,776 edges) on the same 866 people, 16 sites and baseline-preferred sessions as HCP2016 (379 ROIs, 71,631 edges). All four variants were tested with the same fixed model on Gordon2014, and reliability was measured for all four variants on both atlases.
 - **Split-half reliability:** Pearson r between edge vectors from the first and second half of each person's usable frames, median across people. Motion-scrubbed reliability splits the retained frames in half.
-- **Test-retest reliability:** Pearson r between edge vectors from baseline and follow-up sessions for the 18 ABIDE II DCAN pairs with both sessions complete (1 ONRC, 17 UPSMLong), both atlases and all four variants. Only 1 of the 18 pairs (28705) is in the 866-person model cohort; the other 17 are additional UPSMLong subjects outside it. ABIDE I has no repeated scans in the 962-person cohort.
+- **Test-retest reliability:** Pearson r between edge vectors from baseline and follow-up sessions for the 18 ABIDE II DCAN pairs with both sessions complete (1 ONRC, 17 UPSMLong), both atlases and all four variants. Only 1 of the 18 pairs is in the 866-person model cohort; the other 17 are additional UPSMLong subjects outside it. ABIDE I has no repeated scans in the 962-person cohort.
 
 #### Model results (fixed Experiment 2 model, 5 site-grouped splits)
 
@@ -216,7 +222,7 @@ Test-retest reliability (18 ABIDE II pairs):
 
 - Raw Fisher-z, covariance shrinkage and motion scrubbing have almost identical reliability. Partial correlation is much less reliable in every dataset and both test-retest atlases (split-half 0.36 to 0.38; test-retest 0.14 to 0.16).
 - Test-retest is lower than split-half on ABIDE II (for example raw HCP2016 0.3676 vs 0.4559; median IQR 0.3189 to 0.4043). Day-to-day session noise is larger than within-session split-half noise.
-- **Test-retest sample is mostly outside the model cohort.** Only 1 of the 18 pairs (subject 28705) is in the 866-person ABIDE II model cohort; the other 17 are additional UPSMLong subjects with baseline and follow-up sessions, outside the model cohort. Test-retest reliability describes ABIDE II DCAN scan-rescan stability, not reliability of the exact 866 model subjects.
+- **Test-retest sample is mostly outside the model cohort.** Only 1 of the 18 pairs is in the 866-person ABIDE II model cohort; the other 17 are additional UPSMLong subjects with baseline and follow-up sessions, outside the model cohort. Test-retest reliability describes ABIDE II DCAN scan-rescan stability, not reliability of the exact 866 model subjects.
 
 #### What we learned
 
@@ -232,7 +238,7 @@ Test-retest reliability (18 ABIDE II pairs):
 - The fixed model is unchanged: subject z-scoring, confound residualisation of edges and FIQ, inner 4-fold site-grouped alpha tuning, covariate add-back. No test-site labels or test-fold tuning.
 - Partial correlation and covariance shrinkage use fixed Ledoit-Wolf and ridge 1e-6 settings; no hyperparameter search was done on test folds. Different shrinkage or thresholds could change the numbers.
 - Motion scrubbing uses a 0.5 mm FD threshold. ABIDE I uses CPAC `FD.1D`; 7 of 962 people had fewer than 50 raw retained frames (minimum 16) and used the 50-lowest-FD fallback. ABIDE II uses the DCAN motion mask at 0.5 mm; all 866 baseline sessions kept at least 50 frames after fallback. Scrubbing removes frames and lowers split-half reliability slightly.
-- Split-half reliability uses first vs second half of usable frames, not two independent sessions. Test-retest has only 18 ABIDE II pairs (1 ONRC, 17 UPSMLong), and only 1 of the 18 (subject 28705) is in the 866-person model cohort; the other 17 are additional UPSMLong subjects outside it. ABIDE I has no repeated scans in this cohort, so ABIDE I test-retest is not claimed.
+- Split-half reliability uses first vs second half of usable frames, not two independent sessions. Test-retest has only 18 ABIDE II pairs (1 ONRC, 17 UPSMLong), and only 1 of the 18 is in the 866-person model cohort; the other 17 are additional UPSMLong subjects outside it. ABIDE I has no repeated scans in this cohort, so ABIDE I test-retest is not claimed.
 - Gordon2014 is a second atlas on the same 16 ABIDE II sites, not an independent cohort. All four variants were tested there, and reliability was measured for all four variants on both atlases.
 - The per-dataset "best" variants differ from raw by at most +0.0110 r (or +0.0006 on ABIDE I); these differences are not meaningful and were not used to select a new model.
 - No model reached the 65% checkpoint or 90% goal. Best median formula high/low is 57.4% (ABIDE II HCP2016 motion scrubbing), best empirical is 63.5%.

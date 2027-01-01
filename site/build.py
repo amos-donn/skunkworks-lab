@@ -346,7 +346,7 @@ def main() -> None:
           <h3>Reliability and second atlas</h3>
           <ul class="plain">
             <li><strong>Split-half reliability:</strong> Pearson r between edge vectors from the first and second halves of each person's usable frames; median across people. Same variants and people as the model tables.</li>
-            <li><strong>Test-retest reliability:</strong> Pearson r between edge vectors from baseline and follow-up sessions for the {tr['n_pairs']} ABIDE II DCAN pairs with both sessions, both atlases. Only 1 of the {tr['n_pairs']} pairs (28705) is in the 866-person model cohort; the other 17 are additional UPSMLong subjects outside it. ABIDE I has no repeated scans in this 962-person cohort.</li>
+            <li><strong>Test-retest reliability:</strong> Pearson r between edge vectors from baseline and follow-up sessions for the {tr['n_pairs']} ABIDE II DCAN pairs with both sessions, both atlases. Only 1 of the {tr['n_pairs']} pairs is in the 866-person model cohort; the other 17 are additional UPSMLong subjects outside it. ABIDE I has no repeated scans in this 962-person cohort.</li>
             <li><strong>Second atlas:</strong> all four variants on ABIDE II with Gordon2014 (352 ROIs, 61,776 edges) vs HCP2016 (379 ROIs, 71,631 edges), same 16 sites, same fixed model. Reliability was measured for all four variants on both atlases.</li>
             <li><strong>Why this matters:</strong> the 65% checkpoint needs r ≈ 0.45. Experiment 2 reached r = 0.39 on HCP2016 and r ≈ 0.24 on ABIDE I. If denoising does not move r, the limit is not edge estimation noise.</li>
           </ul>
@@ -413,7 +413,7 @@ def main() -> None:
               <tbody>{''.join(tr_rows)}</tbody>
             </table>
           </div>
-          <p class="note" style="margin-top:10px">ABIDE I has no repeated scans in the 962-person cohort. Test-retest uses 18 ABIDE II pairs with complete baseline and follow-up sessions; only 1 of the 18 (28705) is in the 866-person model cohort, and the other 17 are additional UPSMLong subjects outside it.</p>
+          <p class="note" style="margin-top:10px">ABIDE I has no repeated scans in the 962-person cohort. Test-retest uses 18 ABIDE II pairs with complete baseline and follow-up sessions; only 1 of the 18 is in the 866-person model cohort, and the other 17 are additional UPSMLong subjects outside it.</p>
         </div>
       </div>
 
@@ -435,7 +435,7 @@ def main() -> None:
             <li>The fixed model is unchanged, including subject z-scoring, confound residualisation of edges and FIQ, inner-tuning of ridge alpha and covariate add-back. No test sites enter any fit.</li>
             <li>Partial correlation uses a regularised inverse (ridge 1e-6 × trace(C)/p) and covariance shrinkage uses Ledoit-Wolf. Different shrinkage or threshold settings could change the numbers; we did not tune them on test folds.</li>
             <li>Motion scrubbing thresholds at FD 0.5 mm. ABIDE I uses CPAC <code>FD.1D</code>; 7 of 962 people had fewer than 50 retained frames and used the 50-lowest-FD fallback. ABIDE II uses the DCAN motion mask at 0.5 mm; scrubbing reduces frames and can lower reliability.</li>
-            <li>Split-half reliability is computed on first vs second halves of usable frames and does not equal day-to-day reliability. Test-retest has only {tr['n_pairs']} ABIDE II pairs (one ONRC, 17 UPSMLong), and only 1 of the 18 pairs (28705) is in the 866-person model cohort; the other 17 are additional UPSMLong subjects outside it. ABIDE I has no repeated scans in this cohort, so ABIDE I test-retest is not claimed.</li>
+            <li>Split-half reliability is computed on first vs second halves of usable frames and does not equal day-to-day reliability. Test-retest has only {tr['n_pairs']} ABIDE II pairs (one ONRC, 17 UPSMLong), and only 1 of the 18 pairs is in the 866-person model cohort; the other 17 are additional UPSMLong subjects outside it. ABIDE I has no repeated scans in this cohort, so ABIDE I test-retest is not claimed.</li>
             <li>Gordon2014 is a DCAN second atlas on the same 16 ABIDE II sites, not an independent cohort. All four variants were tested there, and reliability was measured for all four on both atlases. Atlas, preprocessing and cohort differences remain confounded in the ABIDE II vs ABIDE I gap.</li>
             <li>All numbers are out-of-site and out-of-fold. The 65% checkpoint and 90% goal are not met.</li>
           </ul>
@@ -527,6 +527,7 @@ def main() -> None:
 <footer>
   <div class="wrap">
     <p><strong>Skunkworks Lab</strong> · flat lab log · last updated 2026-12-31</p>
+    <p>Data were provided [in part] by the Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657) funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research; and by the McDonnell Center for Systems Neuroscience at Washington University. <a href="/DATA_USE.md">Data use terms</a>.</p>
     <p>Data: public PCP ABIDE I and open ABIDE II (fcp-indi DCAN derivatives). Baseline: connectome-iq project. All test numbers are out-of-fold and site-grouped.</p>
   </div>
 </footer>

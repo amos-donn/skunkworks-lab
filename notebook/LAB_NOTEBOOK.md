@@ -2454,3 +2454,163 @@ The committed CSV `experiments/results/exp13_rest_only_oof_score.csv` (commit `3
 - Only aggregate statistics are committed; per-subject rows, subject IDs and raw features stay outside git.
 
 <!-- EXP20RA_NOTE_END -->
+
+<!-- EXP21BL_NOTE_START -->
+## Experiment 21 - Fixed structural blocks and diffusion block score on top of 0.6802
+
+**Date:** 2027-01-01. **Status:** complete. **Cohort:** HCP Young Adult, n = 960, same 960 rows, target CogTotalComp_AgeAdj and covariates as exp11-20. **Fresh seeds:** same 20 exp17 family-batch-grouped 10-fold seeds (20270103 + 1000·r). **Aggregate-only JSON:** `experiments/results/exp21_blocks_results.json`. **Record line:** UNCHANGED at 0.6802.
+
+### Plain answer
+
+- **What was found:** Structure rebuild: Glasser-360 structural features rebuilt with the fixed parcel mapping for 960 subjects (thickness/myelin corrected, area/subcortical validated); individual block median r: thickness 0.3086, area 0.2980, myelin 0.2775, subcortical 0.2741; diffusion block 0.3230. Adding each block one at a time, all four structural blocks together, or all blocks together to the 0.6802 record does not beat the record with a paired fresh-seed interval excluding zero. Best structural addition: stack11_record_plus_all_four_structural_blocks median r = 0.6802, paired delta r = 0.0000 [0.0000, 0.0000], 0/20 improved, delta R2 = 0.0000, delta MAE = +0.000. Diffusion block score added alone: median r = 0.6801, paired delta r = 0.0000 [-0.0006, 0.0000], 0/20 improved; all blocks together: median r = 0.6801, paired delta r = 0.0000 [-0.0006, 0.0000]. No new block adds; the limit appears to be subjects, not features. Record stays 0.6802.
+- **Structural finding:** Fixed Glasser-360 structural block scores: thickness 0.3086, area 0.2980, myelin 0.2775, subcortical 0.2741 (median r alone). Old buggy exp8 thickness/myelin profile correlations vs fixed: -0.1000 / 0.0087; area max abs diff 0.000488; subcortical max abs diff 0.000000.
+- **Diffusion finding:** With a proper training-fold diffusion block score (64,620 native Glasser-360 edges; 6/960 subjects median-imputed inside training folds only), diffusion alone gives median r = 0.3230. Added as the eighth input to the 0.6802 record stack, median r = 0.6801, paired delta r = 0.0000 [-0.0006, 0.0000], 0/20 improved, delta R2 = 0.0000, delta MAE = +0.001; median diffusion weight = 0.0000 (nonzero 18/200 folds). The old raw-edge concat dilution to 0.4835 is not present with the block score; it neither adds nor badly dilutes the record stack.
+- **Block-task correlations:** Block score correlations with the same-fold Schaefer-1000 task score (median across 20 seeds): thickness r = 0.4701; area r = 0.4446; myelin r = 0.4438; subcortical r = 0.4250; diffusion r = 0.4391.
+- **Record line:** Record line uses the exact-S3 rest swap (five Schaefer task scales + exact-S3 Schaefer-200 rest block + 86-contrast ridge score) on the same 20 fresh exp17 seeds: median r = 0.6802 (95% CI 0.6706–0.6853); paired Δr vs previous exp17 0.6711 record = +0.0090 [+0.0075, +0.0106], 20/20 improved; outer-fold bootstrap 95% CI 0.6724–0.6863. Uses one cohort (HCP Young Adult, n=960); no cross-cohort claim.
+- **Needs from the owner:** No new external data needed. All work uses the same 960 HCP Young Adult subjects; the result is single-cohort. If the owner wants a sharper test of whether any non-task block helps, the next useful step is an independent external cohort with task and resting-state fMRI, not more blocks on this cohort. Owner decision: keep 0.6802 as the record and do not add structural or diffusion blocks to the headline stack.
+
+### 1. Structural rebuild with the fixed parcel mapping
+
+Re-extracted all four Glasser-360 structural blocks from HCP S3 for all 960 record subjects with the corrected exp7 `parcel_matrix()`: cortical thickness parcel means (360), surface area parcel sums from midthickness meshes (360), T1w/T2w myelin parcel means (360), and 17 aseg subcortical volumes. Shapes: thickness [960, 360], area [960, 360], myelin [960, 360], subcortical [960, 17]. All finite = true; all area positive = true; median total cortical area = 210066.4 mm².
+
+Old exp8 vs fixed rebuild: thickness profile r = -0.1000 and myelin profile r = 0.0087 (old thickness/myelin used the broken parcel pairing); area profile r = 1.0000 (max abs diff 0.000488 mm²) and subcortical profile r = 1.0000 (max abs diff 0.000000), because exp8 area and subcortical already used label-based paths.
+
+| New block score (learned on training folds only) | Median r [95% CI across 20 seeds] | R² median | MAE median |
+| --- | --- | --- | --- |
+| Cortical thickness (fixed Glasser-360) | 0.3086 [0.2965, 0.3182] | 0.0946 | 15.577 |
+| Surface area (fixed Glasser-360) | 0.2980 [0.2861, 0.3107] | 0.0801 | 15.584 |
+| Myelin T1w/T2w (fixed Glasser-360) | 0.2775 [0.2580, 0.2968] | 0.0740 | 15.662 |
+| Subcortical volumes (17) | 0.2741 [0.2619, 0.2828] | 0.0727 | 15.758 |
+| Diffusion connectome block (Glasser-360, 64,620 edges) | 0.3230 [0.3134, 0.3326] | 0.0871 | 15.582 |
+
+### 2. Additions to the seven-input 0.6802 record stack
+
+Record basis: five Schaefer task scales (100/200/400/600/1000) + exact-S3 Schaefer-200 rest block + 86-contrast ridge score. Each new block is added as an eighth input one at a time; all four structural blocks together form an eleven-input stack; all four structural plus diffusion form a twelve-input stack. Every block score is rebuilt inside each outer fold on training rows only with inner 4-fold alpha tuning; NNLS stack weights are learned on inner-OOF base scores in the outer-training fold only. Paired intervals compare the same 20 fresh seeds against the 0.6802 record.
+
+| Stack | Median r [95% CI] | R² median | MAE median | Paired Δr vs 0.6802 [95% CI] | Improved | ΔR² | ΔMAE |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Record baseline: 7 inputs (same 20 fresh seeds) | 0.6802 [0.6706, 0.6853] | 0.4619 | 11.916 | — | — | — | — |
+| Record + fixed thickness (8 inputs) | 0.6802 [0.6706, 0.6853] | 0.4619 | 11.916 | 0.0000 [0.0000, 0.0000] | 0/20 | 0.0000 | 0.000 |
+| Record + fixed area (8 inputs) | 0.6802 [0.6706, 0.6853] | 0.4619 | 11.916 | 0.0000 [0.0000, 0.0000] | 0/20 | 0.0000 | 0.000 |
+| Record + fixed myelin (8 inputs) | 0.6802 [0.6706, 0.6853] | 0.4619 | 11.916 | 0.0000 [0.0000, 0.0000] | 0/20 | 0.0000 | 0.000 |
+| Record + subcortical volumes (8 inputs) | 0.6802 [0.6706, 0.6853] | 0.4619 | 11.916 | 0.0000 [0.0000, 0.0000] | 0/20 | 0.0000 | 0.000 |
+| Record + diffusion block score (8 inputs) | 0.6801 [0.6706, 0.6852] | 0.4619 | 11.916 | 0.0000 [-0.0006, 0.0000] | 0/20 | 0.0000 | +0.001 |
+| Record + all four fixed structural blocks (11 inputs) | 0.6802 [0.6706, 0.6853] | 0.4619 | 11.916 | 0.0000 [0.0000, 0.0000] | 0/20 | 0.0000 | 0.000 |
+| Record + all four structural + diffusion (12 inputs) | 0.6801 [0.6706, 0.6852] | 0.4619 | 11.916 | 0.0000 [-0.0006, 0.0000] | 0/20 | 0.0000 | +0.001 |
+
+Baseline reproduction: exp21 record7 median r = 0.6802 [0.6706, 0.6853] vs published exp20 record 0.6802; max absolute OOF array difference across 20 reps = 0.00e+00; max per-rep r difference = 0.00e+00.
+
+### 3. Weights (200 outer folds)
+
+Record baseline weights and full weight tables for every candidate stack (including all original inputs):
+
+| Stack | Input | Median weight | Q25 | Q75 | Nonzero folds | Nonzero fraction |
+| --- | --- | --- | --- | --- | --- | --- |
+| record7 (baseline) | schaefer100_task | 0.0000 | 0.0000 | 0.0000 | 0/200 | 0.0% |
+| record7 (baseline) | schaefer200_task | 0.0153 | 0.0000 | 0.1292 | 115/200 | 57.5% |
+| record7 (baseline) | schaefer400_task | 0.1135 | 0.0000 | 0.2024 | 144/200 | 72.0% |
+| record7 (baseline) | schaefer600_task | 0.0000 | 0.0000 | 0.0000 | 21/200 | 10.5% |
+| record7 (baseline) | schaefer1000_task | 0.2202 | 0.1162 | 0.3690 | 186/200 | 93.0% |
+| record7 (baseline) | exact_s3_schaefer200_rest | 0.2407 | 0.2116 | 0.2632 | 200/200 | 100.0% |
+| record7 (baseline) | full86_contrast | 0.5062 | 0.4725 | 0.5616 | 200/200 | 100.0% |
+| stack8_record_plus_thickness | schaefer100_task | 0.0000 | 0.0000 | 0.0000 | 0/200 | 0.0% |
+| stack8_record_plus_thickness | schaefer200_task | 0.0153 | 0.0000 | 0.1292 | 115/200 | 57.5% |
+| stack8_record_plus_thickness | schaefer400_task | 0.1135 | 0.0000 | 0.2024 | 144/200 | 72.0% |
+| stack8_record_plus_thickness | schaefer600_task | 0.0000 | 0.0000 | 0.0000 | 21/200 | 10.5% |
+| stack8_record_plus_thickness | schaefer1000_task | 0.2202 | 0.1162 | 0.3690 | 186/200 | 93.0% |
+| stack8_record_plus_thickness | exact_s3_schaefer200_rest | 0.2407 | 0.2116 | 0.2632 | 200/200 | 100.0% |
+| stack8_record_plus_thickness | full86_contrast | 0.5062 | 0.4725 | 0.5616 | 200/200 | 100.0% |
+| stack8_record_plus_thickness | structural_thickness | 0.0000 | 0.0000 | 0.0000 | 0/200 | 0.0% |
+| stack8_record_plus_area | schaefer100_task | 0.0000 | 0.0000 | 0.0000 | 0/200 | 0.0% |
+| stack8_record_plus_area | schaefer200_task | 0.0153 | 0.0000 | 0.1292 | 115/200 | 57.5% |
+| stack8_record_plus_area | schaefer400_task | 0.1135 | 0.0000 | 0.2024 | 144/200 | 72.0% |
+| stack8_record_plus_area | schaefer600_task | 0.0000 | 0.0000 | 0.0000 | 21/200 | 10.5% |
+| stack8_record_plus_area | schaefer1000_task | 0.2202 | 0.1162 | 0.3690 | 186/200 | 93.0% |
+| stack8_record_plus_area | exact_s3_schaefer200_rest | 0.2403 | 0.2116 | 0.2632 | 200/200 | 100.0% |
+| stack8_record_plus_area | full86_contrast | 0.5062 | 0.4725 | 0.5616 | 200/200 | 100.0% |
+| stack8_record_plus_area | structural_area | 0.0000 | 0.0000 | 0.0000 | 1/200 | 0.5% |
+| stack8_record_plus_myelin | schaefer100_task | 0.0000 | 0.0000 | 0.0000 | 0/200 | 0.0% |
+| stack8_record_plus_myelin | schaefer200_task | 0.0153 | 0.0000 | 0.1292 | 115/200 | 57.5% |
+| stack8_record_plus_myelin | schaefer400_task | 0.1135 | 0.0000 | 0.2024 | 144/200 | 72.0% |
+| stack8_record_plus_myelin | schaefer600_task | 0.0000 | 0.0000 | 0.0000 | 21/200 | 10.5% |
+| stack8_record_plus_myelin | schaefer1000_task | 0.2202 | 0.1162 | 0.3690 | 186/200 | 93.0% |
+| stack8_record_plus_myelin | exact_s3_schaefer200_rest | 0.2407 | 0.2116 | 0.2632 | 200/200 | 100.0% |
+| stack8_record_plus_myelin | full86_contrast | 0.5062 | 0.4725 | 0.5616 | 200/200 | 100.0% |
+| stack8_record_plus_myelin | structural_myelin | 0.0000 | 0.0000 | 0.0000 | 0/200 | 0.0% |
+| stack8_record_plus_subcortical | schaefer100_task | 0.0000 | 0.0000 | 0.0000 | 0/200 | 0.0% |
+| stack8_record_plus_subcortical | schaefer200_task | 0.0153 | 0.0000 | 0.1292 | 115/200 | 57.5% |
+| stack8_record_plus_subcortical | schaefer400_task | 0.1135 | 0.0000 | 0.2024 | 144/200 | 72.0% |
+| stack8_record_plus_subcortical | schaefer600_task | 0.0000 | 0.0000 | 0.0000 | 21/200 | 10.5% |
+| stack8_record_plus_subcortical | schaefer1000_task | 0.2202 | 0.1162 | 0.3690 | 186/200 | 93.0% |
+| stack8_record_plus_subcortical | exact_s3_schaefer200_rest | 0.2407 | 0.2116 | 0.2632 | 200/200 | 100.0% |
+| stack8_record_plus_subcortical | full86_contrast | 0.5062 | 0.4725 | 0.5616 | 200/200 | 100.0% |
+| stack8_record_plus_subcortical | structural_subcortical | 0.0000 | 0.0000 | 0.0000 | 0/200 | 0.0% |
+| stack8_record_plus_diffusion | schaefer100_task | 0.0000 | 0.0000 | 0.0000 | 0/200 | 0.0% |
+| stack8_record_plus_diffusion | schaefer200_task | 0.0153 | 0.0000 | 0.1292 | 115/200 | 57.5% |
+| stack8_record_plus_diffusion | schaefer400_task | 0.1135 | 0.0000 | 0.2024 | 144/200 | 72.0% |
+| stack8_record_plus_diffusion | schaefer600_task | 0.0000 | 0.0000 | 0.0000 | 21/200 | 10.5% |
+| stack8_record_plus_diffusion | schaefer1000_task | 0.2202 | 0.1162 | 0.3690 | 186/200 | 93.0% |
+| stack8_record_plus_diffusion | exact_s3_schaefer200_rest | 0.2407 | 0.2116 | 0.2632 | 200/200 | 100.0% |
+| stack8_record_plus_diffusion | full86_contrast | 0.5062 | 0.4725 | 0.5616 | 200/200 | 100.0% |
+| stack8_record_plus_diffusion | diffusion_connectome | 0.0000 | 0.0000 | 0.0000 | 18/200 | 9.0% |
+| stack11_record_plus_all_four_structural_blocks | schaefer100_task | 0.0000 | 0.0000 | 0.0000 | 0/200 | 0.0% |
+| stack11_record_plus_all_four_structural_blocks | schaefer200_task | 0.0153 | 0.0000 | 0.1292 | 115/200 | 57.5% |
+| stack11_record_plus_all_four_structural_blocks | schaefer400_task | 0.1135 | 0.0000 | 0.2024 | 144/200 | 72.0% |
+| stack11_record_plus_all_four_structural_blocks | schaefer600_task | 0.0000 | 0.0000 | 0.0000 | 21/200 | 10.5% |
+| stack11_record_plus_all_four_structural_blocks | schaefer1000_task | 0.2202 | 0.1162 | 0.3690 | 186/200 | 93.0% |
+| stack11_record_plus_all_four_structural_blocks | exact_s3_schaefer200_rest | 0.2403 | 0.2116 | 0.2632 | 200/200 | 100.0% |
+| stack11_record_plus_all_four_structural_blocks | full86_contrast | 0.5062 | 0.4725 | 0.5616 | 200/200 | 100.0% |
+| stack11_record_plus_all_four_structural_blocks | structural_thickness | 0.0000 | 0.0000 | 0.0000 | 0/200 | 0.0% |
+| stack11_record_plus_all_four_structural_blocks | structural_area | 0.0000 | 0.0000 | 0.0000 | 1/200 | 0.5% |
+| stack11_record_plus_all_four_structural_blocks | structural_myelin | 0.0000 | 0.0000 | 0.0000 | 0/200 | 0.0% |
+| stack11_record_plus_all_four_structural_blocks | structural_subcortical | 0.0000 | 0.0000 | 0.0000 | 0/200 | 0.0% |
+| stack12_record_plus_all_four_structural_blocks_plus_diffusion | schaefer100_task | 0.0000 | 0.0000 | 0.0000 | 0/200 | 0.0% |
+| stack12_record_plus_all_four_structural_blocks_plus_diffusion | schaefer200_task | 0.0153 | 0.0000 | 0.1292 | 115/200 | 57.5% |
+| stack12_record_plus_all_four_structural_blocks_plus_diffusion | schaefer400_task | 0.1135 | 0.0000 | 0.2024 | 144/200 | 72.0% |
+| stack12_record_plus_all_four_structural_blocks_plus_diffusion | schaefer600_task | 0.0000 | 0.0000 | 0.0000 | 21/200 | 10.5% |
+| stack12_record_plus_all_four_structural_blocks_plus_diffusion | schaefer1000_task | 0.2202 | 0.1162 | 0.3690 | 186/200 | 93.0% |
+| stack12_record_plus_all_four_structural_blocks_plus_diffusion | exact_s3_schaefer200_rest | 0.2403 | 0.2116 | 0.2632 | 200/200 | 100.0% |
+| stack12_record_plus_all_four_structural_blocks_plus_diffusion | full86_contrast | 0.5062 | 0.4725 | 0.5616 | 200/200 | 100.0% |
+| stack12_record_plus_all_four_structural_blocks_plus_diffusion | structural_thickness | 0.0000 | 0.0000 | 0.0000 | 0/200 | 0.0% |
+| stack12_record_plus_all_four_structural_blocks_plus_diffusion | structural_area | 0.0000 | 0.0000 | 0.0000 | 1/200 | 0.5% |
+| stack12_record_plus_all_four_structural_blocks_plus_diffusion | structural_myelin | 0.0000 | 0.0000 | 0.0000 | 0/200 | 0.0% |
+| stack12_record_plus_all_four_structural_blocks_plus_diffusion | structural_subcortical | 0.0000 | 0.0000 | 0.0000 | 0/200 | 0.0% |
+| stack12_record_plus_all_four_structural_blocks_plus_diffusion | diffusion_connectome | 0.0000 | 0.0000 | 0.0000 | 18/200 | 9.0% |
+
+### 4. Diffusion block score vs old raw-edge dilution
+
+With a proper training-fold diffusion block score (64,620 native Glasser-360 edges; 6/960 subjects median-imputed inside training folds only), diffusion alone gives median r = 0.3230. Added as the eighth input to the 0.6802 record stack, median r = 0.6801, paired delta r = 0.0000 [-0.0006, 0.0000], 0/20 improved, delta R2 = 0.0000, delta MAE = +0.001; median diffusion weight = 0.0000 (nonzero 18/200 folds). The old raw-edge concat dilution to 0.4835 is not present with the block score; it neither adds nor badly dilutes the record stack.
+
+Diffusion availability: 954/960 record subjects; 6 missing. Within each outer training fold, missing diffusion subject rows are filled with per-edge medians of observed outer-training rows only; outer-test rows never enter imputation, scaling or tuning. 954-subject sensitivity (observed diffusion subjects only): paired Δr diffusion add minus record = 0.0000 [-0.0006, 0.0000], 0/20 improved.
+
+### 5. Correlation of each new block score with the task score
+
+Pearson correlation across the 960 out-of-fold predictions, computed separately in each of the 20 fresh seeds; median across seeds with Q25-Q75 for the primary task score. Primary task score = same-fold Schaefer-1000 task ridge score; other columns show full86, exact-S3 rest and record7 stack correlations.
+
+| Block score | r with task baseline (median [Q25, Q75]) | r with full86 | r with exact rest | r with record7 stack |
+| --- | --- | --- | --- | --- |
+| Fixed thickness | 0.4701 [0.4644, 0.4759] | 0.4925 | 0.5623 | 0.5467 |
+| Fixed area | 0.4446 [0.4357, 0.4508] | 0.4654 | 0.5379 | 0.5179 |
+| Fixed myelin | 0.4438 [0.4398, 0.4496] | 0.4716 | 0.5383 | 0.5204 |
+| Subcortical volumes | 0.4250 [0.4215, 0.4269] | 0.4507 | 0.5189 | 0.5016 |
+| Diffusion block | 0.4391 [0.4360, 0.4419] | 0.4695 | 0.5384 | 0.5161 |
+
+### Record decision
+
+- **Record set:** **NO**.
+- **Rule:** Set the record only if a candidate stack's paired fresh-seed interval of delta r vs the 0.6802 exp20 exact-S3 rest record excludes zero (positive). If nothing adds, the record stays 0.6802.
+- **Positive candidate keys:** none.
+- **Record line after exp21:** Record line uses the exact-S3 rest swap (five Schaefer task scales + exact-S3 Schaefer-200 rest block + 86-contrast ridge score) on the same 20 fresh exp17 seeds: median r = 0.6802 (95% CI 0.6706–0.6853); paired Δr vs previous exp17 0.6711 record = +0.0090 [+0.0075, +0.0106], 20/20 improved; outer-fold bootstrap 95% CI 0.6724–0.6863. Uses one cohort (HCP Young Adult, n=960); no cross-cohort claim.
+
+### Caveats
+
+- Only 954 of 960 record subjects have a diffusion connectome; the 6 missing rows are median-imputed per edge inside each outer training fold only. A sensitivity on the 954 observed subjects is reported; the main comparison keeps all 960 rows so pairing against the 0.6802 record is exact.
+- Fixed structural blocks are native Glasser-360 parcels for thickness, area and myelin and 17 aseg subcortical volumes; exp11 Schaefer structural matrices were already label-based and unaffected, but this experiment rebuilt the Glasser-360 block with the corrected parcel mapping.
+- Area and subcortical features were already label-based in exp8 (max abs differences vs fixed rebuild 0.000488 mm and 0.0); thickness and myelin were scrambled by the old parcel_matrix() bug (mean profile r vs fixed -0.100 and 0.009).
+- All intervals are paired split-design intervals over the same 20 fresh family-batch-grouped split designs of the same 960 subjects; they are not subject-sampling or external-validation intervals.
+- All stack weights are NNLS weights learned on inner-OOF base scores inside each outer-training fold; outer-test rows never enter feature scaling, covariate residualisation, alpha tuning, imputation or stack weights.
+- One cohort only (HCP Young Adult, n=960); no cross-cohort, clinical or best-in-literature claim.
+- Only aggregate statistics are committed; per-subject rows, subject IDs, raw features and credentials stay outside git.
+- The diffusion block uses native Glasser-360 connectomes because individual open HCP diffusion connectomes are not available at Schaefer-200/1000.
+
+<!-- EXP21BL_NOTE_END -->

@@ -1,0 +1,36 @@
+name: Publish Experiment 18 external check
+on:
+  push:
+    branches: [main]
+    paths:
+      - exp18_external_ready.txt
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download and unpack Experiment 18 files
+        run: |
+          curl -fsSL -A 'Mozilla/5.0' https://knukworks-lab-5wmjsg-preview.freebuff.site/exp18_external_bundle_tmp.tar.xz -o /tmp/exp18_external_bundle.tar.xz
+          echo "c8c68375cf310f4c19aa94b393476ee22af418f21b3e7ae810d94d90016e0cce  /tmp/exp18_external_bundle.tar.xz" | sha256sum -c -
+          tar -xJf /tmp/exp18_external_bundle.tar.xz -C .
+      - name: Update site and notebook
+        run: |
+          python3 experiments/exp18_external/exp18_external_site_update.py
+          python3 experiments/exp18_external/exp18_external_notebook_update.py
+      - name: Commit Experiment 18 and clean up
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q -f exp18_external_ready.txt .github/workflows/exp18-publish.yml || true
+          git add experiments/exp18_external experiments/results/exp18_external_results.json site/public/index.html site/public/exp18_external_results.json notebook/LAB_NOTEBOOK.md
+          git commit -m "Add Experiment 18 external-cohort transfer check on ABIDE II [skip ci]" -m "HCP rest-only model (exp11 recipe, n=996 retained cache) applied to ABIDE II n=866 (16 sites) with no refitting does not clearly transfer: r=0.0576, subject-bootstrap 95% CI -0.0143 to +0.1296; raw FIQ R2=-0.4244, MAE=14.73; z within-cohort R2=-0.4102, MAE=0.971 SD. Within-ABIDE site-held-out reference median r=0.3330 (95% split interval 0.3029-0.3607), R2=0.1007, raw MAE=11.40; gap -0.2754. Best transferable overlapping HCP block stack is rest FC + cortical thickness (ABIDE lacks task, diffusion, area, myelin, subcortical): stack r=0.0625, thickness-only r=0.0699, rest-only r=0.0576, all bootstrap r CIs include zero. Z-within-cohort form is the honest R2/MAE comparison; r is unchanged. Record line unchanged." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          for i in 1 2 3; do
+            git push origin HEAD:main && break
+            sleep 3
+            git pull --rebase origin main || exit 1
+          done

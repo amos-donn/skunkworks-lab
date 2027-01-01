@@ -28,7 +28,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git rm -q -f exp10_ready.txt .github/workflows/exp10-publish.yml || true
           git add experiments/exp10_hcp experiments/results site/public notebook/LAB_NOTEBOOK.md
-          git commit -m "Add Experiment 10: stack gap, multi-task stacks and all HCP task families [skip ci]" -m "All-7-task Schaefer-200 stack family-batch-grouped median r = 0.6391 (subject-unique 0.6477) vs previous best WM single 0.5548/0.5605; WM+relational full n=979 Schaefer 0.5781/0.5878. Gap: prefix n=500 0.5882 vs random-500 median 0.5206 and full n=979 0.5443; cohort composition, not feature scaling. NNLS/nested blend improve Glasser stacks but not Schaefer all-task concat; LOTO removes WM worst (-0.0586 family10)." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freffbuff.com>"
+          git commit -m "Add Experiment 10: stack gap, multi-task stacks and all HCP task families [skip ci]" -m "All-7-task Schaefer-200 stack family-batch-grouped median r = 0.6391 (subject-unique 0.6477) vs previous best WM single 0.5548/0.5605; WM+relational full n=979 Schaefer 0.5781/0.5878. Gap: prefix n=500 0.5882 vs random-500 median 0.5206 and full n=979 0.5443; cohort composition, not feature scaling. NNLS/nested blend improve Glasser stacks but not Schaefer all-task concat; LOTO removes WM worst (-0.0586 family10)." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
           for i in 1 2 3; do
             git push origin HEAD:main && break
             sleep 3

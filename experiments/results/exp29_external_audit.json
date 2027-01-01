@@ -1,0 +1,57 @@
+{
+  "experiment": "exp29_external",
+  "dataset": "ds003097",
+  "dataset_name": "AOMIC-ID1000",
+  "license": "CC0",
+  "target": "IST_intelligence_total (IST total intelligence score; named intelligence total, not full-scale IQ)",
+  "claim_type": "external transfer test on a named intelligence total; not an IQ record",
+  "bar_r": 0.68,
+  "record_line": 0.6802,
+  "gate": {
+    "rule": "at least 700 subjects with usable derivatives for at least 2 tasks",
+    "min_subjects": 700,
+    "min_tasks": 2,
+    "subjects_with_ge2_usable_tasks": 0,
+    "passed": false
+  },
+  "derivatives_bold_subjects": {
+    "n_derivative_subject_dirs": 928,
+    "n_subjects_with_any_func_files": 881,
+    "per_task": {
+      "moviewatching": {
+        "gifti_both_hemis": 881,
+        "confounds_tsv": 881,
+        "usable_gifti_both_and_confounds": 881
+      }
+    },
+    "raw_bold_subjects_per_task": {
+      "moviewatching": 881
+    },
+    "raw_bold_files_per_task": {
+      "moviewatching": 881
+    },
+    "raw_func_events_files": 0,
+    "other_raw_keys_containing_events": [
+      "task-moviewatching_events.tsv"
+    ],
+    "raw_tasks": [
+      "moviewatching"
+    ]
+  },
+  "tasks_per_subject_usable": {
+    "1": 881
+  },
+  "tasks_available_in_derivatives": [
+    "moviewatching"
+  ],
+  "participants": {
+    "n_rows": 928,
+    "ist_present": 926,
+    "ist_mean": 200.63,
+    "ist_min": 68.0,
+    "ist_max": 296.0,
+    "age_present": 928
+  },
+  "decision": "gate_failed_stop",
+  "plain_statement": "The exp29 gate needs at least 700 subjects with usable derivatives for at least 2 tasks. ds003097 (AOMIC-ID1000) has usable fMRIPrep fsaverage5 derivatives for 1 task(s) only (moviewatching) and 0 subjects with at least two usable tasks, so the task-only transfer test cannot run. No BOLD was downloaded."
+}

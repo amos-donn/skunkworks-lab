@@ -1,0 +1,32 @@
+name: Publish Experiment 27 target transforms and multi-task
+on:
+  push:
+    branches: [main]
+    paths:
+      - exp27_ready.txt
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download and unpack Experiment 27 files
+        run: |
+          curl -fsSL -A 'Mozilla/5.0' https://knukworks-lab-5wmjsg-preview.freebuff.site/exp27_bundle_tmp.tar.xz -o /tmp/exp27_bundle.tar.xz
+          echo "6a2490971e83a5cf8751a51345530a78c8025cbad08caf910ccdd85cd2b2a88b  /tmp/exp27_bundle.tar.xz" | sha256sum -c -
+          tar -xJf /tmp/exp27_bundle.tar.xz -C .
+      - name: Update site and notebook
+        run: |
+          python3 experiments/exp27_target_mtl/exp27_site_update.py
+          python3 experiments/exp27_target_mtl/exp27_notebook_update.py
+      - name: Commit Experiment 27 and clean up
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q -f exp27_ready.txt .github/workflows/exp27-publish.yml || true
+          git add experiments/exp27_target_mtl experiments/results/exp27_target_mtl_results.json site/public/index.html site/public/exp27_target_mtl_results.json notebook/LAB_NOTEBOOK.md
+          git commit -m "Add Experiment 27 target transforms and multi-task tests, record stays 0.6802 [skip ci]" -m "Tested target transforms (rank-normalised ridge and high/low logistic) and multi-task learning (IQ plus seven cognitive subtests) on the same 20 fresh family-batch-grouped seeds against the 0.6802 HCP Young Adult stack. Rank-normalised stack median r=0.6796 [0.6695,0.6852], paired delta -0.0007 [-0.0014,+0.0007], 4/20 improved; high/low logistic r=0.6638 [0.6568,0.6688], delta -0.0166 [-0.0204,-0.0104], 0/20 improved; multi-task r=0.6787 [0.6693,0.6840], delta -0.0014 [-0.0024,-0.0006], 0/20 improved. Neither lever gives a paired interval above zero; both are dead ends and all three are tie or replication at or below 0.68; record stays 0.6802." -m "🤖 Generated with Freebuff\nCo-Authored-By: Freebuff <noreply@freebuff.com>"
+          git push origin HEAD:main

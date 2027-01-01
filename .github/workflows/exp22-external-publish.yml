@@ -1,0 +1,36 @@
+name: Publish Experiment 22 external cohort
+on:
+  push:
+    branches: [main]
+    paths:
+      - exp22_external_ready.txt
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download and unpack Experiment 22 files
+        run: |
+          curl -fsSL -A 'Mozilla/5.0' https://knukworks-lab-5wmjsg-preview.freebuff.site/exp22_external_bundle_tmp.tar.xz -o /tmp/exp22_external_bundle.tar.xz
+          echo "7a1c00ef8cb3f219306fa3f2f526b03aa4d7472fce6599e64df07237cabd3fa7  /tmp/exp22_external_bundle.tar.xz" | sha256sum -c -
+          tar -xJf /tmp/exp22_external_bundle.tar.xz -C .
+      - name: Update site and notebook
+        run: |
+          python3 experiments/exp22_external/exp22_external_site_update.py
+          python3 experiments/exp22_external/exp22_external_notebook_update.py
+      - name: Commit Experiment 22 and clean up
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q -f exp22_external_ready.txt .github/workflows/exp22-external-publish.yml || true
+          git add experiments/exp22_external experiments/results/exp22_external_results.json site/public/index.html site/public/exp22_external_results.json notebook/LAB_NOTEBOOK.md
+          git commit -m "Add Experiment 22 external cohort check (ds004469), record stays 0.6802 [skip ci]" -m "Streamed OpenNeuro ds004469 (Temporal Lobe Epilepsy - UNAM, CC0) rest, Sternberg working-memory task and WAIS-IV IQ phenotype only; 42 usable subjects, one site/scanner. ds000030 is the UCLA LA5c Study with no full-scale IQ column; Rockland full phenotype and HCP-Dev/Aging need data use agreements. Built fixed Schaefer-200/1000 task scores and Schaefer-200 rest score and ran 20x6 nested CV: within-cohort ceiling r=0.3698 [bootstrap 95% CI 0.0891,0.5956]; HCP 0.6802 stack recipe rebuilt on ds004469 folds r=0.1403 [-0.0628,0.3646]; base task200 0.2581, task1000 0.3003, rest200 0.0757. Recipe-level transfer, not weight-level zero-shot; record unchanged at 0.6802." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          for i in 1 2 3; do
+            git push origin HEAD:main && break
+            sleep 3
+            git pull --rebase origin main || exit 1
+          done

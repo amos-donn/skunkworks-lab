@@ -1204,3 +1204,210 @@ Positive Δr/ΔR² means the second named model is higher; negative ΔMAE means 
 ## Queue update after Experiment 11
 
 - **Experiment 11 — Full-cohort HCP-YA rest FC with family-batch folds and model/covariate checks (complete).** n=1079, target CogTotalComp_AgeAdj, 20 family-batch-grouped 10-fold split designs; primary ridge median r = 0.4796 (0.4597 to 0.4868); gap vs 996 rest result 0.4371 = +0.0425 r (not paired); elastic net and RBF kernel ridge paired comparisons and brain-volume / head-motion covariate checks reported separately. Exact restricted-family validation, paired 996-vs-1,079 comparison on identical folds and independent-cohort replication remain unconfirmed.
+
+## Experiment 11 - Resolution sweep, Schaefer vs Glasser explanation, non-task blocks and n=500 robustness
+
+2027-01-01 · Complete · HCP Young Adult 1200 (n=960 all-7-task; n=954 all-task with diffusion) · Same pre-registered ridge model · Family-batch-grouped headline with subject-unique beside it
+
+**Question.** Experiment 10 reached family-grouped r = 0.6391 with all seven task blocks at Schaefer-200, but 200 parcels also beat Glasser-360 (0.5659). Why do more Glasser parcels do worse, and can the design go further? Experiment 11 sweeps Schaefer resolutions 100/200/400/600/1000, matches Glasser feature count and alpha grid, adds structural MRI and diffusion connectivity at the best atlas alone/stacked with leave-one-block-out, and reports 20 random n=500 subject-subset medians beside full-cohort numbers.
+
+### Data, design and guardrails
+
+- **Same recipe:** ridge on concatenated per-subject block z-scored features; age, sex and seven task motions as covariates; alpha tuned by inner 4-fold subject-unique CV strictly inside each outer-training fold; fixed alpha grid 0.01–100000; 20 random family-batch-grouped 10-fold splits for the headline and 20 subject-unique 10-fold splits beside it; no leakage.
+- **Resolution sweep:** one raw cope map per task per subject reduced onto Schaefer-100/200/400/600/1000; n=960 all-7-task complete; Schaefer-200 reuses the exact Experiment 9 matrix so Experiment 10 reproduces exactly. The public CBIG Schaefer-1000 7-network file has 998 populated labels (labels 533 and 903 are empty); all 998 populated parcels are used.
+- **Glasser matched comparison:** same 200 random Glasser parcels across all seven task blocks (1,400 features; primary draw seed 20261231), same 20 family10 splits and same alpha grid; 9 extra parcel draws (seeds 20261231 + 50000·k) as sensitivity.
+- **Non-task blocks (n=954):** structural thickness, surface area, T1w/T2w myelin and 17 FreeSurfer subcortical volumes at Schaefer-1000; diffusion connectivity from Rosen & Halgren (2021) individual raw streamline counts (Zenodo 4060485, CC BY 4.0), symmetrised, log1p, strict upper-triangle edges. No individual Schaefer-1000 connectome exists in the open release, so diffusion is native Glasser-360 (64,620 edges) while task/structural blocks are Schaefer-1000. All block models use the same 954 subjects and identical covariates.
+- **n=500 robustness:** for every model, 20 random subsets of 500 subjects without replacement from its eligible cohort, each with one family10 and one subject-unique 10-fold design (seed SEED + 1000·k), same ridge recipe.
+- **Metrics:** out-of-fold median r with 95% split-design CI, R², MAE, high/low accuracy by formula 50 + degrees(arcsin(r))/π and empirical train-fold median, within 10/15 points; paired split-design comparisons subtract the same split design.
+
+### Headline result
+
+- **New best:** Schaefer-1000 (998 populated parcels), all-7-task concat ridge, family10 r = **0.6444** (95% CI [0.6309, 0.6526]); subject-unique beside **0.6558** (95% CI [0.6414, 0.6686]), n=960, 6,986 features.
+- **New best other metrics (family10):** R² = 0.4133, MAE = 12.40, high/low formula 62.77% and empirical 72.71%, within 10 points 48.3% and within 15 points 65.0%; splits r≥0.50 = 20/20. Improvement over Experiment 10 Schaefer-200: +0.0053 family10 and +0.0081 subject-unique.
+
+### 1. Schaefer resolution sweep (all 7 task blocks, n=960)
+
+| Model | Populated parcels | Features | family10 r | 95% CI | R² | MAE | hi/lo formula | hi/lo empirical | within 10 | within 15 | splits ≥0.5 | subject r | subject 95% CI | subject R² | subject MAE |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Schaefer-100 | 100 | 700 | 0.6041 | [0.5940, 0.6119] | 0.3643 | 12.97 | 61.83% | 69.79% | 45.1% | 63.6% | 20/20 | 0.6139 | [0.6035, 0.6217] | 0.3765 | 12.88 |
+| Schaefer-200 | 200 | 1,400 | 0.6391 | [0.6243, 0.6431] | 0.4070 | 12.46 | 62.65% | 72.50% | 47.0% | 64.7% | 20/20 | 0.6477 | [0.6414, 0.6540] | 0.4183 | 12.38 |
+| Schaefer-400 | 400 | 2,800 | 0.6380 | [0.6255, 0.6438] | 0.4029 | 12.46 | 62.62% | 72.50% | 47.9% | 65.8% | 20/20 | 0.6504 | [0.6394, 0.6579] | 0.4193 | 12.32 |
+| Schaefer-600 | 600 | 4,200 | 0.6311 | [0.6183, 0.6392] | 0.3932 | 12.56 | 62.45% | 72.60% | 47.7% | 65.6% | 20/20 | 0.6425 | [0.6300, 0.6538] | 0.4094 | 12.46 |
+| Schaefer-1000 (998/1000 populated; 533, 903 empty) | 998 | 6,986 | 0.6444 | [0.6309, 0.6526] | 0.4133 | 12.40 | 62.77% | 72.71% | 48.3% | 65.0% | 20/20 | 0.6558 | [0.6414, 0.6686] | 0.4278 | 12.26 |
+
+Paired split-design resolution comparisons (family10; subject in the JSON/site tables):
+- **Schaefer-200 - Schaefer-100:** Δr = +0.0328 (95% paired split-design interval [+0.0296, +0.0380], B better in 20/20; ΔR² = +0.0402, ΔMAE = -0.477)
+- **Schaefer-400 - Schaefer-200:** Δr = +0.0002 (95% paired split-design interval [-0.0039, +0.0031], B better in 11/20; ΔR² = -0.0025, ΔMAE = -0.019)
+- **Schaefer-600 - Schaefer-400:** Δr = -0.0059 (95% paired split-design interval [-0.0108, -0.0026], B better in 0/20; ΔR² = -0.0086, ΔMAE = +0.116)
+- **Schaefer-1000 - Schaefer-600:** Δr = +0.0134 (95% paired split-design interval [+0.0087, +0.0186], B better in 20/20; ΔR² = +0.0195, ΔMAE = -0.182)
+- **Schaefer-1000 - Schaefer-200:** Δr = +0.0073 (95% paired split-design interval [+0.0014, +0.0122], B better in 20/20; ΔR² = +0.0081, ΔMAE = -0.090)
+
+### 2. Schaefer vs Glasser — feature count, alpha grid or atlas?
+
+| Model | Features | family10 r | 95% CI | R² | MAE | hi/lo formula | hi/lo empirical | within 10 | within 15 | splits ≥0.5 | subject r | subject 95% CI | subject R² | subject MAE |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Glasser-360 | 2,520 | 0.5659 | [0.5548, 0.5811] | 0.3180 | 13.47 | 60.97% | 70.16% | 42.9% | 62.3% | 20/20 | 0.5806 | [0.5663, 0.5912] | 0.3362 | 13.34 |
+| Glasser-360 matched 200 parcels (draw 0) | 1,400 | 0.5671 | [0.5542, 0.5756] | 0.3137 | 13.40 | 61.00% | 69.38% | 44.7% | 62.7% | 20/20 | 0.5735 | [0.5518, 0.5880] | 0.3226 | 13.33 |
+| Schaefer-200 | 1,400 | 0.6391 | [0.6243, 0.6431] | 0.4070 | 12.46 | 62.65% | 72.50% | 47.0% | 64.7% | 20/20 | 0.6477 | [0.6414, 0.6540] | 0.4183 | 12.38 |
+| Schaefer-1000 (best) | 6,986 | 0.6444 | [0.6309, 0.6526] | 0.4133 | 12.40 | 62.77% | 72.71% | 48.3% | 65.0% | 20/20 | 0.6558 | [0.6414, 0.6686] | 0.4278 | 12.26 |
+
+- **Matched-sensitivity (9 extra parcel draws, family10):** median 0.5653, range 0.5333–0.5961; all 10 draws including primary median 0.5662 (range 0.5333–0.5961). Every draw stays far below Schaefer-200 (0.6391).
+
+Paired split-design comparisons:
+- **family10 Glasser matched200 - Glasser360:** Δr = -0.0009 (95% paired split-design interval [-0.0090, +0.0091], B better in 8/20; ΔR² = -0.0089, ΔMAE = -0.018)
+- **family10 Schaefer-200 - Glasser matched200:** Δr = +0.0694 (95% paired split-design interval [+0.0641, +0.0790], B better in 20/20; ΔR² = +0.0905, ΔMAE = -0.907)
+- **family10 Schaefer-1000 - Glasser matched200:** Δr = +0.0757 (95% paired split-design interval [+0.0708, +0.0874], B better in 20/20; ΔR² = +0.0975, ΔMAE = -1.001)
+- **family10 Schaefer-200 - Glasser360:** Δr = +0.0694 (95% paired split-design interval [+0.0592, +0.0799], B better in 20/20; ΔR² = +0.0829, ΔMAE = -0.977)
+- **family10 Schaefer-1000 - Glasser360:** Δr = +0.0771 (95% paired split-design interval [+0.0637, +0.0896], B better in 20/20; ΔR² = +0.0921, ΔMAE = -1.044)
+- **family10 Schaefer-1000 - Schaefer-200:** Δr = +0.0073 (95% paired split-design interval [+0.0014, +0.0122], B better in 20/20; ΔR² = +0.0081, ΔMAE = -0.090)
+- **subject Glasser matched200 - Glasser360:** Δr = -0.0071 (95% paired split-design interval [-0.0231, +0.0056], B better in 4/20; ΔR² = -0.0125, ΔMAE = +0.029)
+- **subject Schaefer-200 - Glasser matched200:** Δr = +0.0758 (95% paired split-design interval [+0.0628, +0.0924], B better in 20/20; ΔR² = +0.0983, ΔMAE = -0.967)
+- **subject Schaefer-1000 - Glasser matched200:** Δr = +0.0839 (95% paired split-design interval [+0.0673, +0.0970], B better in 20/20; ΔR² = +0.1093, ΔMAE = -1.122)
+- **subject Schaefer-200 - Glasser360:** Δr = +0.0681 (95% paired split-design interval [+0.0576, +0.0761], B better in 20/20; ΔR² = +0.0836, ΔMAE = -0.958)
+- **subject Schaefer-1000 - Glasser360:** Δr = +0.0767 (95% paired split-design interval [+0.0651, +0.0869], B better in 20/20; ΔR² = +0.0944, ΔMAE = -1.049)
+- **subject Schaefer-1000 - Schaefer-200:** Δr = +0.0091 (95% paired split-design interval [-0.0021, +0.0172], B better in 17/20; ΔR² = +0.0109, ΔMAE = -0.111)
+
+Fixed-alpha diagnostic (no inner tuning; same 20 family10 splits):
+
+| Alpha | Glasser-360 | Glasser matched200 | Schaefer-200 | Schaefer-1000 | Schaefer-200 − Glasser-360 Δr [CI] | Schaefer-1000 − matched200 Δr [CI] |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0.01 | 0.4735 | 0.3896 | 0.4874 | 0.6336 | +0.0113 [-0.0025, +0.0298] (18/20) | +0.2423 [+0.2226, +0.2604] (20/20) |
+| 0.1 | 0.4736 | 0.3898 | 0.4876 | 0.6336 | +0.0115 [-0.0023, +0.0300] (18/20) | +0.2421 [+0.2224, +0.2602] (20/20) |
+| 1 | 0.4740 | 0.3918 | 0.4896 | 0.6336 | +0.0132 [-0.0006, +0.0316] (18/20) | +0.2400 [+0.2203, +0.2579] (20/20) |
+| 10 | 0.4782 | 0.4091 | 0.5067 | 0.6337 | +0.0267 [+0.0133, +0.0442] (20/20) | +0.2228 [+0.2031, +0.2390] (20/20) |
+| 100 | 0.5075 | 0.4836 | 0.5755 | 0.6353 | +0.0652 [+0.0567, +0.0818] (20/20) | +0.1500 [+0.1389, +0.1633] (20/20) |
+| 1000 | 0.5778 | 0.5695 | 0.6391 | 0.6456 | +0.0586 [+0.0545, +0.0681] (20/20) | +0.0763 [+0.0709, +0.0851] (20/20) |
+| 10000 | 0.5903 | 0.5667 | 0.6084 | 0.6486 | +0.0175 [+0.0152, +0.0204] (20/20) | +0.0805 [+0.0776, +0.0842] (20/20) |
+| 100000 | 0.4616 | 0.4069 | 0.4339 | 0.5592 | -0.0282 [-0.0293, -0.0274] (0/20) | +0.1523 [+0.1508, +0.1549] (20/20) |
+
+- **Tuned alpha distributions (family10 full runs):** Glasser-360: median 10000, mode 10000 (52.5% of folds); Glasser matched200: median 1000, mode 1000 (97.0% of folds); Schaefer-200: median 1000, mode 1000 (100.0% of folds); Schaefer-1000: median 1000, mode 1000 (98.5% of folds).
+- **Conclusion:** Matching Glasser-360 to the Schaefer-200 feature count (200 parcels per task, 1400 features) and using the identical alpha grid does not close the gap. At the best fixed alpha, Glasser-360 reaches 0.5903 (alpha 10000) and Glasser matched200 reaches 0.5695 (alpha 1000), while Schaefer-200 reaches 0.6391 and Schaefer-1000 reaches 0.6486 (alpha 10000): large gaps of 0.0488-0.0791 remain even with no inner tuning. Per-fold alpha tuning adds about 0.024 to the Glasser-360 gap because its tuned folds mix alpha 1000 and 10000 and heterogeneous shrinkage lowers pooled OOF r (Glasser-360 tuned 0.5659 vs fixed-10000 0.5903); the same fixed-alpha ordering holds across the grid. Varying parcels within Glasser (360 vs 200) changes r little (matched200 0.5671 tuned). The largest part of the gap is therefore atlas/parcel geometry, with a smaller contribution from alpha-selection variance, not feature count. The unusually sharp 600 drop and 1000 recovery suggests parcel-boundary noise and atlas-specific parcel geometry matter; this remains an atlas/feature-quality explanation, not a proven anatomical mechanism.
+
+### 3. Non-task blocks at the best atlas (Schaefer-1000 task/structural; diffusion Glasser-360 native; n=954)
+
+All 19 models use the same 954 subjects with matched diffusion and identical covariates. Diffusion is native Glasser-360 (64,620 edges) because no individual Schaefer-1000 connectome exists in the public release; it contributes about 9× the standardized variance of the seven task blocks (6,986 features) in naive concatenated ridge. `lobo_diffusion` is the same block set as `task_plus_struct`.
+
+**Family-batch-grouped headline (family10)**
+
+| Model | Features | r | 95% CI | R² | MAE | hi/lo formula | hi/lo empirical | within 10 | within 15 | splits ≥0.5 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| All 7 task blocks (baseline, n=954) | 6,986 | 0.6434 | [0.6296, 0.6492] | 0.4116 | 12.40 | 62.75% | 72.38% | 48.0% | 65.0% | 20/20 |
+| Cortical thickness alone | 998 | 0.3154 | [0.3046, 0.3225] | 0.0988 | 15.54 | 55.85% | 59.12% | 38.1% | 55.7% | 0/20 |
+| Surface area alone | 998 | 0.3422 | [0.3332, 0.3495] | 0.1171 | 15.33 | 56.37% | 61.64% | 39.8% | 56.3% | 0/20 |
+| T1w/T2w myelin alone | 998 | 0.2936 | [0.2807, 0.3016] | 0.0849 | 15.63 | 55.43% | 58.54% | 38.1% | 55.2% | 0/20 |
+| Subcortical volumes alone (17) | 17 | 0.2737 | [0.2626, 0.2812] | 0.0730 | 15.73 | 55.06% | 58.07% | 37.2% | 55.1% | 0/20 |
+| Structural MRI alone (4 blocks) | 3,011 | 0.3403 | [0.3311, 0.3516] | 0.1143 | 15.38 | 56.33% | 60.12% | 38.7% | 56.0% | 0/20 |
+| Diffusion connectivity alone (Glasser-360 native) | 64,620 | 0.3237 | [0.3165, 0.3329] | 0.0870 | 15.58 | 56.01% | 58.54% | 39.0% | 54.1% | 0/20 |
+| Task stack + thickness | 7,984 | 0.6268 | [0.6171, 0.6335] | 0.3902 | 12.63 | 62.36% | 71.80% | 47.1% | 64.3% | 20/20 |
+| Task stack + area | 7,984 | 0.6378 | [0.6262, 0.6435] | 0.4044 | 12.46 | 62.61% | 72.48% | 48.6% | 65.1% | 20/20 |
+| Task stack + myelin | 7,984 | 0.6353 | [0.6230, 0.6436] | 0.4016 | 12.49 | 62.55% | 71.75% | 47.7% | 65.5% | 20/20 |
+| Task stack + subcortical | 7,003 | 0.6435 | [0.6298, 0.6490] | 0.4117 | 12.40 | 62.75% | 72.33% | 48.0% | 64.9% | 20/20 |
+| Task stack + all structural | 9,997 | 0.6228 | [0.6140, 0.6290] | 0.3857 | 12.66 | 62.26% | 71.33% | 47.6% | 65.0% | 20/20 |
+| Task stack + diffusion | 71,606 | 0.4835 | [0.4711, 0.4931] | 0.2235 | 14.42 | 59.20% | 64.15% | 39.9% | 57.8% | 0/20 |
+| Task stack + all structural + diffusion (full) | 74,617 | 0.4882 | [0.4790, 0.4988] | 0.2262 | 14.42 | 59.30% | 64.10% | 40.1% | 58.2% | 0/20 |
+| Full stack without thickness | 73,619 | 0.4881 | [0.4776, 0.4993] | 0.2261 | 14.42 | 59.30% | 64.20% | 40.0% | 58.2% | 1/20 |
+| Full stack without area | 73,619 | 0.4868 | [0.4765, 0.4968] | 0.2257 | 14.41 | 59.27% | 64.20% | 40.2% | 58.2% | 0/20 |
+| Full stack without myelin | 73,619 | 0.4874 | [0.4761, 0.4981] | 0.2241 | 14.43 | 59.28% | 64.31% | 39.9% | 58.3% | 0/20 |
+| Full stack without subcortical | 74,600 | 0.4880 | [0.4788, 0.4986] | 0.2259 | 14.43 | 59.30% | 64.15% | 40.1% | 58.1% | 0/20 |
+| Full stack without diffusion (= task + structural) | 9,997 | 0.6228 | [0.6140, 0.6290] | 0.3857 | 12.66 | 62.26% | 71.33% | 47.6% | 65.0% | 20/20 |
+
+**Subject-unique beside**
+
+| Model | Features | r | 95% CI | R² | MAE | hi/lo formula | hi/lo empirical | within 10 | within 15 | splits ≥0.5 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| All 7 task blocks (baseline, n=954) | 6,986 | 0.6529 | [0.6443, 0.6595] | 0.4249 | 12.28 | 62.98% | 73.11% | 48.4% | 66.1% | 20/20 |
+| Cortical thickness alone | 998 | 0.3264 | [0.3191, 0.3401] | 0.1060 | 15.48 | 56.06% | 59.17% | 37.9% | 55.8% | 0/20 |
+| Surface area alone | 998 | 0.3563 | [0.3398, 0.3692] | 0.1268 | 15.26 | 56.64% | 61.69% | 39.3% | 56.9% | 0/20 |
+| T1w/T2w myelin alone | 998 | 0.3119 | [0.2968, 0.3241] | 0.0968 | 15.53 | 55.79% | 59.49% | 37.9% | 55.6% | 0/20 |
+| Subcortical volumes alone (17) | 17 | 0.2778 | [0.2627, 0.2885] | 0.0755 | 15.73 | 55.13% | 57.97% | 37.1% | 55.3% | 0/20 |
+| Structural MRI alone (4 blocks) | 3,011 | 0.3708 | [0.3612, 0.3864] | 0.1373 | 15.21 | 56.93% | 60.95% | 38.9% | 56.1% | 0/20 |
+| Diffusion connectivity alone (Glasser-360 native) | 64,620 | 0.3588 | [0.3468, 0.3787] | 0.1192 | 15.33 | 56.69% | 60.27% | 39.8% | 54.7% | 0/20 |
+| Task stack + thickness | 7,984 | 0.6403 | [0.6266, 0.6452] | 0.4073 | 12.44 | 62.67% | 72.17% | 47.4% | 65.4% | 20/20 |
+| Task stack + area | 7,984 | 0.6489 | [0.6353, 0.6568] | 0.4185 | 12.31 | 62.88% | 72.33% | 48.9% | 65.6% | 20/20 |
+| Task stack + myelin | 7,984 | 0.6511 | [0.6421, 0.6575] | 0.4221 | 12.29 | 62.93% | 72.27% | 48.3% | 66.2% | 20/20 |
+| Task stack + subcortical | 7,003 | 0.6534 | [0.6448, 0.6600] | 0.4253 | 12.26 | 62.99% | 72.75% | 48.4% | 66.0% | 20/20 |
+| Task stack + all structural | 9,997 | 0.6402 | [0.6298, 0.6473] | 0.4084 | 12.43 | 62.67% | 71.65% | 48.1% | 65.3% | 20/20 |
+| Task stack + diffusion | 71,606 | 0.5094 | [0.4885, 0.5260] | 0.2513 | 14.13 | 59.75% | 65.62% | 41.0% | 58.9% | 18/20 |
+| Task stack + all structural + diffusion (full) | 74,617 | 0.5173 | [0.5060, 0.5386] | 0.2589 | 14.08 | 59.92% | 65.72% | 41.5% | 59.6% | 20/20 |
+| Full stack without thickness | 73,619 | 0.5155 | [0.5022, 0.5393] | 0.2576 | 14.09 | 59.88% | 65.72% | 41.3% | 59.4% | 19/20 |
+| Full stack without area | 73,619 | 0.5099 | [0.4946, 0.5296] | 0.2522 | 14.12 | 59.76% | 65.46% | 41.2% | 59.2% | 18/20 |
+| Full stack without myelin | 73,619 | 0.5140 | [0.4962, 0.5334] | 0.2551 | 14.11 | 59.84% | 65.57% | 41.4% | 59.3% | 18/20 |
+| Full stack without subcortical | 74,600 | 0.5174 | [0.5027, 0.5384] | 0.2587 | 14.08 | 59.92% | 65.67% | 41.5% | 59.7% | 19/20 |
+| Full stack without diffusion (= task + structural) | 9,997 | 0.6402 | [0.6298, 0.6473] | 0.4084 | 12.43 | 62.67% | 71.65% | 48.1% | 65.3% | 20/20 |
+
+Paired comparisons vs task stack and leave-one-block-out:
+- **family10 Task + thickness - task stack:** Δr = -0.0158 (95% paired split-design interval [-0.0221, -0.0111], B better in 0/20; ΔR² = -0.0209, ΔMAE = +0.224)
+- **family10 Task + area - task stack:** Δr = -0.0050 (95% paired split-design interval [-0.0094, -0.0015], B better in 0/20; ΔR² = -0.0066, ΔMAE = +0.059)
+- **family10 Task + myelin - task stack:** Δr = -0.0069 (95% paired split-design interval [-0.0107, -0.0045], B better in 0/20; ΔR² = -0.0079, ΔMAE = +0.078)
+- **family10 Task + subcortical - task stack:** Δr = +0.0000 (95% paired split-design interval [-0.0003, +0.0004], B better in 12/20; ΔR² = -0.0000, ΔMAE = +0.001)
+- **family10 Task + struct_all - task stack:** Δr = -0.0201 (95% paired split-design interval [-0.0267, -0.0135], B better in 0/20; ΔR² = -0.0247, ΔMAE = +0.272)
+- **family10 Task + diffusion - task stack:** Δr = -0.1594 (95% paired split-design interval [-0.1703, -0.1495], B better in 0/20; ΔR² = -0.1869, ΔMAE = +2.027)
+- **family10 Task + all_non_task - task stack:** Δr = -0.1539 (95% paired split-design interval [-0.1622, -0.1361], B better in 0/20; ΔR² = -0.1822, ΔMAE = +2.021)
+- **family10 struct_all - task stack:** Δr = -0.3015 (95% paired split-design interval [-0.3135, -0.2895], B better in 0/20; ΔR² = -0.2962, ΔMAE = +2.977)
+- **family10 diffusion - task stack:** Δr = -0.3180 (95% paired split-design interval [-0.3264, -0.3087], B better in 0/20; ΔR² = -0.3227, ΔMAE = +3.182)
+- **family10 Without thickness - full stack:** Δr = +0.0003 (95% paired split-design interval [-0.0051, +0.0009], B better in 13/20; ΔR² = -0.0002, ΔMAE = -0.005)
+- **family10 Without area - full stack:** Δr = -0.0018 (95% paired split-design interval [-0.0070, +0.0025], B better in 1/20; ΔR² = -0.0017, ΔMAE = +0.004)
+- **family10 Without myelin - full stack:** Δr = -0.0009 (95% paired split-design interval [-0.0064, +0.0028], B better in 3/20; ΔR² = -0.0018, ΔMAE = +0.015)
+- **family10 Without subcortical - full stack:** Δr = -0.0002 (95% paired split-design interval [-0.0003, -0.0001], B better in 0/20; ΔR² = -0.0003, ΔMAE = +0.001)
+- **family10 Without diffusion - full stack:** Δr = +0.1320 (95% paired split-design interval [+0.1203, +0.1429], B better in 20/20; ΔR² = +0.1595, ΔMAE = -1.748)
+- **subject Task + thickness - task stack:** Δr = -0.0134 (95% paired split-design interval [-0.0184, -0.0090], B better in 0/20; ΔR² = -0.0173, ΔMAE = +0.185)
+- **subject Task + area - task stack:** Δr = -0.0043 (95% paired split-design interval [-0.0090, +0.0021], B better in 2/20; ΔR² = -0.0059, ΔMAE = +0.037)
+- **subject Task + myelin - task stack:** Δr = -0.0024 (95% paired split-design interval [-0.0083, +0.0034], B better in 4/20; ΔR² = -0.0025, ΔMAE = +0.021)
+- **subject Task + subcortical - task stack:** Δr = +0.0006 (95% paired split-design interval [-0.0002, +0.0012], B better in 18/20; ΔR² = +0.0008, ΔMAE = -0.012)
+- **subject Task + struct_all - task stack:** Δr = -0.0132 (95% paired split-design interval [-0.0200, -0.0048], B better in 0/20; ΔR² = -0.0165, ΔMAE = +0.173)
+- **subject Task + diffusion - task stack:** Δr = -0.1434 (95% paired split-design interval [-0.1630, -0.1284], B better in 0/20; ΔR² = -0.1683, ΔMAE = +1.852)
+- **subject Task + all_non_task - task stack:** Δr = -0.1362 (95% paired split-design interval [-0.1474, -0.1155], B better in 0/20; ΔR² = -0.1650, ΔMAE = +1.803)
+- **subject struct_all - task stack:** Δr = -0.2836 (95% paired split-design interval [-0.2937, -0.2633], B better in 0/20; ΔR² = -0.2879, ΔMAE = +2.935)
+- **subject diffusion - task stack:** Δr = -0.2936 (95% paired split-design interval [-0.3083, -0.2743], B better in 0/20; ΔR² = -0.3040, ΔMAE = +3.031)
+- **subject Without thickness - full stack:** Δr = +0.0002 (95% paired split-design interval [-0.0069, +0.0011], B better in 11/20; ΔR² = -0.0003, ΔMAE = -0.001)
+- **subject Without area - full stack:** Δr = -0.0042 (95% paired split-design interval [-0.0203, -0.0015], B better in 0/20; ΔR² = -0.0039, ΔMAE = +0.033)
+- **subject Without myelin - full stack:** Δr = -0.0018 (95% paired split-design interval [-0.0118, +0.0004], B better in 3/20; ΔR² = -0.0024, ΔMAE = +0.023)
+- **subject Without subcortical - full stack:** Δr = -0.0002 (95% paired split-design interval [-0.0061, +0.0000], B better in 1/20; ΔR² = -0.0003, ΔMAE = +0.001)
+- **subject Without diffusion - full stack:** Δr = +0.1226 (95% paired split-design interval [+0.0982, +0.1351], B better in 20/20; ΔR² = +0.1490, ΔMAE = -1.626)
+
+- **Reading:** structural blocks are individually weak and structural-only is below the task stack; adding structural blocks to the task stack gives little or no gain (paired intervals show the uncertainty). Diffusion alone reaches about 0.32, but adding 64,620 diffusion edges to 6,986 task features lowers r to about 0.48–0.49 under the pre-registered equal-feature concatenated ridge — a dilution/regularisation cost of naive stacking, not evidence that diffusion has no signal. No block was dropped to improve the headline.
+
+### 4. Robustness — 20 random n=500 subject subsets beside the full-cohort number
+
+Each model has 20 random subsets of 500 subjects without replacement, each with one family10 and one subject-unique 10-fold design (seed SEED + 1000·k). The table shows full-cohort r and the median over subsets with its 2.5th–97.5th percentile interval, plus subset R², MAE, high/low accuracy and within-10/15 medians. The subset median is a robustness summary, not a replacement for the full-cohort estimate.
+
+| Model | Group | n full | Full family10 r [95% CI] | n=500 median r [2.5–97.5] | r500 R² | r500 MAE | r500 hi/lo formula | r500 hi/lo empirical | r500 within 10 | r500 within 15 | Full subject r | n=500 subject median r [2.5–97.5] |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Schaefer-100 | atlas | 960 | 0.6041 [0.5940, 0.6119] | 0.5663 [0.5181, 0.6178] | 0.3195 | 13.31 | 60.98% | 69.00% | 43.6% | 62.8% | 0.6139 | 0.5722 [0.5335, 0.6161] |
+| Schaefer-200 | atlas | 960 | 0.6391 [0.6243, 0.6431] | 0.5852 [0.5492, 0.6417] | 0.3403 | 12.97 | 61.40% | 70.30% | 45.8% | 63.8% | 0.6477 | 0.5938 [0.5686, 0.6396] |
+| Schaefer-400 | atlas | 960 | 0.6380 [0.6255, 0.6438] | 0.5869 [0.5504, 0.6367] | 0.3395 | 12.95 | 61.44% | 70.70% | 46.1% | 63.7% | 0.6504 | 0.5986 [0.5641, 0.6361] |
+| Schaefer-600 | atlas | 960 | 0.6311 [0.6183, 0.6392] | 0.5902 [0.5533, 0.6381] | 0.3425 | 13.05 | 61.51% | 70.90% | 45.4% | 64.0% | 0.6425 | 0.5974 [0.5651, 0.6310] |
+| Schaefer-1000 | atlas | 960 | 0.6444 [0.6309, 0.6526] | 0.6063 [0.5633, 0.6460] | 0.3649 | 12.93 | 61.88% | 70.90% | 46.6% | 63.6% | 0.6558 | 0.6092 [0.5716, 0.6438] |
+| Glasser-360 | atlas | 960 | 0.5659 [0.5548, 0.5811] | 0.5381 [0.4725, 0.5828] | 0.2790 | 13.76 | 60.36% | 68.50% | 42.8% | 61.6% | 0.5806 | 0.5435 [0.5006, 0.5946] |
+| Glasser-360 matched 200 parcels | atlas | 960 | 0.5671 [0.5542, 0.5756] | 0.5267 [0.4686, 0.5736] | 0.2675 | 13.83 | 60.12% | 68.10% | 43.4% | 60.8% | 0.5735 | 0.5370 [0.4874, 0.5849] |
+| All 7 task blocks (baseline, n=954) | block | 954 | 0.6434 [0.6296, 0.6492] | 0.5973 [0.5549, 0.6368] | 0.3535 | 13.08 | 61.67% | 70.30% | 46.1% | 63.4% | 0.6529 | 0.6098 [0.5557, 0.6536] |
+| Cortical thickness alone | block | 954 | 0.3154 [0.3046, 0.3225] | 0.2706 [0.2096, 0.3486] | 0.0683 | 15.64 | 55.00% | 57.40% | 38.0% | 55.4% | 0.3264 | 0.2822 [0.2029, 0.3549] |
+| Surface area alone | block | 954 | 0.3422 [0.3332, 0.3495] | 0.2953 [0.2220, 0.3548] | 0.0635 | 15.57 | 55.47% | 59.20% | 38.8% | 55.4% | 0.3563 | 0.3115 [0.2134, 0.3849] |
+| T1w/T2w myelin alone | block | 954 | 0.2936 [0.2807, 0.3016] | 0.2279 [0.1588, 0.3229] | 0.0228 | 15.91 | 54.19% | 57.40% | 37.1% | 53.8% | 0.3119 | 0.2546 [0.1870, 0.3459] |
+| Subcortical volumes alone (17) | block | 954 | 0.2737 [0.2626, 0.2812] | 0.2407 [0.1856, 0.3126] | 0.0493 | 15.81 | 54.43% | 56.70% | 36.7% | 54.4% | 0.2778 | 0.2435 [0.1900, 0.3340] |
+| Structural MRI alone (4 blocks) | block | 954 | 0.3403 [0.3311, 0.3516] | 0.2749 [0.2215, 0.3579] | 0.0447 | 15.75 | 55.08% | 58.50% | 38.0% | 54.4% | 0.3708 | 0.3091 [0.2643, 0.3985] |
+| Diffusion connectivity alone (Glasser-360 native) | block | 954 | 0.3237 [0.3165, 0.3329] | 0.2748 [0.1985, 0.3479] | 0.0473 | 15.78 | 55.08% | 58.10% | 38.1% | 54.2% | 0.3588 | 0.3054 [0.2244, 0.3967] |
+| Task stack + thickness | block | 954 | 0.6268 [0.6171, 0.6335] | 0.5869 [0.5478, 0.6360] | 0.3404 | 13.20 | 61.44% | 70.80% | 44.8% | 62.8% | 0.6403 | 0.5962 [0.5478, 0.6524] |
+| Task stack + area | block | 954 | 0.6378 [0.6262, 0.6435] | 0.6000 [0.5578, 0.6339] | 0.3574 | 13.00 | 61.74% | 70.80% | 45.6% | 63.2% | 0.6489 | 0.6106 [0.5704, 0.6558] |
+| Task stack + myelin | block | 954 | 0.6353 [0.6230, 0.6436] | 0.5903 [0.5476, 0.6295] | 0.3445 | 13.15 | 61.52% | 69.50% | 44.8% | 63.2% | 0.6511 | 0.6039 [0.5512, 0.6520] |
+| Task stack + subcortical | block | 954 | 0.6435 [0.6298, 0.6490] | 0.5975 [0.5542, 0.6367] | 0.3540 | 13.09 | 61.68% | 69.70% | 45.8% | 63.2% | 0.6534 | 0.6106 [0.5561, 0.6544] |
+| Task stack + all structural | block | 954 | 0.6228 [0.6140, 0.6290] | 0.5854 [0.5443, 0.6260] | 0.3407 | 13.15 | 61.40% | 69.00% | 45.1% | 62.5% | 0.6402 | 0.6001 [0.5577, 0.6530] |
+| Task stack + diffusion | block | 954 | 0.4835 [0.4711, 0.4931] | 0.3950 [0.3578, 0.4902] | 0.1279 | 15.05 | 57.41% | 62.60% | 39.7% | 56.2% | 0.5094 | 0.4157 [0.3674, 0.5295] |
+| Task stack + all structural + diffusion (full) | block | 954 | 0.4882 [0.4790, 0.4988] | 0.3940 [0.3574, 0.4927] | 0.1250 | 15.06 | 57.39% | 62.20% | 39.4% | 56.2% | 0.5173 | 0.4205 [0.3740, 0.5357] |
+
+- Leave-one-block-out models have full-cohort numbers in section 3; the n=500 robustness table covers the headline resolution/Glasser models and the main block models.
+
+### What remains unconfirmed
+
+- **Exact anatomy of the atlas gap:** matching feature count and alpha grid rules out those two explanations, but this experiment does not prove which Schaefer parcel geometry or boundary property causes the advantage. The 600-parcel dip and 1000-parcel recovery are empirical and need independent replication.
+- **Diffusion at Schaefer-1000:** no individual Schaefer-1000 diffusion connectome exists in the open HCP release; the diffusion block is native Glasser-360. A Schaefer-1000 connectome, block-weighted/regularised stacking (per-block alpha or NNLS), or network-level diffusion summary could change the diffusion result and remains untested.
+- **Diffusion dilution:** the drop when adding 64,620 diffusion edges to 6,986 task features is a property of naive equal-feature concatenated ridge here; a block-weighted stack was not run in Experiment 11 and is not claimed.
+- **Schaefer-1000 release quirk:** labels 533 and 903 are empty in the public 7-network dlabel, so the best model uses 998 populated parcels, not 1000. Whether other label sets or medial-wall rules change the result is unconfirmed.
+- **External/generalisation:** all numbers are HCP Young Adult single-cohort out-of-fold estimates; n=500 subset medians are resampling diagnostics, not external replication. Family identifiers remain restricted, so exact leave-one-family-out is unavailable and public family-disjoint batches are used.
+- **Multiple comparisons:** the resolution sweep and block models are exploratory families; paired intervals are split-design intervals, not multiplicity-adjusted confirmatory tests.
+
+## Queue update after Experiment 11 (task/atlas sweep)
+
+- **Experiment 11 — Resolution sweep, Schaefer vs Glasser explanation, non-task blocks and n=500 robustness (complete).** New best family-grouped all-7-task concat ridge at Schaefer-1000 (998 populated parcels): r = 0.6444 (95% CI [0.6309, 0.6526]; subject-unique 0.6558) on n=960; +0.0053 over Experiment 10 Schaefer-200 (0.6391). Resolution family10 curve: 100 0.6041, 200 0.6391, 400 0.6380, 600 0.6311, 1000 0.6444. Glasser gap: Glasser-360 0.5659, matched 200 parcels 0.5671, Schaefer-200 0.6391; same alpha grid and fixed-alpha curves leave a 0.049–0.079 gap at the best fixed alpha (Glasser-360 0.5903, matched200 0.5695, Schaefer-200 0.6391, Schaefer-1000 0.6486), so the main gap is atlas/parcel geometry rather than feature count or the grid; per-fold alpha tuning adds about 0.024 for Glasser-360. Blocks n=954: task baseline 0.6434, task + structural 0.6228, task + structural + diffusion 0.4882 (diffusion native Glasser-360 64,620 edges; naive concat dilution). 20× n=500 subset medians reported beside every full number. Schaefer-1000 has two empty labels (533, 903); 998 populated parcels used. Results on site and notebook.
+- **Unconfirmed:** exact anatomical cause of the atlas gap; diffusion connectivity at Schaefer-1000 (no individual open connectome); block-weighted stacking/diffusion feature engineering; independent-cohort replication; exact leave-one-family-out (restricted family IDs).
+- **Experiment 6 - Better graph features** remains queued on ABIDE. Next for HCP/task: block-weighted or regularised diffusion stacks, other parcellations (e.g. Tian S2), external replication, secondary NIH Toolbox composites.

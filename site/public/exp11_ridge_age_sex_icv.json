@@ -1,0 +1,239 @@
+{
+  "meta": {
+    "model": "ridge_age_sex_icv",
+    "n": 1079,
+    "n_features": 64620,
+    "source": "recovered from run log after save-path error; all 20 outer split designs completed",
+    "experiment": "Experiment 11 - Full-cohort HCP-YA rest FC: family-batch folds, model and covariate checks",
+    "n_reps": 20,
+    "high_low_definition": "50% + arcsin(r)/pi using each split's r",
+    "metrics_recovery_note": "All 20 outer split designs ran to completion; per-split r, R2, MAE and high/low were recovered from the run log after a save-path error. Aggregate values are exact for those metrics."
+  },
+  "summary": {
+    "n": 1079,
+    "n_features": 64620,
+    "n_reps": 20,
+    "r": {
+      "median": 0.46935,
+      "mean": 0.469235,
+      "min": 0.4634,
+      "max": 0.4756,
+      "ci95_low": 0.463828,
+      "ci95_high": 0.475458,
+      "n": 20
+    },
+    "r2": {
+      "median": 0.22,
+      "mean": 0.219925,
+      "min": 0.2146,
+      "max": 0.2257,
+      "ci95_low": 0.215028,
+      "ci95_high": 0.225557,
+      "n": 20
+    },
+    "mae": {
+      "median": 14.66,
+      "mean": 14.652,
+      "min": 14.57,
+      "max": 14.73,
+      "ci95_low": 14.5843,
+      "ci95_high": 14.7253,
+      "n": 20
+    },
+    "hi_lo_formula": {
+      "median": 58.9,
+      "mean": 58.9,
+      "min": 58.8,
+      "max": 59.0,
+      "ci95_low": 58.8,
+      "ci95_high": 59.0,
+      "n": 20
+    },
+    "n_splits_r_gt_020": 20,
+    "n_splits_r_gt_000": 20,
+    "n_splits_r_ge_050": 0,
+    "runtime_s": 0.0
+  },
+  "replicates": [
+    {
+      "rep": 0,
+      "r": 0.4715,
+      "r2": 0.2219,
+      "mae": 14.61,
+      "hi_lo_formula": 59.0,
+      "fold_r": [],
+      "params": []
+    },
+    {
+      "rep": 1,
+      "r": 0.4634,
+      "r2": 0.2146,
+      "mae": 14.68,
+      "hi_lo_formula": 58.8,
+      "fold_r": [],
+      "params": []
+    },
+    {
+      "rep": 2,
+      "r": 0.4689,
+      "r2": 0.2197,
+      "mae": 14.66,
+      "hi_lo_formula": 58.9,
+      "fold_r": [],
+      "params": []
+    },
+    {
+      "rep": 3,
+      "r": 0.4753,
+      "r2": 0.2254,
+      "mae": 14.6,
+      "hi_lo_formula": 59.0,
+      "fold_r": [],
+      "params": []
+    },
+    {
+      "rep": 4,
+      "r": 0.4648,
+      "r2": 0.2159,
+      "mae": 14.68,
+      "hi_lo_formula": 58.8,
+      "fold_r": [],
+      "params": []
+    },
+    {
+      "rep": 5,
+      "r": 0.4741,
+      "r2": 0.2243,
+      "mae": 14.61,
+      "hi_lo_formula": 59.0,
+      "fold_r": [],
+      "params": []
+    },
+    {
+      "rep": 6,
+      "r": 0.4693,
+      "r2": 0.2199,
+      "mae": 14.62,
+      "hi_lo_formula": 58.9,
+      "fold_r": [],
+      "params": []
+    },
+    {
+      "rep": 7,
+      "r": 0.4698,
+      "r2": 0.2206,
+      "mae": 14.66,
+      "hi_lo_formula": 58.9,
+      "fold_r": [],
+      "params": []
+    },
+    {
+      "rep": 8,
+      "r": 0.4679,
+      "r2": 0.2188,
+      "mae": 14.72,
+      "hi_lo_formula": 58.9,
+      "fold_r": [],
+      "params": []
+    },
+    {
+      "rep": 9,
+      "r": 0.4756,
+      "r2": 0.2257,
+      "mae": 14.57,
+      "hi_lo_formula": 59.0,
+      "fold_r": [],
+      "params": []
+    },
+    {
+      "rep": 10,
+      "r": 0.4723,
+      "r2": 0.2228,
+      "mae": 14.61,
+      "hi_lo_formula": 59.0,
+      "fold_r": [],
+      "params": []
+    },
+    {
+      "rep": 11,
+      "r": 0.4643,
+      "r2": 0.2155,
+      "mae": 14.73,
+      "hi_lo_formula": 58.8,
+      "fold_r": [],
+      "params": []
+    },
+    {
+      "rep": 12,
+      "r": 0.4708,
+      "r2": 0.2212,
+      "mae": 14.65,
+      "hi_lo_formula": 58.9,
+      "fold_r": [],
+      "params": []
+    },
+    {
+      "rep": 13,
+      "r": 0.4735,
+      "r2": 0.2237,
+      "mae": 14.63,
+      "hi_lo_formula": 59.0,
+      "fold_r": [],
+      "params": []
+    },
+    {
+      "rep": 14,
+      "r": 0.4662,
+      "r2": 0.2172,
+      "mae": 14.66,
+      "hi_lo_formula": 58.8,
+      "fold_r": [],
+      "params": []
+    },
+    {
+      "rep": 15,
+      "r": 0.4656,
+      "r2": 0.2166,
+      "mae": 14.68,
+      "hi_lo_formula": 58.8,
+      "fold_r": [],
+      "params": []
+    },
+    {
+      "rep": 16,
+      "r": 0.4694,
+      "r2": 0.2201,
+      "mae": 14.68,
+      "hi_lo_formula": 58.9,
+      "fold_r": [],
+      "params": []
+    },
+    {
+      "rep": 17,
+      "r": 0.467,
+      "r2": 0.2179,
+      "mae": 14.69,
+      "hi_lo_formula": 58.9,
+      "fold_r": [],
+      "params": []
+    },
+    {
+      "rep": 18,
+      "r": 0.4655,
+      "r2": 0.2165,
+      "mae": 14.67,
+      "hi_lo_formula": 58.8,
+      "fold_r": [],
+      "params": []
+    },
+    {
+      "rep": 19,
+      "r": 0.4695,
+      "r2": 0.2202,
+      "mae": 14.63,
+      "hi_lo_formula": 58.9,
+      "fold_r": [],
+      "params": []
+    }
+  ]
+}

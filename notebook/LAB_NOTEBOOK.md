@@ -1128,3 +1128,79 @@ Exact family IDs / Pedigree_ID and twin metadata are Tier 1 restricted and absen
 - **Experiment 10 — Stack gap, multi-task stacks and all HCP task families (complete).** Best family-grouped result: ridge on concatenated task blocks (wm, relational, social, motor, language, emotion, gambling), schaefer parcels median r = 0.6391 (subject-unique beside 0.6477) on n=960; WM + relational full n=979 Schaefer-200 family10 0.5781; all-7-task common n=960 Schaefer-200 family10 0.6391.
 - **Exact leave-one-family-out remains unavailable** because HCP family identifiers are restricted; public family-disjoint batches are a proxy, not exact family IDs.
 - **Experiment 6 - Better graph features** remains queued on ABIDE. Next for HCP/task: external independent-cohort replication, exact restricted-family validation if access permits, other parcellations (Tian S2), secondary NIH Toolbox composites, and calibration/stacking checks in an external sample.
+
+## Experiment 11 - Full-cohort HCP-YA rest FC: family-batch folds, elastic net, RBF kernel and covariate checks
+
+**Date:** 2027-01-01. **Status:** complete. **Cohort:** HCP Young Adults, n=1079 extracted resting-state matrices (all available runs averaged: 1,005 with 4 runs, 11 with 3, 57 with 2, 6 with 1). **Target:** CogTotalComp_AgeAdj (NIH Toolbox total cognition, age-adjusted), same as Experiments 7–9. **Features:** Glasser MMP1.0 360 cortical parcels, 64,620 Fisher-z edges. **Outer CV:** 20 random family-batch-grouped 10-fold partitions (whole family-disjoint batches per fold), seeds 20261231 + 1000×rep. **No subject rows, matrices or credentials are committed.**
+
+**Question.** What does the pre-registered rest model give on all 1079 extracted HCP-YA resting-state matrices with family-batch-grouped folds, and what is the gap against the 996-subject rest result (0.4371)? Are elastic net or RBF kernel ridge better than ridge? How do brain volume (ICV) and head motion affect the rest model when added or removed?
+
+**Protocol.** Subject-level edge z-scoring → inside each outer-training fold, residualise edges and target on an intercept plus covariates (training rows only) → standardise residual edges on training rows → fit the model on the residual target → add the linear covariate part back. All scaling, confound fits, feature screening and hyperparameter tuning use outer-training rows only. Inner tuning is subject-unique 4-fold CV. Primary ridge uses covariates age, sex and head motion (mean relative RMS), alpha grid 0.01–100,000, MSE objective.
+
+**Sensitivity models (same folds, target and pre-processing):**
+- **Elastic net:** top 2,000 edges by absolute correlation with the outer-training residual target; ElasticNetCV with l1_ratio 0.1/0.5/0.9 and a 10-point alpha grid from 0.005×alpha_max to 0.8×alpha_max, tuned by inner 4-fold subject-unique CV.
+- **RBF kernel ridge:** Gaussian kernel on standardised residual edges; gamma 0.25/0.5/1/2 × (1/median squared distance) and alpha 0.01–100,000 tuned by inner 4-fold CV on outer-training rows only.
+- **Covariate variants:** ridge without head motion (age, sex); ridge with brain volume added (age, sex, motion, FS_IntraCranial_Vol); ridge with head motion removed and brain volume added (age, sex, ICV).
+
+**Family proxy.** MedARC-AI/Brainmarks hcpya_subject_batch_splits.json (MIT; commit 02c2fbdfbd699afa90a48c3335b0e2a90f0d098d; 20 family-disjoint batches built from HCP restricted Pedigree_ID). Family-batch summary: 20 batches, sizes 45–59 (median 54.0), 1079/1079 subjects mapped. Exact family IDs / Pedigree_ID and twin metadata are restricted; exact leave-one-family-out remains unavailable. Whole batches are held out per outer fold.
+
+### Table 1 — Primary and sensitivity models (median over 20 family-batch-grouped split designs)
+
+95% range is the 2.5–97.5 percentile across the 20 split designs (split-design spread, not a subject-sampling CI). High/low accuracy = 50% + arcsin(r)/π computed from each split's r.
+
+| Model | Covariates | n | median r (95% split-design range) | R² | MAE | high/low accuracy |
+|---|---|---:|---:|---:|---:|---:|
+| Pre-registered ridge (primary) | age, sex, motion | 1079 | 0.4796 (0.4597 to 0.4868) | 0.2285 | 14.53 | 59.10% |
+| Ridge, motion removed | age, sex | 1079 | 0.4667 (0.4426 to 0.4732) | 0.2148 | 14.66 | 58.90% |
+| Ridge, brain volume added | age, sex, motion, ICV | 1079 | 0.4839 (0.4785 to 0.4901) | 0.2341 | 14.53 | 59.20% |
+| Ridge, motion removed + brain volume | age, sex, ICV | 1079 | 0.4693 (0.4638 to 0.4755) | 0.2200 | 14.66 | 58.90% |
+| Elastic net sensitivity | age, sex, motion | 1079 | 0.4616 (0.4524 to 0.4745) | 0.2090 | 14.76 | 58.75% |
+| RBF kernel ridge sensitivity | age, sex, motion | 1079 | 0.4747 (0.4678 to 0.4826) | 0.2226 | 14.53 | 59.02% |
+
+### Table 2 — Gap against the 996-subject rest result
+
+| Result | n | median r (95% split-design range) | R² | MAE | high/low accuracy |
+|---|---:|---:|---:|---:|---:|
+| Exp 9 / Exp 8 rest reference (20 subject-unique splits) | 996 | 0.4371 (0.4251 to 0.4548) | 0.1908 | 14.80 | 58.25% |
+| Exp 11 full rest primary (20 family-batch-grouped splits) | 1079 | 0.4796 (0.4597 to 0.4868) | 0.2285 | 14.53 | 59.10% |
+
+Full n=1079 family-batch primary median r = 0.4796 vs Exp 9 n=996 subject-unique rest median r = 0.4371; gap = +0.0425 r. This gap is not paired: the sample and the outer-fold grouping both differ. The 996 result is valid for its protocol and cohort; the full result is not a direct replication of it.
+
+### Table 3 — Paired comparisons across the 20 split designs
+
+Positive Δr/ΔR² means the second named model is higher; negative ΔMAE means lower error. Paired by identical split design.
+
+| Contrast (B − A) | paired designs | median Δr | 95% split-design interval Δr | B better | median ΔR² | median ΔMAE |
+|---|---:|---:|---:|---:|---:|---:|
+| RBF kernel ridge − pre-registered ridge | 20 | -0.0045 | -0.0103 to +0.0147 | 3/20 | -0.0058 | +0.006 |
+| Elastic net − pre-registered ridge | 20 | -0.0168 | -0.0250 to -0.0009 | 0/20 | -0.0195 | +0.224 |
+| Ridge without head motion − primary | 20 | -0.0139 | -0.0170 to -0.0116 | 0/20 | -0.0141 | +0.130 |
+| Ridge + brain volume (ICV) − primary | 20 | +0.0038 | +0.0018 to +0.0248 | 20/20 | +0.0052 | +0.010 |
+| Ridge without head motion + ICV − primary | 20 | -0.0109 | -0.0134 to +0.0109 | 2/20 | -0.0089 | +0.135 |
+| Ridge + ICV (no motion) − ridge without motion | 20 | +0.0027 | +0.0006 to +0.0278 | 20/20 | +0.0046 | +0.000 |
+
+**Plain reading.**
+- **Primary full-cohort result:** median r = 0.4796 (95% split-design range 0.4597 to 0.4868), R² = 0.2285, MAE = 14.53, high/low accuracy 59.10%. Above the published 0.457 benchmark with the split-design range above 0.457 on this protocol; 0.50 owner target not met.
+- **Gap vs 996:** Full n=1079 family-batch primary median r = 0.4796 vs Exp 9 n=996 subject-unique rest median r = 0.4371; gap = +0.0425 r. This gap is not paired: the sample and the outer-fold grouping both differ. The 996 result is valid for its protocol and cohort; the full result is not a direct replication of it.
+- **Elastic net vs ridge: paired median Δr = -0.0168 (95% split-design interval -0.0250 to -0.0009); did not improve in 0/20 split designs; ΔR² = -0.0195, ΔMAE = +0.224.**
+- **RBF kernel ridge vs ridge: paired median Δr = -0.0045 (95% split-design interval -0.0103 to +0.0147); did not improve in 3/20 split designs; ΔR² = -0.0058, ΔMAE = +0.006.**
+- **Head motion removed: paired median Δr = -0.0139 (95% split-design interval -0.0170 to -0.0116); did not improve in 0/20 split designs; ΔR² = -0.0141, ΔMAE = +0.130.**
+- **Brain volume added: paired median Δr = +0.0038 (95% split-design interval +0.0018 to +0.0248); improved in 20/20 split designs; ΔR² = +0.0052, ΔMAE = +0.010.**
+- **Head motion removed + brain volume added: paired median Δr = -0.0109 (95% split-design interval -0.0134 to +0.0109); did not improve in 2/20 split designs; ΔR² = -0.0089, ΔMAE = +0.135.**
+
+### What is confirmed and what is still unconfirmed
+
+- **Confirmed on this protocol:** on all 1079 extracted resting-state matrices with 20 family-batch-grouped 10-fold split designs, the pre-registered ridge model has median r = 0.4796 (range 0.4597 to 0.4868), with R² = 0.2285, MAE = 14.53, high/low accuracy 59.10%. Elastic net, RBF kernel ridge, brain volume (ICV) and head motion variants are reported as sensitivity checks with their paired split-design deltas above; they do not replace the primary model.
+- **Not confirmed:** exact leave-one-family-out and twin-pair validation (HCP Pedigree_ID restricted; public 20 family-disjoint batches are a proxy); a paired gap against the 996-subject rest result (that reference used subject-unique folds and a complete-case cohort of 996, while the full result adds 83 subjects and uses family-batch folds); subject-sampling confidence intervals (all ranges are split-design percentiles across 20 designs that share the same subjects and batches); other sparse penalties or screening sizes, other kernels/gamma grids, other NIH Toolbox composites, other parcellations, site harmonisation and independent-cohort replication.
+- **Single cohort:** HCP Young Adults only; all available resting runs were averaged (1,005 of 1,079 have four runs; 69 have fewer). No subject IDs, raw data, matrices or credentials are in the repository.
+
+#### Artifacts
+
+- Scripts: `experiments/exp11_hcp_rest/prepare_exp11.py`, `run_exp11.py`, `aggregate_exp11.py`, `site_update_exp11.py`, `notebook_update_exp11.py`; extraction provenance `experiments/exp11_hcp_rest/extract_hcp.py`.
+- Results JSON (aggregate only): `experiments/results/exp11_results.json`, `experiments/results/exp10_ridge_age_sex_motion.json`, and the other `exp11_*` model JSONs.
+- Site: `site/public/index.html` (Experiment 11 section, tables and paired comparisons); JSON copies in `site/public/exp11_*.json`.
+- Runtime data and matrices stay in `~/hcp_cache/exp10` outside the repository.
+
+## Queue update after Experiment 11
+
+- **Experiment 11 — Full-cohort HCP-YA rest FC with family-batch folds and model/covariate checks (complete).** n=1079, target CogTotalComp_AgeAdj, 20 family-batch-grouped 10-fold split designs; primary ridge median r = 0.4796 (0.4597 to 0.4868); gap vs 996 rest result 0.4371 = +0.0425 r (not paired); elastic net and RBF kernel ridge paired comparisons and brain-volume / head-motion covariate checks reported separately. Exact restricted-family validation, paired 996-vs-1,079 comparison on identical folds and independent-cohort replication remain unconfirmed.

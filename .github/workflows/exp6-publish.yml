@@ -13,9 +13,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Unpack Experiment 6 files
+      - name: Fetch and unpack Experiment 6 files
         run: |
-          cat experiments/exp6_bundle_part*.b64 > /tmp/exp6_bundle.b64
+          curl -fsSL https://knukworks-lab-5wmjsg.freebuff.site/exp6_bundle.b64 -o /tmp/exp6_bundle.b64
           base64 -d /tmp/exp6_bundle.b64 > /tmp/exp6_bundle.tar.gz
           tar -xzf /tmp/exp6_bundle.tar.gz -C .
       - name: Merge Experiment 6 into notebook and site
@@ -25,7 +25,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git rm -q -f experiments/exp6_ready.txt experiments/exp6_bundle_part*.b64 .github/workflows/exp6-publish.yml || true
+          git rm -q -f experiments/exp6_ready.txt .github/workflows/exp6-publish.yml || true
           rm -f experiments/exp6_site_section.html experiments/exp6_site_findings.html experiments/exp6_site_queue_item.html experiments/exp6_notebook_section.md
           git add experiments/exp6_finalize.py experiments/results/exp6_cc200.json experiments/results/exp6_abide2_hcp.json experiments/results/exp6_results.json site/public/exp6_cc200.json site/public/exp6_abide2_hcp.json site/public/exp6_results.json site/public/index.html notebook/LAB_NOTEBOOK.md
           git commit -m "Add Experiment 6: nonlinear models and compact interpretable features [skip ci]" -m "RBF kernel ridge, elastic net, gradient boosting and a small MLP did not beat the fixed ridge model on ABIDE II HCP2016 (ridge 0.3906) or ABIDE I CC200 (ridge 0.2527; elastic net 0.2633 on 4 of 5 splits only). The compact interpretable feature set carried weaker signal. No model reached r >= 0.50, 65% high/low accuracy or the 90% goal." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"

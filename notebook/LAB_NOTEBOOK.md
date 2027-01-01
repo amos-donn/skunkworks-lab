@@ -771,3 +771,360 @@ Exact family IDs / Pedigree_ID and twin metadata are Tier 1 restricted and absen
 - **Experiment 9 — Family-grouped folds, rest gap, SOCIAL task and Schaefer-200 atlas (complete).** WM task activation family-batch-grouped median r = 0.5336 (95% CI [0.5281, 0.5435]) vs subject-unique 0.5411; leave-one-family-batch-out point estimate 0.5366; WM + relational stack family-batch-grouped 0.5443 vs subject-unique 0.5507 (LOBO 0.5457); rest curve 0.2268/0.4121/0.4188/0.4371 at n=300/500/750/996 (n=300 exact Exp 7 rerun); SOCIAL alone 0.3793; SOCIAL + WM stack 0.5362 vs WM alone 0.5372 on n=987; Schaefer-200 WM task activation 0.5605.
 - **Exact leave-one-family-out remains unavailable** because HCP family identifiers are restricted; public family-disjoint batches are a proxy, not exact family IDs.
 - **Experiment 6 - Better graph features** remains queued on ABIDE. Next for HCP/task: exact restricted-family validation if access permits, Tian S2 or other parcellations, additional SOCIAL/task contrasts, secondary NIH Toolbox composites, calibrated stacking and independent-cohort replication.
+
+## Experiment 10 - Stack gap, multi-task stacks and all HCP task families
+
+**Date:** 2027-01-01. **Status:** complete. **Cohort:** HCP Young Adults — full n=996; WM + relational n=979; all-7-task common complete n=960; single-task n=984–996. **Target:** CogTotalComp_AgeAdj (NIH Toolbox total cognition, age-adjusted). **Design:** identical pre-registered ridge recipe; family-batch-grouped 10-fold CV is the headline for every model with subject-unique 10-fold beside it; alpha, stacker weights and calibrations fitted only inside outer-training folds; no leakage; no subject IDs or data committed.
+
+**Question.** Build on Experiment 9: (1) explain why the Glasser WM + relational stack fell from r=0.5945 at n=500 to 0.5507 at n=979 using steps at n=500/750/979 and random-500 subsets, separating cohort composition from feature scaling with n; (2) run full-cohort multi-task stacks on both Glasser-360 and Schaefer-200 with NNLS and nested-calibrated blend stacking, not only ridge on concatenated features; (3) add motor, language, social, emotion, gambling and relational task families from the open HCP release as single-task models and stacked, with a leave-one-task-out check; (4) make family-batch-grouped folds the headline for every number and report the subject-unique number beside it.
+
+#### Data and protocol
+
+- **Task families (all 7 HCP tasks, one raw level-2 MSMAll cope map per task, reduced to Glasser-360 and Schaefer-200 cortical parcel means):** wm = 2BK−0BK (cope11), relational = REL−MATCH (cope4), social = TOM−RANDOM (cope6), motor = AVG−CUE (cope21), language = STORY−MATH (cope4), emotion = FACES−SHAPES (cope3), gambling = REWARD−PUNISH (cope6). Motion covariate per task = mean relative RMS of that task's LR and RL runs. Extraction checks: Glasser WM/relational/social and Schaefer WM reproduce Experiments 8/9 exactly (max abs difference 0); WM motion difference below 1e-8.
+- **Availability:** wm 996, relational 979, social 987, motor 990, language 988, emotion 984, gambling 992; all 7 common complete = 960. Single-task models use each task's complete cases; all-7-task stacks and leave-one-task-out use the common 960 subjects. No subject was selected or removed by outcome; missingness is file availability only.
+- **Outer CV:** family-batch-grouped 10-fold CV (whole family-disjoint batches per fold, 20 random designs, seed = SEED + 1000 × rep) is the headline. Subject-unique 10-fold (20 random designs) is reported beside every headline. Inner alpha tuning remains subject-unique 4-fold CV inside outer-training folds, identical to the pre-registered design.
+- **Family grouping:** exact HCP family IDs / Pedigree_ID and twin metadata are Tier 1 restricted and absent from open CSVs. The public MIT-licensed MedARC-AI/Brainmarks `hcpya_subject_batch_splits.json` at commit `02c2fbdfbd699afa90a48c3335b0e2a90f0d098d` gives 20 family-disjoint batches built from restricted Pedigree_ID; whole batches are held out together. Exact leave-one-family-out could not be run; this is the strongest public proxy.
+- **Gap diagnosis:** same WM + relational stack fit on nested sorted-ID prefixes n=500/750/979 with both outer-CV designs; 20 random 500-subject subsets of the 979 rel-complete subjects (one family10 and one subject-unique 10-fold design per subset, seed = SEED + 1000 × k); disjoint row blocks 500–750 and 750–979; composition stats for prefixes/blocks; row-wise z-score n-independence and unit-scaling invariance checks; tuned alpha distributions. No subject IDs are written.
+- **Regularised stacking:** base task ridge models use the fixed recipe (inner 4-fold alpha tuning inside each outer-training fold). Ridge concat fits one ridge on concatenated per-block z-scored features with the identical alpha grid. NNLS fits nonnegative weights plus a free intercept on inner 4-fold out-of-fold base predictions on the outer-training set. Nested-calibrated blend fits nonnegative simplex weights (sum to 1) followed by a linear slope/intercept calibration, all on the same inner OOF predictions. Outer-test base predictions receive only the fitted weights/calibration; no outer-test subject enters stacker fitting.
+- **Leave-one-task-out:** each task family is removed in turn from the all-7-task stack on the same 960 subjects, and ridge concat, NNLS and nested-calibrated blend are refit with the same outer folds and alpha-tuning protocol.
+- **Data hygiene:** only small per-subject vectors and aggregate results exist outside git; no raw data, matrices, subject IDs or credentials are committed.
+
+#### Results
+
+##### 1. Why the WM + relational stack fell from n=500 to n=979
+
+| Model | n | Features | median r | 95% CI r | R² | MAE | high/low formula | high/low empirical | within 10 | within 15 | splits r≥0.50 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| WM + rel stack n=500 — family10 headline (nested prefix) | 500 | 720 | 0.5882 | [0.5712, 0.5986] | 0.3456 | 13.33 | 61.47% | 72.60% | 44.8% | 61.3% | 20/20 |
+| WM + rel stack n=750 — family10 headline (nested prefix) | 750 | 720 | 0.5828 | [0.5755, 0.5904] | 0.3387 | 13.53 | 61.35% | 72.13% | 44.0% | 61.1% | 20/20 |
+| WM + rel stack n=979 — family10 headline (full rel-complete) | 979 | 720 | 0.5443 | [0.5334, 0.5508] | 0.2926 | 13.51 | 60.50% | 69.51% | 44.5% | 62.1% | 20/20 |
+| WM + rel stack n=500 — subject-unique (Exp 8 reference) | 500 | 720 | 0.5945 | [0.5819, 0.6032] | 0.3533 | 13.28 | 61.61% | 72.80% | 44.8% | 62.2% | 20/20 |
+| WM + rel stack n=750 — subject-unique (Exp 8 reference) | 750 | 720 | 0.5852 | [0.5761, 0.5934] | 0.3417 | 13.48 | 61.40% | 71.73% | 43.8% | 61.7% | 20/20 |
+| WM + rel stack n=979 — subject-unique (Exp 8 reference; beside headline) | 979 | 720 | 0.5507 | [0.5393, 0.5593] | 0.3004 | 13.46 | 60.64% | 69.77% | 44.8% | 62.5% | 20/20 |
+
+| Model | n | median r | 2.5–97.5 percentile across draws | R² | MAE | high/low formula | high/low empirical | within 10 | within 15 | mean ± SD (range) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Random 500 draws — family10 headline | 500 | 0.5206 | [0.4594, 0.5792] | 0.2679 | 13.79 | 59.99% | 68.50% | 43.4% | 60.1% | 0.5204 ± 0.0350 (range 0.4471–0.5889) |
+| Random 500 draws — subject-unique | 500 | 0.5231 | [0.4779, 0.5872] | 0.2696 | 13.76 | 60.04% | 68.20% | 43.4% | 60.4% | 0.5263 ± 0.0306 (range 0.4714–0.5944) |
+
+| Model | n | Features | median r | 95% CI r | R² | MAE | high/low formula | high/low empirical | within 10 | within 15 | splits r≥0.50 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| WM + rel stack — rows 500–750 (family10, disjoint block) | 250 | 720 | 0.5035 | [0.4864, 0.5189] | 0.2507 | 14.29 | 59.62% | 68.40% | 39.8% | 61.6% | 15/20 |
+| WM + rel stack — rows 750–979 (family10, disjoint block) | 229 | 720 | 0.3251 | [0.2688, 0.3651] | 0.0938 | 13.58 | 56.04% | 61.14% | 41.9% | 62.9% | 0/20 |
+| WM + rel stack — rows 500–750 (subject, disjoint block) | 250 | 720 | 0.5193 | [0.4946, 0.5390] | 0.2682 | 14.09 | 59.96% | 68.60% | 42.6% | 61.2% | 19/20 |
+| WM + rel stack — rows 750–979 (subject, disjoint block) | 229 | 720 | 0.3143 | [0.2873, 0.3490] | 0.0864 | 13.65 | 55.83% | 59.39% | 42.4% | 62.9% | 0/20 |
+
+| Set | Rows | n | target mean | target SD | age mean | male fraction | motion_wm | motion_rel | corr(target, age) | corr(target, motion_wm) | corr(target, motion_rel) | mean raw WM within-subject SD | mean raw rel within-subject SD |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Nested prefix | 0–500 | 500 | 112.43 | 20.74 | 28.84 | 0.460 | 0.0888 | 0.0939 | -0.024 | -0.292 | -0.327 | 14.5 | 12.3 |
+| Nested prefix | 0–750 | 750 | 113.34 | 20.65 | 28.87 | 0.460 | 0.0882 | 0.0919 | -0.025 | -0.263 | -0.280 | 14.3 | 12.2 |
+| Nested prefix | 0–979 | 979 | 114.22 | 20.07 | 28.84 | 0.468 | 0.0877 | 0.0907 | -0.045 | -0.226 | -0.264 | 14.3 | 12.1 |
+| Disjoint block | 0–500 | 500 | 112.43 | 20.74 | 28.84 | 0.460 | 0.0888 | 0.0939 | -0.024 | -0.292 | -0.327 | 14.5 | 12.3 |
+| Disjoint block | 500–750 | 250 | 115.16 | 20.36 | 28.94 | 0.460 | 0.0871 | 0.0881 | -0.030 | -0.199 | -0.155 | 13.9 | 12.1 |
+| Disjoint block | 750–979 | 229 | 117.11 | 17.72 | 28.72 | 0.493 | 0.0861 | 0.0867 | -0.115 | -0.072 | -0.175 | 14.3 | 11.9 |
+| Disjoint block | 0–750 | 750 | 113.34 | 20.65 | 28.87 | 0.460 | 0.0882 | 0.0919 | -0.025 | -0.263 | -0.280 | 14.3 | 12.2 |
+
+| Model / source | alpha values | min | median | max | % at 1000 | % at 100000 | % at 100 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| stack_wm_rel_glasser_n500_family10 | 200 | 1000 | 1000 | 1000 | 100.0% | 0.0% | 0.0% |
+| stack_wm_rel_glasser_n750_family10 | 200 | 1000 | 1000 | 1000 | 100.0% | 0.0% | 0.0% |
+| stack_wm_rel_glasser_family10_n979 | 200 | 1000 | 1000 | 10000 | 99.5% | 0.0% | 0.0% |
+| stack_wm_rel_glasser_subject_n979 | 200 | 1000 | 1000 | 1000 | 100.0% | 0.0% | 0.0% |
+| exp8:stack_task_rel_n979 | 200 | 1000 | 1000 | 1000 | 100.0% | 0.0% | 0.0% |
+
+| Check | Result | Interpretation |
+| --- | ---: | ---: |
+| Row-wise z-score prefix vs full (WM) | 0.00e+00 (500), 0.00e+00 (750) | max abs difference; independent of n |
+| Row-wise z-score prefix vs full (relational) | 0.00e+00 (500), 0.00e+00 (750) | max abs difference; independent of n |
+| Unit scaling ×1e6 before z-score (rep 0, subject fold 0) | max pred diff 1.32e-05; alpha 1000 vs 1000 | same fold r (0.4239 vs 0.4239); no unit-scaling artefact |
+
+##### 2. All 7 HCP task families as single-task models at both atlases
+
+| Model | n | Outer CV | Features | median r | 95% CI r | R² | MAE | high/low formula | high/low empirical | within 10 | within 15 | splits r≥0.50 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| WM 2BK-0BK (2BK-0BK) — glasser — family10 headline | 996 | family-batch-grouped 10-fold, 20 designs | 360 | 0.5336 | [0.5281, 0.5435] | 0.2846 | 13.78 | 60.26% | 68.57% | 42.4% | 61.4% | 20/20 |
+| WM 2BK-0BK (2BK-0BK) — glasser — subject-unique | 996 | subject-unique 10-fold, 20 designs (beside) | 360 | 0.5411 | [0.5338, 0.5484] | 0.2928 | 13.67 | 60.43% | 68.47% | 42.8% | 61.3% | 20/20 |
+| Language STORY-MATH (STORY-MATH) — glasser — family10 headline | 988 | family-batch-grouped 10-fold, 20 designs | 360 | 0.4597 | [0.4524, 0.4635] | 0.2109 | 14.50 | 58.71% | 66.09% | 40.5% | 57.6% | 0/20 |
+| Language STORY-MATH (STORY-MATH) — glasser — subject-unique | 988 | subject-unique 10-fold, 20 designs (beside) | 360 | 0.4697 | [0.4639, 0.4770] | 0.2205 | 14.41 | 58.92% | 66.85% | 41.3% | 57.8% | 0/20 |
+| Relational REL-MATCH (REL-MATCH) — glasser — family10 headline | 979 | family-batch-grouped 10-fold, 20 designs | 360 | 0.4299 | [0.4147, 0.4416] | 0.1827 | 14.59 | 58.10% | 65.99% | 41.5% | 58.8% | 0/20 |
+| Relational REL-MATCH (REL-MATCH) — glasser — subject-unique | 979 | subject-unique 10-fold, 20 designs (beside) | 360 | 0.4311 | [0.4164, 0.4467] | 0.1842 | 14.57 | 58.13% | 65.58% | 41.9% | 59.0% | 0/20 |
+| Motor AVG-CUE (AVG-CUE) — glasser — family10 headline | 990 | family-batch-grouped 10-fold, 20 designs | 360 | 0.3786 | [0.3638, 0.3876] | 0.1405 | 15.44 | 57.08% | 62.83% | 36.7% | 54.9% | 0/20 |
+| Motor AVG-CUE (AVG-CUE) — glasser — subject-unique | 990 | subject-unique 10-fold, 20 designs (beside) | 360 | 0.3907 | [0.3796, 0.4001] | 0.1506 | 15.36 | 57.32% | 61.82% | 36.6% | 55.3% | 0/20 |
+| Social TOM-RANDOM (TOM-RANDOM) — glasser — family10 headline | 987 | family-batch-grouped 10-fold, 20 designs | 360 | 0.3716 | [0.3607, 0.3815] | 0.1343 | 15.23 | 56.94% | 62.01% | 38.4% | 57.0% | 0/20 |
+| Social TOM-RANDOM (TOM-RANDOM) — glasser — subject-unique | 987 | subject-unique 10-fold, 20 designs (beside) | 360 | 0.3793 | [0.3618, 0.3904] | 0.1409 | 15.16 | 57.09% | 61.85% | 38.6% | 56.9% | 0/20 |
+| Emotion FACES-SHAPES (FACES-SHAPES) — glasser — family10 headline | 984 | family-batch-grouped 10-fold, 20 designs | 360 | 0.3192 | [0.3010, 0.3280] | 0.0963 | 15.60 | 55.93% | 61.18% | 37.7% | 54.5% | 0/20 |
+| Emotion FACES-SHAPES (FACES-SHAPES) — glasser — subject-unique | 984 | subject-unique 10-fold, 20 designs (beside) | 360 | 0.3406 | [0.3261, 0.3519] | 0.1130 | 15.45 | 56.34% | 61.94% | 37.9% | 54.9% | 0/20 |
+| Gambling REWARD-PUNISH (REWARD-PUNISH) — glasser — family10 headline | 992 | family-batch-grouped 10-fold, 20 designs | 360 | 0.2125 | [0.1992, 0.2220] | 0.0440 | 16.15 | 53.91% | 57.71% | 36.0% | 53.9% | 0/20 |
+| Gambling REWARD-PUNISH (REWARD-PUNISH) — glasser — subject-unique | 992 | subject-unique 10-fold, 20 designs (beside) | 360 | 0.2257 | [0.2182, 0.2320] | 0.0504 | 16.10 | 54.15% | 57.76% | 36.5% | 53.8% | 0/20 |
+| WM 2BK-0BK (2BK-0BK) — schaefer — family10 headline | 996 | family-batch-grouped 10-fold, 20 designs | 200 | 0.5548 | [0.5497, 0.5618] | 0.3066 | 13.55 | 60.73% | 69.28% | 44.1% | 62.4% | 20/20 |
+| WM 2BK-0BK (2BK-0BK) — schaefer — subject-unique | 996 | subject-unique 10-fold, 20 designs (beside) | 200 | 0.5605 | [0.5553, 0.5653] | 0.3128 | 13.50 | 60.85% | 69.83% | 44.3% | 62.4% | 20/20 |
+| Language STORY-MATH (STORY-MATH) — schaefer — family10 headline | 988 | family-batch-grouped 10-fold, 20 designs | 200 | 0.4873 | [0.4840, 0.4925] | 0.2368 | 14.22 | 59.28% | 66.70% | 42.3% | 59.7% | 0/20 |
+| Language STORY-MATH (STORY-MATH) — schaefer — subject-unique | 988 | subject-unique 10-fold, 20 designs (beside) | 200 | 0.4952 | [0.4904, 0.5020] | 0.2443 | 14.13 | 59.45% | 66.90% | 42.2% | 60.1% | 2/20 |
+| Relational REL-MATCH (REL-MATCH) — schaefer — family10 headline | 979 | family-batch-grouped 10-fold, 20 designs | 200 | 0.4608 | [0.4546, 0.4676] | 0.2123 | 14.32 | 58.73% | 67.11% | 42.2% | 59.6% | 0/20 |
+| Relational REL-MATCH (REL-MATCH) — schaefer — subject-unique | 979 | subject-unique 10-fold, 20 designs (beside) | 200 | 0.4695 | [0.4633, 0.4752] | 0.2204 | 14.24 | 58.91% | 67.31% | 42.7% | 60.1% | 0/20 |
+| Motor AVG-CUE (AVG-CUE) — schaefer — family10 headline | 990 | family-batch-grouped 10-fold, 20 designs | 200 | 0.3829 | [0.3684, 0.3902] | 0.1459 | 15.33 | 57.17% | 61.31% | 37.7% | 56.9% | 0/20 |
+| Motor AVG-CUE (AVG-CUE) — schaefer — subject-unique | 990 | subject-unique 10-fold, 20 designs (beside) | 200 | 0.3954 | [0.3888, 0.4059] | 0.1560 | 15.23 | 57.41% | 61.06% | 37.8% | 57.7% | 0/20 |
+| Social TOM-RANDOM (TOM-RANDOM) — schaefer — family10 headline | 987 | family-batch-grouped 10-fold, 20 designs | 200 | 0.3525 | [0.3470, 0.3621] | 0.1227 | 15.37 | 56.57% | 62.41% | 38.2% | 54.9% | 0/20 |
+| Social TOM-RANDOM (TOM-RANDOM) — schaefer — subject-unique | 987 | subject-unique 10-fold, 20 designs (beside) | 200 | 0.3655 | [0.3606, 0.3782] | 0.1329 | 15.27 | 56.82% | 62.97% | 38.8% | 55.1% | 0/20 |
+| Emotion FACES-SHAPES (FACES-SHAPES) — schaefer — family10 headline | 984 | family-batch-grouped 10-fold, 20 designs | 200 | 0.3279 | [0.3205, 0.3380] | 0.1060 | 15.58 | 56.09% | 60.32% | 37.9% | 56.1% | 0/20 |
+| Emotion FACES-SHAPES (FACES-SHAPES) — schaefer — subject-unique | 984 | subject-unique 10-fold, 20 designs (beside) | 200 | 0.3472 | [0.3366, 0.3613] | 0.1201 | 15.46 | 56.47% | 60.62% | 37.8% | 55.8% | 0/20 |
+| Gambling REWARD-PUNISH (REWARD-PUNISH) — schaefer — family10 headline | 992 | family-batch-grouped 10-fold, 20 designs | 200 | 0.2161 | [0.2036, 0.2241] | 0.0457 | 16.13 | 53.97% | 57.61% | 36.4% | 53.7% | 0/20 |
+| Gambling REWARD-PUNISH (REWARD-PUNISH) — schaefer — subject-unique | 992 | subject-unique 10-fold, 20 designs (beside) | 200 | 0.2270 | [0.2191, 0.2305] | 0.0511 | 16.09 | 54.18% | 57.51% | 36.6% | 53.6% | 0/20 |
+
+##### 3. Full-cohort WM + relational stacks on Glasser-360 and Schaefer-200 (n=979)
+
+| Model | n | Outer CV | Features | median r | 95% CI r | R² | MAE | high/low formula | high/low empirical | within 10 | within 15 | splits r≥0.50 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| WM + rel stack — glasser — ridge on concatenated features — family10 | 979 | 20 designs, full rel-complete n=979 | 720 | 0.5443 | [0.5334, 0.5508] | 0.2926 | 13.51 | 60.50% | 69.51% | 44.5% | 62.1% | 20/20 |
+| WM + rel stack — glasser — NNLS stack (nested inner OOF) — family10 | 979 | 20 designs, full rel-complete n=979 | 720 | 0.5545 | [0.5460, 0.5601] | 0.3070 | 13.44 | 60.72% | 69.00% | 44.5% | 62.3% | 20/20 |
+| WM + rel stack — glasser — nested-calibrated blend (nested inner OOF) — family10 | 979 | 20 designs, full rel-complete n=979 | 720 | 0.5527 | [0.5429, 0.5583] | 0.3050 | 13.46 | 60.68% | 69.10% | 44.4% | 62.3% | 20/20 |
+| Base WM 2BK-0BK alone — glasser — family10 | 979 | same n=979 subjects/folds as stack rows | 360 | 0.5306 | [0.5261, 0.5372] | 0.2814 | 13.66 | 60.20% | 68.59% | 44.0% | 61.5% | 20/20 |
+| Base Relational REL-MATCH alone — glasser — family10 | 979 | same n=979 subjects/folds as stack rows | 360 | 0.4293 | [0.4172, 0.4411] | 0.1822 | 14.60 | 58.09% | 65.73% | 41.4% | 58.7% | 0/20 |
+| WM + rel stack — glasser — ridge on concatenated features — subject | 979 | 20 designs, full rel-complete n=979 | 720 | 0.5507 | [0.5393, 0.5593] | 0.3004 | 13.46 | 60.64% | 69.77% | 44.8% | 62.5% | 20/20 |
+| WM + rel stack — glasser — NNLS stack (nested inner OOF) — subject | 979 | 20 designs, full rel-complete n=979 | 720 | 0.5605 | [0.5527, 0.5673] | 0.3140 | 13.40 | 60.85% | 69.25% | 44.5% | 62.2% | 20/20 |
+| WM + rel stack — glasser — nested-calibrated blend (nested inner OOF) — subject | 979 | 20 designs, full rel-complete n=979 | 720 | 0.5595 | [0.5500, 0.5668] | 0.3130 | 13.41 | 60.83% | 69.36% | 44.5% | 62.2% | 20/20 |
+| Base WM 2BK-0BK alone — glasser — subject | 979 | same n=979 subjects/folds as stack rows | 360 | 0.5378 | [0.5300, 0.5445] | 0.2891 | 13.59 | 60.35% | 69.10% | 44.1% | 61.6% | 20/20 |
+| Base Relational REL-MATCH alone — glasser — subject | 979 | same n=979 subjects/folds as stack rows | 360 | 0.4327 | [0.4156, 0.4461] | 0.1851 | 14.56 | 58.16% | 65.32% | 42.0% | 58.9% | 0/20 |
+| WM + rel stack — schaefer — ridge on concatenated features — family10 | 979 | 20 designs, full rel-complete n=979 | 400 | 0.5781 | [0.5739, 0.5856] | 0.3341 | 13.08 | 61.24% | 71.09% | 45.9% | 63.7% | 20/20 |
+| WM + rel stack — schaefer — NNLS stack (nested inner OOF) — family10 | 979 | 20 designs, full rel-complete n=979 | 400 | 0.5763 | [0.5726, 0.5798] | 0.3317 | 13.14 | 61.20% | 69.87% | 45.9% | 64.4% | 20/20 |
+| WM + rel stack — schaefer — nested-calibrated blend (nested inner OOF) — family10 | 979 | 20 designs, full rel-complete n=979 | 400 | 0.5735 | [0.5700, 0.5778] | 0.3286 | 13.16 | 61.14% | 70.02% | 46.2% | 64.0% | 20/20 |
+| Base WM 2BK-0BK alone — schaefer — family10 | 979 | same n=979 subjects/folds as stack rows | 200 | 0.5485 | [0.5414, 0.5527] | 0.3002 | 13.47 | 60.59% | 68.95% | 45.0% | 62.8% | 20/20 |
+| Base Relational REL-MATCH alone — schaefer — family10 | 979 | same n=979 subjects/folds as stack rows | 200 | 0.4609 | [0.4542, 0.4671] | 0.2123 | 14.31 | 58.74% | 66.91% | 42.3% | 59.6% | 0/20 |
+| WM + rel stack — schaefer — ridge on concatenated features — subject | 979 | 20 designs, full rel-complete n=979 | 400 | 0.5878 | [0.5815, 0.5936] | 0.3455 | 13.00 | 61.46% | 71.40% | 46.7% | 63.5% | 20/20 |
+| WM + rel stack — schaefer — NNLS stack (nested inner OOF) — subject | 979 | 20 designs, full rel-complete n=979 | 400 | 0.5834 | [0.5783, 0.5879] | 0.3402 | 13.07 | 61.36% | 70.43% | 45.5% | 64.0% | 20/20 |
+| WM + rel stack — schaefer — nested-calibrated blend (nested inner OOF) — subject | 979 | 20 designs, full rel-complete n=979 | 400 | 0.5811 | [0.5761, 0.5858] | 0.3375 | 13.09 | 61.31% | 70.17% | 45.9% | 63.7% | 20/20 |
+| Base WM 2BK-0BK alone — schaefer — subject | 979 | same n=979 subjects/folds as stack rows | 200 | 0.5530 | [0.5493, 0.5578] | 0.3050 | 13.44 | 60.69% | 69.41% | 45.0% | 63.1% | 20/20 |
+| Base Relational REL-MATCH alone — schaefer — subject | 979 | same n=979 subjects/folds as stack rows | 200 | 0.4697 | [0.4624, 0.4747] | 0.2206 | 14.23 | 58.92% | 67.16% | 43.1% | 59.8% | 0/20 |
+
+##### 4. All-7-task stacks on the common-complete subjects (n=960)
+
+| Model | n | Outer CV | Features | median r | 95% CI r | R² | MAE | high/low formula | high/low empirical | within 10 | within 15 | splits r≥0.50 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All-7-task stack — glasser — ridge on concatenated 7 task blocks — family10 | 960 | 20 designs, common complete n=960 | 2,520 | 0.5659 | [0.5548, 0.5811] | 0.3180 | 13.47 | 60.97% | 70.16% | 42.9% | 62.3% | 20/20 |
+| All-7-task stack — glasser — NNLS stack (nested inner OOF) — family10 | 960 | 20 designs, common complete n=960 | 2,520 | 0.5838 | [0.5790, 0.5873] | 0.3401 | 13.15 | 61.37% | 70.00% | 46.7% | 63.4% | 20/20 |
+| All-7-task stack — glasser — nested-calibrated blend (nested inner OOF) — family10 | 960 | 20 designs, common complete n=960 | 2,520 | 0.5812 | [0.5762, 0.5851] | 0.3368 | 13.17 | 61.31% | 69.64% | 46.9% | 63.1% | 20/20 |
+| Base WM 2BK-0BK alone on common n=960 — glasser — family10 | 960 | same 960 subjects/folds | 360 | 0.5360 | [0.5295, 0.5407] | 0.2869 | 13.63 | 60.32% | 68.28% | 43.9% | 61.7% | 20/20 |
+| Base Relational REL-MATCH alone on common n=960 — glasser — family10 | 960 | same 960 subjects/folds | 360 | 0.4369 | [0.4294, 0.4471] | 0.1870 | 14.66 | 58.25% | 65.21% | 41.2% | 58.4% | 0/20 |
+| All-7-task stack — glasser — ridge on concatenated 7 task blocks — subject | 960 | 20 designs, common complete n=960 | 2,520 | 0.5806 | [0.5663, 0.5912] | 0.3362 | 13.34 | 61.30% | 69.53% | 44.1% | 62.6% | 20/20 |
+| All-7-task stack — glasser — NNLS stack (nested inner OOF) — subject | 960 | 20 designs, common complete n=960 | 2,520 | 0.5882 | [0.5799, 0.5954] | 0.3452 | 13.08 | 61.47% | 70.36% | 46.8% | 63.5% | 20/20 |
+| All-7-task stack — glasser — nested-calibrated blend (nested inner OOF) — subject | 960 | 20 designs, common complete n=960 | 2,520 | 0.5870 | [0.5782, 0.5948] | 0.3438 | 13.10 | 61.44% | 70.00% | 46.9% | 63.4% | 20/20 |
+| Base WM 2BK-0BK alone on common n=960 — glasser — subject | 960 | same 960 subjects/folds | 360 | 0.5395 | [0.5333, 0.5502] | 0.2908 | 13.59 | 60.39% | 68.23% | 44.4% | 61.7% | 20/20 |
+| Base Relational REL-MATCH alone on common n=960 — glasser — subject | 960 | same 960 subjects/folds | 360 | 0.4381 | [0.4194, 0.4525] | 0.1889 | 14.64 | 58.27% | 64.58% | 41.5% | 58.4% | 0/20 |
+| All-7-task stack — schaefer — ridge on concatenated 7 task blocks — family10 | 960 | 20 designs, common complete n=960 | 1,400 | 0.6391 | [0.6243, 0.6431] | 0.4070 | 12.46 | 62.65% | 72.50% | 47.0% | 64.7% | 20/20 |
+| All-7-task stack — schaefer — NNLS stack (nested inner OOF) — family10 | 960 | 20 designs, common complete n=960 | 1,400 | 0.6096 | [0.6045, 0.6144] | 0.3712 | 12.71 | 61.95% | 70.62% | 47.7% | 64.7% | 20/20 |
+| All-7-task stack — schaefer — nested-calibrated blend (nested inner OOF) — family10 | 960 | 20 designs, common complete n=960 | 1,400 | 0.6047 | [0.5990, 0.6095] | 0.3652 | 12.75 | 61.84% | 70.05% | 47.6% | 64.5% | 20/20 |
+| Base WM 2BK-0BK alone on common n=960 — schaefer — family10 | 960 | same 960 subjects/folds | 200 | 0.5530 | [0.5447, 0.5568] | 0.3054 | 13.45 | 60.69% | 68.33% | 45.1% | 63.2% | 20/20 |
+| Base Relational REL-MATCH alone on common n=960 — schaefer — family10 | 960 | same 960 subjects/folds | 200 | 0.4639 | [0.4578, 0.4725] | 0.2147 | 14.39 | 58.80% | 66.51% | 41.7% | 59.0% | 0/20 |
+| All-7-task stack — schaefer — ridge on concatenated 7 task blocks — subject | 960 | 20 designs, common complete n=960 | 1,400 | 0.6477 | [0.6414, 0.6540] | 0.4183 | 12.38 | 62.85% | 72.34% | 47.6% | 65.5% | 20/20 |
+| All-7-task stack — schaefer — NNLS stack (nested inner OOF) — subject | 960 | 20 designs, common complete n=960 | 1,400 | 0.6150 | [0.6093, 0.6190] | 0.3779 | 12.66 | 62.08% | 70.73% | 47.8% | 65.3% | 20/20 |
+| All-7-task stack — schaefer — nested-calibrated blend (nested inner OOF) — subject | 960 | 20 designs, common complete n=960 | 1,400 | 0.6086 | [0.6039, 0.6143] | 0.3698 | 12.71 | 61.93% | 70.10% | 47.6% | 64.9% | 20/20 |
+| Base WM 2BK-0BK alone on common n=960 — schaefer — subject | 960 | same 960 subjects/folds | 200 | 0.5558 | [0.5510, 0.5632] | 0.3087 | 13.42 | 60.75% | 68.33% | 45.3% | 63.1% | 20/20 |
+| Base Relational REL-MATCH alone on common n=960 — schaefer — subject | 960 | same 960 subjects/folds | 200 | 0.4729 | [0.4662, 0.4818] | 0.2234 | 14.30 | 58.98% | 66.67% | 42.1% | 59.1% | 0/20 |
+
+##### 5. Leave-one-task-out check on the all-7-task stack (n=960)
+
+| Model | n | Features | median r | 95% CI r | R² | MAE | high/low formula | high/low empirical | within 10 | within 15 | splits r≥0.50 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| nnls — exclude WM 2BK-0BK — family10 (LOTO -0.0578 vs full) | 960 | 2,160 | 0.5261 | [0.5176, 0.5311] | 0.2761 | 13.76 | 60.10% | 69.11% | 43.4% | 60.9% | 20/20 |
+| nnls — exclude Relational REL-MATCH — family10 (LOTO -0.0044 vs full) | 960 | 2,160 | 0.5794 | [0.5748, 0.5828] | 0.3349 | 13.18 | 61.27% | 69.74% | 46.0% | 63.6% | 20/20 |
+| nnls — exclude Social TOM-RANDOM — family10 (LOTO +0.0002 vs full) | 960 | 2,160 | 0.5841 | [0.5791, 0.5873] | 0.3404 | 13.15 | 61.38% | 69.95% | 46.7% | 63.4% | 20/20 |
+| nnls — exclude Motor AVG-CUE — family10 (LOTO +0.0002 vs full) | 960 | 2,160 | 0.5840 | [0.5793, 0.5880] | 0.3404 | 13.15 | 61.37% | 69.90% | 46.8% | 63.3% | 20/20 |
+| nnls — exclude Language STORY-MATH — family10 (LOTO -0.0260 vs full) | 960 | 2,160 | 0.5578 | [0.5525, 0.5640] | 0.3099 | 13.46 | 60.79% | 69.53% | 45.5% | 62.0% | 20/20 |
+| nnls — exclude Emotion FACES-SHAPES — family10 (LOTO +0.0004 vs full) | 960 | 2,160 | 0.5842 | [0.5796, 0.5879] | 0.3404 | 13.15 | 61.38% | 70.00% | 46.9% | 63.3% | 20/20 |
+| nnls — exclude Gambling REWARD-PUNISH — family10 (LOTO +0.0000 vs full) | 960 | 2,160 | 0.5838 | [0.5790, 0.5873] | 0.3401 | 13.15 | 61.37% | 70.00% | 46.7% | 63.4% | 20/20 |
+| nested_calibrated_blend — exclude WM 2BK-0BK — family10 (LOTO -0.0562 vs full) | 960 | 2,160 | 0.5251 | [0.5160, 0.5301] | 0.2751 | 13.74 | 60.08% | 69.17% | 43.8% | 60.9% | 20/20 |
+| nested_calibrated_blend — exclude Relational REL-MATCH — family10 (LOTO -0.0022 vs full) | 960 | 2,160 | 0.5790 | [0.5742, 0.5822] | 0.3346 | 13.18 | 61.26% | 69.69% | 46.3% | 63.2% | 20/20 |
+| nested_calibrated_blend — exclude Social TOM-RANDOM — family10 (LOTO +0.0002 vs full) | 960 | 2,160 | 0.5814 | [0.5765, 0.5850] | 0.3371 | 13.16 | 61.32% | 69.69% | 46.8% | 63.0% | 20/20 |
+| nested_calibrated_blend — exclude Motor AVG-CUE — family10 (LOTO +0.0004 vs full) | 960 | 2,160 | 0.5816 | [0.5764, 0.5851] | 0.3375 | 13.16 | 61.32% | 69.58% | 46.8% | 63.2% | 20/20 |
+| nested_calibrated_blend — exclude Language STORY-MATH — family10 (LOTO -0.0258 vs full) | 960 | 2,160 | 0.5555 | [0.5501, 0.5612] | 0.3075 | 13.47 | 60.74% | 69.38% | 45.3% | 62.1% | 20/20 |
+| nested_calibrated_blend — exclude Emotion FACES-SHAPES — family10 (LOTO +0.0000 vs full) | 960 | 2,160 | 0.5812 | [0.5764, 0.5849] | 0.3369 | 13.16 | 61.31% | 69.58% | 46.8% | 63.1% | 20/20 |
+| nested_calibrated_blend — exclude Gambling REWARD-PUNISH — family10 (LOTO +0.0001 vs full) | 960 | 2,160 | 0.5813 | [0.5764, 0.5851] | 0.3370 | 13.16 | 61.31% | 69.64% | 46.9% | 63.1% | 20/20 |
+| ridge_concat — exclude WM 2BK-0BK — family10 (LOTO -0.0534 vs full) | 960 | 2,160 | 0.5126 | [0.4931, 0.5285] | 0.2627 | 13.95 | 59.81% | 68.44% | 42.7% | 59.8% | 18/20 |
+| ridge_concat — exclude Relational REL-MATCH — family10 (LOTO -0.0011 vs full) | 960 | 2,160 | 0.5649 | [0.5475, 0.5756] | 0.3108 | 13.55 | 60.95% | 67.86% | 42.9% | 61.4% | 20/20 |
+| ridge_concat — exclude Social TOM-RANDOM — family10 (LOTO +0.0103 vs full) | 960 | 2,160 | 0.5762 | [0.5641, 0.5904] | 0.3275 | 13.31 | 61.20% | 70.83% | 44.9% | 62.7% | 20/20 |
+| ridge_concat — exclude Motor AVG-CUE — family10 (LOTO -0.0105 vs full) | 960 | 2,160 | 0.5554 | [0.5439, 0.5704] | 0.3055 | 13.57 | 60.74% | 70.21% | 42.6% | 62.0% | 20/20 |
+| ridge_concat — exclude Language STORY-MATH — family10 (LOTO -0.0215 vs full) | 960 | 2,160 | 0.5444 | [0.5298, 0.5613] | 0.2957 | 13.70 | 60.50% | 68.91% | 42.7% | 60.5% | 20/20 |
+| ridge_concat — exclude Emotion FACES-SHAPES — family10 (LOTO -0.0020 vs full) | 960 | 2,160 | 0.5639 | [0.5471, 0.5738] | 0.3169 | 13.41 | 60.93% | 69.74% | 43.8% | 62.6% | 20/20 |
+| ridge_concat — exclude Gambling REWARD-PUNISH — family10 (LOTO +0.0105 vs full) | 960 | 2,160 | 0.5764 | [0.5672, 0.5924] | 0.3275 | 13.31 | 61.20% | 70.62% | 44.5% | 63.0% | 20/20 |
+| nnls — exclude WM 2BK-0BK — subject (LOTO -0.0570 vs full) | 960 | 2,160 | 0.5312 | [0.5173, 0.5376] | 0.2815 | 13.71 | 60.21% | 68.85% | 43.6% | 61.2% | 20/20 |
+| nnls — exclude Relational REL-MATCH — subject (LOTO -0.0042 vs full) | 960 | 2,160 | 0.5840 | [0.5763, 0.5904] | 0.3403 | 13.10 | 61.37% | 70.26% | 46.5% | 63.5% | 20/20 |
+| nnls — exclude Social TOM-RANDOM — subject (LOTO +0.0000 vs full) | 960 | 2,160 | 0.5882 | [0.5801, 0.5954] | 0.3453 | 13.08 | 61.47% | 70.36% | 46.8% | 63.5% | 20/20 |
+| nnls — exclude Motor AVG-CUE — subject (LOTO +0.0018 vs full) | 960 | 2,160 | 0.5900 | [0.5800, 0.5959] | 0.3477 | 13.07 | 61.51% | 70.42% | 46.7% | 63.5% | 20/20 |
+| nnls — exclude Language STORY-MATH — subject (LOTO -0.0270 vs full) | 960 | 2,160 | 0.5611 | [0.5525, 0.5693] | 0.3140 | 13.43 | 60.87% | 69.74% | 45.3% | 62.6% | 20/20 |
+| nnls — exclude Emotion FACES-SHAPES — subject (LOTO +0.0003 vs full) | 960 | 2,160 | 0.5885 | [0.5807, 0.5968] | 0.3456 | 13.07 | 61.47% | 70.26% | 46.6% | 63.5% | 20/20 |
+| nnls — exclude Gambling REWARD-PUNISH — subject (LOTO +0.0000 vs full) | 960 | 2,160 | 0.5882 | [0.5799, 0.5954] | 0.3452 | 13.08 | 61.47% | 70.36% | 46.8% | 63.5% | 20/20 |
+| nested_calibrated_blend — exclude WM 2BK-0BK — subject (LOTO -0.0572 vs full) | 960 | 2,160 | 0.5297 | [0.5131, 0.5385] | 0.2800 | 13.71 | 60.18% | 68.80% | 44.1% | 61.3% | 20/20 |
+| nested_calibrated_blend — exclude Relational REL-MATCH — subject (LOTO -0.0036 vs full) | 960 | 2,160 | 0.5834 | [0.5752, 0.5910] | 0.3396 | 13.11 | 61.36% | 70.21% | 46.5% | 63.5% | 20/20 |
+| nested_calibrated_blend — exclude Social TOM-RANDOM — subject (LOTO -0.0001 vs full) | 960 | 2,160 | 0.5869 | [0.5785, 0.5947] | 0.3437 | 13.09 | 61.44% | 70.05% | 46.9% | 63.3% | 20/20 |
+| nested_calibrated_blend — exclude Motor AVG-CUE — subject (LOTO +0.0002 vs full) | 960 | 2,160 | 0.5872 | [0.5783, 0.5948] | 0.3443 | 13.10 | 61.45% | 70.05% | 46.9% | 63.4% | 20/20 |
+| nested_calibrated_blend — exclude Language STORY-MATH — subject (LOTO -0.0288 vs full) | 960 | 2,160 | 0.5582 | [0.5492, 0.5685] | 0.3104 | 13.44 | 60.80% | 69.84% | 45.5% | 62.3% | 20/20 |
+| nested_calibrated_blend — exclude Emotion FACES-SHAPES — subject (LOTO +0.0001 vs full) | 960 | 2,160 | 0.5871 | [0.5782, 0.5948] | 0.3439 | 13.09 | 61.44% | 70.05% | 46.9% | 63.3% | 20/20 |
+| nested_calibrated_blend — exclude Gambling REWARD-PUNISH — subject (LOTO +0.0002 vs full) | 960 | 2,160 | 0.5872 | [0.5783, 0.5948] | 0.3441 | 13.09 | 61.45% | 70.05% | 46.9% | 63.4% | 20/20 |
+| ridge_concat — exclude WM 2BK-0BK — subject (LOTO -0.0529 vs full) | 960 | 2,160 | 0.5276 | [0.5129, 0.5489] | 0.2782 | 13.80 | 60.14% | 68.02% | 43.6% | 60.5% | 20/20 |
+| ridge_concat — exclude Relational REL-MATCH — subject (LOTO -0.0047 vs full) | 960 | 2,160 | 0.5759 | [0.5518, 0.5878] | 0.3243 | 13.46 | 61.19% | 67.86% | 43.2% | 62.5% | 20/20 |
+| ridge_concat — exclude Social TOM-RANDOM — subject (LOTO +0.0089 vs full) | 960 | 2,160 | 0.5895 | [0.5701, 0.6037] | 0.3409 | 13.19 | 61.50% | 70.78% | 45.0% | 63.1% | 20/20 |
+| ridge_concat — exclude Motor AVG-CUE — subject (LOTO -0.0111 vs full) | 960 | 2,160 | 0.5694 | [0.5564, 0.5788] | 0.3216 | 13.42 | 61.05% | 69.58% | 43.4% | 62.4% | 20/20 |
+| ridge_concat — exclude Language STORY-MATH — subject (LOTO -0.0261 vs full) | 960 | 2,160 | 0.5545 | [0.5397, 0.5732] | 0.3070 | 13.61 | 60.72% | 68.23% | 42.7% | 60.7% | 20/20 |
+| ridge_concat — exclude Emotion FACES-SHAPES — subject (LOTO -0.0040 vs full) | 960 | 2,160 | 0.5765 | [0.5546, 0.5894] | 0.3289 | 13.31 | 61.21% | 69.74% | 44.4% | 62.4% | 20/20 |
+| ridge_concat — exclude Gambling REWARD-PUNISH — subject (LOTO +0.0065 vs full) | 960 | 2,160 | 0.5871 | [0.5660, 0.6004] | 0.3401 | 13.23 | 61.44% | 70.21% | 44.8% | 63.6% | 20/20 |
+| nnls — exclude WM 2BK-0BK — family10 (LOTO -0.0516 vs full) | 960 | 1,200 | 0.5579 | [0.5519, 0.5626] | 0.3108 | 13.39 | 60.79% | 69.95% | 45.0% | 62.3% | 20/20 |
+| nnls — exclude Relational REL-MATCH — family10 (LOTO -0.0072 vs full) | 960 | 1,200 | 0.6024 | [0.5965, 0.6068] | 0.3625 | 12.75 | 61.79% | 70.10% | 47.2% | 64.6% | 20/20 |
+| nnls — exclude Social TOM-RANDOM — family10 (LOTO +0.0000 vs full) | 960 | 1,200 | 0.6096 | [0.6045, 0.6144] | 0.3712 | 12.71 | 61.95% | 70.62% | 47.7% | 64.7% | 20/20 |
+| nnls — exclude Motor AVG-CUE — family10 (LOTO +0.0000 vs full) | 960 | 1,200 | 0.6096 | [0.6045, 0.6144] | 0.3712 | 12.71 | 61.95% | 70.62% | 47.7% | 64.7% | 20/20 |
+| nnls — exclude Language STORY-MATH — family10 (LOTO -0.0346 vs full) | 960 | 1,200 | 0.5749 | [0.5681, 0.5803] | 0.3301 | 13.23 | 61.17% | 69.43% | 46.5% | 63.4% | 20/20 |
+| nnls — exclude Emotion FACES-SHAPES — family10 (LOTO +0.0000 vs full) | 960 | 1,200 | 0.6096 | [0.6045, 0.6144] | 0.3712 | 12.71 | 61.95% | 70.62% | 47.7% | 64.7% | 20/20 |
+| nnls — exclude Gambling REWARD-PUNISH — family10 (LOTO +0.0000 vs full) | 960 | 1,200 | 0.6096 | [0.6045, 0.6144] | 0.3712 | 12.71 | 61.95% | 70.62% | 47.7% | 64.7% | 20/20 |
+| nested_calibrated_blend — exclude WM 2BK-0BK — family10 (LOTO -0.0462 vs full) | 960 | 1,200 | 0.5586 | [0.5539, 0.5637] | 0.3115 | 13.35 | 60.81% | 70.00% | 45.5% | 62.1% | 20/20 |
+| nested_calibrated_blend — exclude Relational REL-MATCH — family10 (LOTO -0.0029 vs full) | 960 | 1,200 | 0.6018 | [0.5954, 0.6060] | 0.3615 | 12.76 | 61.78% | 69.90% | 47.4% | 64.6% | 20/20 |
+| nested_calibrated_blend — exclude Social TOM-RANDOM — family10 (LOTO -0.0001 vs full) | 960 | 1,200 | 0.6047 | [0.5988, 0.6092] | 0.3651 | 12.75 | 61.84% | 70.10% | 47.7% | 64.5% | 20/20 |
+| nested_calibrated_blend — exclude Motor AVG-CUE — family10 (LOTO +0.0001 vs full) | 960 | 1,200 | 0.6048 | [0.5995, 0.6088] | 0.3652 | 12.75 | 61.85% | 70.10% | 47.8% | 64.5% | 20/20 |
+| nested_calibrated_blend — exclude Language STORY-MATH — family10 (LOTO -0.0307 vs full) | 960 | 1,200 | 0.5741 | [0.5676, 0.5786] | 0.3290 | 13.20 | 61.15% | 69.69% | 46.9% | 62.9% | 20/20 |
+| nested_calibrated_blend — exclude Emotion FACES-SHAPES — family10 (LOTO -0.0001 vs full) | 960 | 1,200 | 0.6047 | [0.5985, 0.6090] | 0.3650 | 12.75 | 61.84% | 70.00% | 47.9% | 64.5% | 20/20 |
+| nested_calibrated_blend — exclude Gambling REWARD-PUNISH — family10 (LOTO +0.0001 vs full) | 960 | 1,200 | 0.6049 | [0.5991, 0.6092] | 0.3654 | 12.75 | 61.85% | 70.00% | 47.8% | 64.5% | 20/20 |
+| ridge_concat — exclude WM 2BK-0BK — family10 (LOTO -0.0586 vs full) | 960 | 1,200 | 0.5806 | [0.5679, 0.5878] | 0.3342 | 13.20 | 61.30% | 69.01% | 44.8% | 62.2% | 20/20 |
+| ridge_concat — exclude Relational REL-MATCH — family10 (LOTO -0.0187 vs full) | 960 | 1,200 | 0.6204 | [0.6065, 0.6243] | 0.3844 | 12.76 | 62.21% | 69.69% | 45.8% | 64.8% | 20/20 |
+| ridge_concat — exclude Social TOM-RANDOM — family10 (LOTO +0.0098 vs full) | 960 | 1,200 | 0.6490 | [0.6352, 0.6541] | 0.4206 | 12.29 | 62.88% | 73.12% | 48.0% | 65.2% | 20/20 |
+| ridge_concat — exclude Motor AVG-CUE — family10 (LOTO -0.0071 vs full) | 960 | 1,200 | 0.6320 | [0.6190, 0.6350] | 0.3985 | 12.50 | 62.48% | 72.08% | 47.8% | 64.6% | 20/20 |
+| ridge_concat — exclude Language STORY-MATH — family10 (LOTO -0.0496 vs full) | 960 | 1,200 | 0.5895 | [0.5767, 0.5957] | 0.3440 | 13.19 | 61.50% | 70.78% | 45.6% | 62.8% | 20/20 |
+| ridge_concat — exclude Emotion FACES-SHAPES — family10 (LOTO -0.0097 vs full) | 960 | 1,200 | 0.6294 | [0.6153, 0.6332] | 0.3948 | 12.62 | 62.42% | 72.29% | 47.0% | 64.5% | 20/20 |
+| ridge_concat — exclude Gambling REWARD-PUNISH — family10 (LOTO +0.0059 vs full) | 960 | 1,200 | 0.6450 | [0.6339, 0.6501] | 0.4154 | 12.33 | 62.79% | 73.02% | 48.5% | 65.8% | 20/20 |
+| nnls — exclude WM 2BK-0BK — subject (LOTO -0.0506 vs full) | 960 | 1,200 | 0.5644 | [0.5579, 0.5697] | 0.3181 | 13.31 | 60.94% | 69.84% | 45.2% | 62.3% | 20/20 |
+| nnls — exclude Relational REL-MATCH — subject (LOTO -0.0082 vs full) | 960 | 1,200 | 0.6068 | [0.5988, 0.6104] | 0.3679 | 12.71 | 61.89% | 70.10% | 47.0% | 64.5% | 20/20 |
+| nnls — exclude Social TOM-RANDOM — subject (LOTO +0.0000 vs full) | 960 | 1,200 | 0.6150 | [0.6093, 0.6190] | 0.3779 | 12.66 | 62.08% | 70.73% | 47.8% | 65.3% | 20/20 |
+| nnls — exclude Motor AVG-CUE — subject (LOTO +0.0000 vs full) | 960 | 1,200 | 0.6150 | [0.6093, 0.6190] | 0.3779 | 12.66 | 62.08% | 70.73% | 47.8% | 65.3% | 20/20 |
+| nnls — exclude Language STORY-MATH — subject (LOTO -0.0346 vs full) | 960 | 1,200 | 0.5804 | [0.5778, 0.5874] | 0.3362 | 13.17 | 61.29% | 69.38% | 46.6% | 63.7% | 20/20 |
+| nnls — exclude Emotion FACES-SHAPES — subject (LOTO +0.0000 vs full) | 960 | 1,200 | 0.6150 | [0.6093, 0.6190] | 0.3779 | 12.66 | 62.08% | 70.73% | 47.8% | 65.3% | 20/20 |
+| nnls — exclude Gambling REWARD-PUNISH — subject (LOTO +0.0000 vs full) | 960 | 1,200 | 0.6150 | [0.6093, 0.6190] | 0.3779 | 12.66 | 62.08% | 70.73% | 47.8% | 65.3% | 20/20 |
+| nested_calibrated_blend — exclude WM 2BK-0BK — subject (LOTO -0.0440 vs full) | 960 | 1,200 | 0.5645 | [0.5560, 0.5697] | 0.3182 | 13.28 | 60.94% | 69.84% | 45.3% | 62.3% | 20/20 |
+| nested_calibrated_blend — exclude Relational REL-MATCH — subject (LOTO -0.0028 vs full) | 960 | 1,200 | 0.6057 | [0.5978, 0.6102] | 0.3664 | 12.73 | 61.87% | 70.16% | 47.2% | 64.7% | 20/20 |
+| nested_calibrated_blend — exclude Social TOM-RANDOM — subject (LOTO -0.0001 vs full) | 960 | 1,200 | 0.6085 | [0.6040, 0.6143] | 0.3696 | 12.71 | 61.93% | 70.16% | 47.7% | 65.0% | 20/20 |
+| nested_calibrated_blend — exclude Motor AVG-CUE — subject (LOTO +0.0002 vs full) | 960 | 1,200 | 0.6088 | [0.6036, 0.6141] | 0.3701 | 12.71 | 61.94% | 70.10% | 47.8% | 64.9% | 20/20 |
+| nested_calibrated_blend — exclude Language STORY-MATH — subject (LOTO -0.0289 vs full) | 960 | 1,200 | 0.5797 | [0.5759, 0.5873] | 0.3356 | 13.15 | 61.28% | 69.32% | 46.6% | 63.2% | 20/20 |
+| nested_calibrated_blend — exclude Emotion FACES-SHAPES — subject (LOTO +0.0001 vs full) | 960 | 1,200 | 0.6087 | [0.6037, 0.6144] | 0.3699 | 12.71 | 61.93% | 70.10% | 47.5% | 64.9% | 20/20 |
+| nested_calibrated_blend — exclude Gambling REWARD-PUNISH — subject (LOTO -0.0000 vs full) | 960 | 1,200 | 0.6086 | [0.6038, 0.6144] | 0.3698 | 12.71 | 61.93% | 70.21% | 47.7% | 65.0% | 20/20 |
+| ridge_concat — exclude WM 2BK-0BK — subject (LOTO -0.0543 vs full) | 960 | 1,200 | 0.5934 | [0.5833, 0.6013] | 0.3496 | 13.07 | 61.59% | 69.17% | 45.4% | 63.0% | 20/20 |
+| ridge_concat — exclude Relational REL-MATCH — subject (LOTO -0.0196 vs full) | 960 | 1,200 | 0.6281 | [0.6204, 0.6341] | 0.3938 | 12.69 | 62.38% | 70.52% | 46.0% | 65.1% | 20/20 |
+| ridge_concat — exclude Social TOM-RANDOM — subject (LOTO +0.0069 vs full) | 960 | 1,200 | 0.6546 | [0.6478, 0.6626] | 0.4279 | 12.23 | 63.02% | 73.49% | 48.0% | 66.2% | 20/20 |
+| ridge_concat — exclude Motor AVG-CUE — subject (LOTO -0.0080 vs full) | 960 | 1,200 | 0.6397 | [0.6321, 0.6464] | 0.4080 | 12.43 | 62.66% | 71.77% | 47.4% | 65.7% | 20/20 |
+| ridge_concat — exclude Language STORY-MATH — subject (LOTO -0.0474 vs full) | 960 | 1,200 | 0.6003 | [0.5938, 0.6076] | 0.3573 | 13.07 | 61.74% | 70.52% | 45.0% | 63.3% | 20/20 |
+| ridge_concat — exclude Emotion FACES-SHAPES — subject (LOTO -0.0083 vs full) | 960 | 1,200 | 0.6393 | [0.6306, 0.6442] | 0.4077 | 12.54 | 62.65% | 72.19% | 47.7% | 65.3% | 20/20 |
+| ridge_concat — exclude Gambling REWARD-PUNISH — subject (LOTO +0.0072 vs full) | 960 | 1,200 | 0.6549 | [0.6500, 0.6627] | 0.4281 | 12.20 | 63.02% | 73.49% | 49.0% | 66.6% | 20/20 |
+
+##### 6. Paired split-design comparisons
+
+| Comparison (B − A) | paired designs | median r A | median r B | median Δr | 95% interval Δr | B better | median ΔR² | median ΔMAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| all_tasks_family10_nested_calibrated_blend_schaefer_minus_glasser | 20 | 0.5812 | 0.6047 | +0.0231 | [+0.0197, +0.0273] | 20/20 | +0.0277 | -0.409 |
+| all_tasks_family10_nnls_schaefer_minus_glasser | 20 | 0.5838 | 0.6096 | +0.0257 | [+0.0222, +0.0296] | 20/20 | +0.0309 | -0.432 |
+| all_tasks_family10_ridge_concat_schaefer_minus_glasser | 20 | 0.5659 | 0.6391 | +0.0694 | [+0.0592, +0.0799] | 20/20 | +0.0829 | -0.977 |
+| all_tasks_glasser_family10_blend_minus_concat | 20 | 0.5659 | 0.5812 | +0.0154 | [-0.0008, +0.0265] | 19/20 | +0.0189 | -0.251 |
+| all_tasks_glasser_family10_nested_calibrated_blend_minus_base_relational | 20 | 0.4369 | 0.5812 | +0.1433 | [+0.1353, +0.1524] | 20/20 | +0.1488 | -1.476 |
+| all_tasks_glasser_family10_nested_calibrated_blend_minus_base_wm | 20 | 0.5360 | 0.5812 | +0.0447 | [+0.0400, +0.0500] | 20/20 | +0.0498 | -0.441 |
+| all_tasks_glasser_family10_nnls_minus_base_relational | 20 | 0.4369 | 0.5838 | +0.1463 | [+0.1384, +0.1533] | 20/20 | +0.1519 | -1.513 |
+| all_tasks_glasser_family10_nnls_minus_base_wm | 20 | 0.5360 | 0.5838 | +0.0483 | [+0.0424, +0.0525] | 20/20 | +0.0539 | -0.459 |
+| all_tasks_glasser_family10_nnls_minus_concat | 20 | 0.5659 | 0.5838 | +0.0166 | [+0.0020, +0.0291] | 20/20 | +0.0210 | -0.258 |
+| all_tasks_glasser_family10_ridge_concat_minus_base_relational | 20 | 0.4369 | 0.5659 | +0.1309 | [+0.1167, +0.1445] | 20/20 | +0.1320 | -1.219 |
+| all_tasks_glasser_family10_ridge_concat_minus_base_wm | 20 | 0.5360 | 0.5659 | +0.0277 | [+0.0198, +0.0465] | 20/20 | +0.0299 | -0.169 |
+| all_tasks_glasser_subject_blend_minus_concat | 20 | 0.5806 | 0.5870 | +0.0073 | [-0.0031, +0.0156] | 18/20 | +0.0097 | -0.234 |
+| all_tasks_glasser_subject_nested_calibrated_blend_minus_base_relational | 20 | 0.4381 | 0.5870 | +0.1455 | [+0.1352, +0.1651] | 20/20 | +0.1529 | -1.537 |
+| all_tasks_glasser_subject_nested_calibrated_blend_minus_base_wm | 20 | 0.5395 | 0.5870 | +0.0462 | [+0.0423, +0.0508] | 20/20 | +0.0519 | -0.486 |
+| all_tasks_glasser_subject_nnls_minus_base_relational | 20 | 0.4381 | 0.5882 | +0.1477 | [+0.1377, +0.1647] | 20/20 | +0.1548 | -1.545 |
+| all_tasks_glasser_subject_nnls_minus_base_wm | 20 | 0.5395 | 0.5882 | +0.0474 | [+0.0418, +0.0532] | 20/20 | +0.0531 | -0.483 |
+| all_tasks_glasser_subject_nnls_minus_concat | 20 | 0.5806 | 0.5882 | +0.0079 | [-0.0004, +0.0157] | 19/20 | +0.0104 | -0.240 |
+| all_tasks_glasser_subject_ridge_concat_minus_base_relational | 20 | 0.4381 | 0.5806 | +0.1406 | [+0.1286, +0.1534] | 20/20 | +0.1476 | -1.323 |
+| all_tasks_glasser_subject_ridge_concat_minus_base_wm | 20 | 0.5395 | 0.5806 | +0.0396 | [+0.0296, +0.0495] | 20/20 | +0.0424 | -0.249 |
+| all_tasks_schaefer_family10_blend_minus_concat | 20 | 0.6391 | 0.6047 | -0.0320 | [-0.0396, -0.0234] | 0/20 | -0.0390 | +0.274 |
+| all_tasks_schaefer_family10_nested_calibrated_blend_minus_base_relational | 20 | 0.4639 | 0.6047 | +0.1405 | [+0.1331, +0.1452] | 20/20 | +0.1498 | -1.630 |
+| all_tasks_schaefer_family10_nested_calibrated_blend_minus_base_wm | 20 | 0.5530 | 0.6047 | +0.0519 | [+0.0487, +0.0558] | 20/20 | +0.0599 | -0.681 |
+| all_tasks_schaefer_family10_nnls_minus_base_relational | 20 | 0.4639 | 0.6096 | +0.1458 | [+0.1392, +0.1499] | 20/20 | +0.1561 | -1.669 |
+| all_tasks_schaefer_family10_nnls_minus_base_wm | 20 | 0.5530 | 0.6096 | +0.0570 | [+0.0545, +0.0612] | 20/20 | +0.0663 | -0.722 |
+| all_tasks_schaefer_family10_nnls_minus_concat | 20 | 0.6391 | 0.6096 | -0.0271 | [-0.0336, -0.0183] | 0/20 | -0.0333 | +0.240 |
+| all_tasks_schaefer_family10_ridge_concat_minus_base_relational | 20 | 0.4639 | 0.6391 | +0.1732 | [+0.1630, +0.1799] | 20/20 | +0.1915 | -1.926 |
+| all_tasks_schaefer_family10_ridge_concat_minus_base_wm | 20 | 0.5530 | 0.6391 | +0.0843 | [+0.0770, +0.0913] | 20/20 | +0.0991 | -0.968 |
+| all_tasks_schaefer_subject_blend_minus_concat | 20 | 0.6477 | 0.6086 | -0.0369 | [-0.0462, -0.0340] | 0/20 | -0.0453 | +0.322 |
+| all_tasks_schaefer_subject_nested_calibrated_blend_minus_base_relational | 20 | 0.4729 | 0.6086 | +0.1374 | [+0.1275, +0.1432] | 20/20 | +0.1484 | -1.607 |
+| all_tasks_schaefer_subject_nested_calibrated_blend_minus_base_wm | 20 | 0.5558 | 0.6086 | +0.0529 | [+0.0499, +0.0588] | 20/20 | +0.0612 | -0.708 |
+| all_tasks_schaefer_subject_nnls_minus_base_relational | 20 | 0.4729 | 0.6150 | +0.1421 | [+0.1339, +0.1477] | 20/20 | +0.1544 | -1.653 |
+| all_tasks_schaefer_subject_nnls_minus_base_wm | 20 | 0.5558 | 0.6150 | +0.0586 | [+0.0546, +0.0640] | 20/20 | +0.0682 | -0.747 |
+| all_tasks_schaefer_subject_nnls_minus_concat | 20 | 0.6477 | 0.6150 | -0.0319 | [-0.0397, -0.0289] | 0/20 | -0.0394 | +0.274 |
+| all_tasks_schaefer_subject_ridge_concat_minus_base_relational | 20 | 0.4729 | 0.6477 | +0.1743 | [+0.1663, +0.1811] | 20/20 | +0.1943 | -1.933 |
+| all_tasks_schaefer_subject_ridge_concat_minus_base_wm | 20 | 0.5558 | 0.6477 | +0.0897 | [+0.0848, +0.0978] | 20/20 | +0.1069 | -1.026 |
+| all_tasks_subject_nested_calibrated_blend_schaefer_minus_glasser | 20 | 0.5870 | 0.6086 | +0.0236 | [+0.0155, +0.0286] | 20/20 | +0.0284 | -0.400 |
+| all_tasks_subject_nnls_schaefer_minus_glasser | 20 | 0.5882 | 0.6150 | +0.0265 | [+0.0202, +0.0326] | 20/20 | +0.0321 | -0.436 |
+| all_tasks_subject_ridge_concat_schaefer_minus_glasser | 20 | 0.5806 | 0.6477 | +0.0681 | [+0.0576, +0.0761] | 20/20 | +0.0836 | -0.958 |
+| wm_rel_family10_nested_calibrated_blend_schaefer_minus_glasser | 20 | 0.5527 | 0.5735 | +0.0217 | [+0.0153, +0.0283] | 20/20 | +0.0247 | -0.317 |
+| wm_rel_family10_nnls_schaefer_minus_glasser | 20 | 0.5545 | 0.5763 | +0.0221 | [+0.0165, +0.0286] | 20/20 | +0.0252 | -0.311 |
+| wm_rel_family10_ridge_concat_schaefer_minus_glasser | 20 | 0.5443 | 0.5781 | +0.0349 | [+0.0288, +0.0443] | 20/20 | +0.0428 | -0.448 |
+| wm_rel_glasser_family10_blend_minus_concat | 20 | 0.5443 | 0.5527 | +0.0085 | [+0.0021, +0.0156] | 19/20 | +0.0125 | -0.048 |
+| wm_rel_glasser_family10_nested_calibrated_blend_minus_base_wm | 20 | 0.5306 | 0.5527 | +0.0206 | [+0.0143, +0.0256] | 20/20 | +0.0222 | -0.194 |
+| wm_rel_glasser_family10_nnls_minus_base_wm | 20 | 0.5306 | 0.5545 | +0.0220 | [+0.0175, +0.0279] | 20/20 | +0.0237 | -0.222 |
+| wm_rel_glasser_family10_nnls_minus_concat | 20 | 0.5443 | 0.5545 | +0.0107 | [+0.0059, +0.0165] | 20/20 | +0.0151 | -0.081 |
+| wm_rel_glasser_family10_ridge_concat_minus_base_wm | 20 | 0.5306 | 0.5443 | +0.0125 | [+0.0039, +0.0182] | 20/20 | +0.0102 | -0.146 |
+| wm_rel_glasser_subject_blend_minus_concat | 20 | 0.5507 | 0.5595 | +0.0076 | [+0.0020, +0.0133] | 20/20 | +0.0114 | -0.043 |
+| wm_rel_glasser_subject_nested_calibrated_blend_minus_base_wm | 20 | 0.5378 | 0.5595 | +0.0213 | [+0.0149, +0.0252] | 20/20 | +0.0231 | -0.181 |
+| wm_rel_glasser_subject_nnls_minus_base_wm | 20 | 0.5378 | 0.5605 | +0.0226 | [+0.0165, +0.0269] | 20/20 | +0.0246 | -0.192 |
+| wm_rel_glasser_subject_nnls_minus_concat | 20 | 0.5507 | 0.5605 | +0.0093 | [+0.0038, +0.0147] | 20/20 | +0.0133 | -0.056 |
+| wm_rel_glasser_subject_ridge_concat_minus_base_wm | 20 | 0.5378 | 0.5507 | +0.0127 | [+0.0071, +0.0206] | 20/20 | +0.0112 | -0.134 |
+| wm_rel_schaefer_family10_blend_minus_concat | 20 | 0.5781 | 0.5735 | -0.0047 | [-0.0095, -0.0015] | 0/20 | -0.0058 | +0.077 |
+| wm_rel_schaefer_family10_nested_calibrated_blend_minus_base_wm | 20 | 0.5485 | 0.5735 | +0.0251 | [+0.0218, +0.0294] | 20/20 | +0.0285 | -0.316 |
+| wm_rel_schaefer_family10_nnls_minus_base_wm | 20 | 0.5485 | 0.5763 | +0.0278 | [+0.0244, +0.0322] | 20/20 | +0.0316 | -0.334 |
+| wm_rel_schaefer_family10_nnls_minus_concat | 20 | 0.5781 | 0.5763 | -0.0019 | [-0.0060, +0.0003] | 2/20 | -0.0025 | +0.055 |
+| wm_rel_schaefer_family10_ridge_concat_minus_base_wm | 20 | 0.5485 | 0.5781 | +0.0298 | [+0.0265, +0.0346] | 20/20 | +0.0339 | -0.403 |
+| wm_rel_schaefer_subject_blend_minus_concat | 20 | 0.5878 | 0.5811 | -0.0063 | [-0.0105, -0.0043] | 0/20 | -0.0077 | +0.095 |
+| wm_rel_schaefer_subject_nested_calibrated_blend_minus_base_wm | 20 | 0.5530 | 0.5811 | +0.0279 | [+0.0250, +0.0298] | 20/20 | +0.0321 | -0.336 |
+| wm_rel_schaefer_subject_nnls_minus_base_wm | 20 | 0.5530 | 0.5834 | +0.0301 | [+0.0276, +0.0324] | 20/20 | +0.0349 | -0.357 |
+| wm_rel_schaefer_subject_nnls_minus_concat | 20 | 0.5878 | 0.5834 | -0.0041 | [-0.0083, -0.0020] | 0/20 | -0.0049 | +0.069 |
+| wm_rel_schaefer_subject_ridge_concat_minus_base_wm | 20 | 0.5530 | 0.5878 | +0.0341 | [+0.0307, +0.0391] | 20/20 | +0.0396 | -0.427 |
+| wm_rel_subject_nested_calibrated_blend_schaefer_minus_glasser | 20 | 0.5595 | 0.5811 | +0.0230 | [+0.0163, +0.0287] | 20/20 | +0.0262 | -0.312 |
+| wm_rel_subject_nnls_schaefer_minus_glasser | 20 | 0.5605 | 0.5834 | +0.0238 | [+0.0177, +0.0293] | 20/20 | +0.0272 | -0.325 |
+| wm_rel_subject_ridge_concat_schaefer_minus_glasser | 20 | 0.5507 | 0.5878 | +0.0367 | [+0.0307, +0.0475] | 20/20 | +0.0447 | -0.470 |
+
+#### What we found
+
+- **WM + relational stack nested-prefix curve:** Same features and same pre-registered ridge design at n=500, 750 and 979 on nested sorted-ID prefixes of the 979 rel-complete subjects. Family-batch-grouped 10-fold (headline): n=500: 0.5882 (95% CI [0.5712, 0.5986]); n=750: 0.5828 (95% CI [0.5755, 0.5904]); n=979: 0.5443 (95% CI [0.5334, 0.5508]). Subject-unique 10-fold (beside): n=500: 0.5945 (95% CI [0.5819, 0.6032]); n=750: 0.5852 (95% CI [0.5761, 0.5934]); n=979: 0.5507 (95% CI [0.5393, 0.5593]).
+- **Random 500-subset diagnostic:** 20 random draws of 500 subjects without replacement from the same 979 people (one 10-fold design per draw, seeds SEED + 1000·k): family-batch-grouped median r = 0.5206 (mean 0.5204, SD 0.0350, range 0.4471–0.5889, 2.5–97.5 percentiles [0.4594, 0.5792]); subject-unique median r = 0.5231 (mean 0.5263, SD 0.0306, range 0.4714–0.5944). The prefix n=500 values are 0.5882 family / 0.5945 subject, while full n=979 is 0.5443 / 0.5507. Random 500 draws sit below full n=979 but far below the prefix n=500 value; at the same n=500 the prefix is +0.0676 above the random-draw median, which isolates composition.
+- **Feature scaling with n:** Per-subject block z-scoring is row-wise and independent of n: applying it to the full 979 rows and to the first 500 or 750 rows gives max absolute difference 0.00e+00 in the z-scored features. Multiplying the raw WM and relational features by 1e6 before z-scoring changes the fold prediction by max 1.32e-05 with the same tuned alpha (1000 vs 1000); column standardisation is fitted inside outer-training only. Tuned alpha distributions: n500_family10: median 1000, range 1000–1000, 100.0% at 1000, 0.0% at 100000; n750_family10: median 1000, range 1000–1000, 100.0% at 1000, 0.0% at 100000; family10_n979: median 1000, range 1000–10000, 99.5% at 1000, 0.0% at 100000; subject_n979: median 1000, range 1000–1000, 100.0% at 1000, 0.0% at 100000; exp8_n979: median 1000, range 1000–1000, 100.0% at 1000, 0.0% at 100000. Feature units and the row-wise transform therefore do not create an n-dependent scaling artefact.
+- **Cohort composition:** Prefix 500 vs full 979: target mean/SD 112.43/20.74 vs 114.22/20.07; age 28.84 vs 28.84; male fraction 0.460 vs 0.468; motion_wm 0.0888 vs 0.0877; motion_rel 0.0939 vs 0.0907; corr(target, age) -0.024 vs -0.045. Disjoint contiguous blocks: rows 0–500 (n=500): target SD 20.74, age 28.84, motion_wm 0.0888, motion_rel 0.0939; rows 500–750 (n=250): target SD 20.36, age 28.94, motion_wm 0.0871, motion_rel 0.0881; rows 750–979 (n=229): target SD 17.72, age 28.72, motion_wm 0.0861, motion_rel 0.0867; rows 0–750 (n=750): target SD 20.65, age 28.87, motion_wm 0.0882, motion_rel 0.0919. The last block (rows 750–979) has a lower target SD and a much lower stack r than the 500–750 block; the prefixed n=500 sample is not a random 500-subset of the 979.
+- **Disjoint row-block check:** Same WM + relational ridge on disjoint contiguous row blocks: family10 rows 500–750 (n=250): 0.5035 [0.4864, 0.5189]; family10 rows 750–979 (n=229): 0.3251 [0.2688, 0.3651]; subject rows 500–750 (n=250): 0.5193 [0.4946, 0.5390]; subject rows 750–979 (n=229): 0.3143 [0.2873, 0.3490].
+- **Gap verdict:** Conclusion: the n=500→n=979 drop is cohort composition, not feature scaling with n. Random 500-subsets of the same 979 people give median 0.5206, closer to the full-cohort number 0.5443 than to the nested prefix n=500 value 0.5882; at equal n=500 the prefix is +0.0676 above random draws. The prefix 500 is a non-representative small sample, the last block (rows 750–979) is weaker with lower target SD, and row-wise z-scoring/unit scaling are n-invariant. No subject was selected or removed by outcome; the nested prefix follows sorted cohort order.
+- **All 7 HCP task families at both atlases:** Single-task models now cover wm, relational, social, motor, language, emotion and gambling, each fit with the identical pre-registered ridge design at Glasser-360 and Schaefer-200 on its complete-case n (984–996). Family-batch-grouped headline (subject-unique beside): WM 2BK-0BK glasser (n=996): family10 0.5336 vs subject-unique 0.5411; Language STORY-MATH glasser (n=988): family10 0.4597 vs subject-unique 0.4697; Relational REL-MATCH glasser (n=979): family10 0.4299 vs subject-unique 0.4311; Motor AVG-CUE glasser (n=990): family10 0.3786 vs subject-unique 0.3907; Social TOM-RANDOM glasser (n=987): family10 0.3716 vs subject-unique 0.3793; Emotion FACES-SHAPES glasser (n=984): family10 0.3192 vs subject-unique 0.3406; Gambling REWARD-PUNISH glasser (n=992): family10 0.2125 vs subject-unique 0.2257; WM 2BK-0BK schaefer (n=996): family10 0.5548 vs subject-unique 0.5605; Language STORY-MATH schaefer (n=988): family10 0.4873 vs subject-unique 0.4952; Relational REL-MATCH schaefer (n=979): family10 0.4608 vs subject-unique 0.4695; Motor AVG-CUE schaefer (n=990): family10 0.3829 vs subject-unique 0.3954; Social TOM-RANDOM schaefer (n=987): family10 0.3525 vs subject-unique 0.3655; Emotion FACES-SHAPES schaefer (n=984): family10 0.3279 vs subject-unique 0.3472; Gambling REWARD-PUNISH schaefer (n=992): family10 0.2161 vs subject-unique 0.2270. Family-grouped estimates are slightly lower than subject-unique estimates for most tasks; the task ordering is robust: WM is the strongest single task, language and relational are next, then motor/social/emotion/gambling.
+- **Best single task:** Best single-task family-batch-grouped headline is WM 2BK-0BK at schaefer (n=996): r = 0.5548 (95% CI [0.5497, 0.5618]); subject-unique beside: 0.5605 (95% CI [0.5553, 0.5653]). R² = 0.3066, MAE = 13.55, high/low formula 60.73% and empirical 69.28%, within 10 points 44.1% and within 15 points 62.4%.
+- **Relational atlas difference:** Relational REL-MATCH is higher on Schaefer-200 than Glasser-360: family10 0.4608 vs 0.4299 (subject-unique 0.4695 vs 0.4311). WM and relational both benefit from Schaefer-200, which is why the full-cohort Schaefer-200 task stacks are the strongest.
+- **WM + relational stack at full n=979:** Glasser-360, family10 (headline): ridge_concat 0.5443 (95% CI [0.5334, 0.5508]); nnls 0.5545 (95% CI [0.5460, 0.5601]); nested_calibrated_blend 0.5527 (95% CI [0.5429, 0.5583]). Glasser-360, subject-unique (beside): ridge_concat 0.5507 (95% CI [0.5393, 0.5593]); nnls 0.5605 (95% CI [0.5527, 0.5673]); nested_calibrated_blend 0.5595 (95% CI [0.5500, 0.5668]). Schaefer-200, family10 (headline): ridge_concat 0.5781 (95% CI [0.5739, 0.5856]); nnls 0.5763 (95% CI [0.5726, 0.5798]); nested_calibrated_blend 0.5735 (95% CI [0.5700, 0.5778]). Schaefer-200, subject-unique (beside): ridge_concat 0.5878 (95% CI [0.5815, 0.5936]); nnls 0.5834 (95% CI [0.5783, 0.5879]); nested_calibrated_blend 0.5811 (95% CI [0.5761, 0.5858]).
+- **Regularised stacking vs ridge concat (family10):** Paired split-design comparisons: wm_rel glasser: NNLS − concat Δr = +0.0107 (95% paired split-design interval [+0.0059, +0.0165], B better in 20/20 split designs; ΔR² = +0.0151, ΔMAE = -0.081); blend − concat Δr = +0.0085 (95% paired split-design interval [+0.0021, +0.0156], B better in 19/20 split designs; ΔR² = +0.0125, ΔMAE = -0.048); all_tasks glasser: NNLS − concat Δr = +0.0166 (95% paired split-design interval [+0.0020, +0.0291], B better in 20/20 split designs; ΔR² = +0.0210, ΔMAE = -0.258); blend − concat Δr = +0.0154 (95% paired split-design interval [-0.0008, +0.0265], B better in 19/20 split designs; ΔR² = +0.0189, ΔMAE = -0.251); wm_rel schaefer: NNLS − concat Δr = -0.0019 (95% paired split-design interval [-0.0060, +0.0003], B better in 2/20 split designs; ΔR² = -0.0025, ΔMAE = +0.055); blend − concat Δr = -0.0047 (95% paired split-design interval [-0.0095, -0.0015], B better in 0/20 split designs; ΔR² = -0.0058, ΔMAE = +0.077); all_tasks schaefer: NNLS − concat Δr = -0.0271 (95% paired split-design interval [-0.0336, -0.0183], B better in 0/20 split designs; ΔR² = -0.0333, ΔMAE = +0.240); blend − concat Δr = -0.0320 (95% paired split-design interval [-0.0396, -0.0234], B better in 0/20 split designs; ΔR² = -0.0390, ΔMAE = +0.274).
+- **Regularised stacking vs ridge concat (subject):** Paired split-design comparisons: wm_rel glasser: NNLS − concat Δr = +0.0093 (95% paired split-design interval [+0.0038, +0.0147], B better in 20/20 split designs; ΔR² = +0.0133, ΔMAE = -0.056); blend − concat Δr = +0.0076 (95% paired split-design interval [+0.0020, +0.0133], B better in 20/20 split designs; ΔR² = +0.0114, ΔMAE = -0.043); all_tasks glasser: NNLS − concat Δr = +0.0079 (95% paired split-design interval [-0.0004, +0.0157], B better in 19/20 split designs; ΔR² = +0.0104, ΔMAE = -0.240); blend − concat Δr = +0.0073 (95% paired split-design interval [-0.0031, +0.0156], B better in 18/20 split designs; ΔR² = +0.0097, ΔMAE = -0.234); wm_rel schaefer: NNLS − concat Δr = -0.0041 (95% paired split-design interval [-0.0083, -0.0020], B better in 0/20 split designs; ΔR² = -0.0049, ΔMAE = +0.069); blend − concat Δr = -0.0063 (95% paired split-design interval [-0.0105, -0.0043], B better in 0/20 split designs; ΔR² = -0.0077, ΔMAE = +0.095); all_tasks schaefer: NNLS − concat Δr = -0.0319 (95% paired split-design interval [-0.0397, -0.0289], B better in 0/20 split designs; ΔR² = -0.0394, ΔMAE = +0.274); blend − concat Δr = -0.0369 (95% paired split-design interval [-0.0462, -0.0340], B better in 0/20 split designs; ΔR² = -0.0453, ΔMAE = +0.322).
+- **Stack weights and calibration:** Mean fitted weights across outer folds/replicates: wm_rel glasser nnls: [wm 0.797, relational 0.429]; wm_rel glasser nested_calibrated_blend: [wm 0.718, relational 0.282], calibration slope 1.192; wm_rel schaefer nnls: [wm 0.825, relational 0.483]; wm_rel schaefer nested_calibrated_blend: [wm 0.705, relational 0.295], calibration slope 1.277; all_tasks glasser nnls: [wm 0.628, relational 0.223, social 0.003, motor 0.059, language 0.444, emotion 0.012, gambling 0.000]; all_tasks glasser nested_calibrated_blend: [wm 0.568, relational 0.104, social 0.000, motor 0.000, language 0.326, emotion 0.000, gambling 0.001], calibration slope 1.305; all_tasks schaefer nnls: [wm 0.628, relational 0.287, social 0.000, motor 0.000, language 0.527, emotion 0.000, gambling 0.000]; all_tasks schaefer nested_calibrated_blend: [wm 0.538, relational 0.111, social 0.001, motor 0.000, language 0.348, emotion 0.000, gambling 0.002], calibration slope 1.396.
+- **All-7-task stack n=960 glasser:** Family10 (headline): ridge_concat 0.5659 (95% CI [0.5548, 0.5811]); nnls 0.5838 (95% CI [0.5790, 0.5873]); nested_calibrated_blend 0.5812 (95% CI [0.5762, 0.5851]). Subject-unique (beside): ridge_concat 0.5806 (95% CI [0.5663, 0.5912]); nnls 0.5882 (95% CI [0.5799, 0.5954]); nested_calibrated_blend 0.5870 (95% CI [0.5782, 0.5948]).
+- **All-7-task stack n=960 schaefer:** Family10 (headline): ridge_concat 0.6391 (95% CI [0.6243, 0.6431]); nnls 0.6096 (95% CI [0.6045, 0.6144]); nested_calibrated_blend 0.6047 (95% CI [0.5990, 0.6095]). Subject-unique (beside): ridge_concat 0.6477 (95% CI [0.6414, 0.6540]); nnls 0.6150 (95% CI [0.6093, 0.6190]); nested_calibrated_blend 0.6086 (95% CI [0.6039, 0.6143]).
+- **Leave-one-task-out check (all-7 stack, n=960):** Each task family is removed from the stack in turn, with the same outer folds and same 960 subjects; values are median r of the LOTO model and Δr = r(LOTO) − r(full stack). glasser family10 nested_calibrated_blend: range 0.5251–0.5816; largest drop when excluding wm (-0.0562 vs full); smallest/positive change excluding motor (+0.0004); glasser family10 nnls: range 0.5261–0.5842; largest drop when excluding wm (-0.0578 vs full); smallest/positive change excluding emotion (+0.0004); glasser family10 ridge_concat: range 0.5126–0.5764; largest drop when excluding wm (-0.0534 vs full); smallest/positive change excluding gambling (+0.0105); glasser subject nested_calibrated_blend: range 0.5297–0.5872; largest drop when excluding wm (-0.0572 vs full); smallest/positive change excluding motor (+0.0002); glasser subject nnls: range 0.5312–0.5900; largest drop when excluding wm (-0.0570 vs full); smallest/positive change excluding motor (+0.0018); glasser subject ridge_concat: range 0.5276–0.5895; largest drop when excluding wm (-0.0529 vs full); smallest/positive change excluding social (+0.0089); schaefer family10 nested_calibrated_blend: range 0.5586–0.6049; largest drop when excluding wm (-0.0462 vs full); smallest/positive change excluding motor (+0.0001); schaefer family10 nnls: range 0.5579–0.6096; largest drop when excluding wm (-0.0516 vs full); smallest/positive change excluding social (+0.0000); schaefer family10 ridge_concat: range 0.5806–0.6490; largest drop when excluding wm (-0.0586 vs full); smallest/positive change excluding social (+0.0098); schaefer subject nested_calibrated_blend: range 0.5645–0.6088; largest drop when excluding wm (-0.0440 vs full); smallest/positive change excluding motor (+0.0002); schaefer subject nnls: range 0.5644–0.6150; largest drop when excluding wm (-0.0506 vs full); smallest/positive change excluding social (+0.0000); schaefer subject ridge_concat: range 0.5934–0.6549; largest drop when excluding wm (-0.0543 vs full); smallest/positive change excluding gambling (+0.0072). On the best Schaefer-200 concatenated stack (family10), excluding WM drops r to 0.5806; excluding language drops it to 0.5895; excluding social or gambling changes it by +0.0098 and +0.0059 (no unique signal in that concat fit).
+- **New best vs previous best:** New best family-batch-grouped headline: ridge on concatenated task blocks (wm, relational, social, motor, language, emotion, gambling), schaefer parcels (schaefer, n=960) median r = 0.6391 (95% CI [0.6243, 0.6431]); subject-unique beside: 0.6477 (95% CI [0.6414, 0.6540]). R² = 0.4070, MAE = 12.46, high/low formula 62.65% and empirical 72.50%, within 10 points 47.0% and within 15 points 64.7%. Previous best single model was Schaefer-200 WM activation at subject-unique r = 0.5605 (family10 0.5548). Same-subset comparison: stack − base WM Δr = +0.0843 (95% paired split-design interval [+0.0770, +0.0913], stack better in 20/20 split designs; ΔR² = +0.0991, ΔMAE = -0.968).
+
+#### Confirmed vs left
+
+- Confirmed on this HCP cohort: all 7 task families at both atlases, the full-n WM + relational stack at both atlases, NNLS and nested-calibrated stacking, the all-7-task stack on the 960 common-complete subjects with leave-one-task-out, and every headline number using family-batch-grouped folds with the subject-unique number beside it. All use the same pre-registered ridge design; base alpha tuning, stacker weights and calibrations use outer-training data only.
+- Gap: nested prefix n=500 family10 stack r = 0.5882, while 20 random 500-subset draws from the same 979 people give median 0.5206; row-wise z-scoring and unit scaling are n-invariant, alpha is stable across n, and the disjoint row-block pattern plus composition show the drop is cohort composition/ordering, not feature scaling with n.
+- New best: ridge on concatenated task blocks (wm, relational, social, motor, language, emotion, gambling), schaefer parcels with family10 median r = 0.6391 (95% CI [0.6243, 0.6431]), n=960; subject-unique beside is reported in the table. This is a split-design interval, not sampling uncertainty.
+- Not confirmed / left: exact HCP leave-one-family-out with restricted Pedigree_ID (public family-disjoint batches are a proxy); external independent-cohort replication (all results are one HCP Young Adult cohort); sampling-uncertainty CIs; the all-task stack uses the 960 common-complete subjects, while single-task models use 979–996 complete cases, so those numbers are not paired across different n; missingness is file availability only; secondary NIH Toolbox composites and site harmonisation were not run. No subject IDs, raw data, matrices, or credentials are committed.
+
+#### Caveats and honesty notes
+
+- **No leakage:** feature scaling, confound residualisation, target residualisation, base alpha tuning, stacker weights and blend calibration use outer-training subjects only; family-batch-grouped outer folds exclude every subject in a held-out batch.
+- **Exact leave-one-family-out not run:** HCP family IDs / Pedigree_ID and twin metadata are Tier 1 restricted and absent from open CSVs. Public MedARC-AI/Brainmarks family-disjoint batches (MIT; 20 batches built from restricted Pedigree_ID) are a proxy; exact family IDs were not verified here.
+- **Split-design CI only:** 95% CIs are 2.5–97.5 percentiles across the 20 split designs on the same people, not sampling uncertainty; random-500 intervals are percentiles across 20 random subsets, not split-design CIs.
+- **Common n=960:** all-7-task stacks and leave-one-task-out use the 960 subjects complete across all 7 tasks, not 996; single-task models use 984–996 complete cases. Numbers across different n are not paired comparisons; same-subset base rows are included.
+- **Single cohort:** HCP Young Adults only; no external independent-cohort replication, site harmonisation or external 0.60 confirmation.
+- **Stacking caveats:** NNLS has a free intercept and nonnegative weights; the nested-calibrated blend uses simplex weights plus linear slope/intercept fitted on inner OOF predictions. SLSQP is a numerical optimiser with bounds and weights/calibration may vary across folds. Exact family-family leakage remains untestable without the restricted pedigree file.
+- **Gap diagnosis caveats:** nested prefixes overlap and are not random samples; random-500 draws are diagnostics, not a replacement for the full-cohort estimate; disjoint row blocks are diagnostic only. The n=500 prefix is high because of sorted-cohort composition, not feature scaling.
+- **Not run / left:** exact restricted-family leave-one-family-out, external replication, sampling-uncertainty CIs, secondary NIH Toolbox composites, site harmonisation, Tian S2 atlas. No subject IDs, raw data, matrices or credentials are committed.
+
+#### Artifacts
+
+- Scripts: `experiments/exp10_hcp/exp10_common.py`, `extract_exp10.py`, `run_ridge_exp10.py`, `run_stack_exp10.py`, `gap_exp10.py`, `aggregate_exp10.py`, `exp10_report_common.py`, `site_update_exp10.py`, `notebook_update_exp10.py`.
+- Results JSON: `experiments/results/exp10_results.json`, `exp10_gap_diagnostics.json` and `exp10_*.json`; references `exp8_results.json`, `exp9_results.json`.
+- Site: `site/public/index.html` (Experiment 10 section, tables), JSON copies in `site/public/exp10_*.json`.
+
+## Queue update after Experiment 10
+
+- **Experiment 10 — Stack gap, multi-task stacks and all HCP task families (complete).** Best family-grouped result: ridge on concatenated task blocks (wm, relational, social, motor, language, emotion, gambling), schaefer parcels median r = 0.6391 (subject-unique beside 0.6477) on n=960; WM + relational full n=979 Schaefer-200 family10 0.5781; all-7-task common n=960 Schaefer-200 family10 0.6391.
+- **Exact leave-one-family-out remains unavailable** because HCP family identifiers are restricted; public family-disjoint batches are a proxy, not exact family IDs.
+- **Experiment 6 - Better graph features** remains queued on ABIDE. Next for HCP/task: external independent-cohort replication, exact restricted-family validation if access permits, other parcellations (Tian S2), secondary NIH Toolbox composites, and calibration/stacking checks in an external sample.

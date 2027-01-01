@@ -2134,3 +2134,89 @@ Fresh seven-input intercept median -17.70 (IQR -19.87 to -16.16); sum of weights
 **Aggregate JSON:** `experiments/results/exp17_freshseeds_results.json` (also served at `/exp17_freshseeds_results.json`). Contains split-level metrics, paired split-design summaries, per-fold NNLS weights, bootstrap summaries and alpha summaries only; no subject rows, subject IDs, raw data or credentials.
 
 <!-- EXP17FS_NOTE_END -->
+
+## Experiment 13 - Exact S3 rest FC re-extraction on the all-7-task Schaefer-200 task stack
+
+**Date:** 2027-01-01. **Status:** complete. **Cohort:** same 960 HCP Young Adults as Experiments 10 and 12. **Target:** CogTotalComp_AgeAdj. **Outer CV:** 20 family-batch-grouped 10-fold split designs (whole family-disjoint batches per fold), seeds 20261231 + 1000×rep. **No subject rows, matrices or credentials are committed.**
+
+**Question.** Experiment 12 found that NNLS stacking of the task-stack score and a rest-only score improved median r by +0.0199 over the 0.6391 task-only reference, but the rest FC came from a public release with an extra 0.009–0.08 Hz bandpass. Experiment 13 re-extracts rest FC for the same 960 subjects straight from HCP S3 with the exact Experiment 11 pipeline and repeats the full Experiment 12 protocol.
+
+**Rest extraction.** Four MSMAll ICA-FIX resting runs (`rfMRI_REST{1,2}_{LR,RL}_Atlas_MSMAll_hp2000_clean.dtseries.nii`) were streamed directly from HCP open-access S3 with HTTP Range requests over the 59,412 cortical grayordinates (about 285 MB per run instead of the 439 MB full file); raw runs were processed in chunks and discarded. Parcel means used the same cached Schaefer-200 matrix and label-0 fill as Experiment 12; each run's Pearson r was clipped to ±0.9999, Fisher-z transformed, averaged over the four runs and reduced to the upper triangle (19,900 edges). No extra bandpass filter. Run counts: 4 run(s): 960. Only one 19,900-edge vector per subject is cached outside git in `~/hcp_cache/exp13`.
+
+**Validation.** Compared with the Experiment 12 public bandpassed release on the same 960 subjects: aggregate edge Pearson r = 0.9523, per-subject median r = 0.9550, mean |edge difference| = 0.1084; mean Fisher-z 0.2279 exact S3 vs 0.3166 public bandpassed. Streaming check against full-file nibabel extraction on 2 subjects: edge Pearson r = 1.00000000, max |edge difference| = 0.000000.
+
+**Protocol.** Identical to Experiment 12: same 7 task activation blocks (1,400 features), same structural block (617 features), same covariates (age, sex, 7 task motion summaries), same nested alpha tuning, blend calibration and NNLS fitting inside outer-training folds only, same 20 family-batch-grouped 10-fold split designs. Three rest forms — (a) plain feature concat, (b) per-block ridge scores blended (7 task base scores + rest score, nested convex blend with slope/intercept calibration), (c) NNLS stack of task-stack score + rest-only score with intercept — plus rest-only reverse check on the same rows and one structural block on the winning form.
+
+**Reference reproduction.** Exp 10 published all-7-task Schaefer-200 family-batch reference (n=960): median r = 0.6391; Exp 13 task-only reference on the same 960 rows: median r = 0.6391 (95% split-design range 0.6243 to 0.6431); Δr vs Exp 10 = +0.000000. Same 960-subject cohort as Experiment 12 and Experiment 10 (all 7 task families complete, finite CogTotalComp_AgeAdj, all four rest runs); task-only reference recomputed on the same rows with the Experiment 10 protocol and reproduces the published reference.
+
+### Table 1 — Task-only reference, rest forms, reverse check and structural add-on (medians over 20 family-batch-grouped split designs)
+
+95% range is the 2.5–97.5 percentile across the 20 split designs (split-design spread, not a subject-sampling CI). Formula high/low accuracy = 50% + arcsin(r)/π computed from each split's r; empirical high/low uses the fold-training median threshold.
+
+| Model | Features | median r (95% split-design range) | R² | MAE | high/low formula | high/low empirical |
+|---|---:|---:|---:|---:|---:|---:|
+| All-7-task stack (reference, Schaefer-200 ridge concat) | 1,400 | 0.6391 (0.6243 to 0.6431) | 0.4070 | 12.46 | 62.65% | 72.50% |
+| Rest-only on same 960 rows (reverse check) | 19,900 | 0.4895 (0.4826 to 0.5015) | 0.2319 | 14.20 | 59.33% | 66.72% |
+| Form (a) plain feature concat: task stack + rest edges | 21,300 | 0.6024 (0.5962 to 0.6144) | 0.3628 | 12.98 | 61.79% | 70.10% |
+| Form (b) per-block ridge scores blended | 21,300 | 0.6144 (0.6097 to 0.6217) | 0.3770 | 12.69 | 62.07% | 70.52% |
+| Form (c) NNLS stack: task score + rest score | 21,300 | 0.6588 (0.6489 to 0.6653) | 0.4338 | 12.19 | 63.12% | 72.40% |
+| Winning rest+task form + structural block | 21,917 | 0.6588 (0.6489 to 0.6653) | 0.4338 | 12.19 | 63.12% | 72.34% |
+
+### Table 2 — Paired comparisons across the 20 split designs
+
+Positive Δr/ΔR²/Δ high-low means the second named model is higher/better; negative ΔMAE means lower error. Paired by identical split design.
+
+| Contrast (B − A) | paired designs | median Δr | 95% split-design interval Δr | B better | median ΔR² (95% range) | median ΔMAE (95% range) | Δ high/low formula (95% range) | Δ high/low empirical (95% range) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Form (a) concat − task-only reference | 20 | -0.0345 | -0.0437 to -0.0228 | 0/20 | -0.0417 (-0.0530 to -0.0268) | +0.497 (+0.330 to +0.602) | -0.80 (-1.01 to -0.53) | -2.08 (-3.40 to -0.83) |
+| Form (b) per-block blend − task-only reference | 20 | -0.0224 | -0.0279 to -0.0110 | 0/20 | -0.0273 (-0.0346 to -0.0121) | +0.214 (+0.059 to +0.303) | -0.53 (-0.65 to -0.26) | -1.77 (-3.09 to -0.52) |
+| Form (c) NNLS stack − task-only reference | 20 | +0.0210 | +0.0176 to +0.0246 | 20/20 | +0.0283 (+0.0236 to +0.0333) | -0.279 (-0.332 to -0.228) | +0.50 (+0.42 to +0.58) | +0.10 (-1.10 to +1.05) |
+| Rest-only − task-only reference (reverse check) | 20 | -0.1474 | -0.1563 to -0.1339 | 0/20 | -0.1725 (-0.1833 to -0.1557) | +1.731 (+1.540 to +1.820) | -3.26 (-3.46 to -2.97) | -5.78 (-7.46 to -4.42) |
+| Winning form + structural − task-only reference | 20 | +0.0209 | +0.0174 to +0.0246 | 20/20 | +0.0283 (+0.0233 to +0.0333) | -0.279 (-0.332 to -0.221) | +0.50 (+0.42 to +0.58) | +0.10 (-1.15 to +1.00) |
+| Winning form + structural − winning form | 20 | +0.0000 | -0.0008 to +0.0000 | 0/20 | +0.0000 (-0.0010 to +0.0000) | +0.000 (+0.000 to +0.011) | +0.00 (-0.02 to +0.00) | +0.00 (-0.10 to +0.00) |
+
+### Table 3 — Blend and NNLS weights (mean over 200 outer folds)
+
+- **Form (b) per-block ridge scores blended mean weights:** wm 0.459, relational 0.051, social 0.004, motor 0.003, language 0.216, emotion 0.004, gambling 0.006, rest 0.257.
+- **Form (b) per-block ridge scores blended calibration (mean slope/intercept):** 1.422 / -48.250.
+- **Form (c) NNLS stack: task score + rest score mean weights:** task_stack 0.797, rest 0.362.
+- **Form (c) NNLS stack: task score + rest score mean intercept:** -18.140.
+- **Winning rest+task form + structural block mean weights:** task_stack 0.796, rest 0.361, structural 0.002.
+- **Winning rest+task form + structural block mean intercept:** -18.256.
+
+### Plain reading
+
+- **Did the NNLS gain survive?** NNLS gain survives on exact S3 hp2000_clean rest FC: paired delta r = +0.0210 (95% interval +0.0176 to +0.0246, 20/20 designs better) vs Exp 12 public-release +0.0199; change +0.0011.
+- **Rest on top of the task stack:** Rest does not uniformly help or hurt; the result depends on how it is combined with the task stack. Form (a) concat -0.0345 r (95% interval -0.0437 to -0.0228, better in 0/20 designs); Form (b) per-block calibrated blend -0.0224 r (95% interval -0.0279 to -0.0110, better in 0/20 designs); Form (c) NNLS stack +0.0210 r (95% interval +0.0176 to +0.0246, better in 20/20 designs). All three paired intervals exclude zero. Winner form: `nnls_task_rest` (median r = 0.6588).
+- **Form (a) concat vs task-only:** paired median Δr = -0.0345 (95% split-design interval -0.0437 to -0.0228); lower in 0/20 split designs; interval excludes zero; ΔR² = -0.0417, ΔMAE = +0.497, Δ high/low formula = -0.80 points, Δ high/low empirical = -2.08 points.
+- **Form (b) per-block blend vs task-only:** paired median Δr = -0.0224 (95% split-design interval -0.0279 to -0.0110); lower in 0/20 split designs; interval excludes zero; ΔR² = -0.0273, ΔMAE = +0.214, Δ high/low formula = -0.53 points, Δ high/low empirical = -1.77 points.
+- **Form (c) NNLS task+rest vs task-only:** paired median Δr = +0.0210 (95% split-design interval +0.0176 to +0.0246); higher in 20/20 split designs; interval excludes zero; ΔR² = +0.0283, ΔMAE = -0.279, Δ high/low formula = +0.50 points, Δ high/low empirical = +0.10 points.
+- **Rest-only reverse check:** median r = 0.4895 vs task-only 0.6391; **Rest-only vs task-only:** paired median Δr = -0.1474 (95% split-design interval -0.1563 to -0.1339); lower in 0/20 split designs; interval excludes zero; ΔR² = -0.1725, ΔMAE = +1.731, Δ high/low formula = -3.26 points, Δ high/low empirical = -5.78 points.
+- **Structural add-on to winning form:** winner+structural median r = 0.6588; **Winning form + structural vs winning form:** paired median Δr = +0.0000 (95% split-design interval -0.0008 to +0.0000); lower in 0/20 split designs; interval includes zero; ΔR² = +0.0000, ΔMAE = +0.000, Δ high/low formula = +0.00 points, Δ high/low empirical = +0.00 points. **Winning form + structural vs task-only:** paired median Δr = +0.0209 (95% split-design interval +0.0174 to +0.0246); higher in 20/20 split designs; interval excludes zero; ΔR² = +0.0283, ΔMAE = -0.279, Δ high/low formula = +0.50 points, Δ high/low empirical = +0.10 points.
+- **Interval check:** any rest form interval excluding zero = True; per form {'concat': True, 'blend': True, 'nnls': True}. Structural add-on interval excluding zero = False.
+- **Exp 12 vs Exp 13 medians:** Exp 12 public-bandpassed release medians: rest-only 0.4898, concat 0.5938, blend 0.6141, NNLS 0.6577, structural-on-winner 0.6577. Exp 13 exact-S3 medians: rest-only 0.4895, concat 0.6024, blend 0.6144, NNLS 0.6588, structural-on-winner 0.6588.
+- **Hero statistic:** the 0.6444 Exp 11 primary was held until this re-extraction; the NNLS gain survived (survived = True). Concurrent Experiments 14–17 have since advanced the site record hero to 0.6711 (Exp 17 seven-input stack), so this pass keeps the higher record and adds the Exp 13 exact-S3 result as a hero stat card and section.
+- **No record claim:** one HCP-YA cohort only, no external replication; results are not a record.
+
+### What is confirmed and what is still unconfirmed
+
+- Row set: same 960 subjects as Experiments 10 and 12 (990 all-7-task-complete in the 1,079 rest cohort; 30 excluded for fewer than four rest runs). Exp 10's subject list is not stored; the match is verified by exact reproduction of the 0.6391 task-only reference.
+- Rest FC is now extracted from raw HCP S3 MSMAll ICA-FIX hp2000_clean dtseries with the exact Experiment 11 pipeline at Schaefer-200 and no extra bandpass; this removes the Experiment 12 public-release bandpass caveat. Validation against the public bandpassed release and against full-file nibabel extraction is recorded in meta.rest_source.
+- Rest run counts in the exact S3 extraction are recorded in meta.rest_source.run_counts; all available runs were averaged in Fisher-z.
+- One HCP Young Adult cohort only; no external replication. No record claim is made.
+- Exact leave-one-family-out / twin-pair validation: HCP Pedigree_ID is restricted; the public 20 family-disjoint batches are a proxy.
+- The 20 split designs share the same subjects and the same 20 family batches; the 95% ranges measure split-design spread, not sampling uncertainty across people.
+- Structural block is the Experiment 8 structural recipe remapped to Schaefer-200 parcels, not the original Glasser-360 structural block; only one structural recipe was tested.
+- Rest-only reverse check uses the task-stack covariate set (age, sex, 7 task motion summaries), so it isolates feature-block differences under identical covariates; it is not the Experiment 11 rest model (which used rest motion).
+- All rest block edges were z-scored per subject like the task blocks, and only ridge-based models were tested; elastic net, kernel ridge, nonlinear models and diffusion blocks were not tested here.
+
+#### Artifacts
+
+- Scripts: `experiments/exp13_hcp_rest_s3/exp13_common.py`, `extract_exp13.py`, `run_exp13.py`, `aggregate_exp13.py`, `site_update_exp13.py`, `notebook_update_exp13.py`.
+- Results JSON (aggregate only): `experiments/results/exp13_results.json`.
+- Site: `site/public/index.html` (Experiment 13 section, tables and paired comparisons); JSON copy in `site/public/exp13_results.json`.
+- Runtime data and matrices stay in `~/hcp_cache/exp13` outside the repository.
+
+## Queue update after Experiment 13
+
+- **Experiment 13 — Exact S3 rest FC re-extraction (complete).** n=960, 20 family-batch-grouped 10-fold split designs, exact Experiment 11 S3 pipeline at Schaefer-200 (no extra bandpass). Task-only reference median r = 0.6391; winner (nnls_task_rest) median r = 0.6588; NNLS Δr vs task-only = +0.0210 (95% interval +0.0176 to +0.0246, 20/20 better); concat -0.0345, blend -0.0224; rest-only r = 0.4895; structural add-on Δr vs winner = +0.0000. NNLS gain survives on exact S3 hp2000_clean rest FC: paired delta r = +0.0210 (95% interval +0.0176 to +0.0246, 20/20 designs better) vs Exp 12 public-release +0.0199; change +0.0011. Single cohort only; no record claim.

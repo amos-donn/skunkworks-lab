@@ -1,0 +1,42 @@
+name: Publish Experiment 11
+on:
+  push:
+    branches: [main]
+    paths:
+      - exp11_ready.txt
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download and unpack Experiment 11 files
+        run: |
+          ok=0
+          for i in 1 2 3 4 5; do
+            if curl -fsSL --retry 5 --retry-delay 5 https://knukworks-lab-5wmjsg-preview.freebuff.site/exp11_bundle_tmp.tar.xz -o /tmp/exp11_bundle.tar.xz; then ok=1; break; fi
+            sleep 5
+          done
+          test "$ok" = "1"
+          echo "4572a503eaec7cd158c02b07f1536862824af9a0334b5dc8372f2cc6b4424300  /tmp/exp11_bundle.tar.xz" | sha256sum -c -
+          tar -xJf /tmp/exp11_bundle.tar.xz -C .
+      - name: Update site and notebook
+        run: |
+          python3 experiments/exp11_hcp/site_update_exp11.py
+          python3 experiments/exp11_hcp/notebook_update_exp11.py
+          cp experiments/results/exp11_results.json site/public/exp11_results.json
+      - name: Commit Experiment 11 and clean up
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q -f exp11_ready.txt .github/workflows/exp11-publish.yml || true
+          git add experiments/exp11_hcp/*.py experiments/results/exp11_*.json site/public/index.html site/public/exp11_*.json notebook/LAB_NOTEBOOK.md
+          git commit -m "Add Experiment 11: resolution sweep, Schaefer vs Glasser explanation, non-task blocks and n=500 robustness [skip ci]" -m "All-7-task concat ridge family-grouped median r = 0.6444 at Schaefer-1000 (998 populated parcels; subject-unique 0.6558) vs Exp10 0.6391; resolution curve 100 0.6041, 200 0.6391, 400 0.6380, 600 0.6311, 1000 0.6444. Glasser gap: 360 0.5659, matched200 0.5671, Schaefer200 0.6391; fixed-alpha confirms atlas/parcel geometry, not feature count or grid. Blocks n=954: task 0.6434, task+struct 0.6228, task+struct+diffusion 0.4882 (diffusion native Glasser-360 because no open Schaefer-1000 connectome); 20x n=500 medians beside full numbers." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          for i in 1 2 3; do
+            git push origin HEAD:main && break
+            sleep 3
+            git pull --rebase origin main || exit 1
+          done

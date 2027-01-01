@@ -1,0 +1,78 @@
+{
+  "experiment": "exp28_external_audit",
+  "built_utc": "2027-01-01T22:50:00Z",
+  "kill_rule_written_before_download": true,
+  "raw_or_derivative_data_downloaded": false,
+  "conditions": {
+    "c1_min_usable_subjects": 200,
+    "c2_full_scale_iq_continuous": true,
+    "c3_bold_in_mni_or_fmriprep_derivatives": true,
+    "c4_licence_open": true
+  },
+  "candidates": {
+    "ds000030": {
+      "name": "UCLA Consortium for Neuropsychiatric Phenomics LA5c Study (OpenNeuro)",
+      "license": "CC0",
+      "n_participants": 272,
+      "n_rest": 268,
+      "n_all_rest_plus_7_tasks": 201,
+      "diagnosis_counts": {"CONTROL": 130, "SCHZ": 50, "BIPOLAR": 49, "ADHD": 43},
+      "full_scale_iq": "FAIL: phenotype/wais.tsv has raw subtest totals only (voc_totalraw, mr_totalraw, lns_totalraw); no FSIQ column in participants.tsv or phenotype; wais.json does not mention FSIQ or Full Scale",
+      "derivatives": "FAIL: OpenNeuro root has no derivatives folder (only sub-*, phenotype, participants.tsv, task json); openneuro derivatives project lists ds000030-mriqc only; PCP preprocessed dataset is legacy openfmri, not on OpenNeuro S3",
+      "verdict": "FAIL conditions 2 and 3"
+    },
+    "nki_rs_wide": {
+      "name": "NKI-RS wide / Enhanced Rockland Sample (INDI / NITRC)",
+      "n_participants": "1000+ (1329 in AI2D listing)",
+      "license": "CC BY-NC-SA; full phenotypic release requires a data usage agreement",
+      "full_scale_iq": "FAIL: WASI-II FSIQ exists but open neuroimaging release has age, sex and handedness only; FSIQ is behind DUA",
+      "derivatives": "FAIL: raw BIDS only; data descriptor says only raw neuroimaging is released",
+      "verdict": "FAIL conditions 2, 3 and 4"
+    },
+    "ds001021": {
+      "name": "NKI-sample release (OpenNeuro)",
+      "license": "CC0",
+      "n_participants": 1,
+      "full_scale_iq": "FAIL: participants.tsv has participant_id, age, sex, handedness only",
+      "derivatives": "FAIL: raw only",
+      "verdict": "FAIL conditions 1, 2 and 3"
+    },
+    "ds002790": {
+      "name": "AOMIC-PIOP1",
+      "license": "CC0",
+      "n_participants": 226,
+      "target_column": "raven_score",
+      "full_scale_iq": "FAIL: raven_score only (Raven standard progressive matrices raw score); no full-scale IQ",
+      "derivatives": "PASS: derivatives/dwipreproc, fmriprep, freesurfer, fs_stats, mriqc, physiology, vbm",
+      "verdict": "FAIL condition 2"
+    },
+    "ds003097": {
+      "name": "AOMIC-ID1000",
+      "license": "CC0",
+      "n_participants": 928,
+      "target_column": "IST_intelligence_total",
+      "target_description": "IST total intelligence",
+      "target_n": 926,
+      "target_mean": 200.63,
+      "target_sd": 40.41,
+      "target_min": 68.0,
+      "target_max": 296.0,
+      "full_scale_iq": "FAIL: unstandardized IST raw total, not full-scale IQ",
+      "derivatives": "PASS: derivatives/fmriprep present; 54,584 objects, 577.19 GB",
+      "tasks_note": "three tasks plus rest; no 86-contrast score possible",
+      "verdict": "FAIL condition 2"
+    },
+    "ds000221": {
+      "name": "LEMON (OpenNeuro)",
+      "license": "CC0",
+      "n_participants_rows": 318,
+      "full_scale_iq": "FAIL: participants.tsv has gender and 5-year age bins only; no IQ column",
+      "verdict": "FAIL condition 2"
+    },
+    "hcp_aging": {
+      "name": "HCP-Aging / HCP-D",
+      "verdict": "BLOCKED per owner: terms need an institutional email"
+    }
+  },
+  "conclusion": "No cohort meets all four kill-rule conditions. Audit stopped before any download. No test run; record line stays 0.6802; bar stays r = 0.68."
+}

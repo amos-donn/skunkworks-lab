@@ -1503,3 +1503,75 @@ Positive Δr/ΔR²/Δ high-low means the second named model is higher/better; ne
 ## Queue update after Experiment 12
 
 - **Experiment 12 — Rest FC on top of the all-7-task Schaefer-200 task stack (complete).** n=960, target CogTotalComp_AgeAdj, 20 family-batch-grouped 10-fold split designs. Task-only reference median r = 0.6391; winning rest form (nnls_task_rest) median r = 0.6577; rest forms vs task-only paired Δr: concat -0.0416, blend -0.0223, NNLS +0.0199; rest-only reverse check median r = 0.4898; structural add-on Δr vs winner = +0.0000 (95% interval -0.0006 to +0.0000). Single cohort only; rest preprocessing caveat noted; no record claim.
+
+<!-- EXP12BS_NOTE_START -->
+
+## Experiment 12 - Block-weighted stacking and task activation forms at Schaefer-1000
+
+**Date:** 2027-01-01. **Status:** complete. **Target:** CogTotalComp_AgeAdj (NIH Toolbox total cognition, age-adjusted). **Cohorts:** Q1 n=954 all-7-task subjects with a matched diffusion connectome and rest FC; Q2 n=960 all-7-task subjects at Schaefer-1000. **Headline CV:** 20 family-batch-grouped 10-fold split designs (seeds 20261231+1000·rep); inner tuning is 4-fold subject-unique CV inside each outer-training fold.
+
+**Question 1.** Does diffusion or structural data add anything when it is not diluted? Experiment 11 plain concatenation on n=954 gave task baseline 0.6434, task+diffusion 0.4835 and task+all non-task 0.4882. Test per-block ridge scores (task, structural, diffusion, rest) with stack weights learned on inner folds only, block-specific ridge shrinkage alphas, plain concat and NNLS.
+
+**Question 1 protocol.** Task block: 7 task activation blocks at Schaefer-1000 (6,986 features; 998 populated parcels). Structural block: thickness, area, myelin and 17 subcortical volumes (3,011 features). Diffusion and rest blocks: native Glasser-360 connectivity (64,620 edges each; no open individual Schaefer-1000 connectome). All 954 subjects have rest. Each block is row-z-scored within subject; inside outer-training folds features are residualised on covariates (age, sex, seven task motions) and column-standardised. Plain concat fits one ridge with one shared alpha. Block-specific alpha shrinkage gives each block its own ridge alpha, chosen jointly on inner folds (grid 0.01–100,000). Block-weighted linear and NNLS stacks fit per-block ridge scores (base alpha tuned inner); stack weights and intercept are fitted on inner-OOF block scores inside each outer-training fold only; NNLS weights are nonnegative. Outer-test subjects never enter scaling, covariate fits, alpha tuning or stack weights.
+
+**Question 2.** At Schaefer-1000, is raw contrast activation the best form? Paired check against per-task standardised features, principal-component compression of each task block, and feature/edge-level elastic-net shrinkage, on the same n=960 cohort and the same 20 family-batch-grouped split designs as the 0.6444 baseline.
+
+**Question 2 protocol.** Raw contrast means (current recipe): raw cope parcel means, per-subject per-task row z-score, outer-fold covariate residualisation, training-fold column standardisation, ridge (reproduces the .6444 baseline on these folds). Raw no-row-z removes the subject row z-score. Per-task standardised features z-score each task-parcel column across outer-training subjects before covariate residualisation. Per-task PCA fits SVD per task inside each outer-training fold; first K PCs per task (K=10/25/50/100/200) are scaled to unit training variance and concatenated across the 7 tasks; ridge alpha is tuned inner, and a tuned model chooses K jointly with alpha on inner folds. Edge-level shrinkage is feature-level elastic-net shrinkage on the 7 task activation blocks: top 2,000 features by outer-training |corr|, ElasticNetCV l1_ratio 0.1/0.5/0.9, 10 alpha values 0.005–0.8×alpha_max, inner 4-fold subject-unique CV (same recipe as the Experiment 11 rest elastic net). The task features are parcel activation contrast means, not connectivity edges.
+
+### 1. Block-weighted stacking and block-specific shrinkage (n=954)
+
+Deltas are paired against the n=954 task baseline over 20 family-batch-grouped split designs; 95% ranges are 2.5–97.5 percentiles across those 20 designs. ΔR² and ΔMAE are model minus baseline (negative ΔMAE = lower error, better).
+
+| Model | Features | r | 95% CI | R² | MAE | Δr | Δr 95% range | Improved | ΔR² | ΔMAE |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Task baseline (n=954) | 6,986 | 0.6434 | [0.6296, 0.6492] | 0.4116 | 12.40 | — | — | — | — | — |
+| Plain concat: task + structural | 9,997 | 0.6228 | [0.6140, 0.6290] | 0.3857 | 12.66 | -0.0201 | [-0.0267, -0.0135] | 0/20 | -0.0247 | +0.272 |
+| Plain concat: task + diffusion | 71,606 | 0.4835 | [0.4711, 0.4931] | 0.2235 | 14.42 | -0.1594 | [-0.1703, -0.1495] | 0/20 | -0.1869 | +2.027 |
+| Plain concat: task + structural + diffusion | 74,617 | 0.4882 | [0.4790, 0.4988] | 0.2262 | 14.42 | -0.1539 | [-0.1622, -0.1361] | 0/20 | -0.1822 | +2.021 |
+| Plain concat: task + rest | 71,606 | 0.5645 | [0.5549, 0.5765] | 0.3108 | 13.45 | -0.0767 | [-0.0891, -0.0665] | 0/20 | -0.0974 | +1.058 |
+| Plain concat: task + structural + diffusion + rest | 139,237 | 0.4942 | [0.4841, 0.5055] | 0.2353 | 14.18 | -0.1484 | [-0.1591, -0.1340] | 0/20 | -0.1758 | +1.772 |
+| Block-specific alpha: task + diffusion | 71,606 | 0.6026 | [0.5949, 0.6106] | 0.3426 | 13.21 | -0.0396 | [-0.0463, -0.0325] | 0/20 | -0.0658 | +0.812 |
+| Block-specific alpha: task + structural | 9,997 | 0.6438 | [0.6293, 0.6502] | 0.4102 | 12.41 | +0.0012 | [-0.0028, +0.0021] | 16/20 | -0.0001 | -0.005 |
+| Block-specific alpha: task + rest | 71,606 | 0.6350 | [0.6240, 0.6391] | 0.3881 | 12.65 | -0.0086 | [-0.0173, -0.0022] | 0/20 | -0.0224 | +0.263 |
+| Block-specific alpha: task + structural + diffusion | 74,617 | 0.5977 | [0.5896, 0.6054] | 0.3339 | 13.34 | -0.0442 | [-0.0530, -0.0366] | 0/20 | -0.0766 | +0.923 |
+| Block-specific alpha: task + structural + diffusion + rest | 139,237 | 0.5930 | [0.5855, 0.5994] | 0.2448 | 14.05 | -0.0507 | [-0.0586, -0.0420] | 0/20 | -0.1653 | +1.602 |
+| Linear stack: task + structural + diffusion | 74,617 | 0.6423 | [0.6301, 0.6485] | 0.4116 | 12.41 | -0.0009 | [-0.0029, +0.0016] | 6/20 | +0.0005 | +0.021 |
+| Linear stack: task + structural + diffusion + rest | 139,237 | 0.6475 | [0.6364, 0.6535] | 0.4184 | 12.30 | +0.0048 | [+0.0020, +0.0081] | 20/20 | +0.0075 | -0.093 |
+| NNLS stack: task + structural + diffusion | 74,617 | 0.6429 | [0.6308, 0.6488] | 0.4122 | 12.41 | -0.0003 | [-0.0023, +0.0019] | 7/20 | +0.0012 | +0.021 |
+| NNLS stack: task + structural + diffusion + rest | 139,237 | 0.6478 | [0.6356, 0.6530] | 0.4188 | 12.32 | +0.0042 | [+0.0020, +0.0068] | 20/20 | +0.0068 | -0.074 |
+
+**Q1 tuning summaries.** Plain concat: task + structural: shared α median 1000. Plain concat: task + diffusion: shared α median 10000. Plain concat: task + structural + diffusion: shared α median 10000. Plain concat: task + rest: shared α median 10000. Plain concat: task + structural + diffusion + rest: shared α median 10000. Block-specific alpha: task + diffusion: block α median task 10000, diffusion 100000. Block-specific alpha: task + structural: block α median task 1000, structural 100000. Block-specific alpha: task + rest: block α median task 10000, rest 100000. Block-specific alpha: task + structural + diffusion: block α median task 10000, structural 100000, diffusion 100000. Block-specific alpha: task + structural + diffusion + rest: block α median task 10000, structural 100000, diffusion 100000, rest 100000. Linear stack: task + structural + diffusion: stack weights median task +0.9252, structural +0.0025, diffusion +0.1372, intercept -8.64. Linear stack: task + structural + diffusion + rest: stack weights median task +0.8843, structural -0.1630, diffusion +0.0970, rest +0.2765, intercept -11.91. NNLS stack: task + structural + diffusion: stack weights median task +0.9177, structural +0.0025, diffusion +0.1252, intercept -9.52. NNLS stack: task + structural + diffusion + rest: stack weights median task +0.8757, structural +0.0000, diffusion +0.0352, rest +0.2225, intercept -16.72.
+
+### 2. Task activation forms at Schaefer-1000 (n=960)
+
+Deltas are paired against raw contrast means (current recipe) over the same 20 family-batch-grouped split designs.
+
+| Model | Features | r | 95% CI | R² | MAE | Δr | Δr 95% range | Improved | ΔR² | ΔMAE |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Raw contrast means (current recipe, .6444 baseline) | 6,986 | 0.6444 | [0.6309, 0.6526] | 0.4133 | 12.40 | — | — | — | — | — |
+| Raw contrast means, no subject row z | 6,986 | 0.6397 | [0.6249, 0.6462] | 0.4058 | 12.43 | -0.0056 | [-0.0098, -0.0018] | 0/20 | -0.0088 | +0.050 |
+| Per-task standardised features | 6,986 | 0.6399 | [0.6251, 0.6464] | 0.4061 | 12.43 | -0.0055 | [-0.0096, -0.0016] | 0/20 | -0.0084 | +0.048 |
+| Per-task PCA, K=10 | 70 | 0.5813 | [0.5758, 0.5880] | 0.3369 | 13.30 | -0.0623 | [-0.0692, -0.0533] | 0/20 | -0.0744 | +0.891 |
+| Per-task PCA, K=25 | 175 | 0.6201 | [0.6052, 0.6293] | 0.3724 | 12.88 | -0.0230 | [-0.0308, -0.0147] | 0/20 | -0.0412 | +0.513 |
+| Per-task PCA, K=50 | 350 | 0.6338 | [0.6231, 0.6408] | 0.3878 | 12.79 | -0.0116 | [-0.0178, -0.0042] | 0/20 | -0.0268 | +0.404 |
+| Per-task PCA, K=100 | 700 | 0.6302 | [0.6200, 0.6382] | 0.3859 | 12.81 | -0.0137 | [-0.0201, -0.0099] | 0/20 | -0.0264 | +0.419 |
+| Per-task PCA, K=200 | 1,400 | 0.6167 | [0.6032, 0.6238] | 0.3720 | 12.93 | -0.0279 | [-0.0374, -0.0219] | 0/20 | -0.0407 | +0.526 |
+| Per-task PCA, K tuned inner | K tuned | 0.6295 | [0.6122, 0.6366] | 0.3841 | 12.82 | -0.0171 | [-0.0259, -0.0056] | 0/20 | -0.0314 | +0.446 |
+| Edge-level elastic-net shrinkage (top 2,000) | 6,986 | 0.6273 | [0.6175, 0.6321] | 0.3934 | 12.63 | -0.0173 | [-0.0229, -0.0113] | 0/20 | -0.0204 | +0.269 |
+
+**Q2 tuning summaries.** Tuned PCA K counts across outer folds: {"25": 20, "50": 125, "100": 55}; PCA variance explained mean by K: {"10": 0.2817, "25": 0.3919, "50": 0.4881, "100": 0.6108, "200": 0.7661}. Elastic-net median alpha 1.598, l1_ratio counts {"0.1": 200}, median non-zero features 1204.0 of 2,000 screened.
+
+### Paired interval statements
+
+- **Q1 paired intervals vs task baseline:** positive intervals excluding zero: Linear stack: task + structural + diffusion + rest (+0.0048 [+0.0020, +0.0081]); NNLS stack: task + structural + diffusion + rest (+0.0042 [+0.0020, +0.0068]). negative intervals excluding zero: Plain concat: task + structural (-0.0201 [-0.0267, -0.0135]); Plain concat: task + diffusion (-0.1594 [-0.1703, -0.1495]); Plain concat: task + structural + diffusion (-0.1539 [-0.1622, -0.1361]); Plain concat: task + rest (-0.0767 [-0.0891, -0.0665]); Plain concat: task + structural + diffusion + rest (-0.1484 [-0.1591, -0.1340]); Block-specific alpha: task + diffusion (-0.0396 [-0.0463, -0.0325]); Block-specific alpha: task + rest (-0.0086 [-0.0173, -0.0022]); Block-specific alpha: task + structural + diffusion (-0.0442 [-0.0530, -0.0366]); Block-specific alpha: task + structural + diffusion + rest (-0.0507 [-0.0586, -0.0420]). Intervals not listed include zero.
+- **Q2 paired intervals vs raw baseline:** negative intervals excluding zero: Raw contrast means, no subject row z (-0.0056 [-0.0098, -0.0018]); Per-task standardised features (-0.0055 [-0.0096, -0.0016]); Per-task PCA, K=10 (-0.0623 [-0.0692, -0.0533]); Per-task PCA, K=25 (-0.0230 [-0.0308, -0.0147]); Per-task PCA, K=50 (-0.0116 [-0.0178, -0.0042]); Per-task PCA, K=100 (-0.0137 [-0.0201, -0.0099]); Per-task PCA, K=200 (-0.0279 [-0.0374, -0.0219]); Per-task PCA, K tuned inner (-0.0171 [-0.0259, -0.0056]); Edge-level elastic-net shrinkage (top 2,000) (-0.0173 [-0.0229, -0.0113]). Intervals not listed include zero.
+
+### Confirmed on this protocol and not confirmed
+
+- **Confirmed on these folds:** task baseline n=954 family10 r = 0.6434; raw baseline n=960 family10 r = 0.6444. Paired deltas, dR2, dMAE and improved-design counts for every block-stack and activation-form model are reported in the tables above.
+- **Single cohort:** these are single-cohort HCP Young Adult out-of-fold estimates; no cross-cohort or best-in-literature claim.
+- **Not confirmed:** diffusion/rest at Schaefer-1000 (only native Glasser-360 edges exist in the open release); other parcellations/atlases; other sparse penalties, screening sizes or PCA transforms; rest motion covariate was not added (all Q1 models use the task baseline covariates age, sex and seven task motions to keep the .6434 paired comparison clean); exact leave-one-family-out and twin validation (restricted family IDs); subject-sampling or external-cohort replication; multiplicity-adjusted confirmatory tests (the block and form families are exploratory).
+
+**Aggregate JSON:** `experiments/results/exp12_block_stack_results.json` (also served at `/exp12_block_stack_results.json`). Contains split-level metrics, paired split-design summaries and alpha/weight summaries only; no subject rows, subject IDs, raw data or credentials.
+
+<!-- EXP12BS_NOTE_END -->

@@ -3034,3 +3034,115 @@ Chosen width summary: median 16.00x (Q25-Q75 16.00-16.00; range 0.50-16.00x); ch
 **Aggregate JSON:** `experiments/results/exp24_gate_results.json` (also served at `/exp24_gate_results.json`). Aggregate metrics, intervals, weights and protocol metadata only; no subject rows, subject IDs, raw images or credentials.
 
 <!-- EXP24GT_NOTE_END -->
+
+<!-- EXP26POOL_NOTE_START -->
+## Experiment 26 - Pooled HCP Young Adult + ABIDE II training and independent cross-checks
+
+**Date:** 2027-01-01. **Status:** complete. **Cohorts:** public HCP Young Adult bandpassed connectomes (Schaefer-200 resting FC) + ABIDE II DCAN dense resting timeseries (matching Schaefer-200, n = 866, 16 sites). **Seeds:** 20 fresh seeds (20270126 + 1000*r), 5 outer folds; HCP folds family-batch grouped (20 batches), ABIDE folds site-grouped. **Record line:** unchanged at 0.6802. **Aggregate-only JSON:** `experiments/results/exp26_pool_results.json`, `experiments/results/exp26_pool_crosscheck_abide_struct.json`, `experiments/results/exp26_pool_crosscheck_hcp_blocks.json`, `experiments/results/exp26_pool_crosscheck_pooled_multiscale.json`.
+
+### Plain answer
+
+- **Pooled training does not beat HCP-only training; it hurts both cohorts.** On matched Schaefer-200 resting FC (19,900 edges, subject row-z) with age and sex covariates, HCP-only reaches mean-OOF r = 0.4781 [bootstrap 95% CI 0.4304, 0.5201] on HCP (n = 1079); ABIDE-II-only reaches r = 0.2994 [0.2367, 0.3624] on ABIDE II (n = 866). Pooled per-cohort feature z-scoring gives HCP r = 0.4631 [0.4151, 0.5044], ABIDE II r = 0.2286 [0.1689, 0.2909] and pooled z-scale r = 0.3623 [0.3237, 0.4014] (n = 1945). Paired on the same 20 seeds, pooled minus HCP-only on HCP is median delta r = -0.0168 (split 95% interval [-0.0282, -0.0037], 0/20 seeds better; subject-bootstrap delta [-0.0338, +0.0048]); pooled minus ABIDE-only on ABIDE II is median delta r = -0.0804 ([-0.1143, -0.0551], 0/20 seeds better; bootstrap [-0.1333, -0.0131]). Adding a cohort indicator to the ridge gives the same r to displayed precision (pooled delta r = +0.0000 [-0.0000, +0.0000], 12/20 seeds better, bootstrap [-0.0000, +0.0000]). The record stays 0.6802.
+- **One-line verdict:** Pooled HCP + ABIDE II training does not beat HCP-only training and slightly lowers both cohorts; a cohort indicator adds nothing; the 0.6802 record is unchanged.
+- **Cross-check verdict:** (1) The public resting-FC block still carries substantial weight when added to task-200 FC (stack 0.5618 vs task-200 0.4960, paired median delta r = +0.0678 [0.0474, 0.0804], 20/20 seeds better; rest-200 median weight 0.3519, nonzero 100% of folds); exact-S3 Schaefer-200 rest weights could not be re-extracted without the HCP S3 key. (2) Same-modality multi-scale stacks do not beat one scale: rest100+rest200 stack minus rest200 median delta r = -0.0026 [-0.0105, +0.0029], 6/20 seeds better; task100+task200 stack minus task200 -0.0026 [-0.0103, +0.0059], 6/20; pooled rest200+rest100 concatenated ridge minus rest200 pooled delta r = +0.0007 [-0.0040, +0.0068], 12/20; no fresh-seed paired interval excludes zero positively. (3) Cortical thickness adds nothing on ABIDE II: thickness alone r = -0.0396 [-0.1044, +0.0245]; rest-200+thickness stack 0.2719 vs rest-200 0.2891, median delta r = -0.0170 [-0.0493, -0.0019], 0/20 seeds better; thickness median NNLS weight 0.0000 (nonzero 22% of folds), rest-200 weight 0.4609 (100%).
+- **Needs from the owner:** exact-S3 rest, HCP task-activation multi-scale blocks and HCP structural/diffusion blocks need HCP S3 credentials (`~/hcp-s3.txt` or equivalent) or restored cleaned caches; the exp25 cohorts (OpenNeuro ds007286, ds005237, ds004796) were not present in the shared cache or repo while exp26 ran and are therefore not pooled here. No site deployment or other experiment edits were made.
+
+### 1. Data, validation and protocol
+
+- **HCP Young Adult (public release):** LLNL/UCSD bandpassed non-GSR connectomes, Schaefer-2018 200-parcel resting FC (19,900 Fisher-z edges; per-run matrices clipped to +/-0.9999, averaged over available REST1/2 LR/RL runs; 1014 of 1079 subjects had 4 rest runs, the rest 1-3). Target `CogTotalComp_AgeAdj`; covariates age (band midpoint) and sex. After finite target/age/sex/rest filtering n = 1079; all 1079 appeared in the 20 Brainmarks family-batch assignments. Public motion measures were unavailable; covariates are age and sex only.
+- **ABIDE II (fcp-indi DCAN):** `task-rest_bold_desc-filtered_timeseries.dtseries.nii` parcellated with the same Schaefer-2018 200-parcel atlas (19,900 edges; average Fisher-z), target FIQ from the exp18 phenotype table; n = 866 across 16 sites (all 866 have cortical thickness, 360 HCP2016 parcels). Covariates age and sex only, matching HCP; site labels are used only for site-grouped folds.
+- **Pooled model:** features are row-z per subject, then per-cohort feature z-scoring fitted on outer-training rows only; target z-scored per cohort with outer-training mean/SD; features and target residualised on age/sex with per-cohort outer-training coefficients; a shared ridge (GCV alpha grid 0.01-100000 on outer-training rows only) is fitted on concatenated residualised rows. Test predictions are mapped back to raw IQ units per cohort, and harmonised z-scale predictions are used for pooled r. The second run appends a cohort indicator column to the ridge. HCP-only and ABIDE-II-only baselines use the same single-cohort pipeline and the same outer folds.
+- **Public-data caveat:** the exact-S3 Schaefer-200 rest block, exact task-activation 5-scale blocks, and HCP thickness/area/myelin/subcortical/diffusion blocks from the record pipeline could not be re-extracted in this session (HCP S3 access is not available and prior clean caches are permission-protected). The cross-checks therefore use public matched rest/task FC (100 and 200 parcels) and ABIDE II cortical thickness as independent proxies, not the exact record inputs.
+- **No leakage:** feature scaling, target z-scoring, covariate residualisation, alpha choice and NNLS stack weights use outer-training rows only; inner 4-fold splits (family-batch-grouped for HCP, site-grouped for ABIDE II) generate the OOF base scores used to fit stack weights. All caches and subject-level matrices remain outside git.
+
+### 2. Primary pooled results (20 fresh seeds, 5 folds)
+
+Mean-OOF r is the Pearson correlation of predictions averaged over seed-specific OOF predictions (bootstrap 95% CI resamples subjects within cohort/pool, 1,000 resamples). Median seed r and split 95% CI are over the 20 seeds. Pooled z-scale r concatenates within-cohort z-scored target predictions.
+
+| Model | n HCP | HCP r [bootstrap 95% CI] | HCP median r [split CI] | n ABIDE | ABIDE r [bootstrap 95% CI] | ABIDE median r [split CI] | Pooled r [bootstrap 95% CI] | Pooled median r [split CI] |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| HCP-only | 1079 | 0.4781 [0.4304, 0.5201] | 0.4486 [0.4250, 0.4628] | - | - | - | - | - |
+| ABIDE-II-only | - | - | - | 866 | 0.2994 [0.2367, 0.3624] | 0.2877 [0.2481, 0.3089] | - | - |
+| Pooled, per-cohort feature z-scoring | 1079 | 0.4631 [0.4151, 0.5044] | 0.4310 [0.4116, 0.4471] | 866 | 0.2286 [0.1689, 0.2909] | 0.2049 [0.1673, 0.2309] | 1945 | 0.3623 [0.3237, 0.4014] | 0.3295 [0.3153, 0.3493] |
+| Pooled, per-cohort feature z-scoring + cohort indicator | 1079 | 0.4631 [0.4151, 0.5044] | 0.4310 [0.4116, 0.4471] | 866 | 0.2286 [0.1689, 0.2909] | 0.2049 [0.1673, 0.2309] | 1945 | 0.3623 [0.3237, 0.4014] | 0.3295 [0.3153, 0.3493] |
+
+### 3. Paired fresh-seed pooled comparisons
+
+Delta r is first-named minus second-named on the same 20 seeds; split interval is 2.5th-97.5th percentile of the 20 paired seed deltas; bootstrap delta interval resamples subjects from the mean-OOF predictions. Positive-excluding-zero is the record-change criterion; all are false.
+
+| Comparison | Median delta r | Paired split 95% interval | Seeds first-named better | Mean-OOF delta r | Subject-bootstrap delta 95% interval | Excludes zero (positive) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Pooled z minus HCP-only on HCP | -0.0168 | [-0.0282, -0.0037] | 0/20 | -0.0150 | [-0.0338, +0.0048] | no |
+| Pooled z + indicator minus HCP-only on HCP | -0.0168 | [-0.0282, -0.0037] | 0/20 | -0.0150 | [-0.0338, +0.0048] | no |
+| Pooled z minus ABIDE-only on ABIDE II | -0.0804 | [-0.1143, -0.0551] | 0/20 | -0.0708 | [-0.1333, -0.0131] | no |
+| Pooled z + indicator minus pooled z on pooled | +0.0000 | [-0.0000, +0.0000] | 12/20 | -0.0000 | [-0.0000, +0.0000] | no |
+
+### 4. Cross-check 1: does the rest score still carry weight?
+
+Public HCP-YA LLNL/UCSD bandpassed rest and task FC at Schaefer-100 and -200; n = 1076 with finite rest and task features; 20 fresh seeds x 5 family-batch-grouped folds; block scores are ridge predictions from inner 4-fold OOF tuning, and NNLS weights are fitted on inner-OOF base scores inside each outer-training fold only. This is the public-FC proxy for the exact-S3 rest-score claim.
+
+| Block or NNLS stack | Mean-OOF r [bootstrap 95% CI] | Median seed r [split CI] |
+| --- | --- | --- |
+| Rest-100 alone | 0.3713 [0.3180, 0.4246] | 0.3328 [0.2985, 0.3634] |
+| Rest-200 alone | 0.4715 [0.4241, 0.5164] | 0.4393 [0.4247, 0.4573] |
+| Task-100 alone | 0.4414 [0.3902, 0.4889] | 0.4076 [0.3759, 0.4262] |
+| Task-200 alone | 0.4960 [0.4510, 0.5384] | 0.4670 [0.4511, 0.4922] |
+| Rest100 + Rest200 stack | 0.4690 [0.4217, 0.5147] | 0.4382 [0.4220, 0.4531] |
+| Task100 + Task200 stack | 0.4945 [0.4488, 0.5373] | 0.4653 [0.4457, 0.4908] |
+| Rest200 + Task200 stack | 0.5618 [0.5208, 0.6003] | 0.5331 [0.5198, 0.5491] |
+| All four blocks stack | 0.5627 [0.5214, 0.6027] | 0.5332 [0.5194, 0.5505] |
+
+- **Rest block weight:** in Rest200+Task200 stack, median NNLS weight is 0.3519 (mean 0.3541, Q25-Q75 0.3299-0.3769, nonzero 100% of folds) for Rest200 and 0.4165 (mean 0.4213, Q25-Q75 0.3980-0.4506, nonzero 100%) for Task200. In the all-four stack, median weights are Rest100 0.0466 (nonzero 93%), Rest200 0.3098 (100%), Task100 0.1260 (99%), Task200 0.3070 (100%).
+- **Add rest vs task-only:** Rest200+Task200 minus Task200 median delta r = +0.0678 [split 0.0474, 0.0804], 20/20 seeds better, bootstrap delta [0.0416, 0.0902]. All four minus Task200 delta r = +0.0661 [0.0492, 0.0808], 20/20, bootstrap [0.0415, 0.0916].
+- **Verdict:** the public resting-FC block clearly carries weight alongside task FC; exact-S3 rest coefficients could not be verified without HCP S3 credentials.
+
+### 5. Cross-check 2: does the multi-scale stack beat one scale?
+
+| Comparison | Median delta r | Paired split 95% interval | Seeds first-named better | Mean-OOF delta r | Subject-bootstrap delta 95% interval | Excludes zero (positive) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Rest100+Rest200 stack minus Rest200 (HCP public, n = 1076) | -0.0026 | [-0.0105, +0.0029] | 6/20 | -0.0025 | [-0.0104, +0.0064] | no |
+| Task100+Task200 stack minus Task200 (HCP public, n = 1076) | -0.0026 | [-0.0103, +0.0059] | 6/20 | -0.0014 | [-0.0109, +0.0080] | no |
+| Pooled rest200+rest100 concatenated ridge minus pooled rest200 (n = 1945) | +0.0007 | [-0.0040, +0.0068] | 12/20 | +0.0001 | [-0.0057, +0.0063] | no |
+| Pooled multiscale minus rest200 on HCP (n = 1079) | -0.0024 | [-0.0075, +0.0025] | 5/20 | -0.0031 | [-0.0102, +0.0046] | no |
+| Pooled multiscale minus rest200 on ABIDE II (n = 866) | +0.0043 | [-0.0020, +0.0135] | 16/20 | +0.0046 | [-0.0060, +0.0155] | no |
+
+- **Pooled multi-scale model:** pooled rest100 alone r = 0.2757 [0.2303, 0.3240], pooled rest200 0.3623 [0.3237, 0.4014], pooled concatenated rest200+rest100 0.3624 [0.3227, 0.4024]; per-cohort values for multiscale: HCP 0.4601 [0.4135, 0.5021], ABIDE II 0.2332 [0.1740, 0.2973].
+- **Verdict:** same-modality multi-scale stacks did not beat the single best scale on public rest or task FC or in the pooled rest model; the strong gain in the HCP five-block stack comes from adding the resting modality to task FC, not from stacking additional scales of the same modality (all-four 0.5627 vs Rest200+Task200 0.5618). Exact five-scale task-activation coefficients cannot be verified without the HCP task caches.
+
+### 6. Cross-check 3: do structural blocks add nothing?
+
+ABIDE II n = 866, 16 sites; rest-200 FC block and 360-parcel HCP2016 cortical thickness block; 20 fresh seeds x 5 site-grouped folds; NNLS stack weights on inner 4-fold site-grouped OOF scores.
+
+| Block or stack | Mean-OOF r [bootstrap 95% CI] | Median seed r [split CI] |
+| --- | --- | --- |
+| Rest-200 alone | 0.2891 [0.2246, 0.3513] | 0.2767 [0.2342, 0.2978] |
+| Cortical thickness alone | -0.0396 [-0.1044, +0.0245] | -0.0279 [-0.1182, +0.0264] |
+| Rest-200 + thickness stack | 0.2719 [0.2090, 0.3312] | 0.2623 [0.1943, 0.2932] |
+
+- **Thickness weight:** median NNLS weight 0.0000 (mean 0.0258, Q25-Q75 0.0000-0.0000, nonzero 22% of folds); rest-200 weight median 0.4609 (mean 0.4680, Q25-Q75 0.4271-0.5048, nonzero 100%).
+- **Stack minus rest-200:** median delta r = -0.0170 [split -0.0493, -0.0019], 0/20 seeds better, bootstrap delta [-0.0237, -0.0111]. **Verdict:** thickness adds nothing and the stack is slightly below rest-200 alone, consistent with the published structural-blocks-add-nothing claim; HCP thickness/area/myelin/subcortical/diffusion blocks were not available to re-test directly.
+
+### 7. Record decision and verdict
+
+- **Record set:** NO. Rule: record changes only if a fresh-seed paired 95% interval against 0.6802 is above zero. No exp26 candidate is above zero; the record line stays before 0.6802, after 0.6802.
+- **What was found:** pooled HCP+ABIDE II per-cohort harmonised ridge does not beat HCP-only on HCP (delta r -0.0168, 0/20 seeds better) or ABIDE-only on ABIDE II (delta r -0.0804, 0/20); cohort indicator adds zero (delta r +0.0000); pooled z-scale r = 0.3623 [0.3237, 0.4014] on n = 1945. Independent public-data cross-checks support the rest-block carry-weight claim (public rest200 added to task200: delta r +0.0678, 20/20), do not support a same-modality multi-scale stack gain (rest2 -0.0026, task2 -0.0026, pooled multiscale +0.0007; all intervals include zero), and support structural thickness adding nothing on ABIDE II (stack -0.0170, 0/20; thickness weight 0 in 78% of folds).
+- **Needs from the owner:** (1) HCP S3 credentials (`~/hcp-s3.txt` or project secret) or restored clean caches to reproduce exact-S3 Schaefer-200 rest, the five task-activation scales and HCP structural/diffusion blocks; (2) completed exp25 feature/cache files for OpenNeuro ds007286, ds005237 and ds004796 to include those cohorts in the pool; (3) no action on the 0.6802 record; the site was not deployed.
+
+### 8. Caveats
+
+- Public HCP cohort n = 1079 differs from the 960-subject exp20 cohort because public bandpassed connectomes and target availability do not impose the record's all-7-task/structural/diffusion completeness filters; 1014 subjects had all four rest runs and 65 had 1-3. HCP public motion is unavailable, so covariates are age and sex only.
+- ABIDE II target is FIQ from the exp18 phenotype table; HCP target is `CogTotalComp_AgeAdj`. Site, scanner, acquisition and diagnostic composition differ between cohorts; site-grouped folds prevent site leakage but cannot remove cohort shift, which is why per-cohort feature z-scoring and target z-scoring were used and why pooled training may dilute HCP-specific signal.
+- Public HCP task/rest FC (LLNL/UCSD bandpassed non-GSR) and ABIDE II thickness are proxies, not the exact-S3 Schaefer-200 rest block, exact five-scale task-activation blocks or HCP structural/diffusion blocks; cross-check verdicts on the exact published inputs remain conditional on restoring those caches.
+- Bootstrap intervals resample subjects within cohort or pooled sample on mean-OOF predictions; paired split intervals are percentiles over the 20 pre-specified seeds conditional on these subjects. Neither captures acquisition-site uncertainty fully; ABIDE II spans 16 sites.
+- All results are aggregate-only; subject-level derivatives, raw connectomes, dense timeseries and weights stay outside git. The exp25 cohorts had no cleaned files in the shared cache or repo during exp26 and are not included.
+
+### 9. Artifacts
+
+- Shared loaders, harmonisation, ridge and bootstrap helpers: `experiments/exp26_pool/exp26_common.py`
+- Primary pooled runner: `experiments/exp26_pool/exp26_pool_run.py` (runtime 225.7 s, 4 workers)
+- Public HCP connectome extractor: `experiments/exp26_pool/exp26_prepare_hcp_public.py`
+- ABIDE II dense Schaefer-200 extractor: `experiments/exp26_pool/exp26_prepare_abide_dense.py`; scale-100 companion: `experiments/exp26_pool/exp26_prepare_abide_scale.py`
+- Cross-check runner: `experiments/exp26_pool/exp26_pool_crosscheck.py` (ABIDE structural 79.9 s; HCP public blocks 232.7 s; pooled multi-scale 271.0 s, 4 workers)
+- Aggregate JSONs: `experiments/results/exp26_pool_results.json`, `experiments/results/exp26_pool_crosscheck_abide_struct.json`, `experiments/results/exp26_pool_crosscheck_hcp_blocks.json`, `experiments/results/exp26_pool_crosscheck_pooled_multiscale.json`
+
+<!-- EXP26POOL_NOTE_END -->

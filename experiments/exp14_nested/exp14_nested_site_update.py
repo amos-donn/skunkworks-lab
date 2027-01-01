@@ -71,7 +71,7 @@ def label_for(key: str) -> str:
     return {
         "headline": "Plain answer.",
         "where_the_honest_number_lands": "Where the honest number lands.",
-        "selection_optimism": "Was 0.6790 selection optimism?",
+        "selection_optimism": "Was the exp13 post-selection figure selection optimism?",
         "record_line": "Number for the record line.",
         "owner_needs": "Needs from the owner.",
     }.get(key, key)
@@ -96,9 +96,10 @@ def build_section(data: dict) -> str:
         'Target CogTotalComp_AgeAdj · 20 original + 20 fresh family-batch-grouped 10-fold split designs · Aggregate-only JSON</p>'
     )
     out.append(
-        '<p><strong>Question.</strong> Experiment 13 reported a lean ridge on 31 leave-one-contrast-out selected contrasts '
-        'with r = 0.6790, but that selection used the same 20 split designs. Does the lean gain survive when the carrier rule '
-        'is repeated inside each outer-training fold only, and does it repeat on 20 fresh split seeds?</p>'
+        '<p><strong>Question.</strong> Experiment 13 reported a lean ridge on 31 leave-one-contrast-out selected contrasts, '
+        'but that selection used the same 20 split designs. Does the lean gain survive when the carrier rule '
+        'is repeated inside each outer-training fold only, and does it repeat on 20 fresh split seeds? '
+        'The exp13 post-selection figure is kept in the notebook only with its warning.</p>'
     )
     out.append('<div class="cols"><div class="box"><h3>Protocol</h3><ul class="plain">')
     out.append(

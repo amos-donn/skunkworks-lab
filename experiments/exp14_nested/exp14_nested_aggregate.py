@@ -353,7 +353,7 @@ def main():
     out["verdict"] = {
         "headline": (
             f"The honest nested-lean estimate is r = {so['r']['median']:.4f} on the 20 original split designs and "
-            f"r = {sf['r']['median']:.4f} on the 20 fresh split designs. The exp13 0.6790 did not survive nested "
+            f"r = {sf['r']['median']:.4f} on the 20 fresh split designs. The exp13 post-selection lean figure did not survive nested "
             "selection: it was mostly selection optimism, with at most a small uncertain residual above the 0.6444 baseline."
         ),
         "where_the_honest_number_lands": (
@@ -369,8 +369,8 @@ def main():
             "Both paired intervals include zero."
         ),
         "selection_optimism": (
-            f"0.6790 was mostly selection optimism, not fully real. The drop from 0.6790 to the nested "
-            f"{so['r']['median']:.4f} is {0.6790 - so['r']['median']:.4f} r, about the size of the apparent exp13 gain over baseline. "
+            f"The exp13 post-selection figure was mostly selection optimism, not fully real. The drop to the nested "
+            f"{so['r']['median']:.4f} is about the size of the apparent exp13 gain over baseline. "
             f"The nested estimate is only {po['median_delta_r_b_minus_a']:+.4f} above the {bo['r']['median']:.4f} baseline, only "
             f"{po['n_reps_b_better_r']}/20 split designs improve, and the paired interval includes zero. At most a small part of the gain is real, "
             "but this experiment does not establish a gain above baseline; MAE is slightly worse and empirical high/low agreement is lower than baseline."
@@ -380,11 +380,11 @@ def main():
             f"Δr = {po['median_delta_r_b_minus_a']:+.4f} [{po['delta_r_ci95'][0]:+.4f}, {po['delta_r_ci95'][1]:+.4f}] vs baseline "
             f"{bo['r']['median']:.4f}, {po['n_reps_b_better_r']}/20 improved; fresh splits r = {sf['r']['median']:.4f} "
             f"(Δr = {pf['median_delta_r_b_minus_a']:+.4f} [{pf['delta_r_ci95'][0]:+.4f}, {pf['delta_r_ci95'][1]:+.4f}], "
-            f"{pf['n_reps_b_better_r']}/20). Use 0.649, not 0.679, with baseline 0.644 and the paired interval."
+            f"{pf['n_reps_b_better_r']}/20). Use 0.649, not the superseded exp13 post-selection figure, with baseline 0.644 and the paired interval."
         ),
         "owner_needs": (
-            "No new data, service or implementation is needed from the owner. The decision needed is whether to replace the exp13 0.6790 "
-            "lean number in any record line with the nested 0.649 (baseline 0.644, paired interval includes zero). Do not claim a reliable "
+            "Owner decision: replace the exp13 post-selection figure in the record line with the nested 0.649 "
+            "(baseline 0.644, paired interval includes zero). No new data, service or implementation is needed from the owner. Do not claim a reliable "
             "task-only gain over baseline on this cohort. The conditional NNLS stack with the rest block adds "
             f"{pso['median_delta_r_b_minus_a']:+.4f} r [{pso['delta_r_ci95'][0]:+.4f}, {pso['delta_r_ci95'][1]:+.4f}] original and "
             f"{psf['median_delta_r_b_minus_a']:+.4f} [{psf['delta_r_ci95'][0]:+.4f}, {psf['delta_r_ci95'][1]:+.4f}] fresh vs nested lean alone, "

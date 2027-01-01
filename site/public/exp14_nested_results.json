@@ -1,7 +1,7 @@
 {
   "meta": {
     "experiment": "Experiment 14 - nested validation of the lean contrast set at Schaefer-1000",
-    "built": "2027-01-01T09:46:15Z",
+    "built": "2027-01-01T09:54:57Z",
     "target": "CogTotalComp_AgeAdj",
     "n": 960,
     "n_reps_per_split_set": 20,
@@ -5047,10 +5047,10 @@
     "Some contrasts are sign reversals or linear combinations of others; selected counts and coefficients are not unique biological importance."
   ],
   "verdict": {
-    "headline": "The honest nested-lean estimate is r = 0.6487 on the 20 original split designs and r = 0.6485 on the 20 fresh split designs. The exp13 0.6790 did not survive nested selection: it was mostly selection optimism, with at most a small uncertain residual above the 0.6444 baseline.",
+    "headline": "The honest nested-lean estimate is r = 0.6487 on the 20 original split designs and r = 0.6485 on the 20 fresh split designs. The exp13 post-selection lean figure did not survive nested selection: it was mostly selection optimism, with at most a small uncertain residual above the 0.6444 baseline.",
     "where_the_honest_number_lands": "Nested lean lands at 0.649 on both split sets: original r = 0.6487 [0.6367, 0.6603], fresh r = 0.6485 [0.6382, 0.6586]. Versus the same-fold baseline (original 0.6444, fresh 0.6436), paired \u0394r = +0.0065 [-0.0070, +0.0164] original (15/20 improved), and +0.0083 [-0.0068, +0.0156] fresh (15/20 improved). \u0394R\u00b2 = +0.0089 original and +0.0120 fresh; \u0394MAE = +0.093 and +0.021 (slightly worse error on original). Both paired intervals include zero.",
-    "selection_optimism": "0.6790 was mostly selection optimism, not fully real. The drop from 0.6790 to the nested 0.6487 is 0.0303 r, about the size of the apparent exp13 gain over baseline. The nested estimate is only +0.0065 above the 0.6444 baseline, only 15/20 split designs improve, and the paired interval includes zero. At most a small part of the gain is real, but this experiment does not establish a gain above baseline; MAE is slightly worse and empirical high/low agreement is lower than baseline.",
-    "record_line": "Nested lean r = 0.6487 (95% CI 0.6367\u20130.6603); \u0394r = +0.0065 [-0.0070, +0.0164] vs baseline 0.6444, 15/20 improved; fresh splits r = 0.6485 (\u0394r = +0.0083 [-0.0068, +0.0156], 15/20). Use 0.649, not 0.679, with baseline 0.644 and the paired interval.",
-    "owner_needs": "No new data, service or implementation is needed from the owner. The decision needed is whether to replace the exp13 0.6790 lean number in any record line with the nested 0.649 (baseline 0.644, paired interval includes zero). Do not claim a reliable task-only gain over baseline on this cohort. The conditional NNLS stack with the rest block adds +0.0042 r [+0.0020, +0.0060] original and +0.0042 [+0.0026, +0.0057] fresh vs nested lean alone, but the nested lean base itself is not clearly above baseline. No motion_rest was used; the covariate question stays with the other chat."
+    "selection_optimism": "The exp13 post-selection figure was mostly selection optimism, not fully real. The drop to the nested 0.6487 is about the size of the apparent exp13 gain over baseline. The nested estimate is only +0.0065 above the 0.6444 baseline, only 15/20 split designs improve, and the paired interval includes zero. At most a small part of the gain is real, but this experiment does not establish a gain above baseline; MAE is slightly worse and empirical high/low agreement is lower than baseline.",
+    "record_line": "Nested lean r = 0.6487 (95% CI 0.6367\u20130.6603); \u0394r = +0.0065 [-0.0070, +0.0164] vs baseline 0.6444, 15/20 improved; fresh splits r = 0.6485 (\u0394r = +0.0083 [-0.0068, +0.0156], 15/20). Use 0.649, not the superseded exp13 post-selection figure, with baseline 0.644 and the paired interval.",
+    "owner_needs": "Owner decision: replace the exp13 post-selection figure in the record line with the nested 0.649 (baseline 0.644, paired interval includes zero). No new data, service or implementation is needed from the owner. Do not claim a reliable task-only gain over baseline on this cohort. The conditional NNLS stack with the rest block adds +0.0042 r [+0.0020, +0.0060] original and +0.0042 [+0.0026, +0.0057] fresh vs nested lean alone, but the nested lean base itself is not clearly above baseline. No motion_rest was used; the covariate question stays with the other chat."
   }
 }

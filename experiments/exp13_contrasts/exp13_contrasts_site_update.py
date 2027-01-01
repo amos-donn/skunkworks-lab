@@ -44,17 +44,19 @@ def paired_cells(p) -> list[str]:
 
 def sig_sentence(data: dict) -> str:
     pe = data["paired_intervals_excluding_zero"]
-    main = pe["main_comparisons"]
-    incl = pe.get("main_comparisons_including_zero", [])
+    main = [x for x in pe["main_comparisons"] if "lean" not in str(x.get("comparison", "")).lower()]
+    incl = [x for x in pe.get("main_comparisons_including_zero", []) if "lean" not in str(x.get("comparison", "")).lower()]
     if not main:
-        txt = "<strong>Paired intervals:</strong> no main paired 95% split-design interval excludes zero."
+        txt = "<strong>Paired intervals:</strong> no non-lean main paired 95% split-design interval excludes zero."
     else:
         parts = [f"{x['comparison']} ({x['direction']}, {x['median_delta_r']:+.4f} [{x['ci95'][0]:+.4f}, {x['ci95'][1]:+.4f}])" for x in main]
         txt = "<strong>Paired intervals excluding zero:</strong> " + "; ".join(parts) + "."
-        if incl:
-            txt += " Other main paired intervals include zero: " + "; ".join(
-                f"{x['comparison']} ({x['median_delta_r']:+.4f} [{x['ci95'][0]:+.4f}, {x['ci95'][1]:+.4f}])" for x in incl
-            ) + "."
+    if incl:
+        txt += " Other main paired intervals include zero: " + "; ".join(
+            f"{x['comparison']} ({x['median_delta_r']:+.4f} [{x['ci95'][0]:+.4f}, {x['ci95'][1]:+.4f}])" for x in incl
+        ) + "."
+    txt += (" The lean LOO-selected comparisons were post-selection on these same splits and are superseded by Experiment 14 "
+            "nested validation; they are omitted from the site result here and the post-selection figure stays in the notebook only with its warning.")
     loo = data["loo"]
     txt += (
         f" In the exploratory 86-contrast leave-one-contrast-out table, {loo['n_contrast_intervals_excluding_zero']} of 86 "
@@ -74,6 +76,12 @@ def build_section(data: dict) -> str:
     out = []
     out.append(START + "\n")
     out.append("<h3>Experiment 13 — All HCP task contrast (cope) maps at Schaefer-1000</h3>")
+    out.append(
+        '<div class="box"><p><strong>Correction (2027-01-01).</strong> The 31-contrast lean form was selected on the same 20 split designs, '
+        'so its figure was post-selection and is not a site result. Experiment 14 nested validation superseded it: the honest nested lean '
+        'estimate is r = 0.6487 (95% CI 0.6367–0.6603; baseline 0.6444; paired Δr +0.0065 [−0.0070, +0.0164], 15/20 improved). '
+        'The post-selection figure and its warning remain in the notebook only.</p></div>'
+    )
     out.append(
         '<p class="note">2027-01-01 · Complete · HCP Young Adult · n=960 (same rows as Experiment 11 all-task cohort) · '
         f'{fs["n_contrasts"]} contrasts × {fs["n_parcels"]} parcels = {fs["n_features"]:,} features · '
@@ -120,6 +128,13 @@ def build_section(data: dict) -> str:
         ("family_nnls_stack", "Family-wise ridge + NNLS stack"),
         ("lean_loo_selected", f"Lean LOO-selected ridge ({models['lean_loo_selected']['meta']['n_contrasts_selected']} contrasts, {models['lean_loo_selected']['meta']['n_features']:,} features)"),
     ]:
+        if key == "lean_loo_selected":
+            out.append(
+                '<li><strong>Lean LOO-selected ridge (31 contrasts, 30,938 features):</strong> post-selection on these same splits; '
+                'superseded by Experiment 14 nested validation (nested lean r = 0.6487; baseline 0.6444; paired Δr +0.0065 '
+                '[−0.0070, +0.0164], 15/20 improved). The post-selection figure and its warning are kept in the notebook only, not as a site result.</li>'
+            )
+            continue
         m = models[key]
         s = m["summary"]
         p = paired[key + "_vs_baseline_exp11_7"]
@@ -160,11 +175,12 @@ def build_section(data: dict) -> str:
     rows = []
     for key in ["baseline_exp11_7", "full_all_contrasts", "family_nnls_stack", "lean_loo_selected"]:
         s = models[key]["summary"]
+        if key == "lean_loo_selected":
+            cells = ["30,938", "superseded — see Experiment 14", "—", "—", "—", "—", "—", "—", "—", "—", "—"]
+            rows.append(html_row(cells, f"<strong>{e(labels[key])}</strong>"))
+            continue
         if key == "baseline_exp11_7":
             pc = ["—"] * 5
-        elif key == "lean_loo_selected":
-            p = paired["lean_loo_selected_vs_baseline_exp11_7"]
-            pc = paired_cells(p)
         else:
             pc = paired_cells(paired[key + "_vs_baseline_exp11_7"])
         cells = [

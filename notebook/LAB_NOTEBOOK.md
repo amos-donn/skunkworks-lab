@@ -1732,11 +1732,11 @@ Rule: remove one contrast (998 features), refit exact ridge on the remaining 85 
 
 ### Honest answer and record-line number
 
-- **Plain answer:** The honest nested-lean estimate is r = 0.6487 on the 20 original split designs and r = 0.6485 on the 20 fresh split designs. The exp13 0.6790 did not survive nested selection: it was mostly selection optimism, with at most a small uncertain residual above the 0.6444 baseline.
+- **Plain answer:** The honest nested-lean estimate is r = 0.6487 on the 20 original split designs and r = 0.6485 on the 20 fresh split designs. The exp13 post-selection lean figure did not survive nested selection: it was mostly selection optimism, with at most a small uncertain residual above the 0.6444 baseline.
 - **Where the honest number lands:** Nested lean lands at 0.649 on both split sets: original r = 0.6487 [0.6367, 0.6603], fresh r = 0.6485 [0.6382, 0.6586]. Versus the same-fold baseline (original 0.6444, fresh 0.6436), paired Δr = +0.0065 [-0.0070, +0.0164] original (15/20 improved), and +0.0083 [-0.0068, +0.0156] fresh (15/20 improved). ΔR² = +0.0089 original and +0.0120 fresh; ΔMAE = +0.093 and +0.021 (slightly worse error on original). Both paired intervals include zero.
-- **Was 0.6790 selection optimism?:** 0.6790 was mostly selection optimism, not fully real. The drop from 0.6790 to the nested 0.6487 is 0.0303 r, about the size of the apparent exp13 gain over baseline. The nested estimate is only +0.0065 above the 0.6444 baseline, only 15/20 split designs improve, and the paired interval includes zero. At most a small part of the gain is real, but this experiment does not establish a gain above baseline; MAE is slightly worse and empirical high/low agreement is lower than baseline.
-- **Number for the record line:** Nested lean r = 0.6487 (95% CI 0.6367–0.6603); Δr = +0.0065 [-0.0070, +0.0164] vs baseline 0.6444, 15/20 improved; fresh splits r = 0.6485 (Δr = +0.0083 [-0.0068, +0.0156], 15/20). Use 0.649, not 0.679, with baseline 0.644 and the paired interval.
-- **Needs from the owner:** No new data, service or implementation is needed from the owner. The decision needed is whether to replace the exp13 0.6790 lean number in any record line with the nested 0.649 (baseline 0.644, paired interval includes zero). Do not claim a reliable task-only gain over baseline on this cohort. The conditional NNLS stack with the rest block adds +0.0042 r [+0.0020, +0.0060] original and +0.0042 [+0.0026, +0.0057] fresh vs nested lean alone, but the nested lean base itself is not clearly above baseline. No motion_rest was used; the covariate question stays with the other chat.
+- **Was 0.6790 selection optimism?:** The exp13 post-selection figure was mostly selection optimism, not fully real. The drop to the nested 0.6487 is about the size of the apparent exp13 gain over baseline. The nested estimate is only +0.0065 above the 0.6444 baseline, only 15/20 split designs improve, and the paired interval includes zero. At most a small part of the gain is real, but this experiment does not establish a gain above baseline; MAE is slightly worse and empirical high/low agreement is lower than baseline.
+- **Number for the record line:** Nested lean r = 0.6487 (95% CI 0.6367–0.6603); Δr = +0.0065 [-0.0070, +0.0164] vs baseline 0.6444, 15/20 improved; fresh splits r = 0.6485 (Δr = +0.0083 [-0.0068, +0.0156], 15/20). Use 0.649, not the superseded exp13 post-selection figure, with baseline 0.644 and the paired interval.
+- **Needs from the owner:** Owner decision: replace the exp13 post-selection figure in the record line with the nested 0.649 (baseline 0.644, paired interval includes zero). No new data, service or implementation is needed from the owner. Do not claim a reliable task-only gain over baseline on this cohort. The conditional NNLS stack with the rest block adds +0.0042 r [+0.0020, +0.0060] original and +0.0042 [+0.0026, +0.0057] fresh vs nested lean alone, but the nested lean base itself is not clearly above baseline. No motion_rest was used; the covariate question stays with the other chat.
 
 ### 1. Nested lean vs same-fold baseline, original and fresh splits side by side
 
@@ -1864,3 +1864,85 @@ Alpha grid 0.01–100,000, tuned by inner 4-fold subject-unique CV inside each o
 **Aggregate JSON:** `experiments/results/exp14_nested_results.json` (also served at `/exp14_nested_results.json`). Contains split-level metrics, paired split-design summaries, selection counts for all 86 contrasts, alpha summaries and stack weights only; no subject rows, subject IDs, raw data or credentials.
 
 <!-- EXP14N_NOTE_END -->
+
+<!-- EXP15NL_NOTE_START -->
+
+## Experiment 15 - Nonlinear models on the exp14 base scores
+
+**Date:** 2027-01-01. **Status:** complete. **Target:** CogTotalComp_AgeAdj. **Cohort:** n=960 all-7-task-complete HCP Young Adult subjects, same rows as Experiments 11–14. **Headline CV:** 20 original family-batch-grouped 10-fold split designs (seeds 20261231+1000·r; 200 outer folds). **Question:** linear stacking has run out of room. Does nonlinearity buy anything on the exp14 base scores (nested-lean task score + rest-block ridge score) or on the 86-contrast ridge score alone? The number to beat is the exp14 nested-lean + rest NNLS stack, median r = 0.6526 on the original seeds.
+
+**Protocol.**
+
+- **Rows and target:** same 960 HCP Young Adult subjects, target and covariates as Experiments 11–14. 20 original exp14 split designs (10 family-batch-grouped folds each). Fresh split seeds were not rerun.
+- **Base feature set (task score + rest block):** two concatenated exp14 base scores — (1) the nested-lean task ridge score (exp14 saved fold selections, exact ridge refit, inner 4-fold alpha tuning) and (2) the rest-block ridge score (Glasser-360 rest FC block, 64,620 edges, row-z per subject, inner 4-fold alpha tuning). Outer-training rows use inner-OOF scores; outer-test rows use predictions from models fit on the full outer-training fold. This matches the exp14 stack inputs.
+- **Feature set (86-contrast ridge score alone):** full 86-contrast ridge score (85,828 features; inner alpha tuning inside each outer fold) as a single feature.
+- **Kernel ridge RBF:** RBF kernel on training-fold-standardized features, intercept via training-fold target mean. Inner 4-fold CV tunes kernel width σ (grid 0.25, 0.5, 1, 2, 4, 8 in standardized feature units; γ = 1/(2σ²)) and ridge α (grid 0.01–100,000) by validation MSE. Final fit on outer-training rows; outer test fold never used for tuning or scaling.
+- **Gradient boosting:** histogram gradient boosting, squared error, learning rate 0.05, max depth 3, min samples per leaf 10, max 300 trees. Inner 4-fold early stopping (patience 25 trees on validation MSE) chooses the tree count; the median inner choice is refit on outer-training rows. Outer test fold untouched.
+- **Small MLP:** two hidden layers (16, 8), ReLU, full-batch Adam (learning rate 0.01, weight decay 0.0001), standardized features and target. Inner 4-fold early stopping (patience 20 epochs on validation MSE) chooses the epoch count; the median inner choice is refit on outer-training rows. Outer test fold untouched.
+- **No leakage and covariates:** base scores carry the same covariate component as exp11–14 (age, sex, 7 task motions). No motion_rest was used; the covariate question was not rerun. Aggregate only; no subject rows, IDs, raw features or credentials.
+
+### Plain answer and whether another pass is worth it
+
+- **Plain answer:** None of the six nonlinear models beat the exp14 linear stack with a paired 95% interval excluding zero. The closest is RBF kernel ridge on the exp14 base scores (nested-lean task score + rest-block ridge score): median r = 0.6523 versus stack 0.6526, paired median Δr = +0.0011 [-0.0095, +0.0024], improved 16/20, ΔR² = +0.0024, ΔMAE = -0.042. Its interval includes zero. Gradient boosting and the MLP on the same base scores, and all three models on the 86-contrast ridge score alone, are at or below the stack.
+- **Which models beat the linear stack?:** None. No nonlinear model has a paired 95% interval excluding zero. Only RBF kernel ridge on task score + rest block has a positive paired point estimate (+0.0011), but its interval includes zero and its median r (0.6523) is just below the stack (0.6526). The other five nonlinear models have negative point estimates versus the stack.
+- **Is another pass worth it?:** No on these features. Nonlinear models on 1–2 base scores do not add reliable signal over the linear stack. RBF kernel ridge on the base scores is effectively tied, and the rest lose. Another pass with the same features and these model classes is not justified. A useful next pass needs new information or features, more subjects, or an external cohort, not more tuning of these two scores.
+- **Needs from the owner:** No new data or service is needed. The record line stays at nested lean r = 0.649 (baseline 0.644, paired interval includes zero) and the conditional exp14 stack r = 0.6526. Stop the nonlinear model search on these base scores. If budget remains, put it on new subjects, new features, or external validation, not more nonlinear tuning here.
+
+### 1. Nonlinear models versus the exp14 linear stack (n=960, original 20 split designs)
+
+All deltas are paired against the exp14 NNLS stack over the same 20 family-batch-grouped split designs. ΔR² and ΔMAE are model minus stack (negative ΔMAE = lower error). 95% ranges are 2.5–97.5 percentiles across the 20 split designs. Nonlinear models use only 2 base score features or 1 task score feature; they do not use raw rest edges or raw contrast features as nonlinear inputs.
+
+| Feature set | Model | Features | r | 95% CI | R² | MAE | Formula high/low | Empirical high/low | Δr vs stack | Δr 95% range | Improved | ΔR² | ΔMAE |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2 base scores | Exp14 NNLS stack: nested-lean task + rest block (target to beat) | 2 | 0.6526 | [0.6410, 0.6636] | 0.4219 | 12.42 | 62.97% | 72.24% | — | — | — | — | — |
+| 1 task score | Linear nested-lean task score alone (reference) | 1 | 0.6487 | [0.6367, 0.6603] | 0.4188 | 12.49 | 62.87% | 71.88% | -0.0042 | [-0.0060, -0.0020] | 0/20 | -0.0040 | +0.054 |
+| 1 task score | Linear 86-contrast ridge score alone (reference) | 1 | 0.6507 | [0.6436, 0.6580] | 0.4234 | 12.49 | 62.92% | 71.88% | -0.0026 | [-0.0108, +0.0055] | 6/20 | -0.0002 | +0.069 |
+| 2 base scores | Kernel ridge RBF — task score + rest block | 2 | 0.6523 | [0.6386, 0.6648] | 0.4224 | 12.40 | 62.96% | 72.24% | +0.0011 | [-0.0095, +0.0024] | 16/20 | +0.0024 | -0.042 |
+| 2 base scores | Gradient boosting — task score + rest block | 2 | 0.6468 | [0.6352, 0.6590] | 0.4177 | 12.45 | 62.83% | 71.98% | -0.0040 | [-0.0129, +0.0005] | 1/20 | -0.0028 | +0.052 |
+| 2 base scores | Small MLP (2 hidden layers) — task score + rest block | 2 | 0.6511 | [0.6398, 0.6612] | 0.4200 | 12.44 | 62.93% | 72.50% | -0.0029 | [-0.0068, +0.0016] | 5/20 | -0.0033 | +0.004 |
+| 1 task score | Kernel ridge RBF — 86-contrast ridge score alone | 1 | 0.6513 | [0.6446, 0.6584] | 0.4237 | 12.46 | 62.94% | 71.67% | -0.0026 | [-0.0084, +0.0067] | 7/20 | -0.0006 | +0.044 |
+| 1 task score | Gradient boosting — 86-contrast ridge score alone | 1 | 0.6415 | [0.6361, 0.6508] | 0.4112 | 12.64 | 62.70% | 71.77% | -0.0097 | [-0.0218, +0.0008] | 1/20 | -0.0101 | +0.163 |
+| 1 task score | Small MLP (2 hidden layers) — 86-contrast ridge score alone | 1 | 0.6431 | [0.6376, 0.6552] | 0.4109 | 12.58 | 62.74% | 71.35% | -0.0097 | [-0.0196, +0.0044] | 3/20 | -0.0115 | +0.148 |
+
+**Target reconstruction check:** exp14 stack reference r = 0.6526; reconstructed stack max |Δr| = 0.000000; nested-lean reconstruction max |Δr| = 0.000000.
+
+**Interval test against the linear stack.**
+
+| Nonlinear model | Median Δr vs stack | 95% interval | Improved | Interval excludes zero? | Beats stack? |
+| --- | --- | --- | --- | --- | --- |
+| Kernel ridge RBF — task score + rest block | +0.0011 | [-0.0095, +0.0024] | 16/20 | no | no |
+| Gradient boosting — task score + rest block | -0.0040 | [-0.0129, +0.0005] | 1/20 | no | no |
+| Small MLP (2 hidden layers) — task score + rest block | -0.0029 | [-0.0068, +0.0016] | 5/20 | no | no |
+| Kernel ridge RBF — 86-contrast ridge score alone | -0.0026 | [-0.0084, +0.0067] | 7/20 | no | no |
+| Gradient boosting — 86-contrast ridge score alone | -0.0097 | [-0.0218, +0.0008] | 1/20 | no | no |
+| Small MLP (2 hidden layers) — 86-contrast ridge score alone | -0.0097 | [-0.0196, +0.0044] | 3/20 | no | no |
+
+**Plain statement:** None of the six nonlinear models beat the exp14 linear stack with a paired 95% interval excluding zero.
+Point-estimate improvements without interval requirement: kernel_ridge_rbf_task_rest.
+
+### 2. Hyperparameter choices across outer folds
+
+All tuning and early stopping use inner 4-fold splits of the outer-training rows only. Values are medians (min–max) across 200 outer folds.
+
+| Model | Setting | Median (min–max) | Most common |
+| --- | --- | --- | --- |
+| Kernel ridge RBF — task score + rest block · RBF kernel ridge | σ 8.000 (1.000–8.000) | α 0.1 (0.01–1) | σ 0.0078125, α 0.1 |
+| Kernel ridge RBF — 86-contrast ridge score alone · RBF kernel ridge | σ 4.000 (0.500–8.000) | α 0.1 (0.01–1) | σ 0.03125, α 0.1 |
+| Gradient boosting — task score + rest block · gradient boosting | trees 56 (40–78) | learning rate 0.05, depth 3, min leaf 10 | trees 56 |
+| Gradient boosting — 86-contrast ridge score alone · gradient boosting | trees 54 (42–90) | learning rate 0.05, depth 3, min leaf 10 | trees 50 |
+| Small MLP (2 hidden layers) — task score + rest block · small MLP | epochs 42 (26–72) | hidden [16, 8], learning rate 0.01, weight decay 0.0001 | epochs 40 |
+| Small MLP (2 hidden layers) — 86-contrast ridge score alone · small MLP | epochs 31 (15–69) | hidden [16, 8], learning rate 0.01, weight decay 0.0001 | epochs 30 |
+
+### 3. Caveats and what remains unconfirmed
+
+- Single cohort (HCP Young Adult, n=960). All intervals are paired split-design intervals over 20 family-batch-grouped folds of the same subjects, not subject-sampling or external-validation intervals.
+- Nonlinear models use the exp14 base scores as features: the two exp14 stack inputs (nested-lean task score, rest-block ridge score) concatenated, or the 86-contrast ridge score alone. They do not use the raw 64,620 rest edges or the raw 85,828 contrast features as nonlinear inputs.
+- The nonlinear feature sets contain only 2 features or 1 feature. This tests nonlinearity and interactions in the existing scores, not new features or new data.
+- Hyperparameter grids and early-stopping rules are fixed and modest; inner tuning and early stopping use inner folds of the outer-training rows only, and the outer test fold never enters scaling, tuning or early stopping.
+- The exp14 stack target was recomputed and validated against exp14 parts; reconstruction max abs r difference is reported in validation_vs_exp14.
+- No motion_rest was used; covariates stay age, sex and seven task motions as in exp11-14. The covariate question belongs to the other chat and was not rerun here.
+- No cross-cohort or record claim on one cohort.
+
+**Aggregate JSON:** `experiments/results/exp15_nonlinear_results.json` (also served at `/exp15_nonlinear_results.json`). Contains split-level metrics, paired split-design summaries and hyperparameter summaries only; no subject rows, subject IDs, raw data or credentials.
+
+<!-- EXP15NL_NOTE_END -->

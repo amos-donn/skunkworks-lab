@@ -2375,3 +2375,82 @@ All ABIDE sites in step 3 share the same DCAN desc-filtered dense resting timese
 - Aggregate-only JSON: site labels are aggregate groups; no subject IDs, subject rows, raw features or credentials are present.
 
 <!-- EXP19TR_NOTE_END -->
+
+<!-- EXP20RA_NOTE_START -->
+## Experiment 20 - Record audit and exact-S3 rest swap
+
+**Date:** 2027-01-01. **Status:** complete. **Cohort:** HCP Young Adult, n = 960, same 960 rows, target CogTotalComp_AgeAdj and covariates as exp11-17. **Fresh seeds:** same 20 exp17 family-batch-grouped 10-fold seeds (20270103 + 1000·r). **Aggregate-only JSON:** `experiments/results/exp20_record_audit_results.json`. **Record line:** UPDATED.
+
+### Plain answer
+
+- **What was found:** Audit: 6 of 7 inputs were unaffected. The rest block used the broken exp7 parcel_matrix(); the function is fixed and the Glasser-360 rest block was regenerated from S3 for all 960 subjects. Part 1 rerun with the corrected rest block gave median r = 0.6718 [0.6616, 0.6783], paired Δr vs the published 0.6711 record = +0.0011 [-0.0003, +0.0025], 16/20 improved; record stands: yes. Part 2 exact-S3 rest swap (fresh-seed fold-wise exact rest score; CSV validated: r = 1.00000000, max abs diff 0.00007342): median r = 0.6802 [0.6706, 0.6853], paired Δr vs current record = +0.0090 [+0.0075, +0.0106], improved 20/20, ΔR² = +0.0126, ΔMAE = -0.135. Record set: yes. Literal fixed-CSV sensitivity: median r = 0.6795, paired Δr vs current record = +0.0085 [+0.0061, +0.0099].
+- **Record line:** Record line uses the exact-S3 rest swap (five Schaefer task scales + exact-S3 Schaefer-200 rest block + 86-contrast ridge score) on the same 20 fresh exp17 seeds: median r = 0.6802 (95% CI 0.6706–0.6853); paired Δr vs previous exp17 0.6711 record = +0.0090 [+0.0075, +0.0106], 20/20 improved; outer-fold bootstrap 95% CI 0.6724–0.6863. Uses one cohort (HCP Young Adult, n=960); no cross-cohort claim.
+- **Needs from the owner:** No new service is needed. The audit and fresh-seed exact-S3 swap are complete. If the exact-S3 rest swap does not set the record, the record stays with exp17; next validation still needs an external cohort because every result is within one HCP Young Adult cohort (n=960).
+
+### Part 1 - Audit of all seven inputs
+
+The audit traced the five Schaefer scale task scores, the 86-contrast ridge score and the Glasser-360 rest block. Six of seven inputs are unaffected; the rest block is the sole affected input.
+
+| Input | Label-to-vertex path | Passes parcel_matrix() | Affected |
+| --- | --- | --- | --- |
+| Five Schaefer scale task scores (100/200/400/600/1000) | exp11 label-based P_schaefer{res}.npz; rows = remap[labels], cols = arange(59412); extraction Ps[n] @ vals | No | No |
+| 86-contrast Schaefer-1000 ridge score | exp13 label-based P_schaefer1000.npz; X[c] = P @ vals | No | No |
+| Glasser-360 rest block (64,620 edges) | exp8 X_rest_fc.npy via exp7_common.parcel_matrix() | Yes | Yes |
+
+**Bug detail:** the old `parcel_matrix()` built `rows` as parcel-grouped contiguous chunks and paired them with sorted vertex columns `cols = np.where(mapping >= 0)[0]`. Row 0 used vertices 0-830 (831 contiguous vertices, contiguous = true). After the fix, row 0 uses vertices 53-24075 (scattered, first five [53, 54, 55, 56, 57]); only 1.671% of nonzero entries keep the same row/column position, and 0 of 360 parcel rows are identical.
+
+**Fix:** in `experiments/exp7_task/exp7_common.py`, `parcel_matrix()` now uses `cols = np.where(mapping >= 0)[0]`, `rows = mapping[cols]`, `vals = 1.0 / n_per[rows]`.
+
+**Regenerated rest block:** re-extracted the four MSMAll ICA-FIX hp2000_clean resting runs from HCP S3 for all 960 subjects in one pass for corrected Glasser-360 (64,620 edges) and exact-S3 Schaefer-200 (19,900 edges). Old buggy vs new corrected Glasser edge profiles: mean profile r = 0.1392; sample mean per-subject profile r = 0.1014.
+
+### Part 1 rerun and record question
+
+| Model | Median r [95% CI across 20 seeds] | R² median | MAE median |
+| --- | --- | --- | --- |
+| Exp17 published record (7 inputs, old Glasser rest) | 0.6711 [0.6608, 0.6775] | 0.4494 | 12.045 |
+| Part 1 corrected Glasser rest (7 inputs) | 0.6718 [0.6616, 0.6783] | 0.4504 | 12.045 |
+
+Paired Δr vs published record = +0.0011 [-0.0003, +0.0025], improved 16/20. **Record stands: yes.** Corrected Glasser-360 rest block rerun: median r = 0.6718 [0.6616, 0.6783] vs published exp17 record 0.6711; paired delta = +0.0011 [-0.0003, +0.0025], improved 16/20. Record stands: yes (rule: corrected median r at least published 0.6711 within 0.001).
+
+### Part 2 - Exact-S3 rest swap
+
+The committed CSV `experiments/results/exp13_rest_only_oof_score.csv` (commit `3bb20c9`, columns Subject,rest_only_score, 960 rows) was merged from origin/main and joined on Subject: 960/960 matched, missing 0. The CSV is a single rep-0 OOF vector (seed 20261231); following its README, the exact-S3 Schaefer-200 rest block was re-extracted and rebuilt fold-wise on the fresh exp17 seeds for the primary result. Rep-0 rebuild vs CSV validation: r = 1.00000000, max abs diff = 0.00007342; rebuilt rep-0 r = 0.484083. The literal fixed-CSV stack is a leaky sensitivity check only.
+
+| Model | Median r [95% CI across 20 seeds] | R² median | MAE median |
+| --- | --- | --- | --- |
+| Current exp17 record (7 inputs) | 0.6711 [0.6608, 0.6775] | 0.4494 | 12.045 |
+| Exact-S3 rest swap primary (7 inputs, fold-wise) | 0.6802 [0.6706, 0.6853] | 0.4619 | 11.916 |
+| Exact-S3 six-input (five scales + exact rest) | 0.6638 [0.6531, 0.6704] | 0.4398 | 12.121 |
+| Sensitivity only: literal fixed CSV rep-0 rest (7 inputs) | 0.6795 [0.6702, 0.6837] | 0.4607 | 11.934 |
+
+**Primary exact-S3 swap paired against current exp17 record:** median Δr = +0.0090 [+0.0075, +0.0106], improved 20/20; median ΔR² = +0.0126; median ΔMAE = -0.135. Paired interval excludes zero: **yes**. Outer-fold bootstrap 95% CI = 0.6724-0.6863 (pooled r 0.6796). Literal fixed-CSV sensitivity paired Δr vs record = +0.0085 [+0.0061, +0.0099], improved 20/20.
+
+### New weights - exact-S3 seven-input stack (200 outer folds)
+
+| Input | Median weight | Q25 | Q75 | Nonzero folds | Nonzero fraction |
+| --- | --- | --- | --- | --- | --- |
+| schaefer100_task | 0.0000 | 0.0000 | 0.0000 | 0/200 | 0.0% |
+| schaefer200_task | 0.0153 | 0.0000 | 0.1292 | 115/200 | 57.5% |
+| schaefer400_task | 0.1135 | 0.0000 | 0.2024 | 144/200 | 72.0% |
+| schaefer600_task | 0.0000 | 0.0000 | 0.0000 | 21/200 | 10.5% |
+| schaefer1000_task | 0.2202 | 0.1162 | 0.3690 | 186/200 | 93.0% |
+| rest_block_exact_s3_schaefer200 | 0.2407 | 0.2116 | 0.2632 | 200/200 | 100.0% |
+| full86_contrast | 0.5062 | 0.4725 | 0.5616 | 200/200 | 100.0% |
+
+### Record decision
+
+- **Record set:** **YES**.
+- **Rule:** Set the record only if the fresh-seed paired interval of exact-S3 seven-input stack minus the current exp17 0.6711 record excludes zero (positive) AND part 1 left all seven inputs sound.
+- Fresh-seed interval excludes zero: yes; positive: yes; part 1 inputs sound: yes; part 1 record stands: yes.
+- **Record line after exp20:** Record line uses the exact-S3 rest swap (five Schaefer task scales + exact-S3 Schaefer-200 rest block + 86-contrast ridge score) on the same 20 fresh exp17 seeds: median r = 0.6802 (95% CI 0.6706–0.6853); paired Δr vs previous exp17 0.6711 record = +0.0090 [+0.0075, +0.0106], 20/20 improved; outer-fold bootstrap 95% CI 0.6724–0.6863. Uses one cohort (HCP Young Adult, n=960); no cross-cohort claim.
+
+### Caveats
+
+- The exp13 rest-only CSV is a single rep-0 OOF score vector (seed 20261231), not a fresh-seed OOF vector; the README requires fold-wise refitting from the exact rest block for the fresh exp17 seeds. The primary part 2 result rebuilds the exact-S3 Schaefer-200 rest score fold-wise and validates its rep-0 rebuild against the CSV. The literal fixed-CSV stack is a leaky sensitivity check and is not the basis for a record claim.
+- The exp7 parcel_matrix() bug affected the exp8 Glasser-360 rest FC used by exp17 and earlier Glasser-block experiments. The fix changes the parcel-to-vertex pairing; the old exp8 X_rest_fc.npy remains untouched outside git and the corrected matrix is stored only in the exp20 cache.
+- Part 1 re-extraction streams the four cleaned MSMAll resting runs from HCP S3 and averages Fisher-z over runs; no bandpass beyond the released hp2000_clean filtering. Exact-S3 Schaefer-200 uses the same pipeline as exp13 with 19,900 edges.
+- All intervals are paired split-design intervals over the same 20 fresh family-batch-grouped split designs of the same 960 subjects; they are not subject-sampling or external-validation intervals.
+- One cohort only (HCP Young Adult, n=960); no cross-cohort or best-in-literature claim.
+- Only aggregate statistics are committed; per-subject rows, subject IDs and raw features stay outside git.
+
+<!-- EXP20RA_NOTE_END -->

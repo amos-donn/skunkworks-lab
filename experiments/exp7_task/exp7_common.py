@@ -147,9 +147,13 @@ def parcel_matrix() -> tuple[sp.csr_matrix, list[str]]:
         mapping[map_all == pid] = j
     if int((mapping >= 0).sum()) != 59412:
         raise RuntimeError(f"unexpected cortical vertex count {int((mapping >= 0).sum())}")
-    n_per = np.bincount(mapping[mapping >= 0], minlength=N_PARCELS).astype(float)
-    rows = np.concatenate([np.full(int(n_per[j]), j) for j in range(N_PARCELS)])
+    # Correct label-to-vertex construction: each vertex column gets the row
+    # of the parcel label that actually owns it.  The previous version paired
+    # parcel-grouped row counts with sorted vertex columns, which averaged
+    # contiguous vertex blocks instead of anatomical parcels.
     cols = np.where(mapping >= 0)[0]
+    rows = mapping[cols]
+    n_per = np.bincount(rows, minlength=N_PARCELS).astype(float)
     vals = 1.0 / n_per[rows]
     P = sp.csr_matrix((vals, (rows, cols)), shape=(N_PARCELS, N_VERTS))
     return P, [labels[pid] for pid in cort]

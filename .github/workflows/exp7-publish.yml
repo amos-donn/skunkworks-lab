@@ -1,0 +1,36 @@
+name: Publish Experiment 7
+on:
+  push:
+    branches: [main]
+    paths:
+      - exp7_bundle.b64
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack Experiment 7 files
+        run: |
+          base64 -d exp7_bundle.b64 > /tmp/exp7_bundle.tar.gz
+          tar -xzf /tmp/exp7_bundle.tar.gz -C .
+      - name: Update site and notebook
+        run: |
+          python experiments/exp7_task/site_update.py
+          python experiments/exp7_task/notebook_update.py
+      - name: Commit Experiment 7 and clean up
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f exp7_bundle.b64
+          git rm -q exp7_bundle.b64 .github/workflows/exp7-publish.yml || true
+          git add experiments/exp7_task experiments/results site/public notebook/LAB_NOTEBOOK.md
+          git commit -m "Add Experiment 7: HCP task fMRI vs rest for NIH Toolbox cognition [skip ci]" -m "Test whether HCP working-memory task activation beats resting-state connectivity for predicting NIH Toolbox cognition on the same 300 subjects; task activation median r = 0.51 vs rest 0.23." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          for i in 1 2 3; do
+            git push origin HEAD:main && break
+            sleep 3
+            git pull --rebase origin main || exit 1
+          done

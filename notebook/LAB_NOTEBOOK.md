@@ -531,3 +531,120 @@ Target: `CogTotalComp_AgeAdj`, n = 300, 20 random subject-unique 10-fold splits 
 - **Experiment 7 complete:** on the first 300 complete HCP Young Adults, the 2-back vs 0-back activation contrast beat 4-run rest connectivity under the fixed pre-registered model (median r 0.5134 vs 0.2268); task + rest stacks did not beat the task contrast; task activation reached the published ~0.50 task anchor, rest was close to the published ~0.26 rest anchor, and the 2025 ~0.60 stack (which includes structural MRI) was not tested and is not claimed.
 - **Experiment 6 - Better graph features** remains queued on ABIDE.
 - **Next for HCP/task:** scale the HCP cohort toward the published 967 (subject-unique streaming extraction is the bottleneck, about 10 s per subject for four rest runs plus two task runs), add structural MRI and other task contrasts for a real 2025-style stack, and test other task contrasts/parcellations and additional NIH Toolbox composites as secondary outcomes.
+
+
+## Experiment 8 - Full HCP cohort, structural MRI and second task stack
+
+**Date:** 2027-01-01. **Status:** complete. **Cohort:** all 996 HCP Young Adults with complete 3T WM task, four rest runs, two WM task runs, six motion files and CogTotalComp_AgeAdj; relational task models use the 979 complete cases. **Target:** CogTotalComp_AgeAdj (NIH Toolbox total cognition, age-adjusted).
+
+**Question.** Scale Experiment 7 from 300 to the full complete HCP Young Adult cohort; add structural MRI per subject; add a second task family (RELATIONAL REL-MATCH); and test regularised regression on concatenated features so the 0.60-style stack is properly tested. Report median r, 95% CI, R², MAE and both high/low accuracy numbers at n = 500, n = 750 and full.
+
+#### Data and cohort protocol
+
+- **Source:** HCP open-access S3, bucket `hcp-openaccess`, prefix `HCP_1200/`, region us-east-1. The S3 key file stayed outside the repository (`~/hcp-s3.txt`, chmod 600) and is never printed or committed.
+- **Cohort selection:** 1,187 of 1,206 behavioral subjects had `CogTotalComp_AgeAdj`; 996 had complete WM level-2 cope11 (MSMAll), four cleaned MSMAll rest runs, two MSMAll WM task runs and all six motion files. All 996 were used. n=500 and n=750 are the first 500/750 sorted subject IDs (nested prefixes); full is all 996.
+- **Cohort summary:** target mean 113.9956, SD 20.2219; age mean 28.84; male fraction 0.464; mean relative RMS motion task 0.088, rest 0.0873.
+- **Structural MRI (complete for all 996):** MSMAll 32k_fs_LR cortical thickness and T1w/T2w myelin (`MyelinMap_BC_MSMAll`) dscalar maps reduced from 59,412 cortical grayordinate values to 360 Glasser parcels; parcel surface area computed from the subject's MSMAll 32k midthickness surf GIFTI triangle areas (each vertex gets one third of adjacent face areas, summed by parcel using the atlasroi mask and MMP labels); 17 FreeSurfer `aseg.stats` subcortical volumes (8 bilateral pairs + brainstem: Left-Thalamus-Proper, Right-Thalamus-Proper, Left-Caudate, Right-Caudate, Left-Putamen, Right-Putamen, Left-Pallidum, Right-Pallidum, Left-Hippocampus, Right-Hippocampus, Left-Amygdala, Right-Amygdala, Left-Accumbens-area, Right-Accumbens-area, Left-VentralDC, Right-VentralDC, Brain-Stem). The structural block has 1,097 columns in four separately per-subject z-scored blocks: thickness 360, area 360, myelin 360, subcortical 17.
+- **Relational task (n=979):** `tfMRI_RELATIONAL` level-2 MSMAll activation contrast `REL-MATCH` (contrast list line 4, cope4), mean over 360 Glasser cortical parcels; motion_rel is the mean relative RMS of the two RELATIONAL runs. 17 cohort subjects had no relational cope file and were excluded from relational models only; the complete-case list was fixed by file availability before modelling. Structural derivatives were complete for all 996.
+- **Streaming:** structural files (thickness/myelin dscalar ~0.6 MB each, two midthickness surfaces ~0.7 MB each, two atlasroi masks, aseg.stats) and relational cope (~1 MB) were read over S3, reduced in memory to small per-subject vectors, and raw files were never saved. The WM/rest/task-FC features came from the same Range-streamed extraction as Experiment 7 (grayordinate-major chunks of 6,000; raw dtseries never saved). No data, matrices or subject-level files are committed.
+- **Target and covariates:** CogTotalComp_AgeAdj. Covariates: task activation/task FC: age, sex, motion_task; rest FC: age, sex, motion_rest; structural alone: age, sex, mean(task, rest) motion; task+structural and all HRF feature stacks: age, sex, motion_task, motion_rest; relational alone: age, sex, motion_rel; WM+relational stack: age, sex, motion_task, motion_rel; full stack: age, sex, motion_task, motion_rest, motion_rel.
+
+#### Pre-registered model (same design, no leakage)
+
+- Subject z-score per feature block (structural measurements are four separate blocks), then inside each outer-training split residualise both features and target on covariates with an intercept, fit ridge on residualised features and target, add the covariate part back; alpha chosen by inner 4-fold subject-unique CV (MSE, alphas 0.01–100000); 20 random subject-unique 10-fold outer partitions. Feature scaling, confound models, target residualisation and alpha tuning use outer-training subjects only.
+- **Exact computation:** Exp 8 uses the dual-kernel equivalent of Exp 7's ridge: outer Gram G = Xtr Xtr^T and cross-Gram K = Xte Xtr^T; inner folds centre G blocks with P = I − 11^T/m and eigendecompose the centred inner Gram once for all alphas; outer fit solves (G + alpha I)c = yres. A 300-subject pilot reproduced Experiment 7's rep-0 result exactly (r = 0.516258, identical alphas), confirming the implementation is mathematically the same pre-registered model.
+- **Stacks:** all feature-level stacks concatenate the per-block subject-z-scored blocks and fit one ridge with alpha tuned inside outer folds. This is regularised regression on concatenated features, not NNLS on predictions. Exp 7's NNLS prediction stack (n=300) was not rerun at full n.
+
+#### Results
+
+##### Full-cohort and full-stack table
+
+Values are medians across 20 random subject-unique 10-fold splits; 95% CI is the 2.5–97.5 percentile of r across split designs. Target: `CogTotalComp_AgeAdj`.
+
+| Model | n | Features | median r | 95% CI r | R² | MAE | high/low formula | high/low empirical | within 10 | within 15 |
+| --- | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Task activation (WM 2-back minus 0-back, 360 parcels) | 996 | 360 | 0.5411 | [0.5338, 0.5484] | 0.2928 | 13.67 | 60.43% | 68.47% | 42.8% | 61.3% |
+| Rest connectivity (4 runs, 64,620 edges) | 996 | 64,620 | 0.4371 | [0.4251, 0.4548] | 0.1908 | 14.80 | 58.25% | 64.71% | 39.6% | 56.9% |
+| Structural MRI alone (thickness + area + myelin + subcortical) | 996 | 1,097 | 0.3396 | [0.3340, 0.3470] | 0.1143 | 15.58 | 56.32% | 60.79% | 37.4% | 55.2% |
+| Structural: cortical thickness only | 996 | 360 | 0.2899 | [0.2842, 0.2954] | 0.0840 | 15.85 | 55.36% | 59.39% | 37.2% | 53.6% |
+| Structural: surface area only | 996 | 360 | 0.3072 | [0.2841, 0.3264] | 0.0885 | 15.64 | 55.69% | 59.94% | 37.7% | 55.7% |
+| Structural: T1w/T2w myelin only | 996 | 360 | 0.2643 | [0.2585, 0.2706] | 0.0698 | 15.97 | 54.88% | 58.79% | 36.8% | 54.9% |
+| Structural: subcortical volumes only | 996 | 17 | 0.2578 | [0.2464, 0.2632] | 0.0662 | 16.02 | 54.75% | 58.03% | 36.0% | 54.4% |
+| Task + structural stack (concatenated features, ridge) | 996 | 1,457 | 0.5119 | [0.5021, 0.5289] | 0.2528 | 14.16 | 59.80% | 67.17% | 40.7% | 59.1% |
+| Task + rest stack (concatenated features, ridge) | 996 | 64,980 | 0.4691 | [0.4430, 0.4909] | 0.2180 | 14.54 | 58.91% | 66.11% | 40.2% | 57.6% |
+| Task + structural + rest stack (concatenated features, ridge) | 996 | 66,077 | 0.4755 | [0.4476, 0.5042] | 0.2207 | 14.50 | 59.04% | 66.42% | 40.4% | 57.8% |
+| Task connectivity (2 WM runs, 64,620 edges) | 996 | 64,620 | 0.4203 | [0.4068, 0.4307] | 0.1766 | 15.00 | 57.91% | 63.55% | 38.3% | 56.6% |
+| Relational activation (REL-MATCH, 360 parcels, n=979) | 979 | 360 | 0.4311 | [0.4164, 0.4467] | 0.1842 | 14.57 | 58.13% | 65.58% | 41.9% | 59.0% |
+| WM task activation on the n=979 relational subset | 979 | 360 | 0.5342 | [0.5254, 0.5401] | 0.2854 | 13.65 | 60.28% | 67.98% | 42.8% | 61.1% |
+| WM + relational task stack (concatenated features, ridge) | 979 | 720 | 0.5507 | [0.5393, 0.5593] | 0.3004 | 13.46 | 60.64% | 69.77% | 44.8% | 62.5% |
+| Full feature stack: WM + relational + structural + task FC + rest FC (n=979) | 979 | 131,057 | 0.5134 | [0.4998, 0.5206] | 0.2627 | 14.01 | 59.83% | 67.06% | 41.8% | 60.5% |
+
+##### Sample-size curve: n = 500, n = 750 and full
+
+| Model | n | Features | median r | 95% CI r | R² | MAE | high/low formula | high/low empirical | within 10 | within 15 |
+| --- | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Task activation (WM 2-back minus 0-back) | 500 | 360 | 0.5736 | [0.5634, 0.5780] | 0.3276 | 13.81 | 61.14% | 69.40% | 42.9% | 60.6% |
+| Task activation (WM 2-back minus 0-back) | 750 | 360 | 0.5702 | [0.5591, 0.5783] | 0.3249 | 13.79 | 61.07% | 69.20% | 42.1% | 60.9% |
+| Task activation (WM 2-back minus 0-back) | 996 | 360 | 0.5411 | [0.5338, 0.5484] | 0.2928 | 13.67 | 60.43% | 68.47% | 42.8% | 61.3% |
+| Rest connectivity (4 runs) | 500 | 64,620 | 0.4121 | [0.3850, 0.4350] | 0.1698 | 15.62 | 57.75% | 62.20% | 38.0% | 54.7% |
+| Rest connectivity (4 runs) | 750 | 64,620 | 0.4188 | [0.3980, 0.4300] | 0.1753 | 15.40 | 57.88% | 63.60% | 37.0% | 55.1% |
+| Rest connectivity (4 runs) | 996 | 64,620 | 0.4371 | [0.4251, 0.4548] | 0.1908 | 14.80 | 58.25% | 64.71% | 39.6% | 56.9% |
+| Structural MRI alone | 500 | 1,097 | 0.3407 | [0.3155, 0.3625] | 0.1159 | 16.16 | 56.34% | 59.30% | 35.6% | 53.6% |
+| Structural MRI alone | 750 | 1,097 | 0.3407 | [0.3097, 0.3493] | 0.1158 | 16.03 | 56.34% | 60.93% | 36.5% | 53.5% |
+| Structural MRI alone | 996 | 1,097 | 0.3396 | [0.3340, 0.3470] | 0.1143 | 15.58 | 56.32% | 60.79% | 37.4% | 55.2% |
+| WM task + structural stack | 500 | 1,457 | 0.5270 | [0.5146, 0.5334] | 0.2713 | 14.49 | 60.12% | 67.20% | 39.6% | 58.0% |
+| WM task + structural stack | 750 | 1,457 | 0.5302 | [0.5121, 0.5403] | 0.2734 | 14.37 | 60.19% | 67.73% | 39.1% | 57.4% |
+| WM task + structural stack | 996 | 1,457 | 0.5119 | [0.5021, 0.5289] | 0.2528 | 14.16 | 59.80% | 67.17% | 40.7% | 59.1% |
+| WM task + rest stack | 500 | 64,980 | 0.4361 | [0.4212, 0.4587] | 0.1857 | 15.46 | 58.23% | 62.60% | 38.4% | 54.9% |
+| WM task + rest stack | 750 | 64,980 | 0.4492 | [0.4239, 0.4674] | 0.2007 | 15.19 | 58.50% | 64.60% | 38.1% | 55.3% |
+| WM task + rest stack | 996 | 64,980 | 0.4691 | [0.4430, 0.4909] | 0.2180 | 14.54 | 58.91% | 66.11% | 40.2% | 57.6% |
+| WM task + structural + rest stack | 500 | 66,077 | 0.4399 | [0.4230, 0.4624] | 0.1864 | 15.45 | 58.31% | 62.90% | 38.4% | 54.9% |
+| WM task + structural + rest stack | 750 | 66,077 | 0.4502 | [0.4269, 0.4688] | 0.2023 | 15.17 | 58.52% | 64.73% | 38.3% | 55.5% |
+| WM task + structural + rest stack | 996 | 66,077 | 0.4755 | [0.4476, 0.5042] | 0.2207 | 14.50 | 59.04% | 66.42% | 40.4% | 57.8% |
+| Task connectivity (2 WM runs) | 996 | 64,620 | 0.4203 | [0.4068, 0.4307] | 0.1766 | 15.00 | 57.91% | 63.55% | 38.3% | 56.6% |
+| Relational activation (REL-MATCH) | 500 | 360 | 0.4641 | [0.4530, 0.4803] | 0.2145 | 14.83 | 58.80% | 65.50% | 41.0% | 58.6% |
+| Relational activation (REL-MATCH) | 750 | 360 | 0.4656 | [0.4565, 0.4768] | 0.2157 | 14.76 | 58.83% | 66.80% | 41.0% | 57.9% |
+| Relational activation (REL-MATCH) | 979 | 360 | 0.4311 | [0.4164, 0.4467] | 0.1842 | 14.57 | 58.13% | 65.58% | 41.9% | 59.0% |
+| WM + relational task stack | 500 | 720 | 0.5945 | [0.5819, 0.6032] | 0.3533 | 13.28 | 61.61% | 72.80% | 44.8% | 62.2% |
+| WM + relational task stack | 750 | 720 | 0.5852 | [0.5761, 0.5934] | 0.3417 | 13.48 | 61.40% | 71.73% | 43.8% | 61.7% |
+| WM + relational task stack | 979 | 720 | 0.5507 | [0.5393, 0.5593] | 0.3004 | 13.46 | 60.64% | 69.77% | 44.8% | 62.5% |
+| Full feature stack (all blocks) | 500 | 131,057 | 0.5035 | [0.4884, 0.5282] | 0.2439 | 14.78 | 59.62% | 66.20% | 38.2% | 57.4% |
+| Full feature stack (all blocks) | 750 | 131,057 | 0.4967 | [0.4846, 0.5107] | 0.2451 | 14.65 | 59.48% | 67.20% | 38.4% | 58.4% |
+| Full feature stack (all blocks) | 979 | 131,057 | 0.5134 | [0.4998, 0.5206] | 0.2627 | 14.01 | 59.83% | 67.06% | 41.8% | 60.5% |
+
+#### What we learned
+
+- **Task vs rest on the same 996 people:** WM task activation median r = 0.5411 (95% CI [0.5338, 0.5484]) versus rest connectivity r = 0.4371 (95% CI [0.4251, 0.4548]), Δr = 0.1040. The split-design intervals do not overlap. Both use the same pre-registered model and the same people.
+- **Structural MRI alone (n=996):** median r = 0.3396 (95% CI [0.3340, 0.3470]), R² = 0.1143, MAE = 15.58, high/low formula 56.32% and empirical 60.79%.
+- **Task + structural stack (n=996, concatenated features):** median r = 0.5119 (95% CI [0.5021, 0.5289]), R² = 0.2528, MAE = 14.16, high/low formula 59.80% and empirical 67.17%.
+- **Second task family — RELATIONAL REL-MATCH (n=979):** relational activation alone median r = 0.4311 (95% CI [0.4164, 0.4467]), R² = 0.1842, MAE = 14.57. On the same 979 subjects, WM task activation alone reached median r = 0.5342. The WM + relational task feature stack reached median r = 0.5507 (95% CI [0.5393, 0.5593]), R² = 0.3004, MAE = 13.46, high/low formula 60.64% and empirical 69.77%.
+- **Best regularised feature stack:** WM + relational task stack (n=979) median r = 0.5507 (95% CI [0.5393, 0.5593]), R² = 0.3004, MAE = 13.46, high/low formula 60.64% and empirical 69.77%.
+- **Stack trade-off:** concatenating all columns into one ridge did not beat the best single task block. Task + structural stack reached 0.5119 vs 0.5411 for WM activation alone (n=996); task + rest stack reached 0.4691 vs 0.4371 for rest alone; the full 131,057-feature stack reached 0.5134 (n=979). The one positive stack was WM + relational: 0.5507 vs 0.4311 for relational alone and 0.5342 for WM activation alone on the same 979 people (Δr = +0.0165). Less equal-sized feature blocks survive ridge dilution better than 64,620-edge FC or 1,097-column structural blocks.
+- **Full-cohort task activation accuracy/error:** R² = 0.2928, MAE = 13.67 NIH Toolbox points, high/low formula 60.43% and empirical 68.47%, within 10 points 42.8%, within 15 points 61.3% (n=996).
+- **Confirmed on this cohort:** the full-cohort WM task-activation result, the rest comparison, the structural-alone and task+structural stack results, the regularised concatenated-feature stack results, the n=500/750/full curve, and the relational-activation and WM+relational stack results on the 979 complete cases. All use the fixed pre-registered model with tuning strictly inside training folds.
+- **Not confirmed / not available:** the external 2025 ~0.60 stack is a published anchor on a different cohort/feature set and is not directly replicated; reaching or not reaching 0.60 here does not confirm or refute that study. The 17 subjects without relational cope have no second-task result. NNLS prediction stacking at full n, other task contrasts/parcellations, secondary NIH Toolbox composites, site harmonisation and independent-cohort replication were not run.
+
+#### Caveats and honesty notes
+
+- **Cohort completeness and rule:** 996 is every complete subject among the 1,187 with CogTotalComp_AgeAdj. No subject was included or excluded based on outcomes. Structural data were complete for all 996; relational cope4 was available for 979 and missing for 17.
+- **Curve interpretation:** n=500 and n=750 are nested prefixes of the sorted cohort, not independent samples; the curve shows stability with sample size, not external validation.
+- **CI meaning:** the 95% CI is split-design variability across the 20 random 10-fold designs on these same people, not sampling uncertainty across people or cohorts (roughly ±0.03 for r at n=996).
+- **Single site:** all subjects are HCP Young Adults; folds are subject-unique random 10-fold, not site-grouped.
+- **Related subjects:** HCP Young Adults include twins and siblings. Folds are subject-unique random 10-fold, not family-grouped; family IDs were not available in the open behavioral table used, so related people can fall in training and test. This is a potential source of optimism in the high-dimensional FC and structural models and was not tuned after seeing results.
+- **Rest result above the anchor:** full-cohort rest connectivity r = 0.4371 is higher than Experiment 7's n=300 subset (0.2268) and the external ~0.26 anchor. The n=500 point is already 0.4121; a diagnostic fit on rows 300-500 alone gave rest r about 0.53 (not part of the main curve), while the first 300 gave 0.2268. Treat this as cohort-composition/sample heterogeneity observed on this cohort, not an outcome-based cohort change or external confirmation.
+- **Structural approximation:** surface area is computed from the MSMAll 32k midthickness mesh triangle areas and atlasroi masks rather than an HCP-provided area map; thickness and myelin are parcel means of the corresponding MSMAll dscalar maps; subcortical volumes come from FreeSurfer aseg.stats.
+- **Second-task choice:** RELATIONAL REL-MATCH (cope4) was chosen as the second task family; SOCIAL TOM-RANDOM was not run. The 979-person relational subset is smaller than the 996-person structural/task/rest cohort by 17 subjects.
+- **Stack dilution and block sizes:** feature-level ridge treats columns equally, so 64,620-edge FC blocks and 1,097 structural columns can dominate 360-column activation blocks; the full stack has 131,057 features. Alpha is still tuned strictly inside outer-training folds.
+- **No data or matrices committed:** only code, small aggregate JSON results and site/notebook text are in the repository.
+
+#### Artifacts
+
+- Scripts: `experiments/exp8_hcp/exp8_common.py`, `extract_extra.py`, `combine_fmri.py`, `run_model_exp8.py`, `aggregate_exp8.py`, `site_update_exp8.py`, `notebook_update_exp8.py` (cohort selection reused `experiments/exp7_task/select_cohort.py` with a new cache directory).
+- Results JSON: `experiments/results/exp8_results.json` and `experiments/results/exp8_*.json`.
+- Site: `site/public/index.html` (Experiment 8 section, full table and sample-size curve table), JSON copies in `site/public/exp8_*.json`.
+
+## Queue update after Experiment 8
+
+- **Experiment 8 complete:** scaled to all 996 complete HCP Young Adults, added structural MRI (all 996) and relational task activation (n=979), and tested regularised concatenated-feature stacks. Full-cohort WM task activation median r = 0.5411; rest = 0.4371; structural alone = 0.3396; task+structural stack = 0.5119; relational activation = 0.4311; best regularised stack = 0.5507.
+- **Experiment 6 - Better graph features** remains queued on ABIDE.
+- **Next for HCP/task:** check secondary NIH Toolbox composites, other task contrasts/parcellations, calibrated stacking and independent-cohort replication; NNLS prediction stacking at full n was not rerun.

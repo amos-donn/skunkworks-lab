@@ -3146,3 +3146,112 @@ ABIDE II n = 866, 16 sites; rest-200 FC block and 360-parcel HCP2016 cortical th
 - Aggregate JSONs: `experiments/results/exp26_pool_results.json`, `experiments/results/exp26_pool_crosscheck_abide_struct.json`, `experiments/results/exp26_pool_crosscheck_hcp_blocks.json`, `experiments/results/exp26_pool_crosscheck_pooled_multiscale.json`
 
 <!-- EXP26POOL_NOTE_END -->
+
+<!-- EXP27TM_NOTE_START -->
+## Experiment 27 - Target transforms and multi-task learning
+
+**Date:** 2027-01-01. **Status:** complete. **Cohort:** exact exp20/exp17 HCP Young Adult, n = 960. **Seeds:** the same 20 fresh family-batch-grouped split designs (20270103 + 1000*r; 10 folds; inner 4-fold subject-unique tuning). **Paired against:** 0.6802 exact-S3 seven-input stack. **Record line:** unchanged at 0.6802. **Aggregate-only JSON:** `experiments/results/exp27_target_mtl_results.json`.
+
+### Pre-registered protocol and kill rule
+
+- **Kill rule (written before run):** For each lever, if no variant gives a fresh-seed paired 95% delta-r interval against the exp20 0.6802 baseline with its lower bound above zero, stop that lever, report it as a dead end, and say so in one line. Do not tune hyperparameters after seeing results.
+- **Record rule:** A result counts as a record only if its median r point estimate is above 0.68 and its fresh-seed paired interval against the baseline is above zero. Anything at or below 0.68 is a tie or replication, not a record.
+- **Lever 1 - target transforms:** rank-normalised target ridge (Blom normal scores inside each training set, inner 4-fold normal-score MSE tuning, inverse training empirical quantile map back to IQ units) and high/low logistic target (balanced median split of covariate-residual IQ; L2 kernel logistic regression with exact log loss and inner 4-fold logistic-loss tuning; training residual empirical quantile map back to IQ units). Both use the seven baseline feature blocks and the same NNLS stack recipe.
+- **Lever 2 - multi-task learning:** same seven feature blocks, jointly fitted on covariate-residual IQ plus seven complete NIH Toolbox age-adjusted cognitive subtests (`PicSeq_AgeAdj`, `CardSort_AgeAdj`, `Flanker_AgeAdj`, `ListSort_AgeAdj`, `PicVocab_AgeAdj`, `ReadEng_AgeAdj`, `ProcSpeed_AgeAdj`). Within each training set all eight targets are standardised; the shared task-mean component gets ridge penalty alpha and the IQ-specific deviation gets 4*alpha (fixed coupling ratio, not tuned); alpha is tuned on inner 4-fold IQ MSE only; predictions map back to IQ units and enter the same NNLS stack.
+
+### Plain answer and labels
+
+- Lever 1 target transforms. Rank-normalised ridge stack: median r = 0.6796 [95% CI 0.6695, 0.6852], paired delta vs 0.6802 = -0.0007 [-0.0014, +0.0007], 4/20 seeds improved; label: tie or replication; dead end under kill rule. High/low logistic stack: median r = 0.6638 [95% CI 0.6568, 0.6688], paired delta vs 0.6802 = -0.0166 [-0.0204, -0.0104], 0/20 seeds improved; label: tie or replication; dead end under kill rule. Lever 2 multi-task stack: median r = 0.6787 [95% CI 0.6693, 0.6840], paired delta vs 0.6802 = -0.0014 [-0.0024, -0.0006], 0/20 seeds improved; label: tie or replication; dead end under kill rule. Recomputed raw stack sanity r = 0.6802 (identical to exp20 within 1e-9: True). Record rule not met: the HCP record stays 0.6802.
+- **stack_rank_normal label:** tie or replication; dead end under kill rule
+- **stack_high_low_logistic label:** tie or replication; dead end under kill rule
+- **stack_multi_task label:** tie or replication; dead end under kill rule
+- **One-line verdict:** Lever 1 (target transforms) is a dead end: neither rank-normalised ridge nor high/low logistic gives a fresh-seed paired interval above zero against 0.6802. Lever 2 (multi-task learning) is a dead end: the multi-task IQ-readout stack gives no fresh-seed paired interval above zero against 0.6802. Labels: rank-normalised = tie or replication; dead end under kill rule; high/low logistic = tie or replication; dead end under kill rule; multi-task = tie or replication; dead end under kill rule; record stays 0.6802.
+- **Honest ceiling:** The honest empirical ceiling for this HCP Young Adult cohort with these open task, rest and 86-contrast features remains about r = 0.68. Target transforms and multi-task readout were fitted inside outer-training folds only and did not cross the record bar.
+- **Needs from the owner:** No new service is needed for this test. The record remains 0.6802 unless a variant meets the record rule. To test accuracy above about r = 0.68, a larger external cohort behind a data agreement is needed, with preprocessed MNI BOLD or fMRIPrep derivatives, resting and working-memory task runs, full-scale IQ, and more than one site/scanner.
+
+### 1. Results on the 20 fresh seeds
+
+| Model | Median r [95% CI] | R² median | MAE median (IQ pts) | Label |
+| --- | --- | --- | --- | --- |
+| Exp20 baseline: exact-S3 seven-input stack | 0.6802 [0.6706, 0.6853] | 0.4619 | 11.916 | existing record (baseline) |
+| Recomputed raw-target stack7 (sanity) | 0.6802 [0.6706, 0.6853] | 0.4619 | 11.916 | sanity check |
+| Lever 1a: rank-normalised target stack | 0.6796 [0.6695, 0.6852] | 0.4615 | 11.929 | tie or replication; dead end under kill rule |
+| Lever 1b: high/low logistic target stack | 0.6638 [0.6568, 0.6688] | 0.4391 | 12.207 | tie or replication; dead end under kill rule |
+| Lever 2: multi-task IQ-readout stack | 0.6787 [0.6693, 0.6840] | 0.4598 | 11.945 | tie or replication; dead end under kill rule |
+
+- **Baseline check:** raw recomputation matches exp20 OOF predictions to max abs difference 0.0; identical r on 20/20 seeds.
+
+### 2. Paired fresh-seed comparisons against 0.6802
+
+Delta r is first named model minus the exp20 0.6802 baseline, paired on the same 20 fresh seeds. Intervals are the 2.5th-97.5th percentiles of the 20 paired deltas.
+
+| Comparison | Median Δr | Paired 95% interval | Seeds improved | Excludes zero | Above zero | ΔR² | ΔMAE |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Rank-normalised target stack minus exp20 0.6802 | -0.0007 | [-0.0014, +0.0007] | 4/20 | no | no | -0.0006 | +0.010 |
+| High/low logistic stack minus exp20 0.6802 | -0.0166 | [-0.0204, -0.0104] | 0/20 | yes | no | -0.0231 | +0.289 |
+| Multi-task IQ-readout stack minus exp20 0.6802 | -0.0014 | [-0.0024, -0.0006] | 0/20 | yes | no | -0.0019 | +0.026 |
+| Recomputed raw stack minus exp20 0.6802 (sanity) | +0.0000 | [+0.0000, +0.0000] | 0/20 | no | no | +0.0000 | +0.000 |
+| Rank-normalised target stack minus recomputed raw stack | -0.0007 | [-0.0014, +0.0007] | 4/20 | no | no | -0.0006 | +0.010 |
+| High/low logistic stack minus recomputed raw stack | -0.0166 | [-0.0204, -0.0104] | 0/20 | yes | no | -0.0231 | +0.289 |
+| Multi-task IQ-readout stack minus recomputed raw stack | -0.0014 | [-0.0024, -0.0006] | 0/20 | yes | no | -0.0019 | +0.026 |
+
+### 3. Lever decisions, kill rule and record decision
+
+- **Lever 1 target transforms:** any paired interval above zero = False; kill rule triggered = True; lever label = dead end. Rank-normalised = tie or replication; dead end under kill rule; high/low logistic = tie or replication; dead end under kill rule.
+- **Lever 2 multi-task:** any paired interval above zero = False; kill rule triggered = True; lever label = dead end. Multi-task = tie or replication; dead end under kill rule.
+- **Dead end:** Lever 1 (target transforms) is a dead end: neither rank-normalised ridge nor high/low logistic gives a fresh-seed paired interval above zero against 0.6802.
+- **Dead end:** Lever 2 (multi-task learning) is a dead end: the multi-task IQ-readout stack gives no fresh-seed paired interval above zero against 0.6802.
+- **Record set:** NO; record before 0.6802; after 0.6802; qualifying models: none; winner: none.
+
+### 4. Stack weights and base scores
+
+**NNLS stack weights across 200 outer folds** (median weight; nonzero share in parentheses):
+
+| Stack input | Rank-normalised | High/low logistic | Multi-task |
+| --- | --- | --- | --- |
+| schaefer100_task | 0.0000 (0.0%) | 0.0000 (0.0%) | 0.0000 (0.0%) |
+| schaefer200_task | 0.0337 (57.5%) | 0.0000 (44.5%) | 0.0000 (26.0%) |
+| schaefer400_task | 0.1138 (72.5%) | 0.0000 (3.5%) | 0.1152 (65.0%) |
+| schaefer600_task | 0.0000 (10.5%) | 0.0000 (2.0%) | 0.0000 (10.5%) |
+| schaefer1000_task | 0.2049 (94.5%) | 0.4052 (100.0%) | 0.2903 (95.5%) |
+| rest_block_exact_s3_schaefer200 | 0.2348 (100.0%) | 0.1740 (100.0%) | 0.2366 (100.0%) |
+| full86_contrast | 0.4836 (100.0%) | 0.4917 (100.0%) | 0.5131 (100.0%) |
+
+**Base-score medians (20 seeds; diagnostic only):**
+
+| Feature block | Raw ridge | Rank-normalised ridge | High/low logistic | Multi-task IQ |
+| --- | --- | --- | --- | --- |
+| schaefer100_task | 0.6027 [0.5934, 0.6106] | 0.6021 [0.5921, 0.6097] | 0.5750 [0.5653, 0.5813] | 0.6044 [0.5957, 0.6114] |
+| schaefer200_task | 0.6373 [0.6280, 0.6435] | 0.6355 [0.6272, 0.6425] | 0.5791 [0.5693, 0.5872] | 0.6395 [0.6302, 0.6447] |
+| schaefer400_task | 0.6352 [0.6254, 0.6444] | 0.6344 [0.6239, 0.6427] | 0.6254 [0.5999, 0.6314] | 0.6428 [0.6333, 0.6502] |
+| schaefer600_task | 0.6304 [0.6178, 0.6379] | 0.6270 [0.6167, 0.6355] | 0.6307 [0.6235, 0.6373] | 0.6385 [0.6285, 0.6462] |
+| schaefer1000_task | 0.6433 [0.6319, 0.6501] | 0.6415 [0.6300, 0.6488] | 0.6372 [0.6300, 0.6445] | 0.6487 [0.6359, 0.6556] |
+| rest_block_exact_s3_schaefer200 | 0.4910 [0.4770, 0.5006] | 0.4878 [0.4731, 0.4980] | 0.4296 [0.3942, 0.4517] | 0.4907 [0.4774, 0.5004] |
+| full86_contrast | 0.6529 [0.6423, 0.6600] | 0.6518 [0.6418, 0.6605] | 0.6404 [0.6236, 0.6486] | 0.6518 [0.6415, 0.6585] |
+
+### 5. Auxiliary target correlations
+
+| Auxiliary target | Description | n complete | Mean | SD | r with IQ |
+| --- | --- | --- | --- | --- | --- |
+| PicSeq_AgeAdj | Picture Sequence Memory | 960 | 105.32 | 16.51 | 0.497 |
+| CardSort_AgeAdj | Dimensional Change Card Sort | 960 | 102.55 | 9.84 | 0.546 |
+| Flanker_AgeAdj | Flanker Inhibitory Control and Attention | 960 | 101.96 | 9.93 | 0.507 |
+| ListSort_AgeAdj | List Sorting Working Memory | 960 | 103.74 | 13.31 | 0.568 |
+| PicVocab_AgeAdj | Picture Vocabulary | 960 | 109.47 | 14.96 | 0.703 |
+| ReadEng_AgeAdj | Oral Reading Recognition | 960 | 107.46 | 14.74 | 0.722 |
+| ProcSpeed_AgeAdj | Pattern Comparison Processing Speed | 960 | 104.19 | 19.83 | 0.540 |
+
+### 6. Caveats
+
+- One cohort only (HCP Young Adult, n=960); no external or cross-cohort claim.
+- All intervals are fresh-seed paired percentiles over the same 20 family-batch-grouped split designs; they reflect split-design variability conditional on these 960 subjects, not subject-sampling uncertainty.
+- Target transforms, labels, mappings, target standardisations, alphas and NNLS weights are fitted on outer-training rows only; outer-test targets never enter a fit or hyperparameter choice.
+- Rank-normalised ridge tunes alpha on inner-fold normal-score MSE; high/low logistic tunes alpha on inner-fold logistic loss; multi-task tunes alpha on inner-fold IQ residual MSE. The same fixed alpha grid is used for all models and was not tuned after results.
+- High/low labels are covariate-residual IQ median splits (not raw IQ splits) and are balanced within each training set; predicted probabilities are mapped back with the training residual empirical quantile map.
+- Multi-task auxiliary targets are seven complete NIH Toolbox age-adjusted cognitive subtests (no demographic target); coupling ratio 4:1 was pre-specified and not tuned.
+- Baseline comparison uses the exp20 published per-seed OOF metrics; the raw recomputation from the same Gram matrices matches exp20 OOF predictions to numerical precision.
+- Aggregate-only JSON; per-subject predictions stay outside git. No subject IDs, raw images or credentials are stored in git or the site.
+
+**Aggregate JSON:** `experiments/results/exp27_target_mtl_results.json` (also served at `/exp27_target_mtl_results.json`). Aggregate metrics, intervals, weights and protocol metadata only; no subject rows, subject IDs, raw images or credentials.
+
+<!-- EXP27TM_NOTE_END -->

@@ -1,0 +1,36 @@
+name: Publish Experiment 24 gating + CPM
+on:
+  push:
+    branches: [main]
+    paths:
+      - exp24_gate_ready.txt
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download and unpack Experiment 24 files
+        run: |
+          curl -fsSL -A 'Mozilla/5.0' https://knukworks-lab-5wmjsg-preview.freebuff.site/exp24_gate_bundle_tmp.tar.xz -o /tmp/exp24_gate_bundle.tar.xz
+          echo "2166e7d7fad59ed3edda9dc7619dc5b7f1ba690720b357dd5efe3f313d124fc6  /tmp/exp24_gate_bundle.tar.xz" | sha256sum -c -
+          tar -xJf /tmp/exp24_gate_bundle.tar.xz -C .
+      - name: Update site and notebook
+        run: |
+          python3 experiments/exp24_gate/exp24_gate_site_update.py
+          python3 experiments/exp24_gate/exp24_gate_notebook_update.py
+      - name: Commit Experiment 24 and clean up
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q -f exp24_gate_ready.txt .github/workflows/exp24-gate-publish.yml || true
+          git add experiments/exp24_gate experiments/results/exp24_gate_results.json site/public/index.html site/public/exp24_gate_results.json notebook/LAB_NOTEBOOK.md
+          git commit -m "Add Experiment 24 gating + CPM model tests, record stays 0.6802 [skip ci]" -m "Tested two model changes on the same 20 fresh family-batch-grouped seeds against the 0.6802 seven-input HCP Young Adult stack. Subject-similarity gated local experts (48 local weighted-ridge experts in exact-S3 Schaefer-200 rest connectivity, eight features = seven inputs + stack7, width tuned on inner folds only, median chosen width 16x) gave median r=0.6771 [0.6696,0.6835], paired delta vs 0.6802 = -0.0026 [-0.0046,+0.0004], 1/20 seeds improved, delta R2 -0.0074, delta MAE +0.072. CPM-style edge selection at Schaefer-200 and 400 (positive/negative separately, two-sided p<0.01, nested cross-validated node-strength ridge score as one extra stack input) gave stack8 median r=0.6802 [0.6706,0.6853], paired delta 0.0000 [-0.0000,+0.0000], 0/20 improved (19 tied, 1 tiny decrease), CPM input weight zero in 199/200 folds, cpm score alone r=0.4194. Neither fresh-seed paired interval against 0.6802 is above zero, so record stays 0.6802; honest ceiling for this HCP dataset is about r=0.68 with these open features." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          for i in 1 2 3; do
+            git push origin HEAD:main && break
+            sleep 3
+            git pull --rebase origin main || exit 1
+          done

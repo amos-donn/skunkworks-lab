@@ -1575,3 +1575,144 @@ Deltas are paired against raw contrast means (current recipe) over the same 20 f
 **Aggregate JSON:** `experiments/results/exp12_block_stack_results.json` (also served at `/exp12_block_stack_results.json`). Contains split-level metrics, paired split-design summaries and alpha/weight summaries only; no subject rows, subject IDs, raw data or credentials.
 
 <!-- EXP12BS_NOTE_END -->
+
+<!-- EXP13C_NOTE_START -->
+
+## Experiment 13 - All HCP task contrast (cope) maps at Schaefer-1000
+
+**Date:** 2027-01-01. **Status:** complete. **Target:** CogTotalComp_AgeAdj. **Cohort:** n=960 all-7-task-complete subjects, same rows as Experiment 11's all-task Schaefer-1000 model. **Feature set:** 86 HCP task contrast (cope) maps × 998 Schaefer-1000 parcels = 85,828 features. **Headline CV:** 20 family-batch-grouped 10-fold split designs (seeds 20261231+1000·rep); inner 4-fold subject-unique alpha tuning inside each outer-training fold; same covariates as Experiment 11 (age, sex, 7 task motions). **Reference:** Experiment 11 all-7-family baseline 0.6444, recomputed here on the same rows and folds.
+
+**Feature set and missingness.** All available level-2 MSMAll cope maps across the seven families are included: WM copes 1–30, RELATIONAL 1–6, SOCIAL 1–6, MOTOR 1–26, LANGUAGE 1–6, EMOTION 1–6, GAMBLING 1–6 (30, 6, 6, 26, 6, 6, 6 maps). Exact cope numbers and Contrasts.txt names are in the 86-row table below and in the JSON. Row count: 960. Missing subjects/contrast maps: 0 subjects with any missing contrast; 0 missing subject-contrast maps total. Selected 7 contrasts vs Experiment 11 raw features: max abs diff 0.0; row-z selected 7 max abs diff 9.5367431640625e-07. Each map is averaged into Schaefer-1000 parcels (998 populated parcels) and z-scored across parcels within each subject per contrast (row-z). Source: HCP level-2 MSMAll cope files tfMRI_<TASK>_hp200_s2_level2_MSMAll.feat/GrayordinatesStats/cope<c>.feat/cope1.dtseries.nii, cortical grayordinates. Many of the 86 maps are mathematically related (negations, opposite subtraction pairs, marginal/category means), so the set is highly collinear; all were retained because the request was all available cope maps.
+
+**Models.** (i) Full all-contrast ridge: one shared alpha across all 85,828 features. (ii) Family-wise ridge + NNLS stack: one ridge per task family over all contrasts in that family (7 family scores), then non-negative least-squares stack with free intercept, weights learned on inner-OOF family scores inside each outer-training fold. (iii) Lean form (a): leave-one-contrast-out on the full 86-contrast set — remove each contrast's 998 features, refit exact ridge, keep contrasts whose removal lowered median r (median Δr removed − full < 0), drop contrasts with Δr >= 0, refit ridge on the selected subset. Outer-test subjects never enter scaling, covariate fits, alpha tuning or stack weights. Results are aggregate only; no subject rows, IDs, raw data or credentials.
+
+### Main paired models (n=960)
+
+Deltas are paired against the exp11 7-contrast baseline over the same 20 family-batch-grouped split designs. ΔR² and ΔMAE are model minus baseline (negative ΔMAE = lower error). 95% ranges are 2.5–97.5 percentiles across the 20 split designs. Formula high/low = 50 + degrees(arcsin(r))/π; empirical high/low = 100 × balanced high/low agreement at the training-fold target median. The lean model is post-selection on these same splits.
+
+| Model | Features | r | 95% CI | R² | MAE | Formula high/low | Empirical high/low | Δr | Δr 95% range | Improved | ΔR² | ΔMAE |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Exp11 7-contrast baseline (recomputed) | 6,986 | 0.6444 | [0.6309, 0.6526] | 0.4133 | 12.40 | 62.77% | 72.71% | — | — | — | — | — |
+| Full all-contrast ridge (86 contrasts) | 85,828 | 0.6507 | [0.6436, 0.6580] | 0.4234 | 12.49 | 62.92% | 71.88% | +0.0093 | [-0.0005, +0.0151] | 19/20 | +0.0142 | +0.073 |
+| Family-wise ridge + NNLS stack (7 families) | 85,828 | 0.6509 | [0.6458, 0.6570] | 0.4230 | 12.41 | 62.93% | 72.08% | +0.0071 | [-0.0021, +0.0190] | 18/20 | +0.0104 | +0.001 |
+| Lean LOO-selected ridge (31 contrasts) | 30,938 | 0.6790 | [0.6731, 0.6883] | 0.4609 | 12.08 | 63.61% | 73.33% | +0.0362 | [+0.0254, +0.0447] | 20/20 | +0.0504 | -0.373 |
+
+**Baseline check:** exp11 reference 0.6444; recomputed 7-contrast baseline r = 0.6444 [0.6309, 0.6526].
+
+**Family NNLS stack weights (median over outer folds).** wm +0.5614 (mean +0.5634, nonzero fraction 1.000); relational +0.3161 (mean +0.3134, nonzero fraction 1.000); social +0.0000 (mean +0.0176, nonzero fraction 0.395); motor +0.0918 (mean +0.0962, nonzero fraction 0.965); language +0.3857 (mean +0.3809, nonzero fraction 1.000); emotion +0.0000 (mean +0.0000, nonzero fraction 0.005); gambling +0.0000 (mean +0.0000, nonzero fraction 0.000); intercept median -42.270. Base family alpha medians: wm 10000; relational 10000; social 10000; motor 10000; language 10000; emotion 10000; gambling 10000.
+
+### Leave-one-contrast-out (LOO) on the full 86-contrast set
+
+Rule: remove one contrast (998 features), refit exact ridge on the remaining 85 contrasts with identical folds/covariates/preprocessing/inner alpha tuning. Δr = removed minus full; negative means the contrast carries signal (removal lowers r); positive means removal helps, i.e. the contrast adds nothing. Verdict uses the pre-registered point rule (median Δr < 0 carries signal); paired 95% intervals over the 20 split designs are reported as a nominal, unadjusted sensitivity check. LOO selection and the lean refit use the same splits, so the lean estimate is post-selection.
+
+**Contrasts carrying signal by name (31 of 86; task cope number name):** language cope1 MATH; language cope2 STORY; language cope3 MATH-STORY; language cope4 STORY-MATH; language cope5 neg_MATH; language cope6 neg_STORY; motor cope8 CUE-AVG; motor cope11 RF-AVG; motor cope21 AVG-CUE; motor cope24 AVG-RF; relational cope2 REL; relational cope3 MATCH-REL; relational cope4 REL-MATCH; relational cope6 neg_REL; social cope2 TOM; social cope5 neg_TOM; wm cope1 2BK_BODY; wm cope2 2BK_FACE; wm cope4 2BK_TOOL; wm cope5 0BK_BODY; wm cope7 0BK_PLACE; wm cope9 2BK; wm cope11 2BK-0BK; wm cope12 neg_2BK; wm cope14 0BK-2BK; wm cope19 BODY-AVG; wm cope20 FACE-AVG; wm cope21 PLACE-AVG; wm cope27 AVG-BODY; wm cope28 AVG-FACE; wm cope29 AVG-PLACE.
+
+**Contrasts that add nothing by the point rule (55 of 86; dropped from the lean set):** emotion cope1 FACES; emotion cope2 SHAPES; emotion cope3 FACES-SHAPES; emotion cope4 neg_FACES; emotion cope5 neg_SHAPES; emotion cope6 SHAPES-FACES; gambling cope1 PUNISH; gambling cope2 REWARD; gambling cope3 PUNISH-REWARD; gambling cope4 neg_PUNISH; gambling cope5 neg_REWARD; gambling cope6 REWARD-PUNISH; motor cope1 CUE; motor cope2 LF; motor cope3 LH; motor cope4 RF; motor cope5 RH; motor cope6 T; motor cope7 AVG; motor cope9 LF-AVG; motor cope10 LH-AVG; motor cope12 RH-AVG; motor cope13 T-AVG; motor cope14 neg_CUE; motor cope15 neg_LF; motor cope16 neg_LH; motor cope17 neg_RF; motor cope18 neg_RH; motor cope19 neg_T; motor cope20 neg_AVG; motor cope22 AVG-LF; motor cope23 AVG-LH; motor cope25 AVG-RH; motor cope26 AVG-T; relational cope1 MATCH; relational cope5 neg_MATCH; social cope1 RANDOM; social cope3 RANDOM-TOM; social cope4 neg_RANDOM; social cope6 TOM-RANDOM; wm cope3 2BK_PLACE; wm cope6 0BK_FACE; wm cope8 0BK_TOOL; wm cope10 0BK; wm cope13 neg_0BK; wm cope15 BODY; wm cope16 FACE; wm cope17 PLACE; wm cope18 TOOL; wm cope22 TOOL-AVG; wm cope23 neg_BODY; wm cope24 neg_FACE; wm cope25 neg_PLACE; wm cope26 neg_TOOL; wm cope30 AVG-TOOL.
+
+| Contrast (task cope number name) | r without | Δr removed − full | Δr 95% range | Removed better | ΔR² | ΔMAE | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| wm cope11 2BK-0BK | 0.6472 | -0.0038 | [-0.0044, -0.0031] | 0/20 | -0.0049 | +0.058 | Carries signal (CI excl. 0) |
+| wm cope14 0BK-2BK | 0.6472 | -0.0038 | [-0.0044, -0.0031] | 0/20 | -0.0049 | +0.058 | Carries signal (CI excl. 0) |
+| relational cope3 MATCH-REL | 0.6478 | -0.0031 | [-0.0043, -0.0024] | 0/20 | -0.0040 | +0.050 | Carries signal (CI excl. 0) |
+| relational cope4 REL-MATCH | 0.6478 | -0.0031 | [-0.0043, -0.0024] | 0/20 | -0.0040 | +0.050 | Carries signal (CI excl. 0) |
+| language cope3 MATH-STORY | 0.6489 | -0.0019 | [-0.0027, -0.0015] | 0/20 | -0.0025 | +0.032 | Carries signal (CI excl. 0) |
+| language cope4 STORY-MATH | 0.6489 | -0.0019 | [-0.0027, -0.0015] | 0/20 | -0.0025 | +0.032 | Carries signal (CI excl. 0) |
+| language cope2 STORY | 0.6494 | -0.0012 | [-0.0024, +0.0002] | 2/20 | -0.0016 | +0.019 | Carries signal |
+| language cope6 neg_STORY | 0.6494 | -0.0012 | [-0.0024, +0.0002] | 2/20 | -0.0016 | +0.019 | Carries signal |
+| language cope1 MATH | 0.6500 | -0.0010 | [-0.0014, +0.0004] | 2/20 | -0.0013 | +0.013 | Carries signal |
+| language cope5 neg_MATH | 0.6500 | -0.0010 | [-0.0014, +0.0004] | 2/20 | -0.0013 | +0.013 | Carries signal |
+| wm cope5 0BK_BODY | 0.6500 | -0.0008 | [-0.0010, -0.0001] | 1/20 | -0.0010 | +0.005 | Carries signal (CI excl. 0) |
+| motor cope8 CUE-AVG | 0.6501 | -0.0008 | [-0.0011, +0.0004] | 3/20 | -0.0011 | +0.014 | Carries signal |
+| motor cope21 AVG-CUE | 0.6501 | -0.0008 | [-0.0011, +0.0004] | 3/20 | -0.0011 | +0.014 | Carries signal |
+| wm cope20 FACE-AVG | 0.6502 | -0.0006 | [-0.0009, -0.0004] | 0/20 | -0.0008 | +0.003 | Carries signal (CI excl. 0) |
+| wm cope21 PLACE-AVG | 0.6503 | -0.0006 | [-0.0011, +0.0001] | 1/20 | -0.0008 | +0.001 | Carries signal |
+| wm cope28 AVG-FACE | 0.6502 | -0.0006 | [-0.0009, -0.0004] | 0/20 | -0.0008 | +0.003 | Carries signal (CI excl. 0) |
+| wm cope29 AVG-PLACE | 0.6503 | -0.0006 | [-0.0011, +0.0001] | 1/20 | -0.0008 | +0.001 | Carries signal |
+| social cope2 TOM | 0.6502 | -0.0006 | [-0.0009, +0.0002] | 1/20 | -0.0008 | -0.002 | Carries signal |
+| social cope5 neg_TOM | 0.6502 | -0.0006 | [-0.0009, +0.0002] | 1/20 | -0.0008 | -0.002 | Carries signal |
+| wm cope1 2BK_BODY | 0.6503 | -0.0005 | [-0.0006, -0.0002] | 0/20 | -0.0006 | +0.001 | Carries signal (CI excl. 0) |
+| relational cope2 REL | 0.6500 | -0.0005 | [-0.0008, -0.0002] | 0/20 | -0.0006 | +0.006 | Carries signal (CI excl. 0) |
+| relational cope6 neg_REL | 0.6500 | -0.0005 | [-0.0008, -0.0002] | 0/20 | -0.0006 | +0.006 | Carries signal (CI excl. 0) |
+| wm cope2 2BK_FACE | 0.6505 | -0.0004 | [-0.0011, +0.0000] | 1/20 | -0.0005 | +0.014 | Carries signal |
+| wm cope4 2BK_TOOL | 0.6503 | -0.0004 | [-0.0014, -0.0002] | 0/20 | -0.0005 | +0.008 | Carries signal (CI excl. 0) |
+| wm cope9 2BK | 0.6504 | -0.0004 | [-0.0012, -0.0001] | 0/20 | -0.0005 | +0.006 | Carries signal (CI excl. 0) |
+| wm cope12 neg_2BK | 0.6504 | -0.0004 | [-0.0012, -0.0001] | 0/20 | -0.0005 | +0.006 | Carries signal (CI excl. 0) |
+| wm cope7 0BK_PLACE | 0.6506 | -0.0003 | [-0.0006, +0.0009] | 3/20 | -0.0004 | +0.003 | Carries signal |
+| wm cope19 BODY-AVG | 0.6506 | -0.0002 | [-0.0008, +0.0008] | 8/20 | -0.0002 | -0.007 | Carries signal |
+| wm cope27 AVG-BODY | 0.6506 | -0.0002 | [-0.0008, +0.0008] | 8/20 | -0.0002 | -0.007 | Carries signal |
+| motor cope11 RF-AVG | 0.6506 | -0.0002 | [-0.0007, +0.0011] | 5/20 | -0.0003 | -0.002 | Carries signal |
+| motor cope24 AVG-RF | 0.6506 | -0.0002 | [-0.0007, +0.0011] | 5/20 | -0.0003 | -0.002 | Carries signal |
+| emotion cope3 FACES-SHAPES | 0.6507 | +0.0000 | [-0.0009, +0.0004] | 12/20 | +0.0001 | -0.002 | Adds nothing |
+| emotion cope6 SHAPES-FACES | 0.6507 | +0.0000 | [-0.0009, +0.0004] | 12/20 | +0.0001 | -0.002 | Adds nothing |
+| relational cope1 MATCH | 0.6507 | +0.0001 | [-0.0001, +0.0003] | 17/20 | +0.0002 | +0.001 | Adds nothing |
+| relational cope5 neg_MATCH | 0.6507 | +0.0001 | [-0.0001, +0.0003] | 17/20 | +0.0002 | +0.001 | Adds nothing |
+| motor cope12 RH-AVG | 0.6508 | +0.0001 | [-0.0003, +0.0012] | 17/20 | +0.0002 | -0.006 | Adds nothing |
+| motor cope25 AVG-RH | 0.6508 | +0.0001 | [-0.0003, +0.0012] | 17/20 | +0.0002 | -0.006 | Adds nothing |
+| wm cope3 2BK_PLACE | 0.6509 | +0.0002 | [-0.0002, +0.0004] | 17/20 | +0.0002 | +0.001 | Adds nothing |
+| wm cope17 PLACE | 0.6511 | +0.0002 | [+0.0000, +0.0008] | 20/20 | +0.0003 | -0.005 | Adds nothing (CI excl. 0) |
+| wm cope25 neg_PLACE | 0.6511 | +0.0002 | [+0.0000, +0.0008] | 20/20 | +0.0003 | -0.005 | Adds nothing (CI excl. 0) |
+| motor cope1 CUE | 0.6510 | +0.0002 | [-0.0006, +0.0004] | 16/20 | +0.0002 | +0.003 | Adds nothing |
+| motor cope2 LF | 0.6509 | +0.0002 | [-0.0001, +0.0004] | 18/20 | +0.0003 | -0.001 | Adds nothing |
+| motor cope14 neg_CUE | 0.6510 | +0.0002 | [-0.0006, +0.0004] | 16/20 | +0.0002 | +0.003 | Adds nothing |
+| motor cope15 neg_LF | 0.6509 | +0.0002 | [-0.0001, +0.0004] | 18/20 | +0.0003 | -0.001 | Adds nothing |
+| gambling cope1 PUNISH | 0.6508 | +0.0002 | [-0.0008, +0.0003] | 14/20 | +0.0002 | -0.004 | Adds nothing |
+| gambling cope4 neg_PUNISH | 0.6508 | +0.0002 | [-0.0008, +0.0003] | 14/20 | +0.0002 | -0.004 | Adds nothing |
+| wm cope15 BODY | 0.6511 | +0.0003 | [+0.0000, +0.0004] | 19/20 | +0.0003 | -0.008 | Adds nothing (CI excl. 0) |
+| wm cope18 TOOL | 0.6511 | +0.0003 | [-0.0005, +0.0005] | 18/20 | +0.0004 | -0.002 | Adds nothing |
+| wm cope23 neg_BODY | 0.6511 | +0.0003 | [+0.0000, +0.0004] | 19/20 | +0.0003 | -0.008 | Adds nothing (CI excl. 0) |
+| wm cope26 neg_TOOL | 0.6511 | +0.0003 | [-0.0005, +0.0005] | 18/20 | +0.0004 | -0.002 | Adds nothing |
+| motor cope4 RF | 0.6509 | +0.0003 | [+0.0001, +0.0004] | 20/20 | +0.0003 | -0.006 | Adds nothing (CI excl. 0) |
+| motor cope6 T | 0.6510 | +0.0003 | [-0.0001, +0.0018] | 17/20 | +0.0004 | +0.002 | Adds nothing |
+| motor cope9 LF-AVG | 0.6511 | +0.0003 | [+0.0001, +0.0006] | 20/20 | +0.0004 | -0.005 | Adds nothing (CI excl. 0) |
+| motor cope17 neg_RF | 0.6509 | +0.0003 | [+0.0001, +0.0004] | 20/20 | +0.0003 | -0.006 | Adds nothing (CI excl. 0) |
+| motor cope19 neg_T | 0.6510 | +0.0003 | [-0.0001, +0.0018] | 17/20 | +0.0004 | +0.002 | Adds nothing |
+| motor cope22 AVG-LF | 0.6511 | +0.0003 | [+0.0001, +0.0006] | 20/20 | +0.0004 | -0.005 | Adds nothing (CI excl. 0) |
+| gambling cope2 REWARD | 0.6511 | +0.0003 | [-0.0005, +0.0011] | 16/20 | +0.0005 | -0.002 | Adds nothing |
+| gambling cope5 neg_REWARD | 0.6511 | +0.0003 | [-0.0005, +0.0011] | 16/20 | +0.0005 | -0.002 | Adds nothing |
+| wm cope16 FACE | 0.6511 | +0.0004 | [-0.0005, +0.0005] | 18/20 | +0.0005 | -0.007 | Adds nothing |
+| wm cope22 TOOL-AVG | 0.6513 | +0.0004 | [-0.0002, +0.0010] | 19/20 | +0.0005 | -0.006 | Adds nothing |
+| wm cope24 neg_FACE | 0.6511 | +0.0004 | [-0.0005, +0.0005] | 18/20 | +0.0005 | -0.007 | Adds nothing |
+| wm cope30 AVG-TOOL | 0.6513 | +0.0004 | [-0.0002, +0.0010] | 19/20 | +0.0005 | -0.006 | Adds nothing |
+| social cope3 RANDOM-TOM | 0.6511 | +0.0004 | [+0.0001, +0.0013] | 20/20 | +0.0005 | -0.004 | Adds nothing (CI excl. 0) |
+| social cope6 TOM-RANDOM | 0.6511 | +0.0004 | [+0.0001, +0.0013] | 20/20 | +0.0005 | -0.004 | Adds nothing (CI excl. 0) |
+| motor cope7 AVG | 0.6511 | +0.0004 | [+0.0002, +0.0006] | 20/20 | +0.0005 | -0.001 | Adds nothing (CI excl. 0) |
+| motor cope20 neg_AVG | 0.6511 | +0.0004 | [+0.0002, +0.0006] | 20/20 | +0.0005 | -0.001 | Adds nothing (CI excl. 0) |
+| emotion cope1 FACES | 0.6512 | +0.0004 | [+0.0002, +0.0011] | 20/20 | +0.0006 | -0.007 | Adds nothing (CI excl. 0) |
+| emotion cope4 neg_FACES | 0.6512 | +0.0004 | [+0.0002, +0.0011] | 20/20 | +0.0006 | -0.007 | Adds nothing (CI excl. 0) |
+| motor cope5 RH | 0.6511 | +0.0005 | [+0.0002, +0.0010] | 20/20 | +0.0007 | -0.007 | Adds nothing (CI excl. 0) |
+| motor cope10 LH-AVG | 0.6514 | +0.0005 | [+0.0001, +0.0007] | 20/20 | +0.0007 | -0.008 | Adds nothing (CI excl. 0) |
+| motor cope18 neg_RH | 0.6511 | +0.0005 | [+0.0002, +0.0010] | 20/20 | +0.0007 | -0.007 | Adds nothing (CI excl. 0) |
+| motor cope23 AVG-LH | 0.6514 | +0.0005 | [+0.0001, +0.0007] | 20/20 | +0.0007 | -0.008 | Adds nothing (CI excl. 0) |
+| emotion cope2 SHAPES | 0.6514 | +0.0006 | [-0.0001, +0.0010] | 18/20 | +0.0008 | -0.014 | Adds nothing |
+| emotion cope5 neg_SHAPES | 0.6514 | +0.0006 | [-0.0001, +0.0010] | 18/20 | +0.0008 | -0.014 | Adds nothing |
+| wm cope10 0BK | 0.6514 | +0.0007 | [-0.0003, +0.0008] | 18/20 | +0.0009 | -0.010 | Adds nothing |
+| wm cope13 neg_0BK | 0.6514 | +0.0007 | [-0.0003, +0.0008] | 18/20 | +0.0009 | -0.010 | Adds nothing |
+| motor cope13 T-AVG | 0.6516 | +0.0007 | [-0.0001, +0.0011] | 19/20 | +0.0009 | -0.009 | Adds nothing |
+| motor cope26 AVG-T | 0.6516 | +0.0007 | [-0.0001, +0.0011] | 19/20 | +0.0009 | -0.009 | Adds nothing |
+| wm cope6 0BK_FACE | 0.6516 | +0.0008 | [-0.0001, +0.0013] | 18/20 | +0.0011 | -0.013 | Adds nothing |
+| gambling cope3 PUNISH-REWARD | 0.6517 | +0.0009 | [+0.0006, +0.0022] | 20/20 | +0.0012 | -0.020 | Adds nothing (CI excl. 0) |
+| gambling cope6 REWARD-PUNISH | 0.6517 | +0.0009 | [+0.0006, +0.0022] | 20/20 | +0.0012 | -0.020 | Adds nothing (CI excl. 0) |
+| wm cope8 0BK_TOOL | 0.6517 | +0.0010 | [-0.0002, +0.0012] | 17/20 | +0.0012 | -0.017 | Adds nothing |
+| motor cope3 LH | 0.6519 | +0.0010 | [+0.0002, +0.0012] | 20/20 | +0.0013 | -0.009 | Adds nothing (CI excl. 0) |
+| motor cope16 neg_LH | 0.6519 | +0.0010 | [+0.0002, +0.0012] | 20/20 | +0.0013 | -0.009 | Adds nothing (CI excl. 0) |
+| social cope1 RANDOM | 0.6520 | +0.0011 | [+0.0005, +0.0015] | 20/20 | +0.0014 | -0.021 | Adds nothing (CI excl. 0) |
+| social cope4 neg_RANDOM | 0.6520 | +0.0011 | [+0.0005, +0.0015] | 20/20 | +0.0014 | -0.021 | Adds nothing (CI excl. 0) |
+
+### Paired interval statement
+
+- **Paired intervals excluding zero:** lean_loo_selected_vs_baseline_exp11_7 (positive, +0.0362 [+0.0254, +0.0447]); lean_loo_selected_vs_full_all_contrasts (positive, +0.0288 [+0.0234, +0.0327]). Other main paired intervals include zero: full_all_contrasts_vs_baseline_exp11_7 (+0.0093 [-0.0005, +0.0151]); family_nnls_stack_vs_baseline_exp11_7 (+0.0071 [-0.0021, +0.0190]). In the exploratory 86-contrast leave-one-contrast-out table, 39 of 86 per-contrast paired 95% intervals exclude zero (15 negative = removal lowered r; 24 positive); these are nominal, unadjusted, and use the same splits.
+
+### Caveats and what remains unconfirmed
+
+- Single cohort (HCP Young Adult, n=960 all-7-task-complete); no cross-cohort or best-in-literature record claim.
+- All intervals are paired split-design intervals over 20 family-batch-grouped folds of the same subjects, not subject-sampling or external-validation intervals.
+- LOO contrast selection and the lean refit use the same 20 split designs and data; the lean estimate is post-selection and optimistic, not an independent validation.
+- The 86-contrast set is highly collinear: many contrasts are sign reversals or linear combinations of others; individual LOO deltas are small and should not be read as unique biological importance.
+- 86 LOO comparisons and multiple model comparisons are exploratory and not multiplicity-adjusted; per-contrast intervals excluding zero are nominal.
+- The family NNLS stack uses one ridge per task family over all family contrasts; the stack weights are learned on inner-OOF scores only, but the model is still one of several exploratory variants tested here.
+- Same covariates as Experiment 11 (age, sex, 7 task motion) so the paired comparison holds; no rest motion was used and the pure task+rest stack was not rerun in this chat.
+- The family-disjoint split designs come from the public Brainmarks batch file; exact leave-one-family-out is not available from restricted pedigree IDs.
+
+**Aggregate JSON:** `experiments/results/exp13_contrasts_results.json` (also served at `/exp13_contrasts_results.json`; intermediate aggregate files `exp13_contrasts_core.json`, `exp13_contrasts_loo.json`, `exp13_contrasts_lean.json`). Contains split-level metrics, paired split-design summaries, alpha/weight summaries and contrast metadata only; no subject rows, subject IDs, raw data or credentials.
+
+<!-- EXP13C_NOTE_END -->

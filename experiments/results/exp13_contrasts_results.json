@@ -1,0 +1,6599 @@
+{
+  "meta": {
+    "experiment": "Experiment 13 - all HCP task contrast (cope) maps at Schaefer-1000",
+    "built": "2027-01-01T08:32:42Z",
+    "target": "CogTotalComp_AgeAdj",
+    "headline_cv": "family-batch-grouped 10-fold (family10)",
+    "n": 960,
+    "row_count": 960,
+    "n_reps": 20,
+    "seed": 20261231,
+    "covariates": [
+      "age",
+      "sex",
+      "motion_wm",
+      "motion_relational",
+      "motion_social",
+      "motion_motor",
+      "motion_language",
+      "motion_emotion",
+      "motion_gambling"
+    ],
+    "reference_baseline_family10_r": 0.6444,
+    "note": "Aggregate-only JSON: split-level metrics, paired split-design deltas, alpha/weight summaries and contrast metadata; no subject rows, subject IDs, raw features or credentials."
+  },
+  "protocol": {
+    "cohort": "Same 960 all-7-task-complete HCP Young Adult subjects as Experiment 11's Schaefer-1000 all-task model; same target CogTotalComp_AgeAdj.",
+    "covariates": [
+      "age",
+      "sex",
+      "motion_wm",
+      "motion_relational",
+      "motion_social",
+      "motion_motor",
+      "motion_language",
+      "motion_emotion",
+      "motion_gambling"
+    ],
+    "outer_cv": "family_batch_grouped_10fold",
+    "outer_cv_description": "20 random family-batch-grouped 10-fold partitions (whole family-disjoint batches per fold)",
+    "inner_cv": "4-fold subject-unique CV inside each outer-training fold; ridge alpha grid 0.01..100000 chosen by MSE.",
+    "preprocessing": "Each contrast map is averaged into Schaefer-1000 parcels and z-scored across parcels within each subject (row-z per contrast), matching Exp11's per-task row z-score; outer-training residualisation on age, sex and 7 task motion covariates, then outer-training column standardisation; ridge.",
+    "family_grouping_source": "MedARC-AI/Brainmarks hcpya_subject_batch_splits.json (MIT; commit 02c2fbdfbd699afa90a48c3335b0e2a90f0d098d; 20 family-disjoint batches built from HCP restricted Pedigree_ID)",
+    "family_batch_summary": {
+      "n_batches": 20,
+      "batch_size_min": 40,
+      "batch_size_max": 57,
+      "batch_size_median": 48.0,
+      "n_subjects_mapped": 960
+    },
+    "alpha_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0,
+      100000.0
+    ],
+    "reference_baseline_family10_r": 0.6444,
+    "reference_note": "The exp11 7-task reference model (one selected contrast per family) is recomputed in this runner on the same 20 fold designs and rows; it reproduces the .6444 reference."
+  },
+  "feature_set": {
+    "n_rows": 960,
+    "n_contrasts": 86,
+    "n_parcels": 998,
+    "n_features": 85828,
+    "task_cope_counts": {
+      "wm": 30,
+      "relational": 6,
+      "social": 6,
+      "motor": 26,
+      "language": 6,
+      "emotion": 6,
+      "gambling": 6
+    },
+    "selected_7_reference": {
+      "wm": 11,
+      "relational": 4,
+      "social": 6,
+      "motor": 21,
+      "language": 4,
+      "emotion": 3,
+      "gambling": 6
+    },
+    "missing": {
+      "subjects_with_any_missing_contrast": 0,
+      "total_missing_subject_contrast_maps": 0,
+      "per_contrast_missing_subjects": {
+        "wm cope1 2BK_BODY": 0,
+        "wm cope2 2BK_FACE": 0,
+        "wm cope3 2BK_PLACE": 0,
+        "wm cope4 2BK_TOOL": 0,
+        "wm cope5 0BK_BODY": 0,
+        "wm cope6 0BK_FACE": 0,
+        "wm cope7 0BK_PLACE": 0,
+        "wm cope8 0BK_TOOL": 0,
+        "wm cope9 2BK": 0,
+        "wm cope10 0BK": 0,
+        "wm cope11 2BK-0BK": 0,
+        "wm cope12 neg_2BK": 0,
+        "wm cope13 neg_0BK": 0,
+        "wm cope14 0BK-2BK": 0,
+        "wm cope15 BODY": 0,
+        "wm cope16 FACE": 0,
+        "wm cope17 PLACE": 0,
+        "wm cope18 TOOL": 0,
+        "wm cope19 BODY-AVG": 0,
+        "wm cope20 FACE-AVG": 0,
+        "wm cope21 PLACE-AVG": 0,
+        "wm cope22 TOOL-AVG": 0,
+        "wm cope23 neg_BODY": 0,
+        "wm cope24 neg_FACE": 0,
+        "wm cope25 neg_PLACE": 0,
+        "wm cope26 neg_TOOL": 0,
+        "wm cope27 AVG-BODY": 0,
+        "wm cope28 AVG-FACE": 0,
+        "wm cope29 AVG-PLACE": 0,
+        "wm cope30 AVG-TOOL": 0,
+        "relational cope1 MATCH": 0,
+        "relational cope2 REL": 0,
+        "relational cope3 MATCH-REL": 0,
+        "relational cope4 REL-MATCH": 0,
+        "relational cope5 neg_MATCH": 0,
+        "relational cope6 neg_REL": 0,
+        "social cope1 RANDOM": 0,
+        "social cope2 TOM": 0,
+        "social cope3 RANDOM-TOM": 0,
+        "social cope4 neg_RANDOM": 0,
+        "social cope5 neg_TOM": 0,
+        "social cope6 TOM-RANDOM": 0,
+        "motor cope1 CUE": 0,
+        "motor cope2 LF": 0,
+        "motor cope3 LH": 0,
+        "motor cope4 RF": 0,
+        "motor cope5 RH": 0,
+        "motor cope6 T": 0,
+        "motor cope7 AVG": 0,
+        "motor cope8 CUE-AVG": 0,
+        "motor cope9 LF-AVG": 0,
+        "motor cope10 LH-AVG": 0,
+        "motor cope11 RF-AVG": 0,
+        "motor cope12 RH-AVG": 0,
+        "motor cope13 T-AVG": 0,
+        "motor cope14 neg_CUE": 0,
+        "motor cope15 neg_LF": 0,
+        "motor cope16 neg_LH": 0,
+        "motor cope17 neg_RF": 0,
+        "motor cope18 neg_RH": 0,
+        "motor cope19 neg_T": 0,
+        "motor cope20 neg_AVG": 0,
+        "motor cope21 AVG-CUE": 0,
+        "motor cope22 AVG-LF": 0,
+        "motor cope23 AVG-LH": 0,
+        "motor cope24 AVG-RF": 0,
+        "motor cope25 AVG-RH": 0,
+        "motor cope26 AVG-T": 0,
+        "language cope1 MATH": 0,
+        "language cope2 STORY": 0,
+        "language cope3 MATH-STORY": 0,
+        "language cope4 STORY-MATH": 0,
+        "language cope5 neg_MATH": 0,
+        "language cope6 neg_STORY": 0,
+        "emotion cope1 FACES": 0,
+        "emotion cope2 SHAPES": 0,
+        "emotion cope3 FACES-SHAPES": 0,
+        "emotion cope4 neg_FACES": 0,
+        "emotion cope5 neg_SHAPES": 0,
+        "emotion cope6 SHAPES-FACES": 0,
+        "gambling cope1 PUNISH": 0,
+        "gambling cope2 REWARD": 0,
+        "gambling cope3 PUNISH-REWARD": 0,
+        "gambling cope4 neg_PUNISH": 0,
+        "gambling cope5 neg_REWARD": 0,
+        "gambling cope6 REWARD-PUNISH": 0
+      }
+    },
+    "validation_vs_exp11": {
+      "wm_cope11_max_abs_diff_vs_exp11_raw": 0.0,
+      "relational_cope4_max_abs_diff_vs_exp11_raw": 0.0,
+      "social_cope6_max_abs_diff_vs_exp11_raw": 0.0,
+      "motor_cope21_max_abs_diff_vs_exp11_raw": 0.0,
+      "language_cope4_max_abs_diff_vs_exp11_raw": 0.0,
+      "emotion_cope3_max_abs_diff_vs_exp11_raw": 0.0,
+      "gambling_cope6_max_abs_diff_vs_exp11_raw": 0.0,
+      "max_abs_diff_vs_exp11_raw_all7": 0.0,
+      "selected7_rowz_max_abs_diff_vs_exp11_zscore": 9.5367431640625e-07
+    },
+    "source": "HCP Open Access level-2 MSMAll cope maps: tfMRI_<TASK>_hp200_s2_level2_MSMAll.feat/GrayordinatesStats/cope<c>.feat/cope1.dtseries.nii; cortical grayordinates first 59412 values; parcel mean via exp11 Schaefer-1000 P matrix.",
+    "feature_layout": "86 contrasts (task order wm, relational, social, motor, language, emotion, gambling; cope ascending) x 998 Schaefer-1000 parcels; row-z-scored per subject per contrast",
+    "contrasts": [
+      {
+        "index": 0,
+        "task": "wm",
+        "cope": 1,
+        "name": "2BK_BODY",
+        "label": "wm cope1 2BK_BODY"
+      },
+      {
+        "index": 1,
+        "task": "wm",
+        "cope": 2,
+        "name": "2BK_FACE",
+        "label": "wm cope2 2BK_FACE"
+      },
+      {
+        "index": 2,
+        "task": "wm",
+        "cope": 3,
+        "name": "2BK_PLACE",
+        "label": "wm cope3 2BK_PLACE"
+      },
+      {
+        "index": 3,
+        "task": "wm",
+        "cope": 4,
+        "name": "2BK_TOOL",
+        "label": "wm cope4 2BK_TOOL"
+      },
+      {
+        "index": 4,
+        "task": "wm",
+        "cope": 5,
+        "name": "0BK_BODY",
+        "label": "wm cope5 0BK_BODY"
+      },
+      {
+        "index": 5,
+        "task": "wm",
+        "cope": 6,
+        "name": "0BK_FACE",
+        "label": "wm cope6 0BK_FACE"
+      },
+      {
+        "index": 6,
+        "task": "wm",
+        "cope": 7,
+        "name": "0BK_PLACE",
+        "label": "wm cope7 0BK_PLACE"
+      },
+      {
+        "index": 7,
+        "task": "wm",
+        "cope": 8,
+        "name": "0BK_TOOL",
+        "label": "wm cope8 0BK_TOOL"
+      },
+      {
+        "index": 8,
+        "task": "wm",
+        "cope": 9,
+        "name": "2BK",
+        "label": "wm cope9 2BK"
+      },
+      {
+        "index": 9,
+        "task": "wm",
+        "cope": 10,
+        "name": "0BK",
+        "label": "wm cope10 0BK"
+      },
+      {
+        "index": 10,
+        "task": "wm",
+        "cope": 11,
+        "name": "2BK-0BK",
+        "label": "wm cope11 2BK-0BK"
+      },
+      {
+        "index": 11,
+        "task": "wm",
+        "cope": 12,
+        "name": "neg_2BK",
+        "label": "wm cope12 neg_2BK"
+      },
+      {
+        "index": 12,
+        "task": "wm",
+        "cope": 13,
+        "name": "neg_0BK",
+        "label": "wm cope13 neg_0BK"
+      },
+      {
+        "index": 13,
+        "task": "wm",
+        "cope": 14,
+        "name": "0BK-2BK",
+        "label": "wm cope14 0BK-2BK"
+      },
+      {
+        "index": 14,
+        "task": "wm",
+        "cope": 15,
+        "name": "BODY",
+        "label": "wm cope15 BODY"
+      },
+      {
+        "index": 15,
+        "task": "wm",
+        "cope": 16,
+        "name": "FACE",
+        "label": "wm cope16 FACE"
+      },
+      {
+        "index": 16,
+        "task": "wm",
+        "cope": 17,
+        "name": "PLACE",
+        "label": "wm cope17 PLACE"
+      },
+      {
+        "index": 17,
+        "task": "wm",
+        "cope": 18,
+        "name": "TOOL",
+        "label": "wm cope18 TOOL"
+      },
+      {
+        "index": 18,
+        "task": "wm",
+        "cope": 19,
+        "name": "BODY-AVG",
+        "label": "wm cope19 BODY-AVG"
+      },
+      {
+        "index": 19,
+        "task": "wm",
+        "cope": 20,
+        "name": "FACE-AVG",
+        "label": "wm cope20 FACE-AVG"
+      },
+      {
+        "index": 20,
+        "task": "wm",
+        "cope": 21,
+        "name": "PLACE-AVG",
+        "label": "wm cope21 PLACE-AVG"
+      },
+      {
+        "index": 21,
+        "task": "wm",
+        "cope": 22,
+        "name": "TOOL-AVG",
+        "label": "wm cope22 TOOL-AVG"
+      },
+      {
+        "index": 22,
+        "task": "wm",
+        "cope": 23,
+        "name": "neg_BODY",
+        "label": "wm cope23 neg_BODY"
+      },
+      {
+        "index": 23,
+        "task": "wm",
+        "cope": 24,
+        "name": "neg_FACE",
+        "label": "wm cope24 neg_FACE"
+      },
+      {
+        "index": 24,
+        "task": "wm",
+        "cope": 25,
+        "name": "neg_PLACE",
+        "label": "wm cope25 neg_PLACE"
+      },
+      {
+        "index": 25,
+        "task": "wm",
+        "cope": 26,
+        "name": "neg_TOOL",
+        "label": "wm cope26 neg_TOOL"
+      },
+      {
+        "index": 26,
+        "task": "wm",
+        "cope": 27,
+        "name": "AVG-BODY",
+        "label": "wm cope27 AVG-BODY"
+      },
+      {
+        "index": 27,
+        "task": "wm",
+        "cope": 28,
+        "name": "AVG-FACE",
+        "label": "wm cope28 AVG-FACE"
+      },
+      {
+        "index": 28,
+        "task": "wm",
+        "cope": 29,
+        "name": "AVG-PLACE",
+        "label": "wm cope29 AVG-PLACE"
+      },
+      {
+        "index": 29,
+        "task": "wm",
+        "cope": 30,
+        "name": "AVG-TOOL",
+        "label": "wm cope30 AVG-TOOL"
+      },
+      {
+        "index": 30,
+        "task": "relational",
+        "cope": 1,
+        "name": "MATCH",
+        "label": "relational cope1 MATCH"
+      },
+      {
+        "index": 31,
+        "task": "relational",
+        "cope": 2,
+        "name": "REL",
+        "label": "relational cope2 REL"
+      },
+      {
+        "index": 32,
+        "task": "relational",
+        "cope": 3,
+        "name": "MATCH-REL",
+        "label": "relational cope3 MATCH-REL"
+      },
+      {
+        "index": 33,
+        "task": "relational",
+        "cope": 4,
+        "name": "REL-MATCH",
+        "label": "relational cope4 REL-MATCH"
+      },
+      {
+        "index": 34,
+        "task": "relational",
+        "cope": 5,
+        "name": "neg_MATCH",
+        "label": "relational cope5 neg_MATCH"
+      },
+      {
+        "index": 35,
+        "task": "relational",
+        "cope": 6,
+        "name": "neg_REL",
+        "label": "relational cope6 neg_REL"
+      },
+      {
+        "index": 36,
+        "task": "social",
+        "cope": 1,
+        "name": "RANDOM",
+        "label": "social cope1 RANDOM"
+      },
+      {
+        "index": 37,
+        "task": "social",
+        "cope": 2,
+        "name": "TOM",
+        "label": "social cope2 TOM"
+      },
+      {
+        "index": 38,
+        "task": "social",
+        "cope": 3,
+        "name": "RANDOM-TOM",
+        "label": "social cope3 RANDOM-TOM"
+      },
+      {
+        "index": 39,
+        "task": "social",
+        "cope": 4,
+        "name": "neg_RANDOM",
+        "label": "social cope4 neg_RANDOM"
+      },
+      {
+        "index": 40,
+        "task": "social",
+        "cope": 5,
+        "name": "neg_TOM",
+        "label": "social cope5 neg_TOM"
+      },
+      {
+        "index": 41,
+        "task": "social",
+        "cope": 6,
+        "name": "TOM-RANDOM",
+        "label": "social cope6 TOM-RANDOM"
+      },
+      {
+        "index": 42,
+        "task": "motor",
+        "cope": 1,
+        "name": "CUE",
+        "label": "motor cope1 CUE"
+      },
+      {
+        "index": 43,
+        "task": "motor",
+        "cope": 2,
+        "name": "LF",
+        "label": "motor cope2 LF"
+      },
+      {
+        "index": 44,
+        "task": "motor",
+        "cope": 3,
+        "name": "LH",
+        "label": "motor cope3 LH"
+      },
+      {
+        "index": 45,
+        "task": "motor",
+        "cope": 4,
+        "name": "RF",
+        "label": "motor cope4 RF"
+      },
+      {
+        "index": 46,
+        "task": "motor",
+        "cope": 5,
+        "name": "RH",
+        "label": "motor cope5 RH"
+      },
+      {
+        "index": 47,
+        "task": "motor",
+        "cope": 6,
+        "name": "T",
+        "label": "motor cope6 T"
+      },
+      {
+        "index": 48,
+        "task": "motor",
+        "cope": 7,
+        "name": "AVG",
+        "label": "motor cope7 AVG"
+      },
+      {
+        "index": 49,
+        "task": "motor",
+        "cope": 8,
+        "name": "CUE-AVG",
+        "label": "motor cope8 CUE-AVG"
+      },
+      {
+        "index": 50,
+        "task": "motor",
+        "cope": 9,
+        "name": "LF-AVG",
+        "label": "motor cope9 LF-AVG"
+      },
+      {
+        "index": 51,
+        "task": "motor",
+        "cope": 10,
+        "name": "LH-AVG",
+        "label": "motor cope10 LH-AVG"
+      },
+      {
+        "index": 52,
+        "task": "motor",
+        "cope": 11,
+        "name": "RF-AVG",
+        "label": "motor cope11 RF-AVG"
+      },
+      {
+        "index": 53,
+        "task": "motor",
+        "cope": 12,
+        "name": "RH-AVG",
+        "label": "motor cope12 RH-AVG"
+      },
+      {
+        "index": 54,
+        "task": "motor",
+        "cope": 13,
+        "name": "T-AVG",
+        "label": "motor cope13 T-AVG"
+      },
+      {
+        "index": 55,
+        "task": "motor",
+        "cope": 14,
+        "name": "neg_CUE",
+        "label": "motor cope14 neg_CUE"
+      },
+      {
+        "index": 56,
+        "task": "motor",
+        "cope": 15,
+        "name": "neg_LF",
+        "label": "motor cope15 neg_LF"
+      },
+      {
+        "index": 57,
+        "task": "motor",
+        "cope": 16,
+        "name": "neg_LH",
+        "label": "motor cope16 neg_LH"
+      },
+      {
+        "index": 58,
+        "task": "motor",
+        "cope": 17,
+        "name": "neg_RF",
+        "label": "motor cope17 neg_RF"
+      },
+      {
+        "index": 59,
+        "task": "motor",
+        "cope": 18,
+        "name": "neg_RH",
+        "label": "motor cope18 neg_RH"
+      },
+      {
+        "index": 60,
+        "task": "motor",
+        "cope": 19,
+        "name": "neg_T",
+        "label": "motor cope19 neg_T"
+      },
+      {
+        "index": 61,
+        "task": "motor",
+        "cope": 20,
+        "name": "neg_AVG",
+        "label": "motor cope20 neg_AVG"
+      },
+      {
+        "index": 62,
+        "task": "motor",
+        "cope": 21,
+        "name": "AVG-CUE",
+        "label": "motor cope21 AVG-CUE"
+      },
+      {
+        "index": 63,
+        "task": "motor",
+        "cope": 22,
+        "name": "AVG-LF",
+        "label": "motor cope22 AVG-LF"
+      },
+      {
+        "index": 64,
+        "task": "motor",
+        "cope": 23,
+        "name": "AVG-LH",
+        "label": "motor cope23 AVG-LH"
+      },
+      {
+        "index": 65,
+        "task": "motor",
+        "cope": 24,
+        "name": "AVG-RF",
+        "label": "motor cope24 AVG-RF"
+      },
+      {
+        "index": 66,
+        "task": "motor",
+        "cope": 25,
+        "name": "AVG-RH",
+        "label": "motor cope25 AVG-RH"
+      },
+      {
+        "index": 67,
+        "task": "motor",
+        "cope": 26,
+        "name": "AVG-T",
+        "label": "motor cope26 AVG-T"
+      },
+      {
+        "index": 68,
+        "task": "language",
+        "cope": 1,
+        "name": "MATH",
+        "label": "language cope1 MATH"
+      },
+      {
+        "index": 69,
+        "task": "language",
+        "cope": 2,
+        "name": "STORY",
+        "label": "language cope2 STORY"
+      },
+      {
+        "index": 70,
+        "task": "language",
+        "cope": 3,
+        "name": "MATH-STORY",
+        "label": "language cope3 MATH-STORY"
+      },
+      {
+        "index": 71,
+        "task": "language",
+        "cope": 4,
+        "name": "STORY-MATH",
+        "label": "language cope4 STORY-MATH"
+      },
+      {
+        "index": 72,
+        "task": "language",
+        "cope": 5,
+        "name": "neg_MATH",
+        "label": "language cope5 neg_MATH"
+      },
+      {
+        "index": 73,
+        "task": "language",
+        "cope": 6,
+        "name": "neg_STORY",
+        "label": "language cope6 neg_STORY"
+      },
+      {
+        "index": 74,
+        "task": "emotion",
+        "cope": 1,
+        "name": "FACES",
+        "label": "emotion cope1 FACES"
+      },
+      {
+        "index": 75,
+        "task": "emotion",
+        "cope": 2,
+        "name": "SHAPES",
+        "label": "emotion cope2 SHAPES"
+      },
+      {
+        "index": 76,
+        "task": "emotion",
+        "cope": 3,
+        "name": "FACES-SHAPES",
+        "label": "emotion cope3 FACES-SHAPES"
+      },
+      {
+        "index": 77,
+        "task": "emotion",
+        "cope": 4,
+        "name": "neg_FACES",
+        "label": "emotion cope4 neg_FACES"
+      },
+      {
+        "index": 78,
+        "task": "emotion",
+        "cope": 5,
+        "name": "neg_SHAPES",
+        "label": "emotion cope5 neg_SHAPES"
+      },
+      {
+        "index": 79,
+        "task": "emotion",
+        "cope": 6,
+        "name": "SHAPES-FACES",
+        "label": "emotion cope6 SHAPES-FACES"
+      },
+      {
+        "index": 80,
+        "task": "gambling",
+        "cope": 1,
+        "name": "PUNISH",
+        "label": "gambling cope1 PUNISH"
+      },
+      {
+        "index": 81,
+        "task": "gambling",
+        "cope": 2,
+        "name": "REWARD",
+        "label": "gambling cope2 REWARD"
+      },
+      {
+        "index": 82,
+        "task": "gambling",
+        "cope": 3,
+        "name": "PUNISH-REWARD",
+        "label": "gambling cope3 PUNISH-REWARD"
+      },
+      {
+        "index": 83,
+        "task": "gambling",
+        "cope": 4,
+        "name": "neg_PUNISH",
+        "label": "gambling cope4 neg_PUNISH"
+      },
+      {
+        "index": 84,
+        "task": "gambling",
+        "cope": 5,
+        "name": "neg_REWARD",
+        "label": "gambling cope5 neg_REWARD"
+      },
+      {
+        "index": 85,
+        "task": "gambling",
+        "cope": 6,
+        "name": "REWARD-PUNISH",
+        "label": "gambling cope6 REWARD-PUNISH"
+      }
+    ],
+    "cope_numbers_note": "All 86 available level-2 MSMAll cope maps across the 7 families are included: WM copes 1-30, RELATIONAL 1-6, SOCIAL 1-6, MOTOR 1-26, LANGUAGE 1-6, EMOTION 1-6, GAMBLING 1-6. Contrast names are the Contrasts.txt labels in cope-number order.",
+    "redundancy_note": "Several of the 86 maps are mathematically related (e.g., neg_* contrasts are sign reversals; subtraction pairs such as A-B and B-A are opposites; marginal and category means are linear combinations). They are retained because the request was all available cope maps; ridge handles the collinearity, and the LOO/lean analysis quantifies which contrasts carry signal."
+  },
+  "models": {
+    "baseline_exp11_7": {
+      "meta": {
+        "model": "baseline_exp11_7",
+        "description": "Seven selected contrasts from Experiment 11 (one per family), row-z-scored per task; recomputed here on the same folds as a paired reference.",
+        "atlas": "schaefer1000",
+        "n_contrasts": 7,
+        "n_features": 6986
+      },
+      "summary": {
+        "n": 960,
+        "n_features": 6986,
+        "n_reps": 20,
+        "r": {
+          "median": 0.644437,
+          "q25": 0.641311,
+          "q75": 0.647636,
+          "min": 0.627836,
+          "max": 0.654739,
+          "mean": 0.643789,
+          "ci95_low": 0.630884,
+          "ci95_high": 0.652618
+        },
+        "r2": {
+          "median": 0.413308,
+          "q25": 0.408596,
+          "q75": 0.417134,
+          "min": 0.390175,
+          "max": 0.426697,
+          "mean": 0.411942
+        },
+        "mae": {
+          "median": 12.398198,
+          "q25": 12.340485,
+          "q75": 12.443768,
+          "min": 12.253555,
+          "max": 12.607205,
+          "mean": 12.399455
+        },
+        "hi_lo_formula": {
+          "median": 62.7717,
+          "q25": 62.697275,
+          "q75": 62.84815,
+          "min": 62.3793,
+          "max": 63.0188,
+          "mean": 62.756725
+        },
+        "hi_lo_empirical": {
+          "median": 72.70835,
+          "q25": 72.16145,
+          "q75": 73.177075,
+          "min": 71.6667,
+          "max": 73.75,
+          "mean": 72.671875
+        },
+        "within_10": {
+          "median": 48.3333,
+          "q25": 47.369775,
+          "q75": 48.8542,
+          "min": 46.3542,
+          "max": 49.2708,
+          "mean": 48.08854
+        },
+        "within_15": {
+          "median": 65.0,
+          "q25": 64.45315,
+          "q75": 65.4167,
+          "min": 64.1667,
+          "max": 65.9375,
+          "mean": 64.984375
+        },
+        "pred_sd": {
+          "median": 13.98275,
+          "q25": 13.89395,
+          "q75": 14.030325,
+          "min": 13.7328,
+          "max": 14.1132,
+          "mean": 13.955345
+        },
+        "n_splits_r_gt_020": 20,
+        "n_splits_r_gt_000": 20,
+        "n_splits_r_ge_050": 20,
+        "runtime_s": 438.9
+      },
+      "alpha_summary": {
+        "n_folds": 200,
+        "median": 1000.0,
+        "mean": 1135.0,
+        "most_common": 1000.0,
+        "most_common_fraction": 0.985,
+        "counts": {
+          "1000.0": 197,
+          "10000.0": 3
+        }
+      },
+      "replicates": [
+        {
+          "r": 0.634252,
+          "r2": 0.399188,
+          "mae": 12.548268,
+          "hi_lo_formula": 62.5301,
+          "hi_lo_empirical": 71.9792,
+          "within_10": 48.8542,
+          "within_15": 64.4792,
+          "pred_sd": 13.8746,
+          "rep": 0
+        },
+        {
+          "r": 0.641079,
+          "r2": 0.408046,
+          "mae": 12.459229,
+          "hi_lo_formula": 62.6918,
+          "hi_lo_empirical": 73.3333,
+          "within_10": 47.3958,
+          "within_15": 64.1667,
+          "pred_sd": 13.9817,
+          "rep": 1
+        },
+        {
+          "r": 0.645055,
+          "r2": 0.412851,
+          "mae": 12.436093,
+          "hi_lo_formula": 62.7865,
+          "hi_lo_empirical": 72.3958,
+          "within_10": 48.8542,
+          "within_15": 65.625,
+          "pred_sd": 14.1132,
+          "rep": 2
+        },
+        {
+          "r": 0.643081,
+          "r2": 0.410345,
+          "mae": 12.432575,
+          "hi_lo_formula": 62.7394,
+          "hi_lo_empirical": 72.2917,
+          "within_10": 47.2917,
+          "within_15": 65.0,
+          "pred_sd": 14.0736,
+          "rep": 3
+        },
+        {
+          "r": 0.646822,
+          "r2": 0.415968,
+          "mae": 12.357127,
+          "hi_lo_formula": 62.8286,
+          "hi_lo_empirical": 72.6042,
+          "within_10": 46.3542,
+          "within_15": 65.0,
+          "pred_sd": 13.9882,
+          "rep": 4
+        },
+        {
+          "r": 0.644553,
+          "r2": 0.413484,
+          "mae": 12.362336,
+          "hi_lo_formula": 62.7745,
+          "hi_lo_empirical": 73.4375,
+          "within_10": 48.125,
+          "within_15": 64.375,
+          "pred_sd": 13.8494,
+          "rep": 5
+        },
+        {
+          "r": 0.650274,
+          "r2": 0.420623,
+          "mae": 12.273669,
+          "hi_lo_formula": 62.9114,
+          "hi_lo_empirical": 72.8125,
+          "within_10": 48.4375,
+          "within_15": 65.4167,
+          "pred_sd": 14.029,
+          "rep": 6
+        },
+        {
+          "r": 0.644236,
+          "r2": 0.413552,
+          "mae": 12.433475,
+          "hi_lo_formula": 62.7669,
+          "hi_lo_empirical": 72.9167,
+          "within_10": 47.8125,
+          "within_15": 65.5208,
+          "pred_sd": 13.7328,
+          "rep": 7
+        },
+        {
+          "r": 0.647479,
+          "r2": 0.417006,
+          "mae": 12.390928,
+          "hi_lo_formula": 62.8444,
+          "hi_lo_empirical": 72.2917,
+          "within_10": 48.8542,
+          "within_15": 65.0,
+          "pred_sd": 13.9588,
+          "rep": 8
+        },
+        {
+          "r": 0.634274,
+          "r2": 0.399886,
+          "mae": 12.499086,
+          "hi_lo_formula": 62.5306,
+          "hi_lo_empirical": 72.8125,
+          "within_10": 46.7708,
+          "within_15": 64.375,
+          "pred_sd": 13.7415,
+          "rep": 9
+        },
+        {
+          "r": 0.644321,
+          "r2": 0.413131,
+          "mae": 12.377682,
+          "hi_lo_formula": 62.7689,
+          "hi_lo_empirical": 73.4375,
+          "within_10": 48.8542,
+          "within_15": 65.4167,
+          "pred_sd": 13.8316,
+          "rep": 10
+        },
+        {
+          "r": 0.646831,
+          "r2": 0.415894,
+          "mae": 12.343077,
+          "hi_lo_formula": 62.8289,
+          "hi_lo_empirical": 72.0833,
+          "within_10": 48.8542,
+          "within_15": 65.9375,
+          "pred_sd": 14.0131,
+          "rep": 11
+        },
+        {
+          "r": 0.627836,
+          "r2": 0.390175,
+          "mae": 12.607205,
+          "hi_lo_formula": 62.3793,
+          "hi_lo_empirical": 71.7708,
+          "within_10": 47.2917,
+          "within_15": 64.2708,
+          "pred_sd": 13.9004,
+          "rep": 12
+        },
+        {
+          "r": 0.643401,
+          "r2": 0.411275,
+          "mae": 12.456484,
+          "hi_lo_formula": 62.747,
+          "hi_lo_empirical": 72.1875,
+          "within_10": 46.7708,
+          "within_15": 65.4167,
+          "pred_sd": 13.9838,
+          "rep": 13
+        },
+        {
+          "r": 0.648521,
+          "r2": 0.418329,
+          "mae": 12.313358,
+          "hi_lo_formula": 62.8693,
+          "hi_lo_empirical": 72.8125,
+          "within_10": 49.2708,
+          "within_15": 64.8958,
+          "pred_sd": 13.9976,
+          "rep": 14
+        },
+        {
+          "r": 0.641388,
+          "r2": 0.40878,
+          "mae": 12.439529,
+          "hi_lo_formula": 62.6991,
+          "hi_lo_empirical": 71.6667,
+          "within_10": 48.3333,
+          "within_15": 64.5833,
+          "pred_sd": 13.9244,
+          "rep": 15
+        },
+        {
+          "r": 0.648105,
+          "r2": 0.417518,
+          "mae": 12.267251,
+          "hi_lo_formula": 62.8594,
+          "hi_lo_empirical": 73.125,
+          "within_10": 48.6458,
+          "within_15": 65.2083,
+          "pred_sd": 14.0354,
+          "rep": 16
+        },
+        {
+          "r": 0.640272,
+          "r2": 0.40664,
+          "mae": 12.405467,
+          "hi_lo_formula": 62.6726,
+          "hi_lo_empirical": 72.0833,
+          "within_10": 48.3333,
+          "within_15": 64.375,
+          "pred_sd": 14.0343,
+          "rep": 17
+        },
+        {
+          "r": 0.654739,
+          "r2": 0.426697,
+          "mae": 12.253555,
+          "hi_lo_formula": 63.0188,
+          "hi_lo_empirical": 73.6458,
+          "within_10": 48.3333,
+          "within_15": 65.1042,
+          "pred_sd": 14.0654,
+          "rep": 18
+        },
+        {
+          "r": 0.649256,
+          "r2": 0.419442,
+          "mae": 12.33271,
+          "hi_lo_formula": 62.887,
+          "hi_lo_empirical": 73.75,
+          "within_10": 48.3333,
+          "within_15": 65.5208,
+          "pred_sd": 13.9781,
+          "rep": 19
+        }
+      ]
+    },
+    "full_all_contrasts": {
+      "meta": {
+        "model": "full_all_contrasts",
+        "description": "All 86 HCP task contrast cope maps x 998 Schaefer-1000 parcels = 85,828 features; per-subject per-contrast row z-score; concatenated ridge.",
+        "atlas": "schaefer1000",
+        "n_contrasts": 86,
+        "n_features": 85828
+      },
+      "summary": {
+        "n": 960,
+        "n_features": 85828,
+        "n_reps": 20,
+        "r": {
+          "median": 0.650715,
+          "q25": 0.649796,
+          "q75": 0.653892,
+          "min": 0.642888,
+          "max": 0.658158,
+          "mean": 0.651406,
+          "ci95_low": 0.643648,
+          "ci95_high": 0.658029
+        },
+        "r2": {
+          "median": 0.423393,
+          "q25": 0.422213,
+          "q75": 0.427562,
+          "min": 0.413229,
+          "max": 0.433171,
+          "mean": 0.424279
+        },
+        "mae": {
+          "median": 12.486556,
+          "q25": 12.417602,
+          "q75": 12.532753,
+          "min": 12.350078,
+          "max": 12.601597,
+          "mean": 12.476967
+        },
+        "hi_lo_formula": {
+          "median": 62.922,
+          "q25": 62.899875,
+          "q75": 62.9984,
+          "min": 62.7348,
+          "max": 63.1015,
+          "mean": 62.938795
+        },
+        "hi_lo_empirical": {
+          "median": 71.875,
+          "q25": 71.5625,
+          "q75": 72.10935,
+          "min": 70.7292,
+          "max": 72.9167,
+          "mean": 71.828125
+        },
+        "within_10": {
+          "median": 45.8854,
+          "q25": 45.28645,
+          "q75": 46.48435,
+          "min": 44.7917,
+          "max": 47.2917,
+          "mean": 45.88021
+        },
+        "within_15": {
+          "median": 65.2604,
+          "q25": 65.07815,
+          "q75": 65.85935,
+          "min": 64.7917,
+          "max": 66.3542,
+          "mean": 65.458325
+        },
+        "pred_sd": {
+          "median": 13.17115,
+          "q25": 13.136975,
+          "q75": 13.198875,
+          "min": 12.9827,
+          "max": 13.4182,
+          "mean": 13.17137
+        },
+        "n_splits_r_gt_020": 20,
+        "n_splits_r_gt_000": 20,
+        "n_splits_r_ge_050": 20,
+        "runtime_s": 438.9
+      },
+      "alpha_summary": {
+        "n_folds": 200,
+        "median": 10000.0,
+        "mean": 6931.0,
+        "most_common": 10000.0,
+        "most_common_fraction": 0.66,
+        "counts": {
+          "100.0": 2,
+          "1000.0": 66,
+          "10000.0": 132
+        }
+      },
+      "replicates": [
+        {
+          "r": 0.645117,
+          "r2": 0.416055,
+          "mae": 12.560208,
+          "hi_lo_formula": 62.7879,
+          "hi_lo_empirical": 72.0833,
+          "within_10": 46.1458,
+          "within_15": 65.2083,
+          "pred_sd": 13.1955,
+          "rep": 0
+        },
+        {
+          "r": 0.650303,
+          "r2": 0.422862,
+          "mae": 12.538777,
+          "hi_lo_formula": 62.9121,
+          "hi_lo_empirical": 72.0833,
+          "within_10": 44.7917,
+          "within_15": 65.5208,
+          "pred_sd": 13.165,
+          "rep": 1
+        },
+        {
+          "r": 0.657886,
+          "r2": 0.432716,
+          "mae": 12.351551,
+          "hi_lo_formula": 63.0949,
+          "hi_lo_empirical": 72.1875,
+          "within_10": 45.3125,
+          "within_15": 65.7292,
+          "pred_sd": 13.0478,
+          "rep": 2
+        },
+        {
+          "r": 0.658158,
+          "r2": 0.433171,
+          "mae": 12.350078,
+          "hi_lo_formula": 63.1015,
+          "hi_lo_empirical": 71.875,
+          "within_10": 46.5625,
+          "within_15": 65.8333,
+          "pred_sd": 13.243,
+          "rep": 3
+        },
+        {
+          "r": 0.650239,
+          "r2": 0.42272,
+          "mae": 12.507019,
+          "hi_lo_formula": 62.9105,
+          "hi_lo_empirical": 71.3542,
+          "within_10": 45.625,
+          "within_15": 65.2083,
+          "pred_sd": 13.2677,
+          "rep": 4
+        },
+        {
+          "r": 0.654315,
+          "r2": 0.428092,
+          "mae": 12.429461,
+          "hi_lo_formula": 63.0086,
+          "hi_lo_empirical": 71.875,
+          "within_10": 45.5208,
+          "within_15": 65.5208,
+          "pred_sd": 13.0402,
+          "rep": 5
+        },
+        {
+          "r": 0.648718,
+          "r2": 0.420489,
+          "mae": 12.530745,
+          "hi_lo_formula": 62.874,
+          "hi_lo_empirical": 71.5625,
+          "within_10": 46.6667,
+          "within_15": 65.0,
+          "pred_sd": 13.4182,
+          "rep": 6
+        },
+        {
+          "r": 0.653655,
+          "r2": 0.427252,
+          "mae": 12.455053,
+          "hi_lo_formula": 62.9927,
+          "hi_lo_empirical": 72.2917,
+          "within_10": 45.0,
+          "within_15": 66.1458,
+          "pred_sd": 13.1968,
+          "rep": 7
+        },
+        {
+          "r": 0.649415,
+          "r2": 0.421736,
+          "mae": 12.509239,
+          "hi_lo_formula": 62.8908,
+          "hi_lo_empirical": 70.8333,
+          "within_10": 45.2083,
+          "within_15": 64.8958,
+          "pred_sd": 13.0804,
+          "rep": 8
+        },
+        {
+          "r": 0.644487,
+          "r2": 0.415276,
+          "mae": 12.563049,
+          "hi_lo_formula": 62.7729,
+          "hi_lo_empirical": 72.7083,
+          "within_10": 46.0417,
+          "within_15": 65.0,
+          "pred_sd": 13.1487,
+          "rep": 9
+        },
+        {
+          "r": 0.650453,
+          "r2": 0.422936,
+          "mae": 12.542889,
+          "hi_lo_formula": 62.9157,
+          "hi_lo_empirical": 71.6667,
+          "within_10": 45.3125,
+          "within_15": 65.3125,
+          "pred_sd": 13.3237,
+          "rep": 10
+        },
+        {
+          "r": 0.651895,
+          "r2": 0.424951,
+          "mae": 12.412518,
+          "hi_lo_formula": 62.9503,
+          "hi_lo_empirical": 71.5625,
+          "within_10": 46.875,
+          "within_15": 65.2083,
+          "pred_sd": 13.1724,
+          "rep": 11
+        },
+        {
+          "r": 0.642888,
+          "r2": 0.413229,
+          "mae": 12.601597,
+          "hi_lo_formula": 62.7348,
+          "hi_lo_empirical": 71.875,
+          "within_10": 45.8333,
+          "within_15": 65.1042,
+          "pred_sd": 13.1018,
+          "rep": 12
+        },
+        {
+          "r": 0.656621,
+          "r2": 0.431014,
+          "mae": 12.407143,
+          "hi_lo_formula": 63.0643,
+          "hi_lo_empirical": 71.5625,
+          "within_10": 46.5625,
+          "within_15": 66.1458,
+          "pred_sd": 12.9827,
+          "rep": 13
+        },
+        {
+          "r": 0.652,
+          "r2": 0.425091,
+          "mae": 12.455937,
+          "hi_lo_formula": 62.9529,
+          "hi_lo_empirical": 72.0833,
+          "within_10": 46.3542,
+          "within_15": 65.2083,
+          "pred_sd": 13.1844,
+          "rep": 14
+        },
+        {
+          "r": 0.653751,
+          "r2": 0.427385,
+          "mae": 12.419297,
+          "hi_lo_formula": 62.995,
+          "hi_lo_empirical": 72.0833,
+          "within_10": 46.4583,
+          "within_15": 64.7917,
+          "pred_sd": 13.1842,
+          "rep": 15
+        },
+        {
+          "r": 0.650469,
+          "r2": 0.423078,
+          "mae": 12.490259,
+          "hi_lo_formula": 62.9161,
+          "hi_lo_empirical": 72.9167,
+          "within_10": 47.2917,
+          "within_15": 66.25,
+          "pred_sd": 13.1493,
+          "rep": 16
+        },
+        {
+          "r": 0.650961,
+          "r2": 0.423709,
+          "mae": 12.482853,
+          "hi_lo_formula": 62.9279,
+          "hi_lo_empirical": 71.0417,
+          "within_10": 45.1042,
+          "within_15": 66.3542,
+          "pred_sd": 13.2051,
+          "rep": 17
+        },
+        {
+          "r": 0.656863,
+          "r2": 0.431451,
+          "mae": 12.400968,
+          "hi_lo_formula": 63.0701,
+          "hi_lo_empirical": 72.1875,
+          "within_10": 45.9375,
+          "within_15": 65.9375,
+          "pred_sd": 13.1506,
+          "rep": 18
+        },
+        {
+          "r": 0.649923,
+          "r2": 0.422372,
+          "mae": 12.530701,
+          "hi_lo_formula": 62.9029,
+          "hi_lo_empirical": 70.7292,
+          "within_10": 45.0,
+          "within_15": 64.7917,
+          "pred_sd": 13.1699,
+          "rep": 19
+        }
+      ]
+    },
+    "family_nnls_stack": {
+      "meta": {
+        "model": "family_nnls_stack",
+        "description": "One ridge per task family over all 86 family contrasts (7 family scores), then non-negative least-squares stack with free intercept learned on inner-OOF scores inside each outer fold.",
+        "atlas": "schaefer1000",
+        "n_contrasts": 86,
+        "n_features": 85828
+      },
+      "summary": {
+        "n": 960,
+        "n_features": 85828,
+        "n_reps": 20,
+        "r": {
+          "median": 0.650929,
+          "q25": 0.649241,
+          "q75": 0.653871,
+          "min": 0.645162,
+          "max": 0.658983,
+          "mean": 0.651285,
+          "ci95_low": 0.645845,
+          "ci95_high": 0.657033
+        },
+        "r2": {
+          "median": 0.422987,
+          "q25": 0.4209,
+          "q75": 0.427093,
+          "min": 0.415403,
+          "max": 0.433715,
+          "mean": 0.423458
+        },
+        "mae": {
+          "median": 12.406114,
+          "q25": 12.374046,
+          "q75": 12.443308,
+          "min": 12.272718,
+          "max": 12.47707,
+          "mean": 12.401473
+        },
+        "hi_lo_formula": {
+          "median": 62.92715,
+          "q25": 62.8866,
+          "q75": 62.997875,
+          "min": 62.789,
+          "max": 63.1215,
+          "mean": 62.935795
+        },
+        "hi_lo_empirical": {
+          "median": 72.0833,
+          "q25": 71.53645,
+          "q75": 72.21355,
+          "min": 70.8333,
+          "max": 72.7083,
+          "mean": 71.91144
+        },
+        "within_10": {
+          "median": 47.8125,
+          "q25": 47.317675,
+          "q75": 48.04685,
+          "min": 46.3542,
+          "max": 48.75,
+          "mean": 47.708335
+        },
+        "within_15": {
+          "median": 66.3542,
+          "q25": 66.119775,
+          "q75": 66.614575,
+          "min": 65.4167,
+          "max": 67.1875,
+          "mean": 66.33854
+        },
+        "pred_sd": {
+          "median": 13.63445,
+          "q25": 13.56915,
+          "q75": 13.6645,
+          "min": 13.5398,
+          "max": 13.7484,
+          "mean": 13.628975
+        },
+        "n_splits_r_gt_020": 20,
+        "n_splits_r_gt_000": 20,
+        "n_splits_r_ge_050": 20,
+        "runtime_s": 438.9
+      },
+      "base_alpha_summary": {
+        "wm": {
+          "n_folds": 200,
+          "median": 10000.0,
+          "mean": 10000.0,
+          "most_common": 10000.0,
+          "most_common_fraction": 1.0,
+          "counts": {
+            "10000.0": 200
+          }
+        },
+        "relational": {
+          "n_folds": 200,
+          "median": 10000.0,
+          "mean": 10000.0,
+          "most_common": 10000.0,
+          "most_common_fraction": 1.0,
+          "counts": {
+            "10000.0": 200
+          }
+        },
+        "social": {
+          "n_folds": 200,
+          "median": 10000.0,
+          "mean": 10000.0,
+          "most_common": 10000.0,
+          "most_common_fraction": 1.0,
+          "counts": {
+            "10000.0": 200
+          }
+        },
+        "motor": {
+          "n_folds": 200,
+          "median": 10000.0,
+          "mean": 12700.0,
+          "most_common": 10000.0,
+          "most_common_fraction": 0.97,
+          "counts": {
+            "10000.0": 194,
+            "100000.0": 6
+          }
+        },
+        "language": {
+          "n_folds": 200,
+          "median": 10000.0,
+          "mean": 10000.0,
+          "most_common": 10000.0,
+          "most_common_fraction": 1.0,
+          "counts": {
+            "10000.0": 200
+          }
+        },
+        "emotion": {
+          "n_folds": 200,
+          "median": 10000.0,
+          "mean": 10000.0,
+          "most_common": 10000.0,
+          "most_common_fraction": 1.0,
+          "counts": {
+            "10000.0": 200
+          }
+        },
+        "gambling": {
+          "n_folds": 200,
+          "median": 10000.0,
+          "mean": 10000.0,
+          "most_common": 10000.0,
+          "most_common_fraction": 1.0,
+          "counts": {
+            "10000.0": 200
+          }
+        }
+      },
+      "stack_weights_order": [
+        "wm",
+        "relational",
+        "social",
+        "motor",
+        "language",
+        "emotion",
+        "gambling"
+      ],
+      "stack_weights_summary": {
+        "wm": {
+          "mean": 0.5634,
+          "median": 0.5614,
+          "min": 0.4852,
+          "max": 0.6858,
+          "frac_nonzero": 1.0
+        },
+        "relational": {
+          "mean": 0.3134,
+          "median": 0.3161,
+          "min": 0.2076,
+          "max": 0.4037,
+          "frac_nonzero": 1.0
+        },
+        "social": {
+          "mean": 0.0176,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.156,
+          "frac_nonzero": 0.395
+        },
+        "motor": {
+          "mean": 0.0962,
+          "median": 0.0918,
+          "min": 0.0,
+          "max": 0.2022,
+          "frac_nonzero": 0.965
+        },
+        "language": {
+          "mean": 0.3809,
+          "median": 0.3857,
+          "min": 0.2726,
+          "max": 0.4784,
+          "frac_nonzero": 1.0
+        },
+        "emotion": {
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0009,
+          "frac_nonzero": 0.005
+        },
+        "gambling": {
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "frac_nonzero": 0.0
+        }
+      },
+      "stack_intercept_summary": {
+        "median": -42.27,
+        "mean": -42.422
+      },
+      "replicates": [
+        {
+          "r": 0.645162,
+          "r2": 0.415403,
+          "mae": 12.463342,
+          "hi_lo_formula": 62.789,
+          "hi_lo_empirical": 71.7708,
+          "within_10": 48.0208,
+          "within_15": 65.4167,
+          "pred_sd": 13.5414,
+          "rep": 0
+        },
+        {
+          "r": 0.649151,
+          "r2": 0.420551,
+          "mae": 12.44444,
+          "hi_lo_formula": 62.8844,
+          "hi_lo_empirical": 72.7083,
+          "within_10": 48.5417,
+          "within_15": 66.25,
+          "pred_sd": 13.6406,
+          "rep": 1
+        },
+        {
+          "r": 0.65414,
+          "r2": 0.427298,
+          "mae": 12.333511,
+          "hi_lo_formula": 63.0044,
+          "hi_lo_empirical": 72.1875,
+          "within_10": 47.9167,
+          "within_15": 66.4583,
+          "pred_sd": 13.65,
+          "rep": 2
+        },
+        {
+          "r": 0.658983,
+          "r2": 0.433715,
+          "mae": 12.272718,
+          "hi_lo_formula": 63.1215,
+          "hi_lo_empirical": 72.7083,
+          "within_10": 48.75,
+          "within_15": 66.4583,
+          "pred_sd": 13.7184,
+          "rep": 3
+        },
+        {
+          "r": 0.651731,
+          "r2": 0.42394,
+          "mae": 12.374435,
+          "hi_lo_formula": 62.9464,
+          "hi_lo_empirical": 70.9375,
+          "within_10": 48.75,
+          "within_15": 66.5625,
+          "pred_sd": 13.6624,
+          "rep": 4
+        },
+        {
+          "r": 0.64927,
+          "r2": 0.420967,
+          "mae": 12.443304,
+          "hi_lo_formula": 62.8873,
+          "hi_lo_empirical": 72.1875,
+          "within_10": 47.9167,
+          "within_15": 66.1458,
+          "pred_sd": 13.5398,
+          "rep": 5
+        },
+        {
+          "r": 0.6466,
+          "r2": 0.417242,
+          "mae": 12.47707,
+          "hi_lo_formula": 62.8234,
+          "hi_lo_empirical": 71.5625,
+          "within_10": 48.125,
+          "within_15": 66.0417,
+          "pred_sd": 13.5696,
+          "rep": 6
+        },
+        {
+          "r": 0.65261,
+          "r2": 0.425163,
+          "mae": 12.406183,
+          "hi_lo_formula": 62.9675,
+          "hi_lo_empirical": 71.875,
+          "within_10": 47.6042,
+          "within_15": 66.875,
+          "pred_sd": 13.6601,
+          "rep": 7
+        },
+        {
+          "r": 0.650461,
+          "r2": 0.42255,
+          "mae": 12.424991,
+          "hi_lo_formula": 62.9159,
+          "hi_lo_empirical": 72.0833,
+          "within_10": 47.0833,
+          "within_15": 65.625,
+          "pred_sd": 13.5529,
+          "rep": 8
+        },
+        {
+          "r": 0.646738,
+          "r2": 0.41719,
+          "mae": 12.455345,
+          "hi_lo_formula": 62.8267,
+          "hi_lo_empirical": 72.0833,
+          "within_10": 47.9167,
+          "within_15": 65.625,
+          "pred_sd": 13.6622,
+          "rep": 9
+        },
+        {
+          "r": 0.650413,
+          "r2": 0.42232,
+          "mae": 12.442269,
+          "hi_lo_formula": 62.9147,
+          "hi_lo_empirical": 71.4583,
+          "within_10": 46.6667,
+          "within_15": 66.1458,
+          "pred_sd": 13.6142,
+          "rep": 10
+        },
+        {
+          "r": 0.649742,
+          "r2": 0.421141,
+          "mae": 12.403885,
+          "hi_lo_formula": 62.8986,
+          "hi_lo_empirical": 72.7083,
+          "within_10": 46.3542,
+          "within_15": 66.7708,
+          "pred_sd": 13.7069,
+          "rep": 11
+        },
+        {
+          "r": 0.649685,
+          "r2": 0.421339,
+          "mae": 12.443321,
+          "hi_lo_formula": 62.8972,
+          "hi_lo_empirical": 72.0833,
+          "within_10": 47.7083,
+          "within_15": 66.5625,
+          "pred_sd": 13.6188,
+          "rep": 12
+        },
+        {
+          "r": 0.654055,
+          "r2": 0.4274,
+          "mae": 12.382678,
+          "hi_lo_formula": 63.0023,
+          "hi_lo_empirical": 72.2917,
+          "within_10": 47.0833,
+          "within_15": 66.1458,
+          "pred_sd": 13.5426,
+          "rep": 13
+        },
+        {
+          "r": 0.651398,
+          "r2": 0.423424,
+          "mae": 12.398465,
+          "hi_lo_formula": 62.9384,
+          "hi_lo_empirical": 70.8333,
+          "within_10": 47.5,
+          "within_15": 66.3542,
+          "pred_sd": 13.6959,
+          "rep": 14
+        },
+        {
+          "r": 0.653809,
+          "r2": 0.427025,
+          "mae": 12.33803,
+          "hi_lo_formula": 62.9964,
+          "hi_lo_empirical": 72.0833,
+          "within_10": 48.0208,
+          "within_15": 66.7708,
+          "pred_sd": 13.5678,
+          "rep": 15
+        },
+        {
+          "r": 0.649154,
+          "r2": 0.4207,
+          "mae": 12.406044,
+          "hi_lo_formula": 62.8845,
+          "hi_lo_empirical": 72.3958,
+          "within_10": 47.3958,
+          "within_15": 66.3542,
+          "pred_sd": 13.5884,
+          "rep": 16
+        },
+        {
+          "r": 0.654878,
+          "r2": 0.428331,
+          "mae": 12.340167,
+          "hi_lo_formula": 63.0222,
+          "hi_lo_empirical": 71.1458,
+          "within_10": 48.75,
+          "within_15": 66.9792,
+          "pred_sd": 13.6283,
+          "rep": 17
+        },
+        {
+          "r": 0.654481,
+          "r2": 0.427474,
+          "mae": 12.372879,
+          "hi_lo_formula": 63.0126,
+          "hi_lo_empirical": 71.875,
+          "within_10": 47.6042,
+          "within_15": 67.1875,
+          "pred_sd": 13.7484,
+          "rep": 18
+        },
+        {
+          "r": 0.653234,
+          "r2": 0.425993,
+          "mae": 12.406392,
+          "hi_lo_formula": 62.9825,
+          "hi_lo_empirical": 71.25,
+          "within_10": 46.4583,
+          "within_15": 66.0417,
+          "pred_sd": 13.6708,
+          "rep": 19
+        }
+      ]
+    },
+    "lean_loo_selected": {
+      "meta": {
+        "model": "lean_loo_selected",
+        "description": "Ridge on the subset of contrasts that carry signal by leave-one-contrast-out on the full 86-contrast set (removal lowered median r); contrasts whose removal had delta r >= 0 dropped.",
+        "atlas": "schaefer1000",
+        "selection_rule": "For each contrast, remove its 998 parcel features and refit ridge on the remaining 85 contrasts with identical folds/covariates/preprocessing/inner alpha tuning. Contrast carries signal if median paired delta r (removed minus full) < 0; adds nothing if delta >= 0. Intervals are paired 95% percentile intervals over 20 split designs; interval_excludes_zero and carries_signal_by_interval are reported as sensitivity checks.",
+        "selection_was_post_hoc_same_splits": true,
+        "n_contrasts_selected": 31,
+        "n_contrasts_dropped": 55,
+        "n_features": 30938,
+        "selected_contrasts": [
+          {
+            "index": 0,
+            "task": "wm",
+            "cope": 1,
+            "name": "2BK_BODY",
+            "label": "wm cope1 2BK_BODY"
+          },
+          {
+            "index": 1,
+            "task": "wm",
+            "cope": 2,
+            "name": "2BK_FACE",
+            "label": "wm cope2 2BK_FACE"
+          },
+          {
+            "index": 3,
+            "task": "wm",
+            "cope": 4,
+            "name": "2BK_TOOL",
+            "label": "wm cope4 2BK_TOOL"
+          },
+          {
+            "index": 4,
+            "task": "wm",
+            "cope": 5,
+            "name": "0BK_BODY",
+            "label": "wm cope5 0BK_BODY"
+          },
+          {
+            "index": 6,
+            "task": "wm",
+            "cope": 7,
+            "name": "0BK_PLACE",
+            "label": "wm cope7 0BK_PLACE"
+          },
+          {
+            "index": 8,
+            "task": "wm",
+            "cope": 9,
+            "name": "2BK",
+            "label": "wm cope9 2BK"
+          },
+          {
+            "index": 10,
+            "task": "wm",
+            "cope": 11,
+            "name": "2BK-0BK",
+            "label": "wm cope11 2BK-0BK"
+          },
+          {
+            "index": 11,
+            "task": "wm",
+            "cope": 12,
+            "name": "neg_2BK",
+            "label": "wm cope12 neg_2BK"
+          },
+          {
+            "index": 13,
+            "task": "wm",
+            "cope": 14,
+            "name": "0BK-2BK",
+            "label": "wm cope14 0BK-2BK"
+          },
+          {
+            "index": 18,
+            "task": "wm",
+            "cope": 19,
+            "name": "BODY-AVG",
+            "label": "wm cope19 BODY-AVG"
+          },
+          {
+            "index": 19,
+            "task": "wm",
+            "cope": 20,
+            "name": "FACE-AVG",
+            "label": "wm cope20 FACE-AVG"
+          },
+          {
+            "index": 20,
+            "task": "wm",
+            "cope": 21,
+            "name": "PLACE-AVG",
+            "label": "wm cope21 PLACE-AVG"
+          },
+          {
+            "index": 26,
+            "task": "wm",
+            "cope": 27,
+            "name": "AVG-BODY",
+            "label": "wm cope27 AVG-BODY"
+          },
+          {
+            "index": 27,
+            "task": "wm",
+            "cope": 28,
+            "name": "AVG-FACE",
+            "label": "wm cope28 AVG-FACE"
+          },
+          {
+            "index": 28,
+            "task": "wm",
+            "cope": 29,
+            "name": "AVG-PLACE",
+            "label": "wm cope29 AVG-PLACE"
+          },
+          {
+            "index": 31,
+            "task": "relational",
+            "cope": 2,
+            "name": "REL",
+            "label": "relational cope2 REL"
+          },
+          {
+            "index": 32,
+            "task": "relational",
+            "cope": 3,
+            "name": "MATCH-REL",
+            "label": "relational cope3 MATCH-REL"
+          },
+          {
+            "index": 33,
+            "task": "relational",
+            "cope": 4,
+            "name": "REL-MATCH",
+            "label": "relational cope4 REL-MATCH"
+          },
+          {
+            "index": 35,
+            "task": "relational",
+            "cope": 6,
+            "name": "neg_REL",
+            "label": "relational cope6 neg_REL"
+          },
+          {
+            "index": 37,
+            "task": "social",
+            "cope": 2,
+            "name": "TOM",
+            "label": "social cope2 TOM"
+          },
+          {
+            "index": 40,
+            "task": "social",
+            "cope": 5,
+            "name": "neg_TOM",
+            "label": "social cope5 neg_TOM"
+          },
+          {
+            "index": 49,
+            "task": "motor",
+            "cope": 8,
+            "name": "CUE-AVG",
+            "label": "motor cope8 CUE-AVG"
+          },
+          {
+            "index": 52,
+            "task": "motor",
+            "cope": 11,
+            "name": "RF-AVG",
+            "label": "motor cope11 RF-AVG"
+          },
+          {
+            "index": 62,
+            "task": "motor",
+            "cope": 21,
+            "name": "AVG-CUE",
+            "label": "motor cope21 AVG-CUE"
+          },
+          {
+            "index": 65,
+            "task": "motor",
+            "cope": 24,
+            "name": "AVG-RF",
+            "label": "motor cope24 AVG-RF"
+          },
+          {
+            "index": 68,
+            "task": "language",
+            "cope": 1,
+            "name": "MATH",
+            "label": "language cope1 MATH"
+          },
+          {
+            "index": 69,
+            "task": "language",
+            "cope": 2,
+            "name": "STORY",
+            "label": "language cope2 STORY"
+          },
+          {
+            "index": 70,
+            "task": "language",
+            "cope": 3,
+            "name": "MATH-STORY",
+            "label": "language cope3 MATH-STORY"
+          },
+          {
+            "index": 71,
+            "task": "language",
+            "cope": 4,
+            "name": "STORY-MATH",
+            "label": "language cope4 STORY-MATH"
+          },
+          {
+            "index": 72,
+            "task": "language",
+            "cope": 5,
+            "name": "neg_MATH",
+            "label": "language cope5 neg_MATH"
+          },
+          {
+            "index": 73,
+            "task": "language",
+            "cope": 6,
+            "name": "neg_STORY",
+            "label": "language cope6 neg_STORY"
+          }
+        ],
+        "dropped_contrasts": [
+          {
+            "index": 2,
+            "task": "wm",
+            "cope": 3,
+            "name": "2BK_PLACE",
+            "label": "wm cope3 2BK_PLACE"
+          },
+          {
+            "index": 5,
+            "task": "wm",
+            "cope": 6,
+            "name": "0BK_FACE",
+            "label": "wm cope6 0BK_FACE"
+          },
+          {
+            "index": 7,
+            "task": "wm",
+            "cope": 8,
+            "name": "0BK_TOOL",
+            "label": "wm cope8 0BK_TOOL"
+          },
+          {
+            "index": 9,
+            "task": "wm",
+            "cope": 10,
+            "name": "0BK",
+            "label": "wm cope10 0BK"
+          },
+          {
+            "index": 12,
+            "task": "wm",
+            "cope": 13,
+            "name": "neg_0BK",
+            "label": "wm cope13 neg_0BK"
+          },
+          {
+            "index": 14,
+            "task": "wm",
+            "cope": 15,
+            "name": "BODY",
+            "label": "wm cope15 BODY"
+          },
+          {
+            "index": 15,
+            "task": "wm",
+            "cope": 16,
+            "name": "FACE",
+            "label": "wm cope16 FACE"
+          },
+          {
+            "index": 16,
+            "task": "wm",
+            "cope": 17,
+            "name": "PLACE",
+            "label": "wm cope17 PLACE"
+          },
+          {
+            "index": 17,
+            "task": "wm",
+            "cope": 18,
+            "name": "TOOL",
+            "label": "wm cope18 TOOL"
+          },
+          {
+            "index": 21,
+            "task": "wm",
+            "cope": 22,
+            "name": "TOOL-AVG",
+            "label": "wm cope22 TOOL-AVG"
+          },
+          {
+            "index": 22,
+            "task": "wm",
+            "cope": 23,
+            "name": "neg_BODY",
+            "label": "wm cope23 neg_BODY"
+          },
+          {
+            "index": 23,
+            "task": "wm",
+            "cope": 24,
+            "name": "neg_FACE",
+            "label": "wm cope24 neg_FACE"
+          },
+          {
+            "index": 24,
+            "task": "wm",
+            "cope": 25,
+            "name": "neg_PLACE",
+            "label": "wm cope25 neg_PLACE"
+          },
+          {
+            "index": 25,
+            "task": "wm",
+            "cope": 26,
+            "name": "neg_TOOL",
+            "label": "wm cope26 neg_TOOL"
+          },
+          {
+            "index": 29,
+            "task": "wm",
+            "cope": 30,
+            "name": "AVG-TOOL",
+            "label": "wm cope30 AVG-TOOL"
+          },
+          {
+            "index": 30,
+            "task": "relational",
+            "cope": 1,
+            "name": "MATCH",
+            "label": "relational cope1 MATCH"
+          },
+          {
+            "index": 34,
+            "task": "relational",
+            "cope": 5,
+            "name": "neg_MATCH",
+            "label": "relational cope5 neg_MATCH"
+          },
+          {
+            "index": 36,
+            "task": "social",
+            "cope": 1,
+            "name": "RANDOM",
+            "label": "social cope1 RANDOM"
+          },
+          {
+            "index": 38,
+            "task": "social",
+            "cope": 3,
+            "name": "RANDOM-TOM",
+            "label": "social cope3 RANDOM-TOM"
+          },
+          {
+            "index": 39,
+            "task": "social",
+            "cope": 4,
+            "name": "neg_RANDOM",
+            "label": "social cope4 neg_RANDOM"
+          },
+          {
+            "index": 41,
+            "task": "social",
+            "cope": 6,
+            "name": "TOM-RANDOM",
+            "label": "social cope6 TOM-RANDOM"
+          },
+          {
+            "index": 42,
+            "task": "motor",
+            "cope": 1,
+            "name": "CUE",
+            "label": "motor cope1 CUE"
+          },
+          {
+            "index": 43,
+            "task": "motor",
+            "cope": 2,
+            "name": "LF",
+            "label": "motor cope2 LF"
+          },
+          {
+            "index": 44,
+            "task": "motor",
+            "cope": 3,
+            "name": "LH",
+            "label": "motor cope3 LH"
+          },
+          {
+            "index": 45,
+            "task": "motor",
+            "cope": 4,
+            "name": "RF",
+            "label": "motor cope4 RF"
+          },
+          {
+            "index": 46,
+            "task": "motor",
+            "cope": 5,
+            "name": "RH",
+            "label": "motor cope5 RH"
+          },
+          {
+            "index": 47,
+            "task": "motor",
+            "cope": 6,
+            "name": "T",
+            "label": "motor cope6 T"
+          },
+          {
+            "index": 48,
+            "task": "motor",
+            "cope": 7,
+            "name": "AVG",
+            "label": "motor cope7 AVG"
+          },
+          {
+            "index": 50,
+            "task": "motor",
+            "cope": 9,
+            "name": "LF-AVG",
+            "label": "motor cope9 LF-AVG"
+          },
+          {
+            "index": 51,
+            "task": "motor",
+            "cope": 10,
+            "name": "LH-AVG",
+            "label": "motor cope10 LH-AVG"
+          },
+          {
+            "index": 53,
+            "task": "motor",
+            "cope": 12,
+            "name": "RH-AVG",
+            "label": "motor cope12 RH-AVG"
+          },
+          {
+            "index": 54,
+            "task": "motor",
+            "cope": 13,
+            "name": "T-AVG",
+            "label": "motor cope13 T-AVG"
+          },
+          {
+            "index": 55,
+            "task": "motor",
+            "cope": 14,
+            "name": "neg_CUE",
+            "label": "motor cope14 neg_CUE"
+          },
+          {
+            "index": 56,
+            "task": "motor",
+            "cope": 15,
+            "name": "neg_LF",
+            "label": "motor cope15 neg_LF"
+          },
+          {
+            "index": 57,
+            "task": "motor",
+            "cope": 16,
+            "name": "neg_LH",
+            "label": "motor cope16 neg_LH"
+          },
+          {
+            "index": 58,
+            "task": "motor",
+            "cope": 17,
+            "name": "neg_RF",
+            "label": "motor cope17 neg_RF"
+          },
+          {
+            "index": 59,
+            "task": "motor",
+            "cope": 18,
+            "name": "neg_RH",
+            "label": "motor cope18 neg_RH"
+          },
+          {
+            "index": 60,
+            "task": "motor",
+            "cope": 19,
+            "name": "neg_T",
+            "label": "motor cope19 neg_T"
+          },
+          {
+            "index": 61,
+            "task": "motor",
+            "cope": 20,
+            "name": "neg_AVG",
+            "label": "motor cope20 neg_AVG"
+          },
+          {
+            "index": 63,
+            "task": "motor",
+            "cope": 22,
+            "name": "AVG-LF",
+            "label": "motor cope22 AVG-LF"
+          },
+          {
+            "index": 64,
+            "task": "motor",
+            "cope": 23,
+            "name": "AVG-LH",
+            "label": "motor cope23 AVG-LH"
+          },
+          {
+            "index": 66,
+            "task": "motor",
+            "cope": 25,
+            "name": "AVG-RH",
+            "label": "motor cope25 AVG-RH"
+          },
+          {
+            "index": 67,
+            "task": "motor",
+            "cope": 26,
+            "name": "AVG-T",
+            "label": "motor cope26 AVG-T"
+          },
+          {
+            "index": 74,
+            "task": "emotion",
+            "cope": 1,
+            "name": "FACES",
+            "label": "emotion cope1 FACES"
+          },
+          {
+            "index": 75,
+            "task": "emotion",
+            "cope": 2,
+            "name": "SHAPES",
+            "label": "emotion cope2 SHAPES"
+          },
+          {
+            "index": 76,
+            "task": "emotion",
+            "cope": 3,
+            "name": "FACES-SHAPES",
+            "label": "emotion cope3 FACES-SHAPES"
+          },
+          {
+            "index": 77,
+            "task": "emotion",
+            "cope": 4,
+            "name": "neg_FACES",
+            "label": "emotion cope4 neg_FACES"
+          },
+          {
+            "index": 78,
+            "task": "emotion",
+            "cope": 5,
+            "name": "neg_SHAPES",
+            "label": "emotion cope5 neg_SHAPES"
+          },
+          {
+            "index": 79,
+            "task": "emotion",
+            "cope": 6,
+            "name": "SHAPES-FACES",
+            "label": "emotion cope6 SHAPES-FACES"
+          },
+          {
+            "index": 80,
+            "task": "gambling",
+            "cope": 1,
+            "name": "PUNISH",
+            "label": "gambling cope1 PUNISH"
+          },
+          {
+            "index": 81,
+            "task": "gambling",
+            "cope": 2,
+            "name": "REWARD",
+            "label": "gambling cope2 REWARD"
+          },
+          {
+            "index": 82,
+            "task": "gambling",
+            "cope": 3,
+            "name": "PUNISH-REWARD",
+            "label": "gambling cope3 PUNISH-REWARD"
+          },
+          {
+            "index": 83,
+            "task": "gambling",
+            "cope": 4,
+            "name": "neg_PUNISH",
+            "label": "gambling cope4 neg_PUNISH"
+          },
+          {
+            "index": 84,
+            "task": "gambling",
+            "cope": 5,
+            "name": "neg_REWARD",
+            "label": "gambling cope5 neg_REWARD"
+          },
+          {
+            "index": 85,
+            "task": "gambling",
+            "cope": 6,
+            "name": "REWARD-PUNISH",
+            "label": "gambling cope6 REWARD-PUNISH"
+          }
+        ]
+      },
+      "summary": {
+        "n": 960,
+        "n_features": 30938,
+        "n_reps": 20,
+        "r": {
+          "median": 0.679004,
+          "q25": 0.677389,
+          "q75": 0.683028,
+          "min": 0.672988,
+          "max": 0.689186,
+          "mean": 0.680017,
+          "ci95_low": 0.673079,
+          "ci95_high": 0.688322
+        },
+        "r2": {
+          "median": 0.460871,
+          "q25": 0.458595,
+          "q75": 0.466265,
+          "min": 0.452733,
+          "max": 0.474972,
+          "mean": 0.462276
+        },
+        "mae": {
+          "median": 12.07557,
+          "q25": 11.960979,
+          "q75": 12.103702,
+          "min": 11.900369,
+          "max": 12.16818,
+          "mean": 12.03748
+        },
+        "hi_lo_formula": {
+          "median": 63.6128,
+          "q25": 63.5727,
+          "q75": 63.713025,
+          "min": 63.4639,
+          "max": 63.8674,
+          "mean": 63.638305
+        },
+        "hi_lo_empirical": {
+          "median": 73.33335,
+          "q25": 73.09895,
+          "q75": 73.77605,
+          "min": 72.6042,
+          "max": 74.2708,
+          "mean": 73.37501
+        },
+        "within_10": {
+          "median": 46.875,
+          "q25": 46.510425,
+          "q75": 47.239575,
+          "min": 45.2083,
+          "max": 47.6042,
+          "mean": 46.744795
+        },
+        "within_15": {
+          "median": 66.9792,
+          "q25": 66.406225,
+          "q75": 67.317725,
+          "min": 65.9375,
+          "max": 68.4375,
+          "mean": 66.942705
+        },
+        "pred_sd": {
+          "median": 13.8507,
+          "q25": 13.7637,
+          "q75": 13.949975,
+          "min": 13.476,
+          "max": 14.1083,
+          "mean": 13.839315
+        },
+        "n_splits_r_gt_020": 20,
+        "n_splits_r_gt_000": 20,
+        "n_splits_r_ge_050": 20,
+        "runtime_s": 65.9
+      },
+      "alpha_summary": {
+        "n_folds": 200,
+        "median": 1000.0,
+        "mean": 3340.0,
+        "most_common": 1000.0,
+        "most_common_fraction": 0.74,
+        "counts": {
+          "1000.0": 148,
+          "10000.0": 52
+        }
+      },
+      "replicates": [
+        {
+          "r": 0.673569,
+          "r2": 0.453337,
+          "mae": 12.102569,
+          "hi_lo_formula": 63.4782,
+          "hi_lo_empirical": 72.8125,
+          "within_10": 46.6667,
+          "within_15": 65.9375,
+          "pred_sd": 13.8659,
+          "rep": 0
+        },
+        {
+          "r": 0.679382,
+          "r2": 0.461554,
+          "mae": 12.080095,
+          "hi_lo_formula": 63.6222,
+          "hi_lo_empirical": 73.125,
+          "within_10": 45.2083,
+          "within_15": 67.2917,
+          "pred_sd": 13.7017,
+          "rep": 1
+        },
+        {
+          "r": 0.689186,
+          "r2": 0.474972,
+          "mae": 11.907108,
+          "hi_lo_formula": 63.8674,
+          "hi_lo_empirical": 74.2708,
+          "within_10": 46.9792,
+          "within_15": 68.0208,
+          "pred_sd": 13.875,
+          "rep": 2
+        },
+        {
+          "r": 0.687367,
+          "r2": 0.472382,
+          "mae": 11.900369,
+          "hi_lo_formula": 63.8217,
+          "hi_lo_empirical": 73.8542,
+          "within_10": 47.5,
+          "within_15": 67.6042,
+          "pred_sd": 13.9861,
+          "rep": 3
+        },
+        {
+          "r": 0.678626,
+          "r2": 0.460188,
+          "mae": 12.081373,
+          "hi_lo_formula": 63.6034,
+          "hi_lo_empirical": 73.2292,
+          "within_10": 46.0417,
+          "within_15": 67.3958,
+          "pred_sd": 14.018,
+          "rep": 4
+        },
+        {
+          "r": 0.677754,
+          "r2": 0.459184,
+          "mae": 12.110494,
+          "hi_lo_formula": 63.5818,
+          "hi_lo_empirical": 72.6042,
+          "within_10": 45.5208,
+          "within_15": 67.0833,
+          "pred_sd": 13.852,
+          "rep": 5
+        },
+        {
+          "r": 0.67318,
+          "r2": 0.452966,
+          "mae": 12.16818,
+          "hi_lo_formula": 63.4686,
+          "hi_lo_empirical": 73.4375,
+          "within_10": 46.5625,
+          "within_15": 67.0833,
+          "pred_sd": 13.7662,
+          "rep": 6
+        },
+        {
+          "r": 0.683023,
+          "r2": 0.466156,
+          "mae": 11.971104,
+          "hi_lo_formula": 63.7129,
+          "hi_lo_empirical": 73.9583,
+          "within_10": 47.1875,
+          "within_15": 66.9792,
+          "pred_sd": 14.1083,
+          "rep": 7
+        },
+        {
+          "r": 0.677694,
+          "r2": 0.459224,
+          "mae": 12.107101,
+          "hi_lo_formula": 63.5803,
+          "hi_lo_empirical": 73.75,
+          "within_10": 45.625,
+          "within_15": 66.875,
+          "pred_sd": 13.7433,
+          "rep": 8
+        },
+        {
+          "r": 0.67747,
+          "r2": 0.458711,
+          "mae": 12.079005,
+          "hi_lo_formula": 63.5747,
+          "hi_lo_empirical": 73.8542,
+          "within_10": 46.6667,
+          "within_15": 67.6042,
+          "pred_sd": 13.945,
+          "rep": 9
+        },
+        {
+          "r": 0.676185,
+          "r2": 0.457071,
+          "mae": 12.142546,
+          "hi_lo_formula": 63.5429,
+          "hi_lo_empirical": 73.125,
+          "within_10": 47.3958,
+          "within_15": 66.0417,
+          "pred_sd": 13.8494,
+          "rep": 10
+        },
+        {
+          "r": 0.683535,
+          "r2": 0.467185,
+          "mae": 11.946687,
+          "hi_lo_formula": 63.7257,
+          "hi_lo_empirical": 72.9167,
+          "within_10": 46.7708,
+          "within_15": 66.9792,
+          "pred_sd": 13.7562,
+          "rep": 11
+        },
+        {
+          "r": 0.672988,
+          "r2": 0.452733,
+          "mae": 12.134408,
+          "hi_lo_formula": 63.4639,
+          "hi_lo_empirical": 73.2292,
+          "within_10": 46.5625,
+          "within_15": 67.0833,
+          "pred_sd": 13.7969,
+          "rep": 12
+        },
+        {
+          "r": 0.686837,
+          "r2": 0.471453,
+          "mae": 11.937023,
+          "hi_lo_formula": 63.8084,
+          "hi_lo_empirical": 73.8542,
+          "within_10": 47.0833,
+          "within_15": 66.875,
+          "pred_sd": 13.476,
+          "rep": 13
+        },
+        {
+          "r": 0.679672,
+          "r2": 0.461735,
+          "mae": 12.047839,
+          "hi_lo_formula": 63.6294,
+          "hi_lo_empirical": 73.125,
+          "within_10": 46.9792,
+          "within_15": 66.25,
+          "pred_sd": 13.9678,
+          "rep": 14
+        },
+        {
+          "r": 0.677148,
+          "r2": 0.458245,
+          "mae": 12.072958,
+          "hi_lo_formula": 63.5667,
+          "hi_lo_empirical": 72.8125,
+          "within_10": 47.1875,
+          "within_15": 65.9375,
+          "pred_sd": 13.9286,
+          "rep": 15
+        },
+        {
+          "r": 0.68282,
+          "r2": 0.466174,
+          "mae": 11.933783,
+          "hi_lo_formula": 63.7078,
+          "hi_lo_empirical": 73.5417,
+          "within_10": 47.5,
+          "within_15": 68.4375,
+          "pred_sd": 13.5707,
+          "rep": 16
+        },
+        {
+          "r": 0.683043,
+          "r2": 0.466537,
+          "mae": 11.983025,
+          "hi_lo_formula": 63.7134,
+          "hi_lo_empirical": 73.5417,
+          "within_10": 47.6042,
+          "within_15": 66.4583,
+          "pred_sd": 13.7863,
+          "rep": 17
+        },
+        {
+          "r": 0.682849,
+          "r2": 0.466113,
+          "mae": 11.965743,
+          "hi_lo_formula": 63.7086,
+          "hi_lo_empirical": 73.4375,
+          "within_10": 47.5,
+          "within_15": 66.1458,
+          "pred_sd": 13.9649,
+          "rep": 18
+        },
+        {
+          "r": 0.67801,
+          "r2": 0.459605,
+          "mae": 12.078181,
+          "hi_lo_formula": 63.5881,
+          "hi_lo_empirical": 73.0208,
+          "within_10": 46.3542,
+          "within_15": 66.7708,
+          "pred_sd": 13.828,
+          "rep": 19
+        }
+      ]
+    }
+  },
+  "paired_vs_baseline": {
+    "full_all_contrasts_vs_baseline_exp11_7": {
+      "label": "full_all_contrasts - baseline_exp11_7",
+      "n_paired_reps": 20,
+      "median_r_a": 0.6444,
+      "median_r_b": 0.6507,
+      "median_delta_r_b_minus_a": 0.0093,
+      "delta_r_ci95": [
+        -0.0005,
+        0.0151
+      ],
+      "n_reps_b_better_r": 19,
+      "median_delta_r2_b_minus_a": 0.0142,
+      "median_delta_mae_b_minus_a": 0.073
+    },
+    "family_nnls_stack_vs_baseline_exp11_7": {
+      "label": "family_nnls_stack - baseline_exp11_7",
+      "n_paired_reps": 20,
+      "median_r_a": 0.6444,
+      "median_r_b": 0.6509,
+      "median_delta_r_b_minus_a": 0.0071,
+      "delta_r_ci95": [
+        -0.0021,
+        0.019
+      ],
+      "n_reps_b_better_r": 18,
+      "median_delta_r2_b_minus_a": 0.0104,
+      "median_delta_mae_b_minus_a": 0.001
+    },
+    "lean_loo_selected_vs_baseline_exp11_7": {
+      "label": "lean_loo_selected - baseline_exp11_7",
+      "n_paired_reps": 20,
+      "median_r_a": 0.6444,
+      "median_r_b": 0.679,
+      "median_delta_r_b_minus_a": 0.0362,
+      "delta_r_ci95": [
+        0.0254,
+        0.0447
+      ],
+      "n_reps_b_better_r": 20,
+      "median_delta_r2_b_minus_a": 0.0504,
+      "median_delta_mae_b_minus_a": -0.373
+    },
+    "lean_loo_selected_vs_full_all_contrasts": {
+      "label": "lean_loo_selected - full_all_contrasts",
+      "n_paired_reps": 20,
+      "median_r_a": 0.6507,
+      "median_r_b": 0.679,
+      "median_delta_r_b_minus_a": 0.0288,
+      "delta_r_ci95": [
+        0.0234,
+        0.0327
+      ],
+      "n_reps_b_better_r": 20,
+      "median_delta_r2_b_minus_a": 0.0381,
+      "median_delta_mae_b_minus_a": -0.451
+    }
+  },
+  "paired_intervals_excluding_zero": {
+    "any_main_comparison_excludes_zero": true,
+    "main_comparisons": [
+      {
+        "comparison": "lean_loo_selected_vs_baseline_exp11_7",
+        "direction": "positive",
+        "median_delta_r": 0.0362,
+        "ci95": [
+          0.0254,
+          0.0447
+        ]
+      },
+      {
+        "comparison": "lean_loo_selected_vs_full_all_contrasts",
+        "direction": "positive",
+        "median_delta_r": 0.0288,
+        "ci95": [
+          0.0234,
+          0.0327
+        ]
+      }
+    ],
+    "main_comparisons_including_zero": [
+      {
+        "comparison": "full_all_contrasts_vs_baseline_exp11_7",
+        "median_delta_r": 0.0093,
+        "ci95": [
+          -0.0005,
+          0.0151
+        ]
+      },
+      {
+        "comparison": "family_nnls_stack_vs_baseline_exp11_7",
+        "median_delta_r": 0.0071,
+        "ci95": [
+          -0.0021,
+          0.019
+        ]
+      }
+    ]
+  },
+  "loo": {
+    "meta": {
+      "experiment": "Experiment 13 - leave-one-contrast-out on the full 86-contrast set",
+      "n": 960,
+      "n_reps": 20,
+      "n_contrasts_full": 86,
+      "n_features_full": 85828,
+      "n_features_removed": 84830,
+      "selection_rule": "For each contrast, remove its 998 parcel features and refit ridge on the remaining 85 contrasts with identical folds/covariates/preprocessing/inner alpha tuning. Contrast carries signal if median paired delta r (removed minus full) < 0; adds nothing if delta >= 0. Intervals are paired 95% percentile intervals over 20 split designs; interval_excludes_zero and carries_signal_by_interval are reported as sensitivity checks.",
+      "caveat": "LOO selection uses the same 20 split designs and data as the full model; the lean model refit on the selected contrasts is therefore a post-selection estimate, not an independent validation.",
+      "seed": 20261231,
+      "runtime_s": 2016.4,
+      "note": "Aggregate-only JSON: split-level metrics, paired split-design deltas, alpha summaries; no subject rows or subject IDs."
+    },
+    "selection_rule": "For each contrast, remove its 998 parcel features and refit ridge on the remaining 85 contrasts with identical folds/covariates/preprocessing/inner alpha tuning. Contrast carries signal if median paired delta r (removed minus full) < 0; adds nothing if delta >= 0. Intervals are paired 95% percentile intervals over 20 split designs; interval_excludes_zero and carries_signal_by_interval are reported as sensitivity checks.",
+    "caveat": "LOO selection uses the same 20 split designs and data as the full model; the lean model refit on the selected contrasts is therefore a post-selection estimate, not an independent validation.",
+    "n_carrying_signal": 31,
+    "n_dropped_adds_nothing": 55,
+    "carrying_signal": [
+      {
+        "index": 0,
+        "task": "wm",
+        "cope": 1,
+        "name": "2BK_BODY",
+        "label": "wm cope1 2BK_BODY"
+      },
+      {
+        "index": 1,
+        "task": "wm",
+        "cope": 2,
+        "name": "2BK_FACE",
+        "label": "wm cope2 2BK_FACE"
+      },
+      {
+        "index": 3,
+        "task": "wm",
+        "cope": 4,
+        "name": "2BK_TOOL",
+        "label": "wm cope4 2BK_TOOL"
+      },
+      {
+        "index": 4,
+        "task": "wm",
+        "cope": 5,
+        "name": "0BK_BODY",
+        "label": "wm cope5 0BK_BODY"
+      },
+      {
+        "index": 6,
+        "task": "wm",
+        "cope": 7,
+        "name": "0BK_PLACE",
+        "label": "wm cope7 0BK_PLACE"
+      },
+      {
+        "index": 8,
+        "task": "wm",
+        "cope": 9,
+        "name": "2BK",
+        "label": "wm cope9 2BK"
+      },
+      {
+        "index": 10,
+        "task": "wm",
+        "cope": 11,
+        "name": "2BK-0BK",
+        "label": "wm cope11 2BK-0BK"
+      },
+      {
+        "index": 11,
+        "task": "wm",
+        "cope": 12,
+        "name": "neg_2BK",
+        "label": "wm cope12 neg_2BK"
+      },
+      {
+        "index": 13,
+        "task": "wm",
+        "cope": 14,
+        "name": "0BK-2BK",
+        "label": "wm cope14 0BK-2BK"
+      },
+      {
+        "index": 18,
+        "task": "wm",
+        "cope": 19,
+        "name": "BODY-AVG",
+        "label": "wm cope19 BODY-AVG"
+      },
+      {
+        "index": 19,
+        "task": "wm",
+        "cope": 20,
+        "name": "FACE-AVG",
+        "label": "wm cope20 FACE-AVG"
+      },
+      {
+        "index": 20,
+        "task": "wm",
+        "cope": 21,
+        "name": "PLACE-AVG",
+        "label": "wm cope21 PLACE-AVG"
+      },
+      {
+        "index": 26,
+        "task": "wm",
+        "cope": 27,
+        "name": "AVG-BODY",
+        "label": "wm cope27 AVG-BODY"
+      },
+      {
+        "index": 27,
+        "task": "wm",
+        "cope": 28,
+        "name": "AVG-FACE",
+        "label": "wm cope28 AVG-FACE"
+      },
+      {
+        "index": 28,
+        "task": "wm",
+        "cope": 29,
+        "name": "AVG-PLACE",
+        "label": "wm cope29 AVG-PLACE"
+      },
+      {
+        "index": 31,
+        "task": "relational",
+        "cope": 2,
+        "name": "REL",
+        "label": "relational cope2 REL"
+      },
+      {
+        "index": 32,
+        "task": "relational",
+        "cope": 3,
+        "name": "MATCH-REL",
+        "label": "relational cope3 MATCH-REL"
+      },
+      {
+        "index": 33,
+        "task": "relational",
+        "cope": 4,
+        "name": "REL-MATCH",
+        "label": "relational cope4 REL-MATCH"
+      },
+      {
+        "index": 35,
+        "task": "relational",
+        "cope": 6,
+        "name": "neg_REL",
+        "label": "relational cope6 neg_REL"
+      },
+      {
+        "index": 37,
+        "task": "social",
+        "cope": 2,
+        "name": "TOM",
+        "label": "social cope2 TOM"
+      },
+      {
+        "index": 40,
+        "task": "social",
+        "cope": 5,
+        "name": "neg_TOM",
+        "label": "social cope5 neg_TOM"
+      },
+      {
+        "index": 49,
+        "task": "motor",
+        "cope": 8,
+        "name": "CUE-AVG",
+        "label": "motor cope8 CUE-AVG"
+      },
+      {
+        "index": 52,
+        "task": "motor",
+        "cope": 11,
+        "name": "RF-AVG",
+        "label": "motor cope11 RF-AVG"
+      },
+      {
+        "index": 62,
+        "task": "motor",
+        "cope": 21,
+        "name": "AVG-CUE",
+        "label": "motor cope21 AVG-CUE"
+      },
+      {
+        "index": 65,
+        "task": "motor",
+        "cope": 24,
+        "name": "AVG-RF",
+        "label": "motor cope24 AVG-RF"
+      },
+      {
+        "index": 68,
+        "task": "language",
+        "cope": 1,
+        "name": "MATH",
+        "label": "language cope1 MATH"
+      },
+      {
+        "index": 69,
+        "task": "language",
+        "cope": 2,
+        "name": "STORY",
+        "label": "language cope2 STORY"
+      },
+      {
+        "index": 70,
+        "task": "language",
+        "cope": 3,
+        "name": "MATH-STORY",
+        "label": "language cope3 MATH-STORY"
+      },
+      {
+        "index": 71,
+        "task": "language",
+        "cope": 4,
+        "name": "STORY-MATH",
+        "label": "language cope4 STORY-MATH"
+      },
+      {
+        "index": 72,
+        "task": "language",
+        "cope": 5,
+        "name": "neg_MATH",
+        "label": "language cope5 neg_MATH"
+      },
+      {
+        "index": 73,
+        "task": "language",
+        "cope": 6,
+        "name": "neg_STORY",
+        "label": "language cope6 neg_STORY"
+      }
+    ],
+    "dropped_adds_nothing": [
+      {
+        "index": 2,
+        "task": "wm",
+        "cope": 3,
+        "name": "2BK_PLACE",
+        "label": "wm cope3 2BK_PLACE"
+      },
+      {
+        "index": 5,
+        "task": "wm",
+        "cope": 6,
+        "name": "0BK_FACE",
+        "label": "wm cope6 0BK_FACE"
+      },
+      {
+        "index": 7,
+        "task": "wm",
+        "cope": 8,
+        "name": "0BK_TOOL",
+        "label": "wm cope8 0BK_TOOL"
+      },
+      {
+        "index": 9,
+        "task": "wm",
+        "cope": 10,
+        "name": "0BK",
+        "label": "wm cope10 0BK"
+      },
+      {
+        "index": 12,
+        "task": "wm",
+        "cope": 13,
+        "name": "neg_0BK",
+        "label": "wm cope13 neg_0BK"
+      },
+      {
+        "index": 14,
+        "task": "wm",
+        "cope": 15,
+        "name": "BODY",
+        "label": "wm cope15 BODY"
+      },
+      {
+        "index": 15,
+        "task": "wm",
+        "cope": 16,
+        "name": "FACE",
+        "label": "wm cope16 FACE"
+      },
+      {
+        "index": 16,
+        "task": "wm",
+        "cope": 17,
+        "name": "PLACE",
+        "label": "wm cope17 PLACE"
+      },
+      {
+        "index": 17,
+        "task": "wm",
+        "cope": 18,
+        "name": "TOOL",
+        "label": "wm cope18 TOOL"
+      },
+      {
+        "index": 21,
+        "task": "wm",
+        "cope": 22,
+        "name": "TOOL-AVG",
+        "label": "wm cope22 TOOL-AVG"
+      },
+      {
+        "index": 22,
+        "task": "wm",
+        "cope": 23,
+        "name": "neg_BODY",
+        "label": "wm cope23 neg_BODY"
+      },
+      {
+        "index": 23,
+        "task": "wm",
+        "cope": 24,
+        "name": "neg_FACE",
+        "label": "wm cope24 neg_FACE"
+      },
+      {
+        "index": 24,
+        "task": "wm",
+        "cope": 25,
+        "name": "neg_PLACE",
+        "label": "wm cope25 neg_PLACE"
+      },
+      {
+        "index": 25,
+        "task": "wm",
+        "cope": 26,
+        "name": "neg_TOOL",
+        "label": "wm cope26 neg_TOOL"
+      },
+      {
+        "index": 29,
+        "task": "wm",
+        "cope": 30,
+        "name": "AVG-TOOL",
+        "label": "wm cope30 AVG-TOOL"
+      },
+      {
+        "index": 30,
+        "task": "relational",
+        "cope": 1,
+        "name": "MATCH",
+        "label": "relational cope1 MATCH"
+      },
+      {
+        "index": 34,
+        "task": "relational",
+        "cope": 5,
+        "name": "neg_MATCH",
+        "label": "relational cope5 neg_MATCH"
+      },
+      {
+        "index": 36,
+        "task": "social",
+        "cope": 1,
+        "name": "RANDOM",
+        "label": "social cope1 RANDOM"
+      },
+      {
+        "index": 38,
+        "task": "social",
+        "cope": 3,
+        "name": "RANDOM-TOM",
+        "label": "social cope3 RANDOM-TOM"
+      },
+      {
+        "index": 39,
+        "task": "social",
+        "cope": 4,
+        "name": "neg_RANDOM",
+        "label": "social cope4 neg_RANDOM"
+      },
+      {
+        "index": 41,
+        "task": "social",
+        "cope": 6,
+        "name": "TOM-RANDOM",
+        "label": "social cope6 TOM-RANDOM"
+      },
+      {
+        "index": 42,
+        "task": "motor",
+        "cope": 1,
+        "name": "CUE",
+        "label": "motor cope1 CUE"
+      },
+      {
+        "index": 43,
+        "task": "motor",
+        "cope": 2,
+        "name": "LF",
+        "label": "motor cope2 LF"
+      },
+      {
+        "index": 44,
+        "task": "motor",
+        "cope": 3,
+        "name": "LH",
+        "label": "motor cope3 LH"
+      },
+      {
+        "index": 45,
+        "task": "motor",
+        "cope": 4,
+        "name": "RF",
+        "label": "motor cope4 RF"
+      },
+      {
+        "index": 46,
+        "task": "motor",
+        "cope": 5,
+        "name": "RH",
+        "label": "motor cope5 RH"
+      },
+      {
+        "index": 47,
+        "task": "motor",
+        "cope": 6,
+        "name": "T",
+        "label": "motor cope6 T"
+      },
+      {
+        "index": 48,
+        "task": "motor",
+        "cope": 7,
+        "name": "AVG",
+        "label": "motor cope7 AVG"
+      },
+      {
+        "index": 50,
+        "task": "motor",
+        "cope": 9,
+        "name": "LF-AVG",
+        "label": "motor cope9 LF-AVG"
+      },
+      {
+        "index": 51,
+        "task": "motor",
+        "cope": 10,
+        "name": "LH-AVG",
+        "label": "motor cope10 LH-AVG"
+      },
+      {
+        "index": 53,
+        "task": "motor",
+        "cope": 12,
+        "name": "RH-AVG",
+        "label": "motor cope12 RH-AVG"
+      },
+      {
+        "index": 54,
+        "task": "motor",
+        "cope": 13,
+        "name": "T-AVG",
+        "label": "motor cope13 T-AVG"
+      },
+      {
+        "index": 55,
+        "task": "motor",
+        "cope": 14,
+        "name": "neg_CUE",
+        "label": "motor cope14 neg_CUE"
+      },
+      {
+        "index": 56,
+        "task": "motor",
+        "cope": 15,
+        "name": "neg_LF",
+        "label": "motor cope15 neg_LF"
+      },
+      {
+        "index": 57,
+        "task": "motor",
+        "cope": 16,
+        "name": "neg_LH",
+        "label": "motor cope16 neg_LH"
+      },
+      {
+        "index": 58,
+        "task": "motor",
+        "cope": 17,
+        "name": "neg_RF",
+        "label": "motor cope17 neg_RF"
+      },
+      {
+        "index": 59,
+        "task": "motor",
+        "cope": 18,
+        "name": "neg_RH",
+        "label": "motor cope18 neg_RH"
+      },
+      {
+        "index": 60,
+        "task": "motor",
+        "cope": 19,
+        "name": "neg_T",
+        "label": "motor cope19 neg_T"
+      },
+      {
+        "index": 61,
+        "task": "motor",
+        "cope": 20,
+        "name": "neg_AVG",
+        "label": "motor cope20 neg_AVG"
+      },
+      {
+        "index": 63,
+        "task": "motor",
+        "cope": 22,
+        "name": "AVG-LF",
+        "label": "motor cope22 AVG-LF"
+      },
+      {
+        "index": 64,
+        "task": "motor",
+        "cope": 23,
+        "name": "AVG-LH",
+        "label": "motor cope23 AVG-LH"
+      },
+      {
+        "index": 66,
+        "task": "motor",
+        "cope": 25,
+        "name": "AVG-RH",
+        "label": "motor cope25 AVG-RH"
+      },
+      {
+        "index": 67,
+        "task": "motor",
+        "cope": 26,
+        "name": "AVG-T",
+        "label": "motor cope26 AVG-T"
+      },
+      {
+        "index": 74,
+        "task": "emotion",
+        "cope": 1,
+        "name": "FACES",
+        "label": "emotion cope1 FACES"
+      },
+      {
+        "index": 75,
+        "task": "emotion",
+        "cope": 2,
+        "name": "SHAPES",
+        "label": "emotion cope2 SHAPES"
+      },
+      {
+        "index": 76,
+        "task": "emotion",
+        "cope": 3,
+        "name": "FACES-SHAPES",
+        "label": "emotion cope3 FACES-SHAPES"
+      },
+      {
+        "index": 77,
+        "task": "emotion",
+        "cope": 4,
+        "name": "neg_FACES",
+        "label": "emotion cope4 neg_FACES"
+      },
+      {
+        "index": 78,
+        "task": "emotion",
+        "cope": 5,
+        "name": "neg_SHAPES",
+        "label": "emotion cope5 neg_SHAPES"
+      },
+      {
+        "index": 79,
+        "task": "emotion",
+        "cope": 6,
+        "name": "SHAPES-FACES",
+        "label": "emotion cope6 SHAPES-FACES"
+      },
+      {
+        "index": 80,
+        "task": "gambling",
+        "cope": 1,
+        "name": "PUNISH",
+        "label": "gambling cope1 PUNISH"
+      },
+      {
+        "index": 81,
+        "task": "gambling",
+        "cope": 2,
+        "name": "REWARD",
+        "label": "gambling cope2 REWARD"
+      },
+      {
+        "index": 82,
+        "task": "gambling",
+        "cope": 3,
+        "name": "PUNISH-REWARD",
+        "label": "gambling cope3 PUNISH-REWARD"
+      },
+      {
+        "index": 83,
+        "task": "gambling",
+        "cope": 4,
+        "name": "neg_PUNISH",
+        "label": "gambling cope4 neg_PUNISH"
+      },
+      {
+        "index": 84,
+        "task": "gambling",
+        "cope": 5,
+        "name": "neg_REWARD",
+        "label": "gambling cope5 neg_REWARD"
+      },
+      {
+        "index": 85,
+        "task": "gambling",
+        "cope": 6,
+        "name": "REWARD-PUNISH",
+        "label": "gambling cope6 REWARD-PUNISH"
+      }
+    ],
+    "n_contrast_intervals_excluding_zero": 39,
+    "n_contrast_intervals_negative_excluding_zero": 15,
+    "n_contrast_intervals_positive_excluding_zero": 24,
+    "table_sorted_by_delta_removed_minus_full": [
+      {
+        "index": 10,
+        "task": "wm",
+        "cope": 11,
+        "name": "2BK-0BK",
+        "label": "wm cope11 2BK-0BK",
+        "median_r_without": 0.647225,
+        "r_ci95_without": [
+          0.639987,
+          0.65399
+        ],
+        "r2_without": 0.418864,
+        "mae_without": 12.542202,
+        "hi_lo_formula_without": 62.8383,
+        "hi_lo_empirical_without": 71.7708,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0038,
+        "delta_r_ci95": [
+          -0.0044,
+          -0.0031
+        ],
+        "n_reps_removed_better_r": 0,
+        "delta_r2_removed_minus_full": -0.0049,
+        "delta_mae_removed_minus_full": 0.058,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": true
+      },
+      {
+        "index": 13,
+        "task": "wm",
+        "cope": 14,
+        "name": "0BK-2BK",
+        "label": "wm cope14 0BK-2BK",
+        "median_r_without": 0.647225,
+        "r_ci95_without": [
+          0.639987,
+          0.65399
+        ],
+        "r2_without": 0.418864,
+        "mae_without": 12.542202,
+        "hi_lo_formula_without": 62.8383,
+        "hi_lo_empirical_without": 71.7708,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0038,
+        "delta_r_ci95": [
+          -0.0044,
+          -0.0031
+        ],
+        "n_reps_removed_better_r": 0,
+        "delta_r2_removed_minus_full": -0.0049,
+        "delta_mae_removed_minus_full": 0.058,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": true
+      },
+      {
+        "index": 32,
+        "task": "relational",
+        "cope": 3,
+        "name": "MATCH-REL",
+        "label": "relational cope3 MATCH-REL",
+        "median_r_without": 0.647776,
+        "r_ci95_without": [
+          0.640428,
+          0.654456
+        ],
+        "r2_without": 0.419584,
+        "mae_without": 12.53728,
+        "hi_lo_formula_without": 62.8515,
+        "hi_lo_empirical_without": 71.25,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0031,
+        "delta_r_ci95": [
+          -0.0043,
+          -0.0024
+        ],
+        "n_reps_removed_better_r": 0,
+        "delta_r2_removed_minus_full": -0.004,
+        "delta_mae_removed_minus_full": 0.05,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": true
+      },
+      {
+        "index": 33,
+        "task": "relational",
+        "cope": 4,
+        "name": "REL-MATCH",
+        "label": "relational cope4 REL-MATCH",
+        "median_r_without": 0.647776,
+        "r_ci95_without": [
+          0.640428,
+          0.654456
+        ],
+        "r2_without": 0.419584,
+        "mae_without": 12.53728,
+        "hi_lo_formula_without": 62.8515,
+        "hi_lo_empirical_without": 71.25,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0031,
+        "delta_r_ci95": [
+          -0.0043,
+          -0.0024
+        ],
+        "n_reps_removed_better_r": 0,
+        "delta_r2_removed_minus_full": -0.004,
+        "delta_mae_removed_minus_full": 0.05,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": true
+      },
+      {
+        "index": 70,
+        "task": "language",
+        "cope": 3,
+        "name": "MATH-STORY",
+        "label": "language cope3 MATH-STORY",
+        "median_r_without": 0.648851,
+        "r_ci95_without": [
+          0.641934,
+          0.655942
+        ],
+        "r2_without": 0.420976,
+        "mae_without": 12.513145,
+        "hi_lo_formula_without": 62.87725,
+        "hi_lo_empirical_without": 71.5625,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0019,
+        "delta_r_ci95": [
+          -0.0027,
+          -0.0015
+        ],
+        "n_reps_removed_better_r": 0,
+        "delta_r2_removed_minus_full": -0.0025,
+        "delta_mae_removed_minus_full": 0.032,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": true
+      },
+      {
+        "index": 71,
+        "task": "language",
+        "cope": 4,
+        "name": "STORY-MATH",
+        "label": "language cope4 STORY-MATH",
+        "median_r_without": 0.648851,
+        "r_ci95_without": [
+          0.641934,
+          0.655942
+        ],
+        "r2_without": 0.420976,
+        "mae_without": 12.513145,
+        "hi_lo_formula_without": 62.87725,
+        "hi_lo_empirical_without": 71.5625,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0019,
+        "delta_r_ci95": [
+          -0.0027,
+          -0.0015
+        ],
+        "n_reps_removed_better_r": 0,
+        "delta_r2_removed_minus_full": -0.0025,
+        "delta_mae_removed_minus_full": 0.032,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": true
+      },
+      {
+        "index": 69,
+        "task": "language",
+        "cope": 2,
+        "name": "STORY",
+        "label": "language cope2 STORY",
+        "median_r_without": 0.649388,
+        "r_ci95_without": [
+          0.642484,
+          0.656194
+        ],
+        "r2_without": 0.42166,
+        "mae_without": 12.507589,
+        "hi_lo_formula_without": 62.8901,
+        "hi_lo_empirical_without": 71.7708,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0012,
+        "delta_r_ci95": [
+          -0.0024,
+          0.0002
+        ],
+        "n_reps_removed_better_r": 2,
+        "delta_r2_removed_minus_full": -0.0016,
+        "delta_mae_removed_minus_full": 0.019,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 73,
+        "task": "language",
+        "cope": 6,
+        "name": "neg_STORY",
+        "label": "language cope6 neg_STORY",
+        "median_r_without": 0.649388,
+        "r_ci95_without": [
+          0.642484,
+          0.656194
+        ],
+        "r2_without": 0.42166,
+        "mae_without": 12.507589,
+        "hi_lo_formula_without": 62.8901,
+        "hi_lo_empirical_without": 71.7708,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0012,
+        "delta_r_ci95": [
+          -0.0024,
+          0.0002
+        ],
+        "n_reps_removed_better_r": 2,
+        "delta_r2_removed_minus_full": -0.0016,
+        "delta_mae_removed_minus_full": 0.019,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 68,
+        "task": "language",
+        "cope": 1,
+        "name": "MATH",
+        "label": "language cope1 MATH",
+        "median_r_without": 0.650021,
+        "r_ci95_without": [
+          0.64274,
+          0.65702
+        ],
+        "r2_without": 0.422486,
+        "mae_without": 12.50103,
+        "hi_lo_formula_without": 62.90535,
+        "hi_lo_empirical_without": 71.875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.001,
+        "delta_r_ci95": [
+          -0.0014,
+          0.0004
+        ],
+        "n_reps_removed_better_r": 2,
+        "delta_r2_removed_minus_full": -0.0013,
+        "delta_mae_removed_minus_full": 0.013,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 72,
+        "task": "language",
+        "cope": 5,
+        "name": "neg_MATH",
+        "label": "language cope5 neg_MATH",
+        "median_r_without": 0.650021,
+        "r_ci95_without": [
+          0.64274,
+          0.65702
+        ],
+        "r2_without": 0.422486,
+        "mae_without": 12.50103,
+        "hi_lo_formula_without": 62.90535,
+        "hi_lo_empirical_without": 71.875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.001,
+        "delta_r_ci95": [
+          -0.0014,
+          0.0004
+        ],
+        "n_reps_removed_better_r": 2,
+        "delta_r2_removed_minus_full": -0.0013,
+        "delta_mae_removed_minus_full": 0.013,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 4,
+        "task": "wm",
+        "cope": 5,
+        "name": "0BK_BODY",
+        "label": "wm cope5 0BK_BODY",
+        "median_r_without": 0.650011,
+        "r_ci95_without": [
+          0.642943,
+          0.657235
+        ],
+        "r2_without": 0.422403,
+        "mae_without": 12.492089,
+        "hi_lo_formula_without": 62.90505,
+        "hi_lo_empirical_without": 71.9792,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0008,
+        "delta_r_ci95": [
+          -0.001,
+          -0.0001
+        ],
+        "n_reps_removed_better_r": 1,
+        "delta_r2_removed_minus_full": -0.001,
+        "delta_mae_removed_minus_full": 0.005,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": true
+      },
+      {
+        "index": 49,
+        "task": "motor",
+        "cope": 8,
+        "name": "CUE-AVG",
+        "label": "motor cope8 CUE-AVG",
+        "median_r_without": 0.650057,
+        "r_ci95_without": [
+          0.642816,
+          0.657128
+        ],
+        "r2_without": 0.422531,
+        "mae_without": 12.500514,
+        "hi_lo_formula_without": 62.90615,
+        "hi_lo_empirical_without": 71.8229,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0008,
+        "delta_r_ci95": [
+          -0.0011,
+          0.0004
+        ],
+        "n_reps_removed_better_r": 3,
+        "delta_r2_removed_minus_full": -0.0011,
+        "delta_mae_removed_minus_full": 0.014,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 62,
+        "task": "motor",
+        "cope": 21,
+        "name": "AVG-CUE",
+        "label": "motor cope21 AVG-CUE",
+        "median_r_without": 0.650057,
+        "r_ci95_without": [
+          0.642816,
+          0.657128
+        ],
+        "r2_without": 0.422531,
+        "mae_without": 12.500514,
+        "hi_lo_formula_without": 62.90615,
+        "hi_lo_empirical_without": 71.8229,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0008,
+        "delta_r_ci95": [
+          -0.0011,
+          0.0004
+        ],
+        "n_reps_removed_better_r": 3,
+        "delta_r2_removed_minus_full": -0.0011,
+        "delta_mae_removed_minus_full": 0.014,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 19,
+        "task": "wm",
+        "cope": 20,
+        "name": "FACE-AVG",
+        "label": "wm cope20 FACE-AVG",
+        "median_r_without": 0.650219,
+        "r_ci95_without": [
+          0.642867,
+          0.657175
+        ],
+        "r2_without": 0.422683,
+        "mae_without": 12.484588,
+        "hi_lo_formula_without": 62.91005,
+        "hi_lo_empirical_without": 71.77085,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0006,
+        "delta_r_ci95": [
+          -0.0009,
+          -0.0004
+        ],
+        "n_reps_removed_better_r": 0,
+        "delta_r2_removed_minus_full": -0.0008,
+        "delta_mae_removed_minus_full": 0.003,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": true
+      },
+      {
+        "index": 20,
+        "task": "wm",
+        "cope": 21,
+        "name": "PLACE-AVG",
+        "label": "wm cope21 PLACE-AVG",
+        "median_r_without": 0.650334,
+        "r_ci95_without": [
+          0.642984,
+          0.657386
+        ],
+        "r2_without": 0.422811,
+        "mae_without": 12.48544,
+        "hi_lo_formula_without": 62.9128,
+        "hi_lo_empirical_without": 71.8229,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0006,
+        "delta_r_ci95": [
+          -0.0011,
+          0.0001
+        ],
+        "n_reps_removed_better_r": 1,
+        "delta_r2_removed_minus_full": -0.0008,
+        "delta_mae_removed_minus_full": 0.001,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 27,
+        "task": "wm",
+        "cope": 28,
+        "name": "AVG-FACE",
+        "label": "wm cope28 AVG-FACE",
+        "median_r_without": 0.650219,
+        "r_ci95_without": [
+          0.642867,
+          0.657175
+        ],
+        "r2_without": 0.422683,
+        "mae_without": 12.484588,
+        "hi_lo_formula_without": 62.91005,
+        "hi_lo_empirical_without": 71.77085,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0006,
+        "delta_r_ci95": [
+          -0.0009,
+          -0.0004
+        ],
+        "n_reps_removed_better_r": 0,
+        "delta_r2_removed_minus_full": -0.0008,
+        "delta_mae_removed_minus_full": 0.003,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": true
+      },
+      {
+        "index": 28,
+        "task": "wm",
+        "cope": 29,
+        "name": "AVG-PLACE",
+        "label": "wm cope29 AVG-PLACE",
+        "median_r_without": 0.650334,
+        "r_ci95_without": [
+          0.642984,
+          0.657386
+        ],
+        "r2_without": 0.422811,
+        "mae_without": 12.48544,
+        "hi_lo_formula_without": 62.9128,
+        "hi_lo_empirical_without": 71.8229,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0006,
+        "delta_r_ci95": [
+          -0.0011,
+          0.0001
+        ],
+        "n_reps_removed_better_r": 1,
+        "delta_r2_removed_minus_full": -0.0008,
+        "delta_mae_removed_minus_full": 0.001,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 37,
+        "task": "social",
+        "cope": 2,
+        "name": "TOM",
+        "label": "social cope2 TOM",
+        "median_r_without": 0.650232,
+        "r_ci95_without": [
+          0.64302,
+          0.657481
+        ],
+        "r2_without": 0.422774,
+        "mae_without": 12.481499,
+        "hi_lo_formula_without": 62.91035,
+        "hi_lo_empirical_without": 71.875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0006,
+        "delta_r_ci95": [
+          -0.0009,
+          0.0002
+        ],
+        "n_reps_removed_better_r": 1,
+        "delta_r2_removed_minus_full": -0.0008,
+        "delta_mae_removed_minus_full": -0.002,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 40,
+        "task": "social",
+        "cope": 5,
+        "name": "neg_TOM",
+        "label": "social cope5 neg_TOM",
+        "median_r_without": 0.650232,
+        "r_ci95_without": [
+          0.64302,
+          0.657481
+        ],
+        "r2_without": 0.422774,
+        "mae_without": 12.481499,
+        "hi_lo_formula_without": 62.91035,
+        "hi_lo_empirical_without": 71.875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0006,
+        "delta_r_ci95": [
+          -0.0009,
+          0.0002
+        ],
+        "n_reps_removed_better_r": 1,
+        "delta_r2_removed_minus_full": -0.0008,
+        "delta_mae_removed_minus_full": -0.002,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 0,
+        "task": "wm",
+        "cope": 1,
+        "name": "2BK_BODY",
+        "label": "wm cope1 2BK_BODY",
+        "median_r_without": 0.650288,
+        "r_ci95_without": [
+          0.643162,
+          0.657711
+        ],
+        "r2_without": 0.422773,
+        "mae_without": 12.488174,
+        "hi_lo_formula_without": 62.9117,
+        "hi_lo_empirical_without": 71.97915,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0005,
+        "delta_r_ci95": [
+          -0.0006,
+          -0.0002
+        ],
+        "n_reps_removed_better_r": 0,
+        "delta_r2_removed_minus_full": -0.0006,
+        "delta_mae_removed_minus_full": 0.001,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": true
+      },
+      {
+        "index": 31,
+        "task": "relational",
+        "cope": 2,
+        "name": "REL",
+        "label": "relational cope2 REL",
+        "median_r_without": 0.650039,
+        "r_ci95_without": [
+          0.643203,
+          0.657709
+        ],
+        "r2_without": 0.422509,
+        "mae_without": 12.495204,
+        "hi_lo_formula_without": 62.9057,
+        "hi_lo_empirical_without": 71.71875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0005,
+        "delta_r_ci95": [
+          -0.0008,
+          -0.0002
+        ],
+        "n_reps_removed_better_r": 0,
+        "delta_r2_removed_minus_full": -0.0006,
+        "delta_mae_removed_minus_full": 0.006,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": true
+      },
+      {
+        "index": 35,
+        "task": "relational",
+        "cope": 6,
+        "name": "neg_REL",
+        "label": "relational cope6 neg_REL",
+        "median_r_without": 0.650039,
+        "r_ci95_without": [
+          0.643203,
+          0.657709
+        ],
+        "r2_without": 0.422509,
+        "mae_without": 12.495204,
+        "hi_lo_formula_without": 62.9057,
+        "hi_lo_empirical_without": 71.71875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0005,
+        "delta_r_ci95": [
+          -0.0008,
+          -0.0002
+        ],
+        "n_reps_removed_better_r": 0,
+        "delta_r2_removed_minus_full": -0.0006,
+        "delta_mae_removed_minus_full": 0.006,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": true
+      },
+      {
+        "index": 1,
+        "task": "wm",
+        "cope": 2,
+        "name": "2BK_FACE",
+        "label": "wm cope2 2BK_FACE",
+        "median_r_without": 0.650479,
+        "r_ci95_without": [
+          0.64313,
+          0.657287
+        ],
+        "r2_without": 0.42304,
+        "mae_without": 12.501575,
+        "hi_lo_formula_without": 62.91635,
+        "hi_lo_empirical_without": 71.7708,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0004,
+        "delta_r_ci95": [
+          -0.0011,
+          0.0
+        ],
+        "n_reps_removed_better_r": 1,
+        "delta_r2_removed_minus_full": -0.0005,
+        "delta_mae_removed_minus_full": 0.014,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 3,
+        "task": "wm",
+        "cope": 4,
+        "name": "2BK_TOOL",
+        "label": "wm cope4 2BK_TOOL",
+        "median_r_without": 0.650263,
+        "r_ci95_without": [
+          0.643377,
+          0.657186
+        ],
+        "r2_without": 0.422747,
+        "mae_without": 12.498897,
+        "hi_lo_formula_without": 62.9111,
+        "hi_lo_empirical_without": 71.9792,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0004,
+        "delta_r_ci95": [
+          -0.0014,
+          -0.0002
+        ],
+        "n_reps_removed_better_r": 0,
+        "delta_r2_removed_minus_full": -0.0005,
+        "delta_mae_removed_minus_full": 0.008,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": true
+      },
+      {
+        "index": 8,
+        "task": "wm",
+        "cope": 9,
+        "name": "2BK",
+        "label": "wm cope9 2BK",
+        "median_r_without": 0.650367,
+        "r_ci95_without": [
+          0.643309,
+          0.657361
+        ],
+        "r2_without": 0.422949,
+        "mae_without": 12.492601,
+        "hi_lo_formula_without": 62.9136,
+        "hi_lo_empirical_without": 71.9271,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0004,
+        "delta_r_ci95": [
+          -0.0012,
+          -0.0001
+        ],
+        "n_reps_removed_better_r": 0,
+        "delta_r2_removed_minus_full": -0.0005,
+        "delta_mae_removed_minus_full": 0.006,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": true
+      },
+      {
+        "index": 11,
+        "task": "wm",
+        "cope": 12,
+        "name": "neg_2BK",
+        "label": "wm cope12 neg_2BK",
+        "median_r_without": 0.650367,
+        "r_ci95_without": [
+          0.643309,
+          0.657361
+        ],
+        "r2_without": 0.422949,
+        "mae_without": 12.492601,
+        "hi_lo_formula_without": 62.9136,
+        "hi_lo_empirical_without": 71.9271,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0004,
+        "delta_r_ci95": [
+          -0.0012,
+          -0.0001
+        ],
+        "n_reps_removed_better_r": 0,
+        "delta_r2_removed_minus_full": -0.0005,
+        "delta_mae_removed_minus_full": 0.006,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": true
+      },
+      {
+        "index": 6,
+        "task": "wm",
+        "cope": 7,
+        "name": "0BK_PLACE",
+        "label": "wm cope7 0BK_PLACE",
+        "median_r_without": 0.650602,
+        "r_ci95_without": [
+          0.643349,
+          0.657546
+        ],
+        "r2_without": 0.423245,
+        "mae_without": 12.487547,
+        "hi_lo_formula_without": 62.91925,
+        "hi_lo_empirical_without": 71.9792,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0003,
+        "delta_r_ci95": [
+          -0.0006,
+          0.0009
+        ],
+        "n_reps_removed_better_r": 3,
+        "delta_r2_removed_minus_full": -0.0004,
+        "delta_mae_removed_minus_full": 0.003,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 18,
+        "task": "wm",
+        "cope": 19,
+        "name": "BODY-AVG",
+        "label": "wm cope19 BODY-AVG",
+        "median_r_without": 0.650595,
+        "r_ci95_without": [
+          0.643202,
+          0.657764
+        ],
+        "r2_without": 0.423171,
+        "mae_without": 12.486047,
+        "hi_lo_formula_without": 62.9191,
+        "hi_lo_empirical_without": 71.875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0002,
+        "delta_r_ci95": [
+          -0.0008,
+          0.0008
+        ],
+        "n_reps_removed_better_r": 8,
+        "delta_r2_removed_minus_full": -0.0002,
+        "delta_mae_removed_minus_full": -0.007,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 26,
+        "task": "wm",
+        "cope": 27,
+        "name": "AVG-BODY",
+        "label": "wm cope27 AVG-BODY",
+        "median_r_without": 0.650595,
+        "r_ci95_without": [
+          0.643202,
+          0.657764
+        ],
+        "r2_without": 0.423171,
+        "mae_without": 12.486047,
+        "hi_lo_formula_without": 62.9191,
+        "hi_lo_empirical_without": 71.875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0002,
+        "delta_r_ci95": [
+          -0.0008,
+          0.0008
+        ],
+        "n_reps_removed_better_r": 8,
+        "delta_r2_removed_minus_full": -0.0002,
+        "delta_mae_removed_minus_full": -0.007,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 52,
+        "task": "motor",
+        "cope": 11,
+        "name": "RF-AVG",
+        "label": "motor cope11 RF-AVG",
+        "median_r_without": 0.650572,
+        "r_ci95_without": [
+          0.643444,
+          0.657498
+        ],
+        "r2_without": 0.4232,
+        "mae_without": 12.483815,
+        "hi_lo_formula_without": 62.9185,
+        "hi_lo_empirical_without": 71.9271,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0002,
+        "delta_r_ci95": [
+          -0.0007,
+          0.0011
+        ],
+        "n_reps_removed_better_r": 5,
+        "delta_r2_removed_minus_full": -0.0003,
+        "delta_mae_removed_minus_full": -0.002,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 65,
+        "task": "motor",
+        "cope": 24,
+        "name": "AVG-RF",
+        "label": "motor cope24 AVG-RF",
+        "median_r_without": 0.650572,
+        "r_ci95_without": [
+          0.643444,
+          0.657498
+        ],
+        "r2_without": 0.4232,
+        "mae_without": 12.483815,
+        "hi_lo_formula_without": 62.9185,
+        "hi_lo_empirical_without": 71.9271,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": -0.0002,
+        "delta_r_ci95": [
+          -0.0007,
+          0.0011
+        ],
+        "n_reps_removed_better_r": 5,
+        "delta_r2_removed_minus_full": -0.0003,
+        "delta_mae_removed_minus_full": -0.002,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": true,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 76,
+        "task": "emotion",
+        "cope": 3,
+        "name": "FACES-SHAPES",
+        "label": "emotion cope3 FACES-SHAPES",
+        "median_r_without": 0.650707,
+        "r_ci95_without": [
+          0.643801,
+          0.658387
+        ],
+        "r2_without": 0.42333,
+        "mae_without": 12.481596,
+        "hi_lo_formula_without": 62.92175,
+        "hi_lo_empirical_without": 71.9271,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0,
+        "delta_r_ci95": [
+          -0.0009,
+          0.0004
+        ],
+        "n_reps_removed_better_r": 12,
+        "delta_r2_removed_minus_full": 0.0001,
+        "delta_mae_removed_minus_full": -0.002,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 79,
+        "task": "emotion",
+        "cope": 6,
+        "name": "SHAPES-FACES",
+        "label": "emotion cope6 SHAPES-FACES",
+        "median_r_without": 0.650707,
+        "r_ci95_without": [
+          0.643801,
+          0.658387
+        ],
+        "r2_without": 0.42333,
+        "mae_without": 12.481596,
+        "hi_lo_formula_without": 62.92175,
+        "hi_lo_empirical_without": 71.9271,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0,
+        "delta_r_ci95": [
+          -0.0009,
+          0.0004
+        ],
+        "n_reps_removed_better_r": 12,
+        "delta_r2_removed_minus_full": 0.0001,
+        "delta_mae_removed_minus_full": -0.002,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 30,
+        "task": "relational",
+        "cope": 1,
+        "name": "MATCH",
+        "label": "relational cope1 MATCH",
+        "median_r_without": 0.650745,
+        "r_ci95_without": [
+          0.643703,
+          0.658118
+        ],
+        "r2_without": 0.423436,
+        "mae_without": 12.487089,
+        "hi_lo_formula_without": 62.92265,
+        "hi_lo_empirical_without": 71.71875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0001,
+        "delta_r_ci95": [
+          -0.0001,
+          0.0003
+        ],
+        "n_reps_removed_better_r": 17,
+        "delta_r2_removed_minus_full": 0.0002,
+        "delta_mae_removed_minus_full": 0.001,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 34,
+        "task": "relational",
+        "cope": 5,
+        "name": "neg_MATCH",
+        "label": "relational cope5 neg_MATCH",
+        "median_r_without": 0.650745,
+        "r_ci95_without": [
+          0.643703,
+          0.658118
+        ],
+        "r2_without": 0.423436,
+        "mae_without": 12.487089,
+        "hi_lo_formula_without": 62.92265,
+        "hi_lo_empirical_without": 71.71875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0001,
+        "delta_r_ci95": [
+          -0.0001,
+          0.0003
+        ],
+        "n_reps_removed_better_r": 17,
+        "delta_r2_removed_minus_full": 0.0002,
+        "delta_mae_removed_minus_full": 0.001,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 53,
+        "task": "motor",
+        "cope": 12,
+        "name": "RH-AVG",
+        "label": "motor cope12 RH-AVG",
+        "median_r_without": 0.650799,
+        "r_ci95_without": [
+          0.643905,
+          0.658102
+        ],
+        "r2_without": 0.423509,
+        "mae_without": 12.480567,
+        "hi_lo_formula_without": 62.92395,
+        "hi_lo_empirical_without": 71.9271,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0001,
+        "delta_r_ci95": [
+          -0.0003,
+          0.0012
+        ],
+        "n_reps_removed_better_r": 17,
+        "delta_r2_removed_minus_full": 0.0002,
+        "delta_mae_removed_minus_full": -0.006,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 66,
+        "task": "motor",
+        "cope": 25,
+        "name": "AVG-RH",
+        "label": "motor cope25 AVG-RH",
+        "median_r_without": 0.650799,
+        "r_ci95_without": [
+          0.643905,
+          0.658102
+        ],
+        "r2_without": 0.423509,
+        "mae_without": 12.480567,
+        "hi_lo_formula_without": 62.92395,
+        "hi_lo_empirical_without": 71.9271,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0001,
+        "delta_r_ci95": [
+          -0.0003,
+          0.0012
+        ],
+        "n_reps_removed_better_r": 17,
+        "delta_r2_removed_minus_full": 0.0002,
+        "delta_mae_removed_minus_full": -0.006,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 2,
+        "task": "wm",
+        "cope": 3,
+        "name": "2BK_PLACE",
+        "label": "wm cope3 2BK_PLACE",
+        "median_r_without": 0.650856,
+        "r_ci95_without": [
+          0.643773,
+          0.6583
+        ],
+        "r2_without": 0.423581,
+        "mae_without": 12.485864,
+        "hi_lo_formula_without": 62.92535,
+        "hi_lo_empirical_without": 72.0833,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0002,
+        "delta_r_ci95": [
+          -0.0002,
+          0.0004
+        ],
+        "n_reps_removed_better_r": 17,
+        "delta_r2_removed_minus_full": 0.0002,
+        "delta_mae_removed_minus_full": 0.001,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 16,
+        "task": "wm",
+        "cope": 17,
+        "name": "PLACE",
+        "label": "wm cope17 PLACE",
+        "median_r_without": 0.651085,
+        "r_ci95_without": [
+          0.643933,
+          0.658284
+        ],
+        "r2_without": 0.423881,
+        "mae_without": 12.479729,
+        "hi_lo_formula_without": 62.93085,
+        "hi_lo_empirical_without": 71.875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0002,
+        "delta_r_ci95": [
+          0.0,
+          0.0008
+        ],
+        "n_reps_removed_better_r": 20,
+        "delta_r2_removed_minus_full": 0.0003,
+        "delta_mae_removed_minus_full": -0.005,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 24,
+        "task": "wm",
+        "cope": 25,
+        "name": "neg_PLACE",
+        "label": "wm cope25 neg_PLACE",
+        "median_r_without": 0.651085,
+        "r_ci95_without": [
+          0.643933,
+          0.658284
+        ],
+        "r2_without": 0.423881,
+        "mae_without": 12.479729,
+        "hi_lo_formula_without": 62.93085,
+        "hi_lo_empirical_without": 71.875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0002,
+        "delta_r_ci95": [
+          0.0,
+          0.0008
+        ],
+        "n_reps_removed_better_r": 20,
+        "delta_r2_removed_minus_full": 0.0003,
+        "delta_mae_removed_minus_full": -0.005,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 42,
+        "task": "motor",
+        "cope": 1,
+        "name": "CUE",
+        "label": "motor cope1 CUE",
+        "median_r_without": 0.650998,
+        "r_ci95_without": [
+          0.643705,
+          0.657633
+        ],
+        "r2_without": 0.423765,
+        "mae_without": 12.486947,
+        "hi_lo_formula_without": 62.92875,
+        "hi_lo_empirical_without": 71.8229,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0002,
+        "delta_r_ci95": [
+          -0.0006,
+          0.0004
+        ],
+        "n_reps_removed_better_r": 16,
+        "delta_r2_removed_minus_full": 0.0002,
+        "delta_mae_removed_minus_full": 0.003,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 43,
+        "task": "motor",
+        "cope": 2,
+        "name": "LF",
+        "label": "motor cope2 LF",
+        "median_r_without": 0.650947,
+        "r_ci95_without": [
+          0.643892,
+          0.658251
+        ],
+        "r2_without": 0.423695,
+        "mae_without": 12.484723,
+        "hi_lo_formula_without": 62.92755,
+        "hi_lo_empirical_without": 71.71875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0002,
+        "delta_r_ci95": [
+          -0.0001,
+          0.0004
+        ],
+        "n_reps_removed_better_r": 18,
+        "delta_r2_removed_minus_full": 0.0003,
+        "delta_mae_removed_minus_full": -0.001,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 55,
+        "task": "motor",
+        "cope": 14,
+        "name": "neg_CUE",
+        "label": "motor cope14 neg_CUE",
+        "median_r_without": 0.650998,
+        "r_ci95_without": [
+          0.643705,
+          0.657633
+        ],
+        "r2_without": 0.423765,
+        "mae_without": 12.486947,
+        "hi_lo_formula_without": 62.92875,
+        "hi_lo_empirical_without": 71.8229,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0002,
+        "delta_r_ci95": [
+          -0.0006,
+          0.0004
+        ],
+        "n_reps_removed_better_r": 16,
+        "delta_r2_removed_minus_full": 0.0002,
+        "delta_mae_removed_minus_full": 0.003,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 56,
+        "task": "motor",
+        "cope": 15,
+        "name": "neg_LF",
+        "label": "motor cope15 neg_LF",
+        "median_r_without": 0.650947,
+        "r_ci95_without": [
+          0.643892,
+          0.658251
+        ],
+        "r2_without": 0.423695,
+        "mae_without": 12.484723,
+        "hi_lo_formula_without": 62.92755,
+        "hi_lo_empirical_without": 71.71875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0002,
+        "delta_r_ci95": [
+          -0.0001,
+          0.0004
+        ],
+        "n_reps_removed_better_r": 18,
+        "delta_r2_removed_minus_full": 0.0003,
+        "delta_mae_removed_minus_full": -0.001,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 80,
+        "task": "gambling",
+        "cope": 1,
+        "name": "PUNISH",
+        "label": "gambling cope1 PUNISH",
+        "median_r_without": 0.65082,
+        "r_ci95_without": [
+          0.64384,
+          0.65766
+        ],
+        "r2_without": 0.423534,
+        "mae_without": 12.48017,
+        "hi_lo_formula_without": 62.92445,
+        "hi_lo_empirical_without": 71.7708,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0002,
+        "delta_r_ci95": [
+          -0.0008,
+          0.0003
+        ],
+        "n_reps_removed_better_r": 14,
+        "delta_r2_removed_minus_full": 0.0002,
+        "delta_mae_removed_minus_full": -0.004,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 83,
+        "task": "gambling",
+        "cope": 4,
+        "name": "neg_PUNISH",
+        "label": "gambling cope4 neg_PUNISH",
+        "median_r_without": 0.65082,
+        "r_ci95_without": [
+          0.64384,
+          0.65766
+        ],
+        "r2_without": 0.423534,
+        "mae_without": 12.48017,
+        "hi_lo_formula_without": 62.92445,
+        "hi_lo_empirical_without": 71.7708,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0002,
+        "delta_r_ci95": [
+          -0.0008,
+          0.0003
+        ],
+        "n_reps_removed_better_r": 14,
+        "delta_r2_removed_minus_full": 0.0002,
+        "delta_mae_removed_minus_full": -0.004,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 14,
+        "task": "wm",
+        "cope": 15,
+        "name": "BODY",
+        "label": "wm cope15 BODY",
+        "median_r_without": 0.651054,
+        "r_ci95_without": [
+          0.64388,
+          0.658342
+        ],
+        "r2_without": 0.423786,
+        "mae_without": 12.47863,
+        "hi_lo_formula_without": 62.9301,
+        "hi_lo_empirical_without": 71.875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0003,
+        "delta_r_ci95": [
+          0.0,
+          0.0004
+        ],
+        "n_reps_removed_better_r": 19,
+        "delta_r2_removed_minus_full": 0.0003,
+        "delta_mae_removed_minus_full": -0.008,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 17,
+        "task": "wm",
+        "cope": 18,
+        "name": "TOOL",
+        "label": "wm cope18 TOOL",
+        "median_r_without": 0.651102,
+        "r_ci95_without": [
+          0.643981,
+          0.657905
+        ],
+        "r2_without": 0.423905,
+        "mae_without": 12.484859,
+        "hi_lo_formula_without": 62.93125,
+        "hi_lo_empirical_without": 71.9271,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0003,
+        "delta_r_ci95": [
+          -0.0005,
+          0.0005
+        ],
+        "n_reps_removed_better_r": 18,
+        "delta_r2_removed_minus_full": 0.0004,
+        "delta_mae_removed_minus_full": -0.002,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 22,
+        "task": "wm",
+        "cope": 23,
+        "name": "neg_BODY",
+        "label": "wm cope23 neg_BODY",
+        "median_r_without": 0.651054,
+        "r_ci95_without": [
+          0.64388,
+          0.658342
+        ],
+        "r2_without": 0.423786,
+        "mae_without": 12.47863,
+        "hi_lo_formula_without": 62.9301,
+        "hi_lo_empirical_without": 71.875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0003,
+        "delta_r_ci95": [
+          0.0,
+          0.0004
+        ],
+        "n_reps_removed_better_r": 19,
+        "delta_r2_removed_minus_full": 0.0003,
+        "delta_mae_removed_minus_full": -0.008,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 25,
+        "task": "wm",
+        "cope": 26,
+        "name": "neg_TOOL",
+        "label": "wm cope26 neg_TOOL",
+        "median_r_without": 0.651102,
+        "r_ci95_without": [
+          0.643981,
+          0.657905
+        ],
+        "r2_without": 0.423905,
+        "mae_without": 12.484859,
+        "hi_lo_formula_without": 62.93125,
+        "hi_lo_empirical_without": 71.9271,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0003,
+        "delta_r_ci95": [
+          -0.0005,
+          0.0005
+        ],
+        "n_reps_removed_better_r": 18,
+        "delta_r2_removed_minus_full": 0.0004,
+        "delta_mae_removed_minus_full": -0.002,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 45,
+        "task": "motor",
+        "cope": 4,
+        "name": "RF",
+        "label": "motor cope4 RF",
+        "median_r_without": 0.650907,
+        "r_ci95_without": [
+          0.644057,
+          0.658339
+        ],
+        "r2_without": 0.423642,
+        "mae_without": 12.480856,
+        "hi_lo_formula_without": 62.9266,
+        "hi_lo_empirical_without": 71.9271,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0003,
+        "delta_r_ci95": [
+          0.0001,
+          0.0004
+        ],
+        "n_reps_removed_better_r": 20,
+        "delta_r2_removed_minus_full": 0.0003,
+        "delta_mae_removed_minus_full": -0.006,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 47,
+        "task": "motor",
+        "cope": 6,
+        "name": "T",
+        "label": "motor cope6 T",
+        "median_r_without": 0.65101,
+        "r_ci95_without": [
+          0.643973,
+          0.658427
+        ],
+        "r2_without": 0.423721,
+        "mae_without": 12.489413,
+        "hi_lo_formula_without": 62.92905,
+        "hi_lo_empirical_without": 71.875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0003,
+        "delta_r_ci95": [
+          -0.0001,
+          0.0018
+        ],
+        "n_reps_removed_better_r": 17,
+        "delta_r2_removed_minus_full": 0.0004,
+        "delta_mae_removed_minus_full": 0.002,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 50,
+        "task": "motor",
+        "cope": 9,
+        "name": "LF-AVG",
+        "label": "motor cope9 LF-AVG",
+        "median_r_without": 0.65106,
+        "r_ci95_without": [
+          0.643989,
+          0.658289
+        ],
+        "r2_without": 0.423837,
+        "mae_without": 12.482824,
+        "hi_lo_formula_without": 62.93025,
+        "hi_lo_empirical_without": 71.8229,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0003,
+        "delta_r_ci95": [
+          0.0001,
+          0.0006
+        ],
+        "n_reps_removed_better_r": 20,
+        "delta_r2_removed_minus_full": 0.0004,
+        "delta_mae_removed_minus_full": -0.005,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 58,
+        "task": "motor",
+        "cope": 17,
+        "name": "neg_RF",
+        "label": "motor cope17 neg_RF",
+        "median_r_without": 0.650907,
+        "r_ci95_without": [
+          0.644057,
+          0.658339
+        ],
+        "r2_without": 0.423642,
+        "mae_without": 12.480856,
+        "hi_lo_formula_without": 62.9266,
+        "hi_lo_empirical_without": 71.9271,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0003,
+        "delta_r_ci95": [
+          0.0001,
+          0.0004
+        ],
+        "n_reps_removed_better_r": 20,
+        "delta_r2_removed_minus_full": 0.0003,
+        "delta_mae_removed_minus_full": -0.006,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 60,
+        "task": "motor",
+        "cope": 19,
+        "name": "neg_T",
+        "label": "motor cope19 neg_T",
+        "median_r_without": 0.65101,
+        "r_ci95_without": [
+          0.643973,
+          0.658427
+        ],
+        "r2_without": 0.423721,
+        "mae_without": 12.489413,
+        "hi_lo_formula_without": 62.92905,
+        "hi_lo_empirical_without": 71.875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0003,
+        "delta_r_ci95": [
+          -0.0001,
+          0.0018
+        ],
+        "n_reps_removed_better_r": 17,
+        "delta_r2_removed_minus_full": 0.0004,
+        "delta_mae_removed_minus_full": 0.002,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 63,
+        "task": "motor",
+        "cope": 22,
+        "name": "AVG-LF",
+        "label": "motor cope22 AVG-LF",
+        "median_r_without": 0.65106,
+        "r_ci95_without": [
+          0.643989,
+          0.658289
+        ],
+        "r2_without": 0.423837,
+        "mae_without": 12.482824,
+        "hi_lo_formula_without": 62.93025,
+        "hi_lo_empirical_without": 71.8229,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0003,
+        "delta_r_ci95": [
+          0.0001,
+          0.0006
+        ],
+        "n_reps_removed_better_r": 20,
+        "delta_r2_removed_minus_full": 0.0004,
+        "delta_mae_removed_minus_full": -0.005,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 81,
+        "task": "gambling",
+        "cope": 2,
+        "name": "REWARD",
+        "label": "gambling cope2 REWARD",
+        "median_r_without": 0.651141,
+        "r_ci95_without": [
+          0.64375,
+          0.657761
+        ],
+        "r2_without": 0.423959,
+        "mae_without": 12.484151,
+        "hi_lo_formula_without": 62.9322,
+        "hi_lo_empirical_without": 71.8229,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0003,
+        "delta_r_ci95": [
+          -0.0005,
+          0.0011
+        ],
+        "n_reps_removed_better_r": 16,
+        "delta_r2_removed_minus_full": 0.0005,
+        "delta_mae_removed_minus_full": -0.002,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 84,
+        "task": "gambling",
+        "cope": 5,
+        "name": "neg_REWARD",
+        "label": "gambling cope5 neg_REWARD",
+        "median_r_without": 0.651141,
+        "r_ci95_without": [
+          0.64375,
+          0.657761
+        ],
+        "r2_without": 0.423959,
+        "mae_without": 12.484151,
+        "hi_lo_formula_without": 62.9322,
+        "hi_lo_empirical_without": 71.8229,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0003,
+        "delta_r_ci95": [
+          -0.0005,
+          0.0011
+        ],
+        "n_reps_removed_better_r": 16,
+        "delta_r2_removed_minus_full": 0.0005,
+        "delta_mae_removed_minus_full": -0.002,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 15,
+        "task": "wm",
+        "cope": 16,
+        "name": "FACE",
+        "label": "wm cope16 FACE",
+        "median_r_without": 0.651088,
+        "r_ci95_without": [
+          0.644025,
+          0.657932
+        ],
+        "r2_without": 0.423835,
+        "mae_without": 12.481064,
+        "hi_lo_formula_without": 62.9309,
+        "hi_lo_empirical_without": 71.8229,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0004,
+        "delta_r_ci95": [
+          -0.0005,
+          0.0005
+        ],
+        "n_reps_removed_better_r": 18,
+        "delta_r2_removed_minus_full": 0.0005,
+        "delta_mae_removed_minus_full": -0.007,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 21,
+        "task": "wm",
+        "cope": 22,
+        "name": "TOOL-AVG",
+        "label": "wm cope22 TOOL-AVG",
+        "median_r_without": 0.6513,
+        "r_ci95_without": [
+          0.644031,
+          0.65822
+        ],
+        "r2_without": 0.42416,
+        "mae_without": 12.481741,
+        "hi_lo_formula_without": 62.936,
+        "hi_lo_empirical_without": 71.9271,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0004,
+        "delta_r_ci95": [
+          -0.0002,
+          0.001
+        ],
+        "n_reps_removed_better_r": 19,
+        "delta_r2_removed_minus_full": 0.0005,
+        "delta_mae_removed_minus_full": -0.006,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 23,
+        "task": "wm",
+        "cope": 24,
+        "name": "neg_FACE",
+        "label": "wm cope24 neg_FACE",
+        "median_r_without": 0.651088,
+        "r_ci95_without": [
+          0.644025,
+          0.657932
+        ],
+        "r2_without": 0.423835,
+        "mae_without": 12.481064,
+        "hi_lo_formula_without": 62.9309,
+        "hi_lo_empirical_without": 71.8229,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0004,
+        "delta_r_ci95": [
+          -0.0005,
+          0.0005
+        ],
+        "n_reps_removed_better_r": 18,
+        "delta_r2_removed_minus_full": 0.0005,
+        "delta_mae_removed_minus_full": -0.007,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 29,
+        "task": "wm",
+        "cope": 30,
+        "name": "AVG-TOOL",
+        "label": "wm cope30 AVG-TOOL",
+        "median_r_without": 0.6513,
+        "r_ci95_without": [
+          0.644031,
+          0.65822
+        ],
+        "r2_without": 0.42416,
+        "mae_without": 12.481741,
+        "hi_lo_formula_without": 62.936,
+        "hi_lo_empirical_without": 71.9271,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0004,
+        "delta_r_ci95": [
+          -0.0002,
+          0.001
+        ],
+        "n_reps_removed_better_r": 19,
+        "delta_r2_removed_minus_full": 0.0005,
+        "delta_mae_removed_minus_full": -0.006,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 38,
+        "task": "social",
+        "cope": 3,
+        "name": "RANDOM-TOM",
+        "label": "social cope3 RANDOM-TOM",
+        "median_r_without": 0.651118,
+        "r_ci95_without": [
+          0.644314,
+          0.658523
+        ],
+        "r2_without": 0.423918,
+        "mae_without": 12.48292,
+        "hi_lo_formula_without": 62.93165,
+        "hi_lo_empirical_without": 71.71875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0004,
+        "delta_r_ci95": [
+          0.0001,
+          0.0013
+        ],
+        "n_reps_removed_better_r": 20,
+        "delta_r2_removed_minus_full": 0.0005,
+        "delta_mae_removed_minus_full": -0.004,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 41,
+        "task": "social",
+        "cope": 6,
+        "name": "TOM-RANDOM",
+        "label": "social cope6 TOM-RANDOM",
+        "median_r_without": 0.651118,
+        "r_ci95_without": [
+          0.644314,
+          0.658523
+        ],
+        "r2_without": 0.423918,
+        "mae_without": 12.48292,
+        "hi_lo_formula_without": 62.93165,
+        "hi_lo_empirical_without": 71.71875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0004,
+        "delta_r_ci95": [
+          0.0001,
+          0.0013
+        ],
+        "n_reps_removed_better_r": 20,
+        "delta_r2_removed_minus_full": 0.0005,
+        "delta_mae_removed_minus_full": -0.004,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 48,
+        "task": "motor",
+        "cope": 7,
+        "name": "AVG",
+        "label": "motor cope7 AVG",
+        "median_r_without": 0.651079,
+        "r_ci95_without": [
+          0.64413,
+          0.658611
+        ],
+        "r2_without": 0.423844,
+        "mae_without": 12.485738,
+        "hi_lo_formula_without": 62.93065,
+        "hi_lo_empirical_without": 71.71875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0004,
+        "delta_r_ci95": [
+          0.0002,
+          0.0006
+        ],
+        "n_reps_removed_better_r": 20,
+        "delta_r2_removed_minus_full": 0.0005,
+        "delta_mae_removed_minus_full": -0.001,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 61,
+        "task": "motor",
+        "cope": 20,
+        "name": "neg_AVG",
+        "label": "motor cope20 neg_AVG",
+        "median_r_without": 0.651079,
+        "r_ci95_without": [
+          0.64413,
+          0.658611
+        ],
+        "r2_without": 0.423844,
+        "mae_without": 12.485738,
+        "hi_lo_formula_without": 62.93065,
+        "hi_lo_empirical_without": 71.71875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0004,
+        "delta_r_ci95": [
+          0.0002,
+          0.0006
+        ],
+        "n_reps_removed_better_r": 20,
+        "delta_r2_removed_minus_full": 0.0005,
+        "delta_mae_removed_minus_full": -0.001,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 74,
+        "task": "emotion",
+        "cope": 1,
+        "name": "FACES",
+        "label": "emotion cope1 FACES",
+        "median_r_without": 0.651158,
+        "r_ci95_without": [
+          0.644031,
+          0.658529
+        ],
+        "r2_without": 0.42396,
+        "mae_without": 12.479406,
+        "hi_lo_formula_without": 62.9326,
+        "hi_lo_empirical_without": 71.7708,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0004,
+        "delta_r_ci95": [
+          0.0002,
+          0.0011
+        ],
+        "n_reps_removed_better_r": 20,
+        "delta_r2_removed_minus_full": 0.0006,
+        "delta_mae_removed_minus_full": -0.007,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 77,
+        "task": "emotion",
+        "cope": 4,
+        "name": "neg_FACES",
+        "label": "emotion cope4 neg_FACES",
+        "median_r_without": 0.651158,
+        "r_ci95_without": [
+          0.644031,
+          0.658529
+        ],
+        "r2_without": 0.42396,
+        "mae_without": 12.479406,
+        "hi_lo_formula_without": 62.9326,
+        "hi_lo_empirical_without": 71.7708,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0004,
+        "delta_r_ci95": [
+          0.0002,
+          0.0011
+        ],
+        "n_reps_removed_better_r": 20,
+        "delta_r2_removed_minus_full": 0.0006,
+        "delta_mae_removed_minus_full": -0.007,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 46,
+        "task": "motor",
+        "cope": 5,
+        "name": "RH",
+        "label": "motor cope5 RH",
+        "median_r_without": 0.65106,
+        "r_ci95_without": [
+          0.64429,
+          0.658537
+        ],
+        "r2_without": 0.423837,
+        "mae_without": 12.482323,
+        "hi_lo_formula_without": 62.9302,
+        "hi_lo_empirical_without": 71.6667,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0005,
+        "delta_r_ci95": [
+          0.0002,
+          0.001
+        ],
+        "n_reps_removed_better_r": 20,
+        "delta_r2_removed_minus_full": 0.0007,
+        "delta_mae_removed_minus_full": -0.007,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 51,
+        "task": "motor",
+        "cope": 10,
+        "name": "LH-AVG",
+        "label": "motor cope10 LH-AVG",
+        "median_r_without": 0.651374,
+        "r_ci95_without": [
+          0.644244,
+          0.658636
+        ],
+        "r2_without": 0.424187,
+        "mae_without": 12.47737,
+        "hi_lo_formula_without": 62.9378,
+        "hi_lo_empirical_without": 71.9271,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0005,
+        "delta_r_ci95": [
+          0.0001,
+          0.0007
+        ],
+        "n_reps_removed_better_r": 20,
+        "delta_r2_removed_minus_full": 0.0007,
+        "delta_mae_removed_minus_full": -0.008,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 59,
+        "task": "motor",
+        "cope": 18,
+        "name": "neg_RH",
+        "label": "motor cope18 neg_RH",
+        "median_r_without": 0.65106,
+        "r_ci95_without": [
+          0.64429,
+          0.658537
+        ],
+        "r2_without": 0.423837,
+        "mae_without": 12.482323,
+        "hi_lo_formula_without": 62.9302,
+        "hi_lo_empirical_without": 71.6667,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0005,
+        "delta_r_ci95": [
+          0.0002,
+          0.001
+        ],
+        "n_reps_removed_better_r": 20,
+        "delta_r2_removed_minus_full": 0.0007,
+        "delta_mae_removed_minus_full": -0.007,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 64,
+        "task": "motor",
+        "cope": 23,
+        "name": "AVG-LH",
+        "label": "motor cope23 AVG-LH",
+        "median_r_without": 0.651374,
+        "r_ci95_without": [
+          0.644244,
+          0.658636
+        ],
+        "r2_without": 0.424187,
+        "mae_without": 12.47737,
+        "hi_lo_formula_without": 62.9378,
+        "hi_lo_empirical_without": 71.9271,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0005,
+        "delta_r_ci95": [
+          0.0001,
+          0.0007
+        ],
+        "n_reps_removed_better_r": 20,
+        "delta_r2_removed_minus_full": 0.0007,
+        "delta_mae_removed_minus_full": -0.008,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 75,
+        "task": "emotion",
+        "cope": 2,
+        "name": "SHAPES",
+        "label": "emotion cope2 SHAPES",
+        "median_r_without": 0.651376,
+        "r_ci95_without": [
+          0.644392,
+          0.65823
+        ],
+        "r2_without": 0.424256,
+        "mae_without": 12.472784,
+        "hi_lo_formula_without": 62.93785,
+        "hi_lo_empirical_without": 71.9792,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0006,
+        "delta_r_ci95": [
+          -0.0001,
+          0.001
+        ],
+        "n_reps_removed_better_r": 18,
+        "delta_r2_removed_minus_full": 0.0008,
+        "delta_mae_removed_minus_full": -0.014,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 78,
+        "task": "emotion",
+        "cope": 5,
+        "name": "neg_SHAPES",
+        "label": "emotion cope5 neg_SHAPES",
+        "median_r_without": 0.651376,
+        "r_ci95_without": [
+          0.644392,
+          0.65823
+        ],
+        "r2_without": 0.424256,
+        "mae_without": 12.472784,
+        "hi_lo_formula_without": 62.93785,
+        "hi_lo_empirical_without": 71.9792,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0006,
+        "delta_r_ci95": [
+          -0.0001,
+          0.001
+        ],
+        "n_reps_removed_better_r": 18,
+        "delta_r2_removed_minus_full": 0.0008,
+        "delta_mae_removed_minus_full": -0.014,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 9,
+        "task": "wm",
+        "cope": 10,
+        "name": "0BK",
+        "label": "wm cope10 0BK",
+        "median_r_without": 0.651368,
+        "r_ci95_without": [
+          0.644435,
+          0.658249
+        ],
+        "r2_without": 0.424238,
+        "mae_without": 12.475618,
+        "hi_lo_formula_without": 62.93765,
+        "hi_lo_empirical_without": 71.9792,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0007,
+        "delta_r_ci95": [
+          -0.0003,
+          0.0008
+        ],
+        "n_reps_removed_better_r": 18,
+        "delta_r2_removed_minus_full": 0.0009,
+        "delta_mae_removed_minus_full": -0.01,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 12,
+        "task": "wm",
+        "cope": 13,
+        "name": "neg_0BK",
+        "label": "wm cope13 neg_0BK",
+        "median_r_without": 0.651368,
+        "r_ci95_without": [
+          0.644435,
+          0.658249
+        ],
+        "r2_without": 0.424238,
+        "mae_without": 12.475618,
+        "hi_lo_formula_without": 62.93765,
+        "hi_lo_empirical_without": 71.9792,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0007,
+        "delta_r_ci95": [
+          -0.0003,
+          0.0008
+        ],
+        "n_reps_removed_better_r": 18,
+        "delta_r2_removed_minus_full": 0.0009,
+        "delta_mae_removed_minus_full": -0.01,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 54,
+        "task": "motor",
+        "cope": 13,
+        "name": "T-AVG",
+        "label": "motor cope13 T-AVG",
+        "median_r_without": 0.651608,
+        "r_ci95_without": [
+          0.644255,
+          0.658422
+        ],
+        "r2_without": 0.424537,
+        "mae_without": 12.476478,
+        "hi_lo_formula_without": 62.9434,
+        "hi_lo_empirical_without": 71.8229,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0007,
+        "delta_r_ci95": [
+          -0.0001,
+          0.0011
+        ],
+        "n_reps_removed_better_r": 19,
+        "delta_r2_removed_minus_full": 0.0009,
+        "delta_mae_removed_minus_full": -0.009,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 67,
+        "task": "motor",
+        "cope": 26,
+        "name": "AVG-T",
+        "label": "motor cope26 AVG-T",
+        "median_r_without": 0.651608,
+        "r_ci95_without": [
+          0.644255,
+          0.658422
+        ],
+        "r2_without": 0.424537,
+        "mae_without": 12.476478,
+        "hi_lo_formula_without": 62.9434,
+        "hi_lo_empirical_without": 71.8229,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0007,
+        "delta_r_ci95": [
+          -0.0001,
+          0.0011
+        ],
+        "n_reps_removed_better_r": 19,
+        "delta_r2_removed_minus_full": 0.0009,
+        "delta_mae_removed_minus_full": -0.009,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 5,
+        "task": "wm",
+        "cope": 6,
+        "name": "0BK_FACE",
+        "label": "wm cope6 0BK_FACE",
+        "median_r_without": 0.651632,
+        "r_ci95_without": [
+          0.644681,
+          0.658343
+        ],
+        "r2_without": 0.424602,
+        "mae_without": 12.475783,
+        "hi_lo_formula_without": 62.944,
+        "hi_lo_empirical_without": 71.7708,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0008,
+        "delta_r_ci95": [
+          -0.0001,
+          0.0013
+        ],
+        "n_reps_removed_better_r": 18,
+        "delta_r2_removed_minus_full": 0.0011,
+        "delta_mae_removed_minus_full": -0.013,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 82,
+        "task": "gambling",
+        "cope": 3,
+        "name": "PUNISH-REWARD",
+        "label": "gambling cope3 PUNISH-REWARD",
+        "median_r_without": 0.651726,
+        "r_ci95_without": [
+          0.644935,
+          0.658801
+        ],
+        "r2_without": 0.424716,
+        "mae_without": 12.466902,
+        "hi_lo_formula_without": 62.94625,
+        "hi_lo_empirical_without": 71.7708,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0009,
+        "delta_r_ci95": [
+          0.0006,
+          0.0022
+        ],
+        "n_reps_removed_better_r": 20,
+        "delta_r2_removed_minus_full": 0.0012,
+        "delta_mae_removed_minus_full": -0.02,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 85,
+        "task": "gambling",
+        "cope": 6,
+        "name": "REWARD-PUNISH",
+        "label": "gambling cope6 REWARD-PUNISH",
+        "median_r_without": 0.651726,
+        "r_ci95_without": [
+          0.644935,
+          0.658801
+        ],
+        "r2_without": 0.424716,
+        "mae_without": 12.466902,
+        "hi_lo_formula_without": 62.94625,
+        "hi_lo_empirical_without": 71.7708,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0009,
+        "delta_r_ci95": [
+          0.0006,
+          0.0022
+        ],
+        "n_reps_removed_better_r": 20,
+        "delta_r2_removed_minus_full": 0.0012,
+        "delta_mae_removed_minus_full": -0.02,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 7,
+        "task": "wm",
+        "cope": 8,
+        "name": "0BK_TOOL",
+        "label": "wm cope8 0BK_TOOL",
+        "median_r_without": 0.651711,
+        "r_ci95_without": [
+          0.644688,
+          0.658519
+        ],
+        "r2_without": 0.424698,
+        "mae_without": 12.467828,
+        "hi_lo_formula_without": 62.9459,
+        "hi_lo_empirical_without": 71.875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.001,
+        "delta_r_ci95": [
+          -0.0002,
+          0.0012
+        ],
+        "n_reps_removed_better_r": 17,
+        "delta_r2_removed_minus_full": 0.0012,
+        "delta_mae_removed_minus_full": -0.017,
+        "interval_excludes_zero": false,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 44,
+        "task": "motor",
+        "cope": 3,
+        "name": "LH",
+        "label": "motor cope3 LH",
+        "median_r_without": 0.651875,
+        "r_ci95_without": [
+          0.644696,
+          0.658751
+        ],
+        "r2_without": 0.424912,
+        "mae_without": 12.476841,
+        "hi_lo_formula_without": 62.94985,
+        "hi_lo_empirical_without": 71.8229,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.001,
+        "delta_r_ci95": [
+          0.0002,
+          0.0012
+        ],
+        "n_reps_removed_better_r": 20,
+        "delta_r2_removed_minus_full": 0.0013,
+        "delta_mae_removed_minus_full": -0.009,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 57,
+        "task": "motor",
+        "cope": 16,
+        "name": "neg_LH",
+        "label": "motor cope16 neg_LH",
+        "median_r_without": 0.651875,
+        "r_ci95_without": [
+          0.644696,
+          0.658751
+        ],
+        "r2_without": 0.424912,
+        "mae_without": 12.476841,
+        "hi_lo_formula_without": 62.94985,
+        "hi_lo_empirical_without": 71.8229,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.001,
+        "delta_r_ci95": [
+          0.0002,
+          0.0012
+        ],
+        "n_reps_removed_better_r": 20,
+        "delta_r2_removed_minus_full": 0.0013,
+        "delta_mae_removed_minus_full": -0.009,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 36,
+        "task": "social",
+        "cope": 1,
+        "name": "RANDOM",
+        "label": "social cope1 RANDOM",
+        "median_r_without": 0.652037,
+        "r_ci95_without": [
+          0.644641,
+          0.658982
+        ],
+        "r2_without": 0.425103,
+        "mae_without": 12.467465,
+        "hi_lo_formula_without": 62.9537,
+        "hi_lo_empirical_without": 71.875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0011,
+        "delta_r_ci95": [
+          0.0005,
+          0.0015
+        ],
+        "n_reps_removed_better_r": 20,
+        "delta_r2_removed_minus_full": 0.0014,
+        "delta_mae_removed_minus_full": -0.021,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      },
+      {
+        "index": 39,
+        "task": "social",
+        "cope": 4,
+        "name": "neg_RANDOM",
+        "label": "social cope4 neg_RANDOM",
+        "median_r_without": 0.652037,
+        "r_ci95_without": [
+          0.644641,
+          0.658982
+        ],
+        "r2_without": 0.425103,
+        "mae_without": 12.467465,
+        "hi_lo_formula_without": 62.9537,
+        "hi_lo_empirical_without": 71.875,
+        "alpha_median": 10000.0,
+        "delta_r_removed_minus_full": 0.0011,
+        "delta_r_ci95": [
+          0.0005,
+          0.0015
+        ],
+        "n_reps_removed_better_r": 20,
+        "delta_r2_removed_minus_full": 0.0014,
+        "delta_mae_removed_minus_full": -0.021,
+        "interval_excludes_zero": true,
+        "carries_signal_by_point_rule": false,
+        "carries_signal_by_interval": false
+      }
+    ]
+  },
+  "lean_form": {
+    "meta": {
+      "model": "lean_loo_selected",
+      "description": "Ridge on the subset of contrasts that carry signal by leave-one-contrast-out on the full 86-contrast set (removal lowered median r); contrasts whose removal had delta r >= 0 dropped.",
+      "atlas": "schaefer1000",
+      "selection_rule": "For each contrast, remove its 998 parcel features and refit ridge on the remaining 85 contrasts with identical folds/covariates/preprocessing/inner alpha tuning. Contrast carries signal if median paired delta r (removed minus full) < 0; adds nothing if delta >= 0. Intervals are paired 95% percentile intervals over 20 split designs; interval_excludes_zero and carries_signal_by_interval are reported as sensitivity checks.",
+      "selection_was_post_hoc_same_splits": true,
+      "n_contrasts_selected": 31,
+      "n_contrasts_dropped": 55,
+      "n_features": 30938,
+      "selected_contrasts": [
+        {
+          "index": 0,
+          "task": "wm",
+          "cope": 1,
+          "name": "2BK_BODY",
+          "label": "wm cope1 2BK_BODY"
+        },
+        {
+          "index": 1,
+          "task": "wm",
+          "cope": 2,
+          "name": "2BK_FACE",
+          "label": "wm cope2 2BK_FACE"
+        },
+        {
+          "index": 3,
+          "task": "wm",
+          "cope": 4,
+          "name": "2BK_TOOL",
+          "label": "wm cope4 2BK_TOOL"
+        },
+        {
+          "index": 4,
+          "task": "wm",
+          "cope": 5,
+          "name": "0BK_BODY",
+          "label": "wm cope5 0BK_BODY"
+        },
+        {
+          "index": 6,
+          "task": "wm",
+          "cope": 7,
+          "name": "0BK_PLACE",
+          "label": "wm cope7 0BK_PLACE"
+        },
+        {
+          "index": 8,
+          "task": "wm",
+          "cope": 9,
+          "name": "2BK",
+          "label": "wm cope9 2BK"
+        },
+        {
+          "index": 10,
+          "task": "wm",
+          "cope": 11,
+          "name": "2BK-0BK",
+          "label": "wm cope11 2BK-0BK"
+        },
+        {
+          "index": 11,
+          "task": "wm",
+          "cope": 12,
+          "name": "neg_2BK",
+          "label": "wm cope12 neg_2BK"
+        },
+        {
+          "index": 13,
+          "task": "wm",
+          "cope": 14,
+          "name": "0BK-2BK",
+          "label": "wm cope14 0BK-2BK"
+        },
+        {
+          "index": 18,
+          "task": "wm",
+          "cope": 19,
+          "name": "BODY-AVG",
+          "label": "wm cope19 BODY-AVG"
+        },
+        {
+          "index": 19,
+          "task": "wm",
+          "cope": 20,
+          "name": "FACE-AVG",
+          "label": "wm cope20 FACE-AVG"
+        },
+        {
+          "index": 20,
+          "task": "wm",
+          "cope": 21,
+          "name": "PLACE-AVG",
+          "label": "wm cope21 PLACE-AVG"
+        },
+        {
+          "index": 26,
+          "task": "wm",
+          "cope": 27,
+          "name": "AVG-BODY",
+          "label": "wm cope27 AVG-BODY"
+        },
+        {
+          "index": 27,
+          "task": "wm",
+          "cope": 28,
+          "name": "AVG-FACE",
+          "label": "wm cope28 AVG-FACE"
+        },
+        {
+          "index": 28,
+          "task": "wm",
+          "cope": 29,
+          "name": "AVG-PLACE",
+          "label": "wm cope29 AVG-PLACE"
+        },
+        {
+          "index": 31,
+          "task": "relational",
+          "cope": 2,
+          "name": "REL",
+          "label": "relational cope2 REL"
+        },
+        {
+          "index": 32,
+          "task": "relational",
+          "cope": 3,
+          "name": "MATCH-REL",
+          "label": "relational cope3 MATCH-REL"
+        },
+        {
+          "index": 33,
+          "task": "relational",
+          "cope": 4,
+          "name": "REL-MATCH",
+          "label": "relational cope4 REL-MATCH"
+        },
+        {
+          "index": 35,
+          "task": "relational",
+          "cope": 6,
+          "name": "neg_REL",
+          "label": "relational cope6 neg_REL"
+        },
+        {
+          "index": 37,
+          "task": "social",
+          "cope": 2,
+          "name": "TOM",
+          "label": "social cope2 TOM"
+        },
+        {
+          "index": 40,
+          "task": "social",
+          "cope": 5,
+          "name": "neg_TOM",
+          "label": "social cope5 neg_TOM"
+        },
+        {
+          "index": 49,
+          "task": "motor",
+          "cope": 8,
+          "name": "CUE-AVG",
+          "label": "motor cope8 CUE-AVG"
+        },
+        {
+          "index": 52,
+          "task": "motor",
+          "cope": 11,
+          "name": "RF-AVG",
+          "label": "motor cope11 RF-AVG"
+        },
+        {
+          "index": 62,
+          "task": "motor",
+          "cope": 21,
+          "name": "AVG-CUE",
+          "label": "motor cope21 AVG-CUE"
+        },
+        {
+          "index": 65,
+          "task": "motor",
+          "cope": 24,
+          "name": "AVG-RF",
+          "label": "motor cope24 AVG-RF"
+        },
+        {
+          "index": 68,
+          "task": "language",
+          "cope": 1,
+          "name": "MATH",
+          "label": "language cope1 MATH"
+        },
+        {
+          "index": 69,
+          "task": "language",
+          "cope": 2,
+          "name": "STORY",
+          "label": "language cope2 STORY"
+        },
+        {
+          "index": 70,
+          "task": "language",
+          "cope": 3,
+          "name": "MATH-STORY",
+          "label": "language cope3 MATH-STORY"
+        },
+        {
+          "index": 71,
+          "task": "language",
+          "cope": 4,
+          "name": "STORY-MATH",
+          "label": "language cope4 STORY-MATH"
+        },
+        {
+          "index": 72,
+          "task": "language",
+          "cope": 5,
+          "name": "neg_MATH",
+          "label": "language cope5 neg_MATH"
+        },
+        {
+          "index": 73,
+          "task": "language",
+          "cope": 6,
+          "name": "neg_STORY",
+          "label": "language cope6 neg_STORY"
+        }
+      ],
+      "dropped_contrasts": [
+        {
+          "index": 2,
+          "task": "wm",
+          "cope": 3,
+          "name": "2BK_PLACE",
+          "label": "wm cope3 2BK_PLACE"
+        },
+        {
+          "index": 5,
+          "task": "wm",
+          "cope": 6,
+          "name": "0BK_FACE",
+          "label": "wm cope6 0BK_FACE"
+        },
+        {
+          "index": 7,
+          "task": "wm",
+          "cope": 8,
+          "name": "0BK_TOOL",
+          "label": "wm cope8 0BK_TOOL"
+        },
+        {
+          "index": 9,
+          "task": "wm",
+          "cope": 10,
+          "name": "0BK",
+          "label": "wm cope10 0BK"
+        },
+        {
+          "index": 12,
+          "task": "wm",
+          "cope": 13,
+          "name": "neg_0BK",
+          "label": "wm cope13 neg_0BK"
+        },
+        {
+          "index": 14,
+          "task": "wm",
+          "cope": 15,
+          "name": "BODY",
+          "label": "wm cope15 BODY"
+        },
+        {
+          "index": 15,
+          "task": "wm",
+          "cope": 16,
+          "name": "FACE",
+          "label": "wm cope16 FACE"
+        },
+        {
+          "index": 16,
+          "task": "wm",
+          "cope": 17,
+          "name": "PLACE",
+          "label": "wm cope17 PLACE"
+        },
+        {
+          "index": 17,
+          "task": "wm",
+          "cope": 18,
+          "name": "TOOL",
+          "label": "wm cope18 TOOL"
+        },
+        {
+          "index": 21,
+          "task": "wm",
+          "cope": 22,
+          "name": "TOOL-AVG",
+          "label": "wm cope22 TOOL-AVG"
+        },
+        {
+          "index": 22,
+          "task": "wm",
+          "cope": 23,
+          "name": "neg_BODY",
+          "label": "wm cope23 neg_BODY"
+        },
+        {
+          "index": 23,
+          "task": "wm",
+          "cope": 24,
+          "name": "neg_FACE",
+          "label": "wm cope24 neg_FACE"
+        },
+        {
+          "index": 24,
+          "task": "wm",
+          "cope": 25,
+          "name": "neg_PLACE",
+          "label": "wm cope25 neg_PLACE"
+        },
+        {
+          "index": 25,
+          "task": "wm",
+          "cope": 26,
+          "name": "neg_TOOL",
+          "label": "wm cope26 neg_TOOL"
+        },
+        {
+          "index": 29,
+          "task": "wm",
+          "cope": 30,
+          "name": "AVG-TOOL",
+          "label": "wm cope30 AVG-TOOL"
+        },
+        {
+          "index": 30,
+          "task": "relational",
+          "cope": 1,
+          "name": "MATCH",
+          "label": "relational cope1 MATCH"
+        },
+        {
+          "index": 34,
+          "task": "relational",
+          "cope": 5,
+          "name": "neg_MATCH",
+          "label": "relational cope5 neg_MATCH"
+        },
+        {
+          "index": 36,
+          "task": "social",
+          "cope": 1,
+          "name": "RANDOM",
+          "label": "social cope1 RANDOM"
+        },
+        {
+          "index": 38,
+          "task": "social",
+          "cope": 3,
+          "name": "RANDOM-TOM",
+          "label": "social cope3 RANDOM-TOM"
+        },
+        {
+          "index": 39,
+          "task": "social",
+          "cope": 4,
+          "name": "neg_RANDOM",
+          "label": "social cope4 neg_RANDOM"
+        },
+        {
+          "index": 41,
+          "task": "social",
+          "cope": 6,
+          "name": "TOM-RANDOM",
+          "label": "social cope6 TOM-RANDOM"
+        },
+        {
+          "index": 42,
+          "task": "motor",
+          "cope": 1,
+          "name": "CUE",
+          "label": "motor cope1 CUE"
+        },
+        {
+          "index": 43,
+          "task": "motor",
+          "cope": 2,
+          "name": "LF",
+          "label": "motor cope2 LF"
+        },
+        {
+          "index": 44,
+          "task": "motor",
+          "cope": 3,
+          "name": "LH",
+          "label": "motor cope3 LH"
+        },
+        {
+          "index": 45,
+          "task": "motor",
+          "cope": 4,
+          "name": "RF",
+          "label": "motor cope4 RF"
+        },
+        {
+          "index": 46,
+          "task": "motor",
+          "cope": 5,
+          "name": "RH",
+          "label": "motor cope5 RH"
+        },
+        {
+          "index": 47,
+          "task": "motor",
+          "cope": 6,
+          "name": "T",
+          "label": "motor cope6 T"
+        },
+        {
+          "index": 48,
+          "task": "motor",
+          "cope": 7,
+          "name": "AVG",
+          "label": "motor cope7 AVG"
+        },
+        {
+          "index": 50,
+          "task": "motor",
+          "cope": 9,
+          "name": "LF-AVG",
+          "label": "motor cope9 LF-AVG"
+        },
+        {
+          "index": 51,
+          "task": "motor",
+          "cope": 10,
+          "name": "LH-AVG",
+          "label": "motor cope10 LH-AVG"
+        },
+        {
+          "index": 53,
+          "task": "motor",
+          "cope": 12,
+          "name": "RH-AVG",
+          "label": "motor cope12 RH-AVG"
+        },
+        {
+          "index": 54,
+          "task": "motor",
+          "cope": 13,
+          "name": "T-AVG",
+          "label": "motor cope13 T-AVG"
+        },
+        {
+          "index": 55,
+          "task": "motor",
+          "cope": 14,
+          "name": "neg_CUE",
+          "label": "motor cope14 neg_CUE"
+        },
+        {
+          "index": 56,
+          "task": "motor",
+          "cope": 15,
+          "name": "neg_LF",
+          "label": "motor cope15 neg_LF"
+        },
+        {
+          "index": 57,
+          "task": "motor",
+          "cope": 16,
+          "name": "neg_LH",
+          "label": "motor cope16 neg_LH"
+        },
+        {
+          "index": 58,
+          "task": "motor",
+          "cope": 17,
+          "name": "neg_RF",
+          "label": "motor cope17 neg_RF"
+        },
+        {
+          "index": 59,
+          "task": "motor",
+          "cope": 18,
+          "name": "neg_RH",
+          "label": "motor cope18 neg_RH"
+        },
+        {
+          "index": 60,
+          "task": "motor",
+          "cope": 19,
+          "name": "neg_T",
+          "label": "motor cope19 neg_T"
+        },
+        {
+          "index": 61,
+          "task": "motor",
+          "cope": 20,
+          "name": "neg_AVG",
+          "label": "motor cope20 neg_AVG"
+        },
+        {
+          "index": 63,
+          "task": "motor",
+          "cope": 22,
+          "name": "AVG-LF",
+          "label": "motor cope22 AVG-LF"
+        },
+        {
+          "index": 64,
+          "task": "motor",
+          "cope": 23,
+          "name": "AVG-LH",
+          "label": "motor cope23 AVG-LH"
+        },
+        {
+          "index": 66,
+          "task": "motor",
+          "cope": 25,
+          "name": "AVG-RH",
+          "label": "motor cope25 AVG-RH"
+        },
+        {
+          "index": 67,
+          "task": "motor",
+          "cope": 26,
+          "name": "AVG-T",
+          "label": "motor cope26 AVG-T"
+        },
+        {
+          "index": 74,
+          "task": "emotion",
+          "cope": 1,
+          "name": "FACES",
+          "label": "emotion cope1 FACES"
+        },
+        {
+          "index": 75,
+          "task": "emotion",
+          "cope": 2,
+          "name": "SHAPES",
+          "label": "emotion cope2 SHAPES"
+        },
+        {
+          "index": 76,
+          "task": "emotion",
+          "cope": 3,
+          "name": "FACES-SHAPES",
+          "label": "emotion cope3 FACES-SHAPES"
+        },
+        {
+          "index": 77,
+          "task": "emotion",
+          "cope": 4,
+          "name": "neg_FACES",
+          "label": "emotion cope4 neg_FACES"
+        },
+        {
+          "index": 78,
+          "task": "emotion",
+          "cope": 5,
+          "name": "neg_SHAPES",
+          "label": "emotion cope5 neg_SHAPES"
+        },
+        {
+          "index": 79,
+          "task": "emotion",
+          "cope": 6,
+          "name": "SHAPES-FACES",
+          "label": "emotion cope6 SHAPES-FACES"
+        },
+        {
+          "index": 80,
+          "task": "gambling",
+          "cope": 1,
+          "name": "PUNISH",
+          "label": "gambling cope1 PUNISH"
+        },
+        {
+          "index": 81,
+          "task": "gambling",
+          "cope": 2,
+          "name": "REWARD",
+          "label": "gambling cope2 REWARD"
+        },
+        {
+          "index": 82,
+          "task": "gambling",
+          "cope": 3,
+          "name": "PUNISH-REWARD",
+          "label": "gambling cope3 PUNISH-REWARD"
+        },
+        {
+          "index": 83,
+          "task": "gambling",
+          "cope": 4,
+          "name": "neg_PUNISH",
+          "label": "gambling cope4 neg_PUNISH"
+        },
+        {
+          "index": 84,
+          "task": "gambling",
+          "cope": 5,
+          "name": "neg_REWARD",
+          "label": "gambling cope5 neg_REWARD"
+        },
+        {
+          "index": 85,
+          "task": "gambling",
+          "cope": 6,
+          "name": "REWARD-PUNISH",
+          "label": "gambling cope6 REWARD-PUNISH"
+        }
+      ]
+    },
+    "paired": {
+      "lean_vs_baseline_exp11_7": {
+        "label": "lean_loo_selected - baseline_exp11_7",
+        "n_paired_reps": 20,
+        "median_r_a": 0.6444,
+        "median_r_b": 0.679,
+        "median_delta_r_b_minus_a": 0.0362,
+        "delta_r_ci95": [
+          0.0254,
+          0.0447
+        ],
+        "n_reps_b_better_r": 20,
+        "median_delta_r2_b_minus_a": 0.0504,
+        "median_delta_mae_b_minus_a": -0.373
+      },
+      "lean_vs_full_all_contrasts": {
+        "label": "lean_loo_selected - full_all_contrasts",
+        "n_paired_reps": 20,
+        "median_r_a": 0.6507,
+        "median_r_b": 0.679,
+        "median_delta_r_b_minus_a": 0.0288,
+        "delta_r_ci95": [
+          0.0234,
+          0.0327
+        ],
+        "n_reps_b_better_r": 20,
+        "median_delta_r2_b_minus_a": 0.0381,
+        "median_delta_mae_b_minus_a": -0.451
+      }
+    }
+  },
+  "caveats": [
+    "Single cohort (HCP Young Adult, n=960 all-7-task-complete); no cross-cohort or best-in-literature record claim.",
+    "All intervals are paired split-design intervals over 20 family-batch-grouped folds of the same subjects, not subject-sampling or external-validation intervals.",
+    "LOO contrast selection and the lean refit use the same 20 split designs and data; the lean estimate is post-selection and optimistic, not an independent validation.",
+    "The 86-contrast set is highly collinear: many contrasts are sign reversals or linear combinations of others; individual LOO deltas are small and should not be read as unique biological importance.",
+    "86 LOO comparisons and multiple model comparisons are exploratory and not multiplicity-adjusted; per-contrast intervals excluding zero are nominal.",
+    "The family NNLS stack uses one ridge per task family over all family contrasts; the stack weights are learned on inner-OOF scores only, but the model is still one of several exploratory variants tested here.",
+    "Same covariates as Experiment 11 (age, sex, 7 task motion) so the paired comparison holds; no rest motion was used and the pure task+rest stack was not rerun in this chat.",
+    "The family-disjoint split designs come from the public Brainmarks batch file; exact leave-one-family-out is not available from restricted pedigree IDs."
+  ]
+}

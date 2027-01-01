@@ -1,0 +1,999 @@
+{
+  "meta": {
+    "experiment": "Experiment 13 lean form (a) - leave-one-contrast-out selected ridge",
+    "n": 960,
+    "n_reps": 20,
+    "seed": 20261231,
+    "reference_baseline_family10_r": 0.6444,
+    "paired": {
+      "lean_vs_baseline_exp11_7": {
+        "label": "lean_loo_selected - baseline_exp11_7",
+        "n_paired_reps": 20,
+        "median_r_a": 0.6444,
+        "median_r_b": 0.679,
+        "median_delta_r_b_minus_a": 0.0362,
+        "delta_r_ci95": [
+          0.0254,
+          0.0447
+        ],
+        "n_reps_b_better_r": 20,
+        "median_delta_r2_b_minus_a": 0.0504,
+        "median_delta_mae_b_minus_a": -0.373
+      },
+      "lean_vs_full_all_contrasts": {
+        "label": "lean_loo_selected - full_all_contrasts",
+        "n_paired_reps": 20,
+        "median_r_a": 0.6507,
+        "median_r_b": 0.679,
+        "median_delta_r_b_minus_a": 0.0288,
+        "delta_r_ci95": [
+          0.0234,
+          0.0327
+        ],
+        "n_reps_b_better_r": 20,
+        "median_delta_r2_b_minus_a": 0.0381,
+        "median_delta_mae_b_minus_a": -0.451
+      }
+    },
+    "runtime_s": 65.9,
+    "note": "Aggregate-only JSON; selection used the same 20 split designs, so the lean estimate is post-selection and not independent validation."
+  },
+  "models": {
+    "lean_loo_selected": {
+      "meta": {
+        "model": "lean_loo_selected",
+        "description": "Ridge on the subset of contrasts that carry signal by leave-one-contrast-out on the full 86-contrast set (removal lowered median r); contrasts whose removal had delta r >= 0 dropped.",
+        "atlas": "schaefer1000",
+        "selection_rule": "For each contrast, remove its 998 parcel features and refit ridge on the remaining 85 contrasts with identical folds/covariates/preprocessing/inner alpha tuning. Contrast carries signal if median paired delta r (removed minus full) < 0; adds nothing if delta >= 0. Intervals are paired 95% percentile intervals over 20 split designs; interval_excludes_zero and carries_signal_by_interval are reported as sensitivity checks.",
+        "selection_was_post_hoc_same_splits": true,
+        "n_contrasts_selected": 31,
+        "n_contrasts_dropped": 55,
+        "n_features": 30938,
+        "selected_contrasts": [
+          {
+            "index": 0,
+            "task": "wm",
+            "cope": 1,
+            "name": "2BK_BODY",
+            "label": "wm cope1 2BK_BODY"
+          },
+          {
+            "index": 1,
+            "task": "wm",
+            "cope": 2,
+            "name": "2BK_FACE",
+            "label": "wm cope2 2BK_FACE"
+          },
+          {
+            "index": 3,
+            "task": "wm",
+            "cope": 4,
+            "name": "2BK_TOOL",
+            "label": "wm cope4 2BK_TOOL"
+          },
+          {
+            "index": 4,
+            "task": "wm",
+            "cope": 5,
+            "name": "0BK_BODY",
+            "label": "wm cope5 0BK_BODY"
+          },
+          {
+            "index": 6,
+            "task": "wm",
+            "cope": 7,
+            "name": "0BK_PLACE",
+            "label": "wm cope7 0BK_PLACE"
+          },
+          {
+            "index": 8,
+            "task": "wm",
+            "cope": 9,
+            "name": "2BK",
+            "label": "wm cope9 2BK"
+          },
+          {
+            "index": 10,
+            "task": "wm",
+            "cope": 11,
+            "name": "2BK-0BK",
+            "label": "wm cope11 2BK-0BK"
+          },
+          {
+            "index": 11,
+            "task": "wm",
+            "cope": 12,
+            "name": "neg_2BK",
+            "label": "wm cope12 neg_2BK"
+          },
+          {
+            "index": 13,
+            "task": "wm",
+            "cope": 14,
+            "name": "0BK-2BK",
+            "label": "wm cope14 0BK-2BK"
+          },
+          {
+            "index": 18,
+            "task": "wm",
+            "cope": 19,
+            "name": "BODY-AVG",
+            "label": "wm cope19 BODY-AVG"
+          },
+          {
+            "index": 19,
+            "task": "wm",
+            "cope": 20,
+            "name": "FACE-AVG",
+            "label": "wm cope20 FACE-AVG"
+          },
+          {
+            "index": 20,
+            "task": "wm",
+            "cope": 21,
+            "name": "PLACE-AVG",
+            "label": "wm cope21 PLACE-AVG"
+          },
+          {
+            "index": 26,
+            "task": "wm",
+            "cope": 27,
+            "name": "AVG-BODY",
+            "label": "wm cope27 AVG-BODY"
+          },
+          {
+            "index": 27,
+            "task": "wm",
+            "cope": 28,
+            "name": "AVG-FACE",
+            "label": "wm cope28 AVG-FACE"
+          },
+          {
+            "index": 28,
+            "task": "wm",
+            "cope": 29,
+            "name": "AVG-PLACE",
+            "label": "wm cope29 AVG-PLACE"
+          },
+          {
+            "index": 31,
+            "task": "relational",
+            "cope": 2,
+            "name": "REL",
+            "label": "relational cope2 REL"
+          },
+          {
+            "index": 32,
+            "task": "relational",
+            "cope": 3,
+            "name": "MATCH-REL",
+            "label": "relational cope3 MATCH-REL"
+          },
+          {
+            "index": 33,
+            "task": "relational",
+            "cope": 4,
+            "name": "REL-MATCH",
+            "label": "relational cope4 REL-MATCH"
+          },
+          {
+            "index": 35,
+            "task": "relational",
+            "cope": 6,
+            "name": "neg_REL",
+            "label": "relational cope6 neg_REL"
+          },
+          {
+            "index": 37,
+            "task": "social",
+            "cope": 2,
+            "name": "TOM",
+            "label": "social cope2 TOM"
+          },
+          {
+            "index": 40,
+            "task": "social",
+            "cope": 5,
+            "name": "neg_TOM",
+            "label": "social cope5 neg_TOM"
+          },
+          {
+            "index": 49,
+            "task": "motor",
+            "cope": 8,
+            "name": "CUE-AVG",
+            "label": "motor cope8 CUE-AVG"
+          },
+          {
+            "index": 52,
+            "task": "motor",
+            "cope": 11,
+            "name": "RF-AVG",
+            "label": "motor cope11 RF-AVG"
+          },
+          {
+            "index": 62,
+            "task": "motor",
+            "cope": 21,
+            "name": "AVG-CUE",
+            "label": "motor cope21 AVG-CUE"
+          },
+          {
+            "index": 65,
+            "task": "motor",
+            "cope": 24,
+            "name": "AVG-RF",
+            "label": "motor cope24 AVG-RF"
+          },
+          {
+            "index": 68,
+            "task": "language",
+            "cope": 1,
+            "name": "MATH",
+            "label": "language cope1 MATH"
+          },
+          {
+            "index": 69,
+            "task": "language",
+            "cope": 2,
+            "name": "STORY",
+            "label": "language cope2 STORY"
+          },
+          {
+            "index": 70,
+            "task": "language",
+            "cope": 3,
+            "name": "MATH-STORY",
+            "label": "language cope3 MATH-STORY"
+          },
+          {
+            "index": 71,
+            "task": "language",
+            "cope": 4,
+            "name": "STORY-MATH",
+            "label": "language cope4 STORY-MATH"
+          },
+          {
+            "index": 72,
+            "task": "language",
+            "cope": 5,
+            "name": "neg_MATH",
+            "label": "language cope5 neg_MATH"
+          },
+          {
+            "index": 73,
+            "task": "language",
+            "cope": 6,
+            "name": "neg_STORY",
+            "label": "language cope6 neg_STORY"
+          }
+        ],
+        "dropped_contrasts": [
+          {
+            "index": 2,
+            "task": "wm",
+            "cope": 3,
+            "name": "2BK_PLACE",
+            "label": "wm cope3 2BK_PLACE"
+          },
+          {
+            "index": 5,
+            "task": "wm",
+            "cope": 6,
+            "name": "0BK_FACE",
+            "label": "wm cope6 0BK_FACE"
+          },
+          {
+            "index": 7,
+            "task": "wm",
+            "cope": 8,
+            "name": "0BK_TOOL",
+            "label": "wm cope8 0BK_TOOL"
+          },
+          {
+            "index": 9,
+            "task": "wm",
+            "cope": 10,
+            "name": "0BK",
+            "label": "wm cope10 0BK"
+          },
+          {
+            "index": 12,
+            "task": "wm",
+            "cope": 13,
+            "name": "neg_0BK",
+            "label": "wm cope13 neg_0BK"
+          },
+          {
+            "index": 14,
+            "task": "wm",
+            "cope": 15,
+            "name": "BODY",
+            "label": "wm cope15 BODY"
+          },
+          {
+            "index": 15,
+            "task": "wm",
+            "cope": 16,
+            "name": "FACE",
+            "label": "wm cope16 FACE"
+          },
+          {
+            "index": 16,
+            "task": "wm",
+            "cope": 17,
+            "name": "PLACE",
+            "label": "wm cope17 PLACE"
+          },
+          {
+            "index": 17,
+            "task": "wm",
+            "cope": 18,
+            "name": "TOOL",
+            "label": "wm cope18 TOOL"
+          },
+          {
+            "index": 21,
+            "task": "wm",
+            "cope": 22,
+            "name": "TOOL-AVG",
+            "label": "wm cope22 TOOL-AVG"
+          },
+          {
+            "index": 22,
+            "task": "wm",
+            "cope": 23,
+            "name": "neg_BODY",
+            "label": "wm cope23 neg_BODY"
+          },
+          {
+            "index": 23,
+            "task": "wm",
+            "cope": 24,
+            "name": "neg_FACE",
+            "label": "wm cope24 neg_FACE"
+          },
+          {
+            "index": 24,
+            "task": "wm",
+            "cope": 25,
+            "name": "neg_PLACE",
+            "label": "wm cope25 neg_PLACE"
+          },
+          {
+            "index": 25,
+            "task": "wm",
+            "cope": 26,
+            "name": "neg_TOOL",
+            "label": "wm cope26 neg_TOOL"
+          },
+          {
+            "index": 29,
+            "task": "wm",
+            "cope": 30,
+            "name": "AVG-TOOL",
+            "label": "wm cope30 AVG-TOOL"
+          },
+          {
+            "index": 30,
+            "task": "relational",
+            "cope": 1,
+            "name": "MATCH",
+            "label": "relational cope1 MATCH"
+          },
+          {
+            "index": 34,
+            "task": "relational",
+            "cope": 5,
+            "name": "neg_MATCH",
+            "label": "relational cope5 neg_MATCH"
+          },
+          {
+            "index": 36,
+            "task": "social",
+            "cope": 1,
+            "name": "RANDOM",
+            "label": "social cope1 RANDOM"
+          },
+          {
+            "index": 38,
+            "task": "social",
+            "cope": 3,
+            "name": "RANDOM-TOM",
+            "label": "social cope3 RANDOM-TOM"
+          },
+          {
+            "index": 39,
+            "task": "social",
+            "cope": 4,
+            "name": "neg_RANDOM",
+            "label": "social cope4 neg_RANDOM"
+          },
+          {
+            "index": 41,
+            "task": "social",
+            "cope": 6,
+            "name": "TOM-RANDOM",
+            "label": "social cope6 TOM-RANDOM"
+          },
+          {
+            "index": 42,
+            "task": "motor",
+            "cope": 1,
+            "name": "CUE",
+            "label": "motor cope1 CUE"
+          },
+          {
+            "index": 43,
+            "task": "motor",
+            "cope": 2,
+            "name": "LF",
+            "label": "motor cope2 LF"
+          },
+          {
+            "index": 44,
+            "task": "motor",
+            "cope": 3,
+            "name": "LH",
+            "label": "motor cope3 LH"
+          },
+          {
+            "index": 45,
+            "task": "motor",
+            "cope": 4,
+            "name": "RF",
+            "label": "motor cope4 RF"
+          },
+          {
+            "index": 46,
+            "task": "motor",
+            "cope": 5,
+            "name": "RH",
+            "label": "motor cope5 RH"
+          },
+          {
+            "index": 47,
+            "task": "motor",
+            "cope": 6,
+            "name": "T",
+            "label": "motor cope6 T"
+          },
+          {
+            "index": 48,
+            "task": "motor",
+            "cope": 7,
+            "name": "AVG",
+            "label": "motor cope7 AVG"
+          },
+          {
+            "index": 50,
+            "task": "motor",
+            "cope": 9,
+            "name": "LF-AVG",
+            "label": "motor cope9 LF-AVG"
+          },
+          {
+            "index": 51,
+            "task": "motor",
+            "cope": 10,
+            "name": "LH-AVG",
+            "label": "motor cope10 LH-AVG"
+          },
+          {
+            "index": 53,
+            "task": "motor",
+            "cope": 12,
+            "name": "RH-AVG",
+            "label": "motor cope12 RH-AVG"
+          },
+          {
+            "index": 54,
+            "task": "motor",
+            "cope": 13,
+            "name": "T-AVG",
+            "label": "motor cope13 T-AVG"
+          },
+          {
+            "index": 55,
+            "task": "motor",
+            "cope": 14,
+            "name": "neg_CUE",
+            "label": "motor cope14 neg_CUE"
+          },
+          {
+            "index": 56,
+            "task": "motor",
+            "cope": 15,
+            "name": "neg_LF",
+            "label": "motor cope15 neg_LF"
+          },
+          {
+            "index": 57,
+            "task": "motor",
+            "cope": 16,
+            "name": "neg_LH",
+            "label": "motor cope16 neg_LH"
+          },
+          {
+            "index": 58,
+            "task": "motor",
+            "cope": 17,
+            "name": "neg_RF",
+            "label": "motor cope17 neg_RF"
+          },
+          {
+            "index": 59,
+            "task": "motor",
+            "cope": 18,
+            "name": "neg_RH",
+            "label": "motor cope18 neg_RH"
+          },
+          {
+            "index": 60,
+            "task": "motor",
+            "cope": 19,
+            "name": "neg_T",
+            "label": "motor cope19 neg_T"
+          },
+          {
+            "index": 61,
+            "task": "motor",
+            "cope": 20,
+            "name": "neg_AVG",
+            "label": "motor cope20 neg_AVG"
+          },
+          {
+            "index": 63,
+            "task": "motor",
+            "cope": 22,
+            "name": "AVG-LF",
+            "label": "motor cope22 AVG-LF"
+          },
+          {
+            "index": 64,
+            "task": "motor",
+            "cope": 23,
+            "name": "AVG-LH",
+            "label": "motor cope23 AVG-LH"
+          },
+          {
+            "index": 66,
+            "task": "motor",
+            "cope": 25,
+            "name": "AVG-RH",
+            "label": "motor cope25 AVG-RH"
+          },
+          {
+            "index": 67,
+            "task": "motor",
+            "cope": 26,
+            "name": "AVG-T",
+            "label": "motor cope26 AVG-T"
+          },
+          {
+            "index": 74,
+            "task": "emotion",
+            "cope": 1,
+            "name": "FACES",
+            "label": "emotion cope1 FACES"
+          },
+          {
+            "index": 75,
+            "task": "emotion",
+            "cope": 2,
+            "name": "SHAPES",
+            "label": "emotion cope2 SHAPES"
+          },
+          {
+            "index": 76,
+            "task": "emotion",
+            "cope": 3,
+            "name": "FACES-SHAPES",
+            "label": "emotion cope3 FACES-SHAPES"
+          },
+          {
+            "index": 77,
+            "task": "emotion",
+            "cope": 4,
+            "name": "neg_FACES",
+            "label": "emotion cope4 neg_FACES"
+          },
+          {
+            "index": 78,
+            "task": "emotion",
+            "cope": 5,
+            "name": "neg_SHAPES",
+            "label": "emotion cope5 neg_SHAPES"
+          },
+          {
+            "index": 79,
+            "task": "emotion",
+            "cope": 6,
+            "name": "SHAPES-FACES",
+            "label": "emotion cope6 SHAPES-FACES"
+          },
+          {
+            "index": 80,
+            "task": "gambling",
+            "cope": 1,
+            "name": "PUNISH",
+            "label": "gambling cope1 PUNISH"
+          },
+          {
+            "index": 81,
+            "task": "gambling",
+            "cope": 2,
+            "name": "REWARD",
+            "label": "gambling cope2 REWARD"
+          },
+          {
+            "index": 82,
+            "task": "gambling",
+            "cope": 3,
+            "name": "PUNISH-REWARD",
+            "label": "gambling cope3 PUNISH-REWARD"
+          },
+          {
+            "index": 83,
+            "task": "gambling",
+            "cope": 4,
+            "name": "neg_PUNISH",
+            "label": "gambling cope4 neg_PUNISH"
+          },
+          {
+            "index": 84,
+            "task": "gambling",
+            "cope": 5,
+            "name": "neg_REWARD",
+            "label": "gambling cope5 neg_REWARD"
+          },
+          {
+            "index": 85,
+            "task": "gambling",
+            "cope": 6,
+            "name": "REWARD-PUNISH",
+            "label": "gambling cope6 REWARD-PUNISH"
+          }
+        ]
+      },
+      "summary": {
+        "n": 960,
+        "n_features": 30938,
+        "n_reps": 20,
+        "r": {
+          "median": 0.679004,
+          "q25": 0.677389,
+          "q75": 0.683028,
+          "min": 0.672988,
+          "max": 0.689186,
+          "mean": 0.680017,
+          "ci95_low": 0.673079,
+          "ci95_high": 0.688322
+        },
+        "r2": {
+          "median": 0.460871,
+          "q25": 0.458595,
+          "q75": 0.466265,
+          "min": 0.452733,
+          "max": 0.474972,
+          "mean": 0.462276
+        },
+        "mae": {
+          "median": 12.07557,
+          "q25": 11.960979,
+          "q75": 12.103702,
+          "min": 11.900369,
+          "max": 12.16818,
+          "mean": 12.03748
+        },
+        "hi_lo_formula": {
+          "median": 63.6128,
+          "q25": 63.5727,
+          "q75": 63.713025,
+          "min": 63.4639,
+          "max": 63.8674,
+          "mean": 63.638305
+        },
+        "hi_lo_empirical": {
+          "median": 73.33335,
+          "q25": 73.09895,
+          "q75": 73.77605,
+          "min": 72.6042,
+          "max": 74.2708,
+          "mean": 73.37501
+        },
+        "within_10": {
+          "median": 46.875,
+          "q25": 46.510425,
+          "q75": 47.239575,
+          "min": 45.2083,
+          "max": 47.6042,
+          "mean": 46.744795
+        },
+        "within_15": {
+          "median": 66.9792,
+          "q25": 66.406225,
+          "q75": 67.317725,
+          "min": 65.9375,
+          "max": 68.4375,
+          "mean": 66.942705
+        },
+        "pred_sd": {
+          "median": 13.8507,
+          "q25": 13.7637,
+          "q75": 13.949975,
+          "min": 13.476,
+          "max": 14.1083,
+          "mean": 13.839315
+        },
+        "n_splits_r_gt_020": 20,
+        "n_splits_r_gt_000": 20,
+        "n_splits_r_ge_050": 20,
+        "runtime_s": 65.9
+      },
+      "alpha_summary": {
+        "n_folds": 200,
+        "median": 1000.0,
+        "mean": 3340.0,
+        "most_common": 1000.0,
+        "most_common_fraction": 0.74,
+        "counts": {
+          "1000.0": 148,
+          "10000.0": 52
+        }
+      },
+      "replicates": [
+        {
+          "r": 0.673569,
+          "r2": 0.453337,
+          "mae": 12.102569,
+          "hi_lo_formula": 63.4782,
+          "hi_lo_empirical": 72.8125,
+          "within_10": 46.6667,
+          "within_15": 65.9375,
+          "pred_sd": 13.8659,
+          "rep": 0
+        },
+        {
+          "r": 0.679382,
+          "r2": 0.461554,
+          "mae": 12.080095,
+          "hi_lo_formula": 63.6222,
+          "hi_lo_empirical": 73.125,
+          "within_10": 45.2083,
+          "within_15": 67.2917,
+          "pred_sd": 13.7017,
+          "rep": 1
+        },
+        {
+          "r": 0.689186,
+          "r2": 0.474972,
+          "mae": 11.907108,
+          "hi_lo_formula": 63.8674,
+          "hi_lo_empirical": 74.2708,
+          "within_10": 46.9792,
+          "within_15": 68.0208,
+          "pred_sd": 13.875,
+          "rep": 2
+        },
+        {
+          "r": 0.687367,
+          "r2": 0.472382,
+          "mae": 11.900369,
+          "hi_lo_formula": 63.8217,
+          "hi_lo_empirical": 73.8542,
+          "within_10": 47.5,
+          "within_15": 67.6042,
+          "pred_sd": 13.9861,
+          "rep": 3
+        },
+        {
+          "r": 0.678626,
+          "r2": 0.460188,
+          "mae": 12.081373,
+          "hi_lo_formula": 63.6034,
+          "hi_lo_empirical": 73.2292,
+          "within_10": 46.0417,
+          "within_15": 67.3958,
+          "pred_sd": 14.018,
+          "rep": 4
+        },
+        {
+          "r": 0.677754,
+          "r2": 0.459184,
+          "mae": 12.110494,
+          "hi_lo_formula": 63.5818,
+          "hi_lo_empirical": 72.6042,
+          "within_10": 45.5208,
+          "within_15": 67.0833,
+          "pred_sd": 13.852,
+          "rep": 5
+        },
+        {
+          "r": 0.67318,
+          "r2": 0.452966,
+          "mae": 12.16818,
+          "hi_lo_formula": 63.4686,
+          "hi_lo_empirical": 73.4375,
+          "within_10": 46.5625,
+          "within_15": 67.0833,
+          "pred_sd": 13.7662,
+          "rep": 6
+        },
+        {
+          "r": 0.683023,
+          "r2": 0.466156,
+          "mae": 11.971104,
+          "hi_lo_formula": 63.7129,
+          "hi_lo_empirical": 73.9583,
+          "within_10": 47.1875,
+          "within_15": 66.9792,
+          "pred_sd": 14.1083,
+          "rep": 7
+        },
+        {
+          "r": 0.677694,
+          "r2": 0.459224,
+          "mae": 12.107101,
+          "hi_lo_formula": 63.5803,
+          "hi_lo_empirical": 73.75,
+          "within_10": 45.625,
+          "within_15": 66.875,
+          "pred_sd": 13.7433,
+          "rep": 8
+        },
+        {
+          "r": 0.67747,
+          "r2": 0.458711,
+          "mae": 12.079005,
+          "hi_lo_formula": 63.5747,
+          "hi_lo_empirical": 73.8542,
+          "within_10": 46.6667,
+          "within_15": 67.6042,
+          "pred_sd": 13.945,
+          "rep": 9
+        },
+        {
+          "r": 0.676185,
+          "r2": 0.457071,
+          "mae": 12.142546,
+          "hi_lo_formula": 63.5429,
+          "hi_lo_empirical": 73.125,
+          "within_10": 47.3958,
+          "within_15": 66.0417,
+          "pred_sd": 13.8494,
+          "rep": 10
+        },
+        {
+          "r": 0.683535,
+          "r2": 0.467185,
+          "mae": 11.946687,
+          "hi_lo_formula": 63.7257,
+          "hi_lo_empirical": 72.9167,
+          "within_10": 46.7708,
+          "within_15": 66.9792,
+          "pred_sd": 13.7562,
+          "rep": 11
+        },
+        {
+          "r": 0.672988,
+          "r2": 0.452733,
+          "mae": 12.134408,
+          "hi_lo_formula": 63.4639,
+          "hi_lo_empirical": 73.2292,
+          "within_10": 46.5625,
+          "within_15": 67.0833,
+          "pred_sd": 13.7969,
+          "rep": 12
+        },
+        {
+          "r": 0.686837,
+          "r2": 0.471453,
+          "mae": 11.937023,
+          "hi_lo_formula": 63.8084,
+          "hi_lo_empirical": 73.8542,
+          "within_10": 47.0833,
+          "within_15": 66.875,
+          "pred_sd": 13.476,
+          "rep": 13
+        },
+        {
+          "r": 0.679672,
+          "r2": 0.461735,
+          "mae": 12.047839,
+          "hi_lo_formula": 63.6294,
+          "hi_lo_empirical": 73.125,
+          "within_10": 46.9792,
+          "within_15": 66.25,
+          "pred_sd": 13.9678,
+          "rep": 14
+        },
+        {
+          "r": 0.677148,
+          "r2": 0.458245,
+          "mae": 12.072958,
+          "hi_lo_formula": 63.5667,
+          "hi_lo_empirical": 72.8125,
+          "within_10": 47.1875,
+          "within_15": 65.9375,
+          "pred_sd": 13.9286,
+          "rep": 15
+        },
+        {
+          "r": 0.68282,
+          "r2": 0.466174,
+          "mae": 11.933783,
+          "hi_lo_formula": 63.7078,
+          "hi_lo_empirical": 73.5417,
+          "within_10": 47.5,
+          "within_15": 68.4375,
+          "pred_sd": 13.5707,
+          "rep": 16
+        },
+        {
+          "r": 0.683043,
+          "r2": 0.466537,
+          "mae": 11.983025,
+          "hi_lo_formula": 63.7134,
+          "hi_lo_empirical": 73.5417,
+          "within_10": 47.6042,
+          "within_15": 66.4583,
+          "pred_sd": 13.7863,
+          "rep": 17
+        },
+        {
+          "r": 0.682849,
+          "r2": 0.466113,
+          "mae": 11.965743,
+          "hi_lo_formula": 63.7086,
+          "hi_lo_empirical": 73.4375,
+          "within_10": 47.5,
+          "within_15": 66.1458,
+          "pred_sd": 13.9649,
+          "rep": 18
+        },
+        {
+          "r": 0.67801,
+          "r2": 0.459605,
+          "mae": 12.078181,
+          "hi_lo_formula": 63.5881,
+          "hi_lo_empirical": 73.0208,
+          "within_10": 46.3542,
+          "within_15": 66.7708,
+          "pred_sd": 13.828,
+          "rep": 19
+        }
+      ]
+    }
+  },
+  "paired": {
+    "lean_vs_baseline_exp11_7": {
+      "label": "lean_loo_selected - baseline_exp11_7",
+      "n_paired_reps": 20,
+      "median_r_a": 0.6444,
+      "median_r_b": 0.679,
+      "median_delta_r_b_minus_a": 0.0362,
+      "delta_r_ci95": [
+        0.0254,
+        0.0447
+      ],
+      "n_reps_b_better_r": 20,
+      "median_delta_r2_b_minus_a": 0.0504,
+      "median_delta_mae_b_minus_a": -0.373
+    },
+    "lean_vs_full_all_contrasts": {
+      "label": "lean_loo_selected - full_all_contrasts",
+      "n_paired_reps": 20,
+      "median_r_a": 0.6507,
+      "median_r_b": 0.679,
+      "median_delta_r_b_minus_a": 0.0288,
+      "delta_r_ci95": [
+        0.0234,
+        0.0327
+      ],
+      "n_reps_b_better_r": 20,
+      "median_delta_r2_b_minus_a": 0.0381,
+      "median_delta_mae_b_minus_a": -0.451
+    }
+  }
+}

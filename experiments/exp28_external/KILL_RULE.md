@@ -1,15 +1,23 @@
-# Experiment 28 kill rule (written before any download)
+# Experiment 28 kill rule (amended by owner decision, 2027-01-01)
 
-Date: 2027-01-01. Owner standard: new data before new methods.
+Date first written: 2027-01-01, before any download. Amended: 2027-01-01, after the HTTP audit found no eligible cohort.
 
-An eligible external cohort must meet ALL FOUR conditions:
-1. At least 200 usable subjects (with usable target, age, sex and complete rest + task BOLD).
-2. Full-scale IQ as a continuous score (not a short fluid test, not a narrow raw Raven range).
-3. BOLD already in MNI space or fMRIPrep-style preprocessed derivatives that can supply fixed Schaefer-200/1000 parcels.
-4. Licence open to this lab (CC0 or equivalent, no data use agreement that blocks us; HCP-Aging is blocked: terms need an institutional email).
+## Original rule (still the record rule)
+An eligible cohort for a RECORD claim needs all four:
+1. At least 200 usable subjects.
+2. Full-scale IQ as a continuous score.
+3. BOLD already in MNI space or fMRIPrep-style derivatives that can supply fixed Schaefer-200/1000 parcels.
+4. Licence open to this lab (CC0 or equivalent; HCP-Aging is blocked).
 
-Rule: audit over HTTP first (file listings, sizes, phenotype tables). Do NOT download raw data for any cohort that fails. If no cohort meets all four, stop and report which condition each failed.
+## Owner amendment
+- Full-scale IQ stays required for any record claim.
+- A general-intelligence total score may be used for a TRANSFER test only.
+- Every result must be labelled by its own target name (for example "IST total intelligence" or "Raven raw score"). Never call it IQ.
+- A transfer test asks whether the fixed-parcel models carry to new people and scanners. A named intelligence total answers that.
 
-Planned checks: NKI-Rockland (OpenNeuro ds000030), NKI-RS-wide, and any OpenNeuro or other dataset with full-scale IQ and 7 or more tasks.
-
-If one cohort passes: download only rest + task derivatives needed, run the exp25 fixed-parcel test (Schaefer-200/1000 task scores, rest score, within-cohort ceiling, stack rebuilt on the cohort's own folds, bootstrap CI, paired fresh-seed comparison to the single-scale base), report r against the r = 0.68 bar with a label: record, tie, replication or dead end. I will not test this lab's own method weights to pick a winner; the pre-specified base is the Schaefer-1000 task score.
+## Consequence
+- ds003097 AOMIC-ID1000 (CC0, 928 participants, fMRIPrep derivatives in MNI, target `IST_intelligence_total`) passes the amended transfer rule: at least 200 usable subjects, continuous named intelligence total, MNI-space fMRIPrep derivatives, open licence.
+- ds002790 AOMIC-PIOP1 (CC0, 226 participants, fMRIPrep derivatives in MNI, target `raven_score`) passes the amended transfer rule as a second, smaller check.
+- Neither test can set the HCP record. Record claims still need full-scale IQ. Results are labelled as transfer tests on the named target and compared with the r = 0.68 bar.
+- Run the same fixed-parcel models as exp25: Schaefer-200 task score, Schaefer-1000 task score, Schaefer-200 rest score, 86-contrast score where the task set allows (not applicable here: AOMIC has 3-5 tasks, not the HCP seven-task battery), within-cohort ceiling, stack rebuilt on the cohort's own folds, 20 fresh 6-fold splits, 1,000-resample bootstrap CI, paired fresh-seed comparison to the single-scale base (Schaefer-1000 task).
+- Keep the download lean: only fMRIPrep BOLD derivatives and phenotype columns needed. Log progress per subject and save one part per subject so a stop does not lose work.

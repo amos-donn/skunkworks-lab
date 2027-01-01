@@ -1,0 +1,43 @@
+name: Publish Experiment 17 fresh-seed results
+
+on:
+  push:
+    paths:
+      - exp17_freshseeds_ready.txt
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download, verify and extract bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL -A 'Mozilla/5.0' -o /tmp/exp17_freshseeds_bundle.tar.xz "https://knukworks-lab-5wmjsg-preview.freebuff.site/exp17_freshseeds_bundle_tmp.tar.xz"
+          echo "f9fce9035d3b3afd84e26c413b17de975666eb6c08afb6f06dfad0977a11c3c0  /tmp/exp17_freshseeds_bundle.tar.xz" | sha256sum -c -
+          tar -xJf /tmp/exp17_freshseeds_bundle.tar.xz -C .
+      - name: Refresh site and notebook sections
+        run: |
+          set -euo pipefail
+          python3 experiments/exp17_freshseeds/exp17_freshseeds_site_update.py
+          python3 experiments/exp17_freshseeds/exp17_freshseeds_notebook_update.py
+      - name: Commit results, record update, site and notebook
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/exp17_freshseeds/exp17_freshseeds_common.py experiments/exp17_freshseeds/exp17_freshseeds_run.py experiments/exp17_freshseeds/exp17_freshseeds_aggregate.py experiments/exp17_freshseeds/exp17_freshseeds_site_update.py experiments/exp17_freshseeds/exp17_freshseeds_notebook_update.py experiments/results/exp17_freshseeds_results.json site/public/exp17_freshseeds_results.json site/public/index.html notebook/LAB_NOTEBOOK.md
+          git pull --rebase --autostash origin main
+          git commit -m "Add Experiment 17 fresh-seed validation results, record update, site section and notebook entry [skip ci]"
+          git push origin main
+      - name: Remove publish trigger and workflow
+        run: |
+          set -euo pipefail
+          git rm -q -f exp17_freshseeds_ready.txt .github/workflows/exp17_freshseeds_publish.yml
+          git commit -m "Remove exp17 fresh-seed publish trigger [skip ci]"
+          git push origin main

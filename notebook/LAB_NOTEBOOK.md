@@ -2902,3 +2902,129 @@ Median across the 5 random site-grouped 6-fold designs. The 95% CI columns are s
 - **Experiment 6 complete: nonlinear and compact-feature negative.** RBF kernel ridge, gradient boosting and a small MLP did not beat the fixed linear ridge on either dataset; elastic net edged above ridge on ABIDE I CC200 only (0.2633 vs 0.2527) but lost on ABIDE II HCP2016 (0.3407 vs 0.3906). The compact interpretable feature set carried weaker signal. No model reached r >= 0.50, 65% high/low accuracy or the 90% goal.
 - **Next focus remains the target and the data.** Longer or repeated scans, better IQ measurement and richer brain features are needed. Experiment 5 showed that 6-minute ABIDE reliability limits observed r to about 0.25 to 0.35; stronger model classes do not remove that limit.
 - **External replication stays queued.** Recheck the best pre-registered recipe on an independent cohort with repeated scans; ABIDE II remains the strongest result and test-retest had only 18 pairs.
+
+<!-- EXP24GT_NOTE_START -->
+## Experiment 24 - Subject-similarity gating and CPM node-strength input
+
+**Date:** 2027-01-01. **Status:** complete. **Cohort:** exact exp20/exp17 HCP Young Adult, n = 960. **Seeds:** the same 20 fresh family-batch-grouped split designs (20270103 + 1000*r; 10 folds; inner 4-fold subject-unique tuning). **Paired against:** 0.6802 seven-input stack. **Record line:** unchanged at 0.6802. **Aggregate-only JSON:** `experiments/results/exp24_gate_results.json`.
+
+### Plain answer
+
+- Gating local experts: median r = 0.6771 [95% CI 0.6696, 0.6835]; paired delta vs 0.6802 = -0.0026 [-0.0046, +0.0004], 1/20 seeds improved; delta R2 = -0.0074; delta MAE = +0.072. Stack8 with CPM node-strength input: median r = 0.6802 [95% CI 0.6706, 0.6853]; paired delta vs 0.6802 = +0.0000 [-0.0000, +0.0000], 0/20 seeds improved (19/20 tied; 1/20 lower by 0.00003 or less); delta R2 = +0.0000; delta MAE = +0.000. CPM score alone median r = 0.4194 [95% CI 0.3975, 0.4367]; recomputed stack7 median r = 0.6802 (exp20 published 0.6802). Gating width: chosen grid counts {'0.25': 0, '0.5': 7, '0.75': 14, '1.0': 10, '1.5': 7, '2.0': 7, '3.0': 0, '4.0': 0, '6.0': 0, '8.0': 0, '12.0': 0, '16.0': 155}; median chosen width = 16.00x median pairwise connectivity distance (Q25-Q75 16.00-16.00; h median = 11.8384); 155/200 outer folds chose the top grid value 16x, where inner MSE was nearly flat; gate effective N median 48.0. CPM input weight in stack8: median 0.0000, mean 0.0000, nonzero 0.5% of folds (1/200). Neither change helps: subject-similarity gating and the CPM node-strength input do not beat the 0.6802 record with a fresh-seed paired interval above zero; the record stays 0.6802. The honest ceiling for this HCP Young Adult dataset is about r = 0.68 with these open task, rest and 86-contrast features: the 0.6802 record (and the 0.6799 stack at n=979 in exp23) stands.
+- **One-line verdict:** Neither change helps: subject-similarity gating and the CPM node-strength input do not beat the 0.6802 record with a fresh-seed paired interval above zero; the record stays 0.6802.
+- **Honest ceiling:** The honest ceiling for this HCP Young Adult dataset is about r = 0.68 with these open task, rest and 86-contrast features: the 0.6802 record (and the 0.6799 stack at n=979 in exp23) stands.
+- **Needs from the owner:** No action on the record. HCP Young Adult is saturated on sample size (exp23) and on these feature and model changes. To test whether accuracy above about r = 0.68 is possible, a larger external cohort behind a data agreement is needed, with preprocessed MNI BOLD or fMRIPrep derivatives, resting and working-memory task runs, full-scale IQ, and more than one site/scanner.
+
+### 1. Data, validation and protocol
+
+- **Cohort and splits:** exact 960-subject exp20/exp17 HCP Young Adult cohort, same features and same 20 fresh family-batch-grouped split designs as exp20. Recomputed stack7 matches the published 0.6802 result on every seed: median r = 0.6802; paired delta vs exp20 = +0.0000 [+0.0000, +0.0000] (0/20 first-named better; excludes zero: False).
+- **Schaefer-400 rest extraction:** no Schaefer-400 resting FC cache existed, so exact-S3 Schaefer-200 and Schaefer-400 rest edges were streamed for all 960 subjects from four cleaned MSMAll ICA-FIX runs (raw images not kept). Extracted Schaefer-200 edges reproduce the cached exp20 matrix: raw max abs 0.0; row-z max abs 0.0; validation_ok = True (n = 960).
+- **Change 1 — subject-similarity gating:** connectivity space is exact-S3 Schaefer-200 resting FC row-z (19,900 edges) with mean squared edge difference. 48 local weighted-ridge experts (free intercept, fixed ridge alpha 1.0) have centres chosen deterministically by farthest-point sampling of training subjects (training medoid first). Each expert is weighted toward training subjects near its centre with a Gaussian in connectivity distance; a test subject is predicted by the Gaussian similarity-gated average of expert predictions. Features are the seven base inputs plus the full stack7 score (8 features). Neighbourhood width is tuned from 12 values (0.25-16x median pairwise RMS edge difference) by inner 4-fold subject-unique CV inside each outer-training fold only; no outer-test target enters.
+- **Change 2 — CPM-style edge selection:** resting FC at Schaefer-200 (19,900 edges) and Schaefer-400 (79,800 edges) is residualised on age, sex and seven task motions with training coefficients. In each outer-training fold, positive and negative networks are selected separately by Pearson correlation with the residualised target at two-sided p<0.01 (threshold fixed, not tuned). Node strength is the sum of selected residualised edge values incident to each parcel, separately for 200 positive, 200 negative, 400 positive and 400 negative networks (1,200 features, standardised on training rows). A nested ridge score on these features (inner 4-fold subject-unique alpha tuning) is one extra stack input (stack8). Outer-test CPM scores select edges on outer-training rows only; the outer-training OOF CPM score used to tune alpha and fit the stack re-selects edges inside each inner fold on inner-training rows only.
+
+### 2. Results on the 20 fresh seeds
+
+| Model | Median r [95% CI] | R² median | MAE median (IQ pts) |
+| --- | --- | --- | --- |
+| Recomputed stack7 (five scales + rest + 86-contrast) | 0.6802 [0.6706, 0.6853] | 0.4619 | 11.916 |
+| Change 1: subject-similarity gated local experts | 0.6771 [0.6696, 0.6835] | 0.4537 | 11.987 |
+| Change 2: CPM node-strength score alone | 0.4194 [0.3975, 0.4367] | 0.1734 | 14.751 |
+| Stack8 (seven inputs + CPM node-strength input) | 0.6802 [0.6706, 0.6853] | 0.4619 | 11.916 |
+
+### 3. Paired fresh-seed comparisons against 0.6802
+
+Delta r, delta R² and delta MAE are first named config minus second named config, paired on the same 20 fresh seeds. Intervals are the 2.5th-97.5th percentiles of the 20 paired deltas. Seeds improved counts seeds where the first named config has higher r.
+
+| Comparison | Median Δr | Paired 95% interval | Seeds improved | Excludes zero | ΔR² | ΔMAE |
+| --- | --- | --- | --- | --- | --- | --- |
+| Gating local experts minus exp20 0.6802 | -0.0026 | [-0.0046, +0.0004] | 1/20 | no | -0.0074 | +0.072 |
+| Stack8 (+CPM input) minus exp20 0.6802 | +0.0000 | [-0.0000, +0.0000] | 0/20 | no | +0.0000 | +0.000 |
+| CPM score alone minus exp20 0.6802 | -0.2577 | [-0.2835, -0.2477] | 0/20 | yes | -0.2864 | +2.809 |
+| Recomputed stack7 minus exp20 0.6802 (sanity) | +0.0000 | [+0.0000, +0.0000] | 0/20 | no | +0.0000 | +0.000 |
+| Gating minus recomputed stack7 | -0.0026 | [-0.0046, +0.0004] | 1/20 | no | -0.0074 | +0.072 |
+| Stack8 minus gating | +0.0026 | [-0.0004, +0.0046] | 19/20 | no | +0.0074 | -0.072 |
+
+### 4. Weights, chosen width and CPM selection
+
+**Gating expert weights** (standardised features; expert coefficient median and mean within fold, then across 200 outer folds):
+
+| Gating feature | Median expert coef | Mean expert coef | Q25–Q75 of median | Median of mean coef |
+| --- | --- | --- | --- | --- |
+| schaefer100_task | 0.9551 | 0.9601 | 0.9230–1.0025 | 0.9552 |
+| schaefer200_task | 1.4290 | 1.4178 | 1.3502–1.4790 | 1.4293 |
+| schaefer400_task | 1.4827 | 1.4866 | 1.4433–1.5333 | 1.4840 |
+| schaefer600_task | 1.4213 | 1.4245 | 1.3637–1.4859 | 1.4213 |
+| schaefer1000_task | 1.6244 | 1.6335 | 1.5758–1.7045 | 1.6253 |
+| rest_block_exact_s3_schaefer200 | 1.6813 | 1.6812 | 1.5788–1.7737 | 1.6813 |
+| full86_contrast | 2.2609 | 2.2660 | 2.1955–2.3538 | 2.2610 |
+| full_stack7_score | 2.1012 | 2.0976 | 2.0533–2.1320 | 2.1012 |
+| intercept | 114.234 | 114.216 | — | — |
+
+**Chosen neighbourhood width** (multiplier of median pairwise RMS edge difference; tuned on inner folds only):
+
+| Width grid multiplier | Median chosen multiplier | Outer folds choosing | Share of 200 folds |
+| --- | --- | --- | --- |
+| 0.25× | 16.00× | 0 | 0.0% |
+| 0.5× | — | 7 | 3.5% |
+| 0.75× | — | 14 | 7.0% |
+| 1× | — | 10 | 5.0% |
+| 1.5× | — | 7 | 3.5% |
+| 2× | — | 7 | 3.5% |
+| 3× | — | 0 | 0.0% |
+| 4× | — | 0 | 0.0% |
+| 6× | — | 0 | 0.0% |
+| 8× | — | 0 | 0.0% |
+| 12× | — | 0 | 0.0% |
+| 16× | — | 155 | 77.5% |
+
+Chosen width summary: median 16.00x (Q25-Q75 16.00-16.00; range 0.50-16.00x); chosen h median 11.8384 (Q25-Q75 11.8384-11.8384); gate effective N median 48.0 (Q25-Q75 48.0-48.0); max gate weight median 0.021.
+
+**Stack8 NNLS weights** (200 outer folds; CPM node strength is the new input):
+
+| Stack8 input | Median weight | Mean | Q25–Q75 | Nonzero | ≥0.05 | ≥0.10 |
+| --- | --- | --- | --- | --- | --- | --- |
+| schaefer100_task | 0.0000 | 0.0000 | 0.0000–0.0000 | 0.0% | 0.0% | 0.0% |
+| schaefer200_task | 0.0153 | 0.0679 | 0.0000–0.1292 | 57.5% | 41.0% | 31.5% |
+| schaefer400_task | 0.1135 | 0.1288 | 0.0000–0.2024 | 72.0% | 58.0% | 53.0% |
+| schaefer600_task | 0.0000 | 0.0106 | 0.0000–0.0000 | 10.5% | 7.0% | 4.5% |
+| schaefer1000_task | 0.2202 | 0.2391 | 0.1162–0.3690 | 93.0% | 87.0% | 80.0% |
+| rest_block_exact_s3_schaefer200 | 0.2407 | 0.2397 | 0.2116–0.2632 | 100.0% | 100.0% | 100.0% |
+| full86_contrast | 0.5062 | 0.5105 | 0.4725–0.5616 | 100.0% | 100.0% | 100.0% |
+| cpm_node_strength | 0.0000 | 0.0000 | 0.0000–0.0000 | 0.5% | 0.0% | 0.0% |
+| intercept | -22.334 | -22.448 | — | — | — | — |
+
+- **CPM input weight:** median 0.0000, mean 0.0000, nonzero in 0.5% of 200 outer folds; at least 0.05 in 0.0% and at least 0.10 in 0.0%.
+- **CPM node-strength score:** 1200 features (200 positive, 200 negative, 400 positive, 400 negative); edge-selection two-sided p threshold 0.01; inner edge selection: each inner fold selects its own edges on inner-training rows only. Ridge alpha median 1e+04 (Q25-Q75 1e+04-1e+04).
+
+**CPM selected edges per outer-training fold** (outer-test score edges):
+
+| Network | Median selected edges | Mean | Q25–Q75 | Min–max |
+| --- | --- | --- | --- | --- |
+| schaefer200 positive | 1087 | 1089.0 | 960–1207 | 733–1550 |
+| schaefer200 negative | 1326 | 1337.6 | 1171–1480 | 932–1877 |
+| schaefer400 positive | 3738 | 3763.0 | 3264–4211 | 2374–5401 |
+| schaefer400 negative | 4602 | 4641.5 | 3998–5175 | 3086–6737 |
+
+### 5. Record decision and verdict
+
+- **Record set:** NO. Rule: record changes only if a fresh-seed paired 95% interval against 0.6802 is above zero; if both qualify, higher median r is used
+- **Record line:** before 0.6802; after 0.6802.
+- **Intervals above zero:** gating False (excludes zero: False); stack8 False (excludes zero: False); qualifying models: []; winner: None.
+- **What was found:** Gating local experts: median r = 0.6771 [95% CI 0.6696, 0.6835]; paired delta vs 0.6802 = -0.0026 [-0.0046, +0.0004], 1/20 seeds improved; delta R2 = -0.0074; delta MAE = +0.072. Stack8 with CPM node-strength input: median r = 0.6802 [95% CI 0.6706, 0.6853]; paired delta vs 0.6802 = +0.0000 [-0.0000, +0.0000], 0/20 seeds improved (19/20 tied; 1/20 lower by 0.00003 or less); delta R2 = +0.0000; delta MAE = +0.000. CPM score alone median r = 0.4194 [95% CI 0.3975, 0.4367]; recomputed stack7 median r = 0.6802 (exp20 published 0.6802). Gating width: chosen grid counts {'0.25': 0, '0.5': 7, '0.75': 14, '1.0': 10, '1.5': 7, '2.0': 7, '3.0': 0, '4.0': 0, '6.0': 0, '8.0': 0, '12.0': 0, '16.0': 155}; median chosen width = 16.00x median pairwise connectivity distance (Q25-Q75 16.00-16.00; h median = 11.8384); 155/200 outer folds chose the top grid value 16x, where inner MSE was nearly flat; gate effective N median 48.0. CPM input weight in stack8: median 0.0000, mean 0.0000, nonzero 0.5% of folds (1/200). Neither change helps: subject-similarity gating and the CPM node-strength input do not beat the 0.6802 record with a fresh-seed paired interval above zero; the record stays 0.6802. The honest ceiling for this HCP Young Adult dataset is about r = 0.68 with these open task, rest and 86-contrast features: the 0.6802 record (and the 0.6799 stack at n=979 in exp23) stands.
+- **Needs from the owner:** No action on the record. HCP Young Adult is saturated on sample size (exp23) and on these feature and model changes. To test whether accuracy above about r = 0.68 is possible, a larger external cohort behind a data agreement is needed, with preprocessed MNI BOLD or fMRIPrep derivatives, resting and working-memory task runs, full-scale IQ, and more than one site/scanner.
+
+### 6. Caveats
+
+- One cohort only (HCP Young Adult, 960 all-7-task-complete subjects); no external or out-of-site claim.
+- Gating uses exact-S3 Schaefer-200 rest connectivity as the subject-similarity space and 48 training-set local experts with fixed ridge alpha 1.0; only the neighbourhood width is tuned on inner folds. Local experts use the seven base scores plus the stack7 score as features.
+- Gating width selection hit the upper edge of the pre-set grid: 155 of 200 outer folds chose 16x median pairwise connectivity distance; the other 45 folds chose 0.5-2x. Inner MSE was nearly flat across wider values, so 16x is a boundary/near-tie choice; widths above 16x were not tested. Gated predictions still fell below stack7.
+- CPM stack8 input weight was zero in 199 of 200 outer folds; the single nonzero weight was 0.0045. Stack8 OOF predictions are identical to stack7 in 19 of 20 seeds; in the remaining seed one fold differs by at most 0.09 IQ points and its seed r is lower by 0.00003.
+- CPM uses a pre-specified two-sided edge-selection threshold p<0.01 at both 200 and 400 scales; the threshold is not tuned. Node strength combines positive and negative networks at both scales through one ridge score, giving one extra stack input rather than one input per scale.
+- Schaefer-400 exact-S3 rest edges were newly extracted for the 960 subjects; the same pipeline reproduced the cached exp20 Schaefer-200 edges (validation in prepare_validation). Node-strength features are derived from row-z resting FC residualised on age, sex and seven task motions.
+- Pairwise fresh-seed intervals are percentiles over the 20 pre-specified seeds; they reflect split-design variability conditional on these 960 subjects, not subject-sampling or cross-cohort uncertainty.
+- Recomputed stack7 reproduces the exp20 0.6802 result on every seed and its OOF predictions are identical to exp20 (max abs difference 0.0); paired deltas are against that same baseline.
+- The honest ceiling is empirical for this dataset and feature set: about r = 0.68; it is not a universal ceiling on IQ prediction from brain measures.
+
+**Aggregate JSON:** `experiments/results/exp24_gate_results.json` (also served at `/exp24_gate_results.json`). Aggregate metrics, intervals, weights and protocol metadata only; no subject rows, subject IDs, raw images or credentials.
+
+<!-- EXP24GT_NOTE_END -->

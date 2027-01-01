@@ -2614,3 +2614,92 @@ Pearson correlation across the 960 out-of-fold predictions, computed separately 
 - The diffusion block uses native Glasser-360 connectomes because individual open HCP diffusion connectomes are not available at Schaefer-200/1000.
 
 <!-- EXP21BL_NOTE_END -->
+
+<!-- EXP22EX_NOTE_START -->
+## Experiment 22 - External task + rest + IQ cohort (OpenNeuro ds004469)
+
+**Date:** 2027-01-01. **Status:** complete. **External cohort:** OpenNeuro ds004469 (Temporal Lobe Epilepsy - UNAM; CC0), n = 42 with resting run, Sternberg working-memory run and WAIS-IV Global IQ; 23 healthy and 19 TLE patients; one site/scanner. **Fixed parcels:** Schaefer-200 and Schaefer-1000 task scores plus Schaefer-200 rest score. **Record line:** unchanged at 0.6802 (external cohort only; no HCP block hunting). **Aggregate-only JSON:** `experiments/results/exp22_external_results.json`.
+
+### Plain answer
+
+- OpenNeuro ds000030 is the UCLA LA5c Study, not Enhanced NKI Rockland: it has 268 rest runs and 268 SCAP working-memory runs, but no full-scale IQ column in its phenotype tables, so it does not fit. Rockland's full phenotype needs a data use agreement and HCP-Development/HCP-Aging also need an NDA data use agreement. OpenNeuro ds004469 (Temporal Lobe Epilepsy - UNAM, CC0, no DUA) has resting-state and Sternberg working-memory fMRI plus WAIS-IV Global IQ; 42 of 74 participants have the dataset's own usable flags for rest and task plus nonmissing IQ, age and sex, and all files were verified over HTTP. All 42 usable subjects are from one site/scanner (3T Philips Achieva, UNAM; 23 healthy, 19 patients with temporal lobe epilepsy), so there is one site/scanner stratum and no multi-site breakdown. In this small external cohort, the within-cohort ceiling direct ridge on Schaefer-200/1000 task and Schaefer-200 rest features gives r = 0.3698 [bootstrap 95% CI 0.0891, 0.5956]. The HCP 0.6802 stack recipe rebuilt on the cohort's own folds gives r = 0.1403 [-0.0628, 0.3646]. Base scores: Schaefer-200 task r = 0.2581 [0.0359, 0.4778], Schaefer-1000 task r = 0.3003 [0.1109, 0.4722], rest r = 0.0757 [-0.2345, 0.3550]. Ceiling minus stack median per-repeat delta r = +0.2333 [+0.0773, +0.3751], 20/20 repeats ceiling better. The HCP 0.6802 record is unchanged. The external transfer test is recipe-level, not HCP-weight zero-shot, because the HCP stack needs five task scales and 86 contrasts while ds004469 has one working-memory task and two parcel scales.
+- **Record line:** unchanged at 0.6802. Experiment 22 is an external-cohort check only and does not alter the HCP within-cohort record.
+- **Needs from the owner:** No action is needed on the record; it stays 0.6802. To make a stronger external claim, a larger open cohort with preprocessed MNI BOLD or fMRIPrep derivatives, resting plus working-memory task runs, full-scale IQ, and more than one site/scanner would reduce the very wide n=42 uncertainty. A cohort with the HCP seven-task battery would allow a true weight-level zero-shot test.
+
+### Dataset audit: why OpenNeuro ds000030 did not fit
+
+- **ds000030 identity:** OpenNeuro ds000030 is the **UCLA Consortium for Neuropsychiatric Phenomics LA5c Study**, not the Enhanced NKI Rockland Sample. Its README/title says so. Over HTTP: 272 participants; 268 with resting runs and 268 with the SCAP spatial working-memory task; two scanner serial numbers (35343 n=180, 35426 n=92); CC0.
+- **No full-scale IQ in ds000030:** `phenotype/wais.tsv` has 57 raw WAIS subtest and timing columns; no FSIQ, IQ or full-scale column is present in any of the 52 phenotype TSV headers. The S3 bucket has no derivatives, and legacy derivative URLs returned HTTP 404. Raw NIfTI only; the cohort does not meet the full-scale IQ requirement.
+- **Other sources:** Enhanced NKI Rockland's full phenotype requires a data use agreement (the open Lite release has no cognitive IQ); HCP-Development and HCP-Aging also require NDA data use agreements. No credentialed source was downloaded. OpenNeuro ds004469 is openly downloadable (CC0, no DUA) and has rest, working memory and WAIS-IV Global IQ.
+
+### Chosen cohort: OpenNeuro ds004469 (Temporal Lobe Epilepsy - UNAM)
+
+- **License / DOI:** CC0; doi:10.18112/openneuro.ds004469.v1.2.0. **Downloaded files:** resting run, one Sternberg working-memory run, events TSV, sidecar JSON and phenotype table only; 4.76 GB. No T1w images, no raw data and no subject-level rows enter git; raw BOLD was kept in the cache during feature extraction and removed afterwards.
+- **Counts over HTTP:** 74 participants in `participants.tsv`; 46 with `rs_analysis_fc_conition = 1` (rest), 62 with `task_fmri_vw = 1` (task), 60 with nonmissing `IQ`; 42 have nonmissing IQ + age + sex + both dataset usability flags, and all 42 have rest/task/events/sidecar files verified over HTTP.
+- **Cohort:** n = 42; Healthy 23, Patient 19; sex M 12, F 30; age mean (SD) 30.74 (11.71) y, range 17.0–57.0; WAIS-IV Global IQ mean (SD) 93.62 (12.74), range 69.0–118.0; one site and one scanner (3T Philips Achieva TX, UNAM Juriquilla (single site/scanner)).
+
+### Features, recipe and covariates
+
+- **Parcels:** fixed Schaefer-2018 7-network atlases at 200 and 1000 parcels (FSL MNI152 2 mm, nearest-neighbour resampled to each native EPI grid).
+- **Task scores:** Sternberg working-memory run (190 volumes, TR 2.0 s, 34 slices); events Coding, Retention and Test. The task score is the **Retention > implicit baseline** beta (canonical double-gamma HRF, Coding/Retention/Test regressors plus intercept/trend/6 motion + derivatives nuisance), computed on Schaefer-200 and Schaefer-1000 parcel mean time series. Events files do not label digit load, so a load contrast cannot be built.
+- **Rest score:** resting run (200 volumes, TR 2.0 s, 33 slices); nuisance OLS (intercept, linear/quadratic trend, 6 motion parameters + derivatives), 0.01–0.08 Hz Butterworth bandpass, Pearson r on 200 Schaefer parcels, Fisher z, 19,900 strict upper-triangle edges.
+- **Raw-data preprocessing:** ds004469 has no shared C-PAC/fMRIPrep derivatives. Compact pipeline: affine mutual-information EPI-mean-to-MNI152NLin6Asym registration; per-volume rigid motion estimation on 2×2×2 block-averaged EPI (correlation metric, regular-step gradient descent; transform applied to full-resolution volumes); parcel means. No T1w downloaded, no WM/CSF aCompCor, no slice-timing correction, no spatial smoothing. This is simpler than HCP minimal preprocessing and UNAM's C-PAC/fMRIPrep pipelines.
+- **Scaling and covariates:** each subject's feature block is z-scored across present features before ridge modelling (HCP exp11/exp18 recipe). Parcel coverage: rest Sch-200 min 199/200 (1 missing cell); task Sch-200 min 196/200 (9 missing cells); task Sch-1000 min 935/1000, mean 985.71 (600 missing cells). Missing parcels are set to 0 after within-subject row-z (neutral in standardized feature space); the one missing/flat rest parcel time series is zero, so its FC edges are 0. Covariates: age and sex; task scores add task mean FD; rest score adds rest mean FD; ceiling adds both mean FDs.
+
+### 1. Primary tests and base scores
+
+Protocol: 20 repeated 6-fold subject-unique outer splits (seeds 20270105 + 1000·rep); inner 4-fold subject-unique alpha tuning strictly inside each outer-training fold; alpha grid 0.01–100000, MSE selection. Primary point = each subject's mean OOF prediction over 20 repeats; 95% CI = 1,000 subject-bootstrap resamples (seed 20270106); repeat median and 2.5–97.5 percentiles across the 20 repeats are also shown. R² and MAE use raw WAIS-IV IQ points.
+
+| Model | r [bootstrap 95% CI] | Repeat median r [2.5–97.5%] | R² | MAE (IQ pts) |
+| --- | --- | --- | --- | --- |
+| Within-cohort ceiling (direct ridge on 21,100 features) | 0.3698 [0.0891, 0.5956] | 0.3588 [0.2634, 0.4300] | 0.1043 | 9.707 |
+| HCP 0.6802 stack recipe rebuilt on external folds (NNLS of 3 base scores) | 0.1403 [-0.0628, 0.3646] | 0.0969 [-0.0892, 0.2905] | -0.0001 | 9.878 |
+| Base: Schaefer-200 task score | 0.2581 [0.0359, 0.4778] | 0.2639 [0.0760, 0.3501] | -0.1185 | 10.758 |
+| Base: Schaefer-1000 task score | 0.3003 [0.1109, 0.4722] | 0.3056 [0.1130, 0.3884] | 0.0022 | 10.370 |
+| Base: Schaefer-200 rest score | 0.0757 [-0.2345, 0.3550] | 0.0571 [-0.0281, 0.1813] | -0.0935 | 11.025 |
+
+**Paired ceiling minus stack:** median per-repeat Δr = +0.2333 [+0.0773, +0.3751], 20/20 repeats ceiling better; mean-OOF Δr = +0.2295.
+
+- **Within-cohort ceiling definition:** direct nested-CV ridge on concatenated row-z blocks (task-200 200 features + task-1000 1000 + rest-200 19,900 edges = 21,100) with age, sex, rest mean FD and task mean FD; no NNLS constraint. It is the upper reference for these available feature blocks, not a universal ceiling.
+- **HCP 0.6802 stack recipe test:** Schaefer-200 task, Schaefer-1000 task and Schaefer-200 rest scores are rebuilt with the exp11/exp18 ridge recipe inside each outer-training fold; NNLS weights with free intercept are fitted on inner 4-fold OOF base scores strictly inside the outer-training fold and applied to the outer test fold. No HCP subject or HCP model weight enters. HCP weights cannot be applied unchanged because the HCP record stack uses five task scales across seven tasks plus an 86-contrast score and exact-S3 rest, while ds004469 has one working-memory task and Schaefer-200/1000 only. This is therefore recipe-level transfer (as requested: the HCP stack's recipe rebuilt on the new cohort's own folds), not weight-level zero-shot transfer.
+
+### 2. Stack weights (outer folds)
+
+NNLS weights are fitted on inner OOF base scores inside each of the 120 outer folds; weights are nonnegative; the intercept is free.
+
+| Input | Median weight | Mean | Q25–Q75 | Positive fraction |
+| --- | --- | --- | --- | --- |
+| task200 | 0.0702 | 0.1821 | 0.0000–0.3431 | 55.0% |
+| task1000 | 0.1811 | 0.2077 | 0.0000–0.3898 | 62.5% |
+| rest200 | 0.0000 | 0.0819 | 0.0000–0.1053 | 31.7% |
+| intercept | 51.406 | 49.235 | 36.846–61.545 | — |
+
+### 3. Per-site / scanner and group breakdown
+
+There is only **one site and one scanner** (UNAM Juriquilla 3T Philips Achieva), so no multi-site or multi-scanner breakdown exists; all 42 subjects are in the single stratum. Group-stratified correlations below are descriptive only and unstable (n=23 healthy, n=19 patients).
+
+| Group | n | IQ mean (SD) | Ceiling r | HCP recipe stack r | Task-200 r | Rest r |
+| --- | --- | --- | --- | --- | --- | --- |
+| Healthy | 23 | 99.8 (10.5) | 0.3090 | 0.0628 | 0.1612 | 0.2418 |
+| Patient | 19 | 86.1 (11.2) | 0.3342 | 0.2076 | 0.3058 | -0.1601 |
+
+### 4. Record decision
+
+- **Record set:** **NO**. Experiment 22 is an external-cohort check only; no block hunting on the 960 HCP subjects was done.
+- **Record line:** unchanged at **0.6802** (HCP within-cohort record).
+- **What was found:** OpenNeuro ds000030 is the UCLA LA5c Study, not Enhanced NKI Rockland: it has 268 rest runs and 268 SCAP working-memory runs, but no full-scale IQ column in its phenotype tables, so it does not fit. Rockland's full phenotype needs a data use agreement and HCP-Development/HCP-Aging also need an NDA data use agreement. OpenNeuro ds004469 (Temporal Lobe Epilepsy - UNAM, CC0, no DUA) has resting-state and Sternberg working-memory fMRI plus WAIS-IV Global IQ; 42 of 74 participants have the dataset's own usable flags for rest and task plus nonmissing IQ, age and sex, and all files were verified over HTTP. All 42 usable subjects are from one site/scanner (3T Philips Achieva, UNAM; 23 healthy, 19 patients with temporal lobe epilepsy), so there is one site/scanner stratum and no multi-site breakdown. In this small external cohort, the within-cohort ceiling direct ridge on Schaefer-200/1000 task and Schaefer-200 rest features gives r = 0.3698 [bootstrap 95% CI 0.0891, 0.5956]. The HCP 0.6802 stack recipe rebuilt on the cohort's own folds gives r = 0.1403 [-0.0628, 0.3646]. Base scores: Schaefer-200 task r = 0.2581 [0.0359, 0.4778], Schaefer-1000 task r = 0.3003 [0.1109, 0.4722], rest r = 0.0757 [-0.2345, 0.3550]. Ceiling minus stack median per-repeat delta r = +0.2333 [+0.0773, +0.3751], 20/20 repeats ceiling better. The HCP 0.6802 record is unchanged. The external transfer test is recipe-level, not HCP-weight zero-shot, because the HCP stack needs five task scales and 86 contrasts while ds004469 has one working-memory task and two parcel scales.
+- **Needs from the owner:** No action is needed on the record; it stays 0.6802. To make a stronger external claim, a larger open cohort with preprocessed MNI BOLD or fMRIPrep derivatives, resting plus working-memory task runs, full-scale IQ, and more than one site/scanner would reduce the very wide n=42 uncertainty. A cohort with the HCP seven-task battery would allow a true weight-level zero-shot test.
+
+### 5. Caveats
+
+- Small external cohort (n=42), mixed 23 healthy and 19 temporal-lobe-epilepsy participants; all are from one UNAM site/scanner. Group is not a primary covariate to keep the HCP covariate recipe; by-group correlations are descriptive only and unstable with n=23/19.
+- Raw ds004469 BOLD only; the compact preprocessing (affine EPI-to-MNI, rigid motion correction, parcel means, no aCompCor/WM-CSF nuisance, no slice-timing correction, no spatial smoothing) is simpler than HCP minimal preprocessing and the UNAM paper's C-PAC/fMRIPrep pipelines. External absolute levels may be lower for preprocessing reasons.
+- HCP 0.6802 stack weights cannot be applied unchanged: HCP uses five Schaefer task scales across seven tasks plus an 86-contrast score plus exact-S3 Sch-200 rest; ds004469 has one working-memory task and Sch-200/1000 only. The transfer test is therefore the HCP stack recipe rebuilt on the new cohort's own folds, as requested.
+- Task score uses Retention > implicit baseline beta because events files do not carry digit load; it is not the HCP 2-back > 0-back contrast.
+- Native EPI slabs do not cover every cortical parcel: rest Sch-200 min 199/200 (one missing/flat parcel cell), task Sch-200 min 196/200, task Sch-1000 min 935/1000 (mean 986). Missing parcels are neutral 0 after within-subject row-z; rest edges involving the missing/flat rest parcel are set to 0. No subject was excluded for coverage.
+- The within-cohort ceiling is a direct ridge on the available blocks (21,100 features) and is an upper reference for this pipeline, not an absolute ceiling; with n=42 and 21,100 features its estimate has high variance and its bootstrap CI is wide.
+- No HCP subject data or weights enter this experiment; the HCP record stays 0.6802.
+
+**Aggregate JSON:** `experiments/results/exp22_external_results.json` (also served at `/exp22_external_results.json`). Contains aggregate metrics, bootstrap intervals, weights and protocol metadata only; no subject rows, subject IDs, raw images or credentials.
+
+<!-- EXP22EX_NOTE_END -->

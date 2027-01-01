@@ -1,0 +1,36 @@
+name: Publish Experiment 8
+on:
+  push:
+    branches: [main]
+    paths:
+      - exp8_ready.txt
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack Experiment 8 files
+        run: |
+          cat exp8_bundle_part*.b64 > /tmp/exp8_bundle.b64
+          base64 -d /tmp/exp8_bundle.b64 > /tmp/exp8_bundle.tar.xz
+          tar -xJf /tmp/exp8_bundle.tar.xz -C .
+      - name: Update site and notebook
+        run: |
+          python experiments/exp8_hcp/site_update_exp8.py
+          python experiments/exp8_hcp/notebook_update_exp8.py
+      - name: Commit Experiment 8 and clean up
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q -f exp8_ready.txt exp8_bundle_part*.b64 .github/workflows/exp8-publish.yml || true
+          git add experiments/exp8_hcp experiments/results site/public notebook/LAB_NOTEBOOK.md
+          git commit -m "Add Experiment 8: full HCP cohort, structural MRI, relational task and feature stacks [skip ci]" -m "Scale to all 996 complete HCP Young Adults; add structural MRI and relational task activation; test regularised concatenated-feature stacks. WM task activation median r = 0.54; structural 0.34; best stack WM+relational 0.55." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          for i in 1 2 3; do
+            git push origin HEAD:main && break
+            sleep 3
+            git pull --rebase origin main || exit 1
+          done

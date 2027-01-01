@@ -1,0 +1,49 @@
+name: Publish Experiment 13 contrasts
+on:
+  push:
+    branches: [main]
+    paths:
+      - exp13_contrasts_ready.txt
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Pull latest main with rebase
+        run: git pull --rebase origin main
+      - name: Download and unpack Experiment 13 files
+        run: |
+          ok=0
+          for i in 1 2 3 4 5; do
+            if curl -fsSL --retry 5 --retry-delay 5 https://knukworks-lab-5wmjsg-preview.freebuff.site/exp13_contrasts_bundle_tmp.tar.xz -o /tmp/exp13_contrasts_bundle.tar.xz; then ok=1; break; fi
+            sleep 5
+          done
+          test "$ok" = "1"
+          echo "9b9ab1e3fc5c922714dae39781f2725b84a8ea4baa3bfe5c76d3cca7baeb80be  /tmp/exp13_contrasts_bundle.tar.xz" | sha256sum -c -
+          tar -xJf /tmp/exp13_contrasts_bundle.tar.xz -C .
+      - name: Rebase again before shared site and notebook update
+        run: git pull --rebase origin main
+      - name: Update site and notebook preserving all existing sections
+        run: |
+          python3 experiments/exp13_contrasts/exp13_contrasts_site_update.py
+          python3 experiments/exp13_contrasts/exp13_contrasts_notebook_update.py
+          cp experiments/results/exp13_contrasts_results.json site/public/exp13_contrasts_results.json
+          cp experiments/results/exp13_contrasts_core.json site/public/exp13_contrasts_core.json
+          cp experiments/results/exp13_contrasts_loo.json site/public/exp13_contrasts_loo.json
+          cp experiments/results/exp13_contrasts_lean.json site/public/exp13_contrasts_lean.json
+      - name: Commit Experiment 13 and clean up
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q -f exp13_contrasts_ready.txt .github/workflows/exp13_contrasts_publish.yml || true
+          git add experiments/exp13_contrasts/*.py experiments/results/exp13_contrasts_*.json site/public/exp13_contrasts_*.json site/public/index.html notebook/LAB_NOTEBOOK.md
+          git commit -m "Add Experiment 13 all-contrast HCP task maps at Schaefer-1000 [skip ci]" -m "n=960 same rows/target/covariates as exp11. All 86 HCP task contrast cope maps (WM 30, motor 26, five? actually relational/social/language/emotion/gambling 6 each) x 998 Schaefer-1000 parcels = 85,828 features; 0 missing subject-contrast maps. Baseline exp11 7-contrast recomputed r=0.6444 [0.6309,0.6526] matches reference exactly. Full all-contrast ridge r=0.6507 [0.6436,0.6580], paired delta +0.0093 [-0.0005,+0.0151] 19/20 improved, dR2 +0.0142, dMAE +0.073, formula/empirical high-low 62.92%/71.88%. Family-wise ridge + NNLS stack r=0.6509 [0.6458,0.6570], delta +0.0071 [-0.0021,+0.0190] 18/20. LOO each contrast: 31 carry signal by point rule, 55 add nothing; lean ridge on 31 contrasts (30,938 features) r=0.6790 [0.6731,0.6883], paired delta vs baseline +0.0362 [+0.0254,+0.0447] 20/20, dR2 +0.0504, dMAE -0.373, formula/empirical 63.61%/73.33%; post-selection same-split estimate, optimistic. No full-vs-baseline or stack-vs-baseline paired interval excludes zero; lean comparisons do (post-selection caveat). Single cohort, no record claim, aggregate-only JSON, preserves coexisting Experiment 12 sections." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          for i in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            git push origin HEAD:main && break
+            sleep 3
+          done

@@ -2289,3 +2289,89 @@ All bootstrap r intervals include zero. The stack Z-form r = 0.0625 [-0.0085, 0.
 **Aggregate JSON:** `experiments/results/exp18_external_results.json` (also served at `/exp18_external_results.json`). Contains aggregate metrics, bootstrap intervals, block weights and protocol metadata only; no subject rows, subject IDs, raw features or credentials.
 
 <!-- EXP18EX_NOTE_END -->
+
+<!-- EXP19TR_NOTE_START -->
+## Experiment 19 - Transfer fixes in order: harmonisation, scalar calibration, bandpassed public HCP release
+
+**Date:** 2027-01-01. **Status:** complete. **Question:** can the exp18 HCP → ABIDE II transfer failure be fixed, in order, by (1) feature-wise site/cohort harmonisation, (2) one scalar calibration fitted on ABIDE training folds only, or (3) swapping the HCP rest source to the public bandpassed release and rerunning the same three models? **Reference:** within-ABIDE site-held-out ceiling r = 0.3330, not HCP 0.6711. **Record line:** unchanged. **Aggregate-only JSON:** `experiments/results/exp19_transfer_results.json`.
+
+### Plain answer
+
+- **What was found:** None of the three attempts met the predeclared operational bar (r >= 0.20 with bootstrap CI lower bound > 0). Attempt 1 harmonisation gave r = 0.0527 [-0.0185, 0.1242] (CI includes zero); attempt 2 scalar calibration gave r = -0.0766 [-0.1440, -0.0054]. Attempt 3 (bandpassed public HCP release + matched ABIDE Schaefer-200) improved rest-only to r = 0.1831 [0.1235, 0.2446], the first interval to exclude zero, but it is below the predeclared r >= 0.20 bar, its Z R² is still negative (-0.0557), and it is below the within-ABIDE ceiling 0.3330 (matched Schaefer-200 ceiling 0.2663); thickness-only r = 0.0699, rest+thickness stack r = 0.1809, calibrated rest-only r = 0.1414. So the parcel-mismatch fix recovers a modest positive ranking signal but does not reach the bar. The record is within cohort only and needs a harmonised external cohort to mean more.
+- **Record line:** The hero record line is unchanged (Exp 17 seven-input nested stack on 20 fresh seeds). The record remains within cohort only; it needs a harmonised external cohort to mean more.
+- **Needs from the owner:** A harmonised external cohort with resting preprocessing matched to HCP (or a genuinely matched bandpassed HCP/ABIDE feature release) is needed before an external-validity claim can be made. Also note the exp7/exp8 Glasser parcel-matrix indexing bug found during step 3: fix or regenerate Glasser-360 features generated through the exp7 parcel_matrix path (exp7/exp8/exp10 and the exp18 thickness block) if any of those results are to be built on further; exp9/exp11-13 Schaefer matrices are label-based and unaffected.
+
+### Protocol
+
+- **Reference ceiling:** within-ABIDE site-held-out median r = 0.3330 [0.3029, 0.3607], raw FIQ R² median 0.1007, MAE 11.40 FIQ points; Z R² 0.1007, MAE 0.752 SD. Every attempt is judged against this ceiling, not against the HCP within-cohort 0.6711.
+- **Operational bar:** Clear transfer judged against the within-ABIDE 0.3330 reference: point r >= 0.20 (at least 60% of the within-ABIDE ceiling) and subject-bootstrap 95% CI lower bound > 0. This is a transparent working threshold.
+- **Attempt 1 — feature harmonisation:** subject row-z (exp11 recipe), then every rest edge was centred and scaled inside each ABIDE site using that whole site's mean/SD (including the held-out site's own subjects; no target), and inside the whole HCP cohort the same way before ridge weights were learned. Age/sex/FD covariates, no ABIDE refitting.
+- **Attempt 2 — scalar calibration:** one slope and intercept fitted on ABIDE training folds only, applied to the held-out site. Primary is leave-one-site-out calibration (other 15 sites). **Legitimate under site-held-out folds: yes** — held-out site targets never enter slope/intercept; it changes the question from zero-shot HCP transfer to labelled ABIDE multi-site calibration. 20 random site-grouped 6-fold designs are a sensitivity check.
+- **Attempt 3 — bandpassed public HCP release:** public LLNL/UCSD bandpassed HCP-YA release (Schaefer-200, non-GSR, 0.009–0.08 Hz; 19,900 edges). ABIDE rest features were recomputed on the same Schaefer-200 parcels from the DCAN desc-filtered dense resting timeseries. Harmonisation and scalar calibration kept; rest-only, thickness-only and rest+thickness NNLS stack rerun.
+
+### 1–3. Attempts with the within-ABIDE ceiling beside every one
+
+| Attempt / model (Z form) | n | r [bootstrap 95% CI] | R² | MAE | Within-ABIDE ceiling r | Gap |
+| --- | --- | --- | --- | --- | --- | --- |
+| attempt_1_feature_harmonisation | 866 | 0.0527 [-0.0185, 0.1242] | -0.0544 | 0.818 SD | 0.3330 | -0.2803 |
+| attempt_2_scalar_calibration | 866 | -0.0766 [-0.1440, -0.0054] | -0.0142 | 0.796 SD | 0.3330 | -0.4096 |
+| attempt_3_bandpassed_rest_only | 866 | 0.1831 [0.1235, 0.2446] | -0.0557 | 0.810 SD | 0.3330 | -0.1500 |
+| attempt_3_bandpassed_thickness_only | 866 | 0.0699 [-0.0014, 0.1398] | -0.0816 | 0.825 SD | 0.3330 | -0.2631 |
+| attempt_3_bandpassed_rest_plus_thickness | 866 | 0.1809 [0.1214, 0.2449] | -0.0355 | 0.803 SD | 0.3330 | -0.1522 |
+
+Bootstrap: 1,000 subject resamples of ABIDE, fixed seed. The Z form is the honest cross-cohort comparison for R²/MAE; raw r is the same.
+
+**Attempt 1:** Z r = 0.0527 [-0.0185, 0.1242], R² = -0.0544 [-0.0983, -0.0155], MAE = 0.818 [0.778, 0.858] SD; raw r = 0.0527, R² = -0.0504, MAE = 12.31. Gap vs ceiling -0.2803. Works: **no**.
+
+**Attempt 2 (LOSO calibrated):** Z r = -0.0766 [-0.1440, -0.0054], R² = -0.0142 [-0.0255, -0.0057], MAE = 0.796 [0.757, 0.834] SD; raw r = -0.0766, R² = -0.0142, MAE = 12.06. 20 site-grouped 6-fold sensitivity median r = -0.0727 [-0.1087, -0.0396]. Gap vs ceiling -0.4096. Legitimate under site-held-out folds: yes. Works: **no**.
+
+**Attempt 3 sources:** LLNL/UCSD Derived Products from HCP-YA fMRI, Connectomes for Schaefer 200 (non-GSR), DOI 10.6075/J0C24WMW; 0.009-0.08 Hz bandpass, MSMAll ICA-FIX; per-run r clip +/-0.9999, Fisher-z, mean over runs, upper triangle 19,900 edges. ABIDE: ABIDE II DCAN task-rest_bold_desc-filtered_timeseries.dtseries.nii parcellated with the same Schaefer-2018 200-parcel matrix on the 59,412 cortical grayordinates; clip +/-0.999999, Fisher-z, upper triangle 19,900 edges.
+
+**Bug found during step 3:** The HCP exact-S3 exp8 rest matrix used a Glasser parcel matrix that paired parcel labels with the wrong vertex columns; the ABIDE HCP2016 ptseries was correctly parcellated by the DCAN atlas. This is a feature-definition mismatch in exp18, separate from cohort shift. The public bandpassed release has correct Schaefer-200 parcels and matched ABIDE features were computed for this attempt.
+
+**Matched within-ABIDE ceiling (Schaefer-200, 20 designs):** median r = 0.2663 [0.2435, 0.2966], R² 0.0523, raw MAE 11.75. The primary comparison remains the requested 0.3330 reference.
+
+| Model | n | r [bootstrap 95% CI] | Z R² / MAE | Raw r / R² / MAE | Within-ABIDE ceiling r | Gap |
+| --- | --- | --- | --- | --- | --- | --- |
+| Rest only (bandpassed public HCP + matched ABIDE) | 866 | 0.1831 [0.1235, 0.2446] | -0.0557 / 0.810 SD | 0.1831 / -0.1550 / 12.82 | 0.3330 | -0.1500 |
+| Cortical thickness only (exp18 block) | 866 | 0.0699 [-0.0014, 0.1398] | -0.0816 / 0.825 SD | 0.0699 / -0.1265 / 12.76 | 0.3330 | -0.2631 |
+| Rest + thickness NNLS stack | 866 | 0.1809 [0.1214, 0.2449] | -0.0355 / 0.803 SD | 0.1809 / -0.0972 / 12.52 | 0.3330 | -0.1522 |
+
+Step-3 calibrated rest-only Z r = 0.1414 [0.0804, 0.2040]; works: **no**. HCP NNLS weights: rest 0.7960, thickness 0.2757, intercept -8.232.
+
+### Per-site r for the best attempt
+
+Best attempt by Z-form point r: **attempt_3_bandpassed_public_release / bandpassed_schaefer200_rest_only** (r = 0.1831, bootstrap 95% CI [0.1235, 0.2446]). public LLNL/UCSD bandpassed HCP Schaefer-200 rest + ABIDE DCAN dense timeseries parcellated with matched Schaefer-200; subject row-z then whole-cohort/whole-site feature standardisation; ridge; no calibration. Positive sites: 15/16; among sites with n ≥ 10: 14/15 positive; UCLA_1 has n = 2 and is not interpretable.
+
+| ABIDE site | n | r | Stable sample |
+| --- | --- | --- | --- |
+| ABIDEII-UCLA_1 | 2 | 1.0000 | no (n < 10) |
+| ABIDEII-NYU_2 | 27 | 0.3579 | yes |
+| ABIDEII-IP_1 | 20 | 0.3455 | yes |
+| ABIDEII-OHSU_1 | 93 | 0.3242 | yes |
+| ABIDEII-USM_1 | 27 | 0.3088 | yes |
+| ABIDEII-GU_1 | 70 | 0.3029 | yes |
+| ABIDEII-BNI_1 | 55 | 0.3020 | yes |
+| ABIDEII-OILH_2 | 54 | 0.2254 | yes |
+| ABIDEII-NYU_1 | 75 | 0.2112 | yes |
+| ABIDEII-ETH_1 | 37 | 0.2003 | yes |
+| ABIDEII-SDSU_1 | 56 | 0.1629 | yes |
+| ABIDEII-TCD_1 | 42 | 0.1490 | yes |
+| ABIDEII-KKI_1 | 210 | 0.1229 | yes |
+| ABIDEII-IU_1 | 38 | 0.0882 | yes |
+| ABIDEII-KUL_3 | 28 | 0.0525 | yes |
+| ABIDEII-UCD_1 | 32 | -0.0412 | yes |
+
+All ABIDE sites in step 3 share the same DCAN desc-filtered dense resting timeseries pipeline and the same Schaefer-2018 200-parcel 7-network parcellation; the only site-specific step is the feature-wise site mean/SD standardisation. Site labels are the 16 ABIDE II acquisition sites; scanner/vendor metadata was not in the cached cohort.
+
+### Caveats
+
+- The within-ABIDE ceiling used for comparison is the exp18 site-held-out median r = 0.3330 (360 Glasser edges, same exp11 recipe and covariates). For step 3, a matched within-ABIDE ceiling was recomputed on the same Schaefer-200 features and is reported beside it; step 3 is judged against the 0.3330 reference as requested.
+- Scalar calibration is legitimate under site-held-out folds because the held-out site's targets never enter the slope or intercept; it is fitted only on the other ABIDE sites. It changes the question from zero-shot HCP transfer to labelled ABIDE multi-site calibration.
+- Bug found during step 3: the exp7 parcel_matrix() used by exp8/exp10/exp18 pairs parcel labels with vertex columns in concatenated-parcel order, so the 360 Glasser HCP rest parcels were not the anatomical Glasser parcels. The ABIDE HCP2016 ptseries is correctly parcellated by the DCAN atlas and reordered by parcel name, so exp18 rest transfer compared mismatched parcel definitions. The public bandpassed release uses correct Schaefer-200 parcels and step-3 ABIDE features were computed from dense series with the correctly labelled Schaefer-200 matrix. The exp18 thickness block used the same Glasser matrix in both cohorts; step-3 thickness/stack results keep that block unchanged as a control. exp9/exp11-13 Schaefer matrices are label-based and unaffected.
+- The public LLNL/UCSD bandpassed HCP release is Schaefer-200 only (no Glasser-360). ABIDE dense resting timeseries are the DCAN desc-filtered dtseries; the two pipelines are not byte-identical, so step 3 tests matched parcellation plus closer bandpass, not identical preprocessing.
+- HCP training uses the 996-subject complete-4-run exp8 cohort; the exp11 n=1,079 rest matrix was not retained. Subject bootstrap resamples ABIDE subjects and covers evaluation sampling uncertainty only, not HCP training or scanner uncertainty.
+- Per-site r values on very small sites (n < 10) are unstable and flagged; UCLA_1 has n=2 in the exp18 cache and its r is not interpretable.
+- Aggregate-only JSON: site labels are aggregate groups; no subject IDs, subject rows, raw features or credentials are present.
+
+<!-- EXP19TR_NOTE_END -->

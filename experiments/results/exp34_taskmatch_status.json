@@ -1,0 +1,200 @@
+{
+  "experiment": "exp34_taskmatch",
+  "dataset": "ds002785",
+  "dataset_name": "AOMIC-PIOP1",
+  "license": "CC0",
+  "status": "completed_dead_end",
+  "result_finished": true,
+  "transfer_test_ran": true,
+  "site_deployed": true,
+  "record_unchanged": true,
+  "record_line": "0.6802 (HCP Young Adult, n = 960, within-cohort seven-input stack)",
+  "record_bar_r": 0.68,
+  "claim_label": "external transfer test on Raven's Standard Progressive Matrices raw score (raven_score); named intelligence measure, never an IQ record",
+  "verdict": "dead end",
+  "verdict_reason": "pre-registered paired bootstrap gain over exp32 primary has 95% CI including zero (delta r = +0.024135, CI [-0.101173, +0.145783]); matched primary r = 0.154345 [0.008248, 0.282690] is weakly positive but does not beat exp32 primary = 0.130210 [0.001687, 0.264193]",
+  "line_of_work": {
+    "state": "dead end",
+    "sentence": "DEAD END for the task-match hypothesis: matched wm -> workingmemory transfer r = 0.1543, paired gain over exp32 primary = +0.0241 with 95% CI [-0.1012, +0.1458] including zero; record 0.6802 unchanged."
+  },
+  "pre_registration": {
+    "file": "experiments/exp34_taskmatch/KILL_RULE.md",
+    "commit": "072bcd1e315f809acb43989534eb6ae35a9794b8",
+    "registered_before_any_fit": true
+  },
+  "exp32_reference": {
+    "primary_r": 0.13021,
+    "primary_ci95": [0.001687, 0.264193],
+    "primary_p_two_sided": 0.042957,
+    "task200_r": 0.09869,
+    "workingmemory_r": 0.190515,
+    "workingmemory_ci95": [0.040141, 0.322043],
+    "emomatching_r": 0.033428,
+    "hcp_oof_r_1000": 0.602566,
+    "hcp_oof_r_200": 0.56986,
+    "n": 205
+  },
+  "hcp_crosstask": {
+    "matrix_json": "experiments/results/exp34_hcp_crosstask.json",
+    "n_subjects": 960,
+    "tasks": ["wm", "relational", "social", "motor", "language", "emotion", "gambling"],
+    "outer_folds": {"reps": 5, "folds": 5, "seed": 20270125, "group": "subject-unique"},
+    "matrix_summary_1000": {
+      "diagonal_mean": 0.4211,
+      "off_diagonal_mean": 0.1554,
+      "wm_row_off_diagonal_mean": 0.0771,
+      "largest_off_diagonal": {"train": "relational", "test": "wm", "r": 0.4487},
+      "diagonal": {"wm": 0.5758, "relational": 0.4658, "social": 0.3875, "motor": 0.4358, "language": 0.4993, "emotion": 0.3540, "gambling": 0.2295}
+    },
+    "matrix_summary_200": {
+      "diagonal_mean": 0.4079,
+      "off_diagonal_mean": 0.1578,
+      "largest_off_diagonal": {"train": "relational", "test": "wm", "r": 0.4169}
+    },
+    "proxy_map": {"workingmemory": "wm", "emomatching": "emotion", "faces": "emotion", "gstroop": "wm", "anticipation": "emotion"},
+    "selection_rule": "A*(B) = argmax_A R[A,B]; keep pairing only if HCP cross-task OOF r >= 0.40",
+    "selected_scale1000": {
+      "workingmemory": {"pairing": "wm -> workingmemory", "hcp_oof_r": 0.5758, "passes": true},
+      "gstroop": {"pairing": "wm -> gstroop", "hcp_oof_r": 0.5758, "passes": true},
+      "emomatching": {"pairing": "emotion -> emomatching", "hcp_oof_r": 0.3540, "passes": false},
+      "faces": {"pairing": "emotion -> faces", "hcp_oof_r": 0.3540, "passes": false},
+      "anticipation": {"pairing": "emotion -> anticipation", "hcp_oof_r": 0.3540, "passes": false}
+    },
+    "selected_scale200": {
+      "workingmemory": {"pairing": "wm -> workingmemory", "hcp_oof_r": 0.554462, "passes": true},
+      "gstroop": {"pairing": "wm -> gstroop", "hcp_oof_r": 0.554462, "passes": true},
+      "emomatching": {"pairing": "emotion -> emomatching", "hcp_oof_r": 0.356821, "passes": false},
+      "faces": {"pairing": "emotion -> faces", "hcp_oof_r": 0.356821, "passes": false},
+      "anticipation": {"pairing": "emotion -> anticipation", "hcp_oof_r": 0.356821, "passes": false}
+    },
+    "piop1_data_used": false
+  },
+  "piop1_tasks": {
+    "n_subjects": 205,
+    "n_demo_complete": 198,
+    "n_demo_missing": 7,
+    "all_available": ["anticipation", "emomatching", "faces", "gstroop", "workingmemory"],
+    "tasks_reused_from_exp31": ["emomatching", "workingmemory"],
+    "tasks_newly_extracted": ["anticipation", "faces", "gstroop"],
+    "tasks_used": ["workingmemory", "gstroop"],
+    "tasks_not_used": {
+      "anticipation": "proxy emotion pairing failed pre-registered HCP 0.40 gate",
+      "emomatching": "proxy emotion pairing failed pre-registered HCP 0.40 gate",
+      "faces": "proxy emotion pairing failed pre-registered HCP 0.40 gate"
+    },
+    "usable_per_task": {"anticipation": 200, "emomatching": 205, "faces": 199, "gstroop": 202, "workingmemory": 205},
+    "all_five_usable": 193,
+    "extraction_status": {"ok": 601, "missing": 14, "error": 0, "runtime_s": 191.3, "workers": 6},
+    "fd_mean": {"anticipation": 0.1577, "emomatching": 0.1213, "faces": 0.1045, "gstroop": 0.1194, "workingmemory": 0.1381},
+    "subject_ids_or_rows_in_git": false
+  },
+  "transfer_results": {
+    "primary_scale": 1000,
+    "primary_pairing": "wm -> workingmemory",
+    "primary": {
+      "n": 205,
+      "hcp_crosstask_oof_r": 0.5758,
+      "transfer_r": 0.154345,
+      "bootstrap_95_ci": [0.008248, 0.28269],
+      "permutation_p_two_sided": 0.02997,
+      "permutation_null": {"r_mean": 0.000978, "r_sd": 0.069358, "r_q95": 0.114565, "n_abs_ge_obs": 29},
+      "paired_gain_vs_exp32": {
+        "n": 205,
+        "reference": "exp32_primary_task1000",
+        "delta_r": 0.024135,
+        "delta_r_ci95": [-0.101173, 0.145783],
+        "seed": 20270128,
+        "bar_met": false
+      },
+      "pred_mean": 108.2588,
+      "pred_sd": 8.1809
+    },
+    "secondary_pairings_scale1000": [
+      {
+        "pairing": "wm -> gstroop",
+        "n": 202,
+        "hcp_crosstask_oof_r": 0.5758,
+        "transfer_r": -0.057226,
+        "bootstrap_95_ci": [-0.194102, 0.079565],
+        "permutation_p_two_sided": 0.394605,
+        "paired_gain_vs_exp32_same_subjects": {"delta_r": -0.18767, "delta_r_ci95": [-0.347591, -0.009829]}
+      }
+    ],
+    "secondary_scale200": [
+      {
+        "pairing": "wm -> workingmemory",
+        "n": 205,
+        "hcp_crosstask_oof_r": 0.554462,
+        "transfer_r": 0.154748,
+        "bootstrap_95_ci": [0.018205, 0.283663],
+        "permutation_p_two_sided": 0.023976,
+        "paired_gain_vs_exp32_task200": {"delta_r": 0.056058, "delta_r_ci95": [-0.08153, 0.188817]}
+      },
+      {
+        "pairing": "wm -> gstroop",
+        "n": 202,
+        "hcp_crosstask_oof_r": 0.554462,
+        "transfer_r": -0.062423,
+        "bootstrap_95_ci": [-0.20319, 0.073479],
+        "permutation_p_two_sided": 0.377622,
+        "paired_gain_vs_exp32_task200_same_subjects": {"delta_r": -0.162102, "delta_r_ci95": [-0.324353, 0.02053]}
+      }
+    ],
+    "excluded_by_hcp_gate": ["emotion -> emomatching", "emotion -> faces", "emotion -> anticipation"],
+    "matched_ensemble_1000": {
+      "tasks": ["workingmemory", "gstroop"],
+      "n": 202,
+      "transfer_r": 0.032173,
+      "bootstrap_95_ci": [-0.111501, 0.181939],
+      "permutation_p_two_sided": 0.65035,
+      "paired_gain_vs_exp32_primary_same_subjects": {"delta_r": -0.098271, "delta_r_ci95": [-0.245133, 0.051212]}
+    },
+    "leave_one_task_out_ensembles_1000": [
+      {
+        "label": "leave_out_workingmemory",
+        "tasks": ["gstroop"],
+        "n": 202,
+        "transfer_r": -0.057226,
+        "bootstrap_95_ci": [-0.194102, 0.079565],
+        "permutation_p_two_sided": 0.394605,
+        "paired_gain_vs_exp32_primary_same_subjects": {"delta_r": -0.18767, "delta_r_ci95": [-0.347591, -0.009829]}
+      },
+      {
+        "label": "leave_out_gstroop",
+        "tasks": ["workingmemory"],
+        "n": 205,
+        "transfer_r": 0.154345,
+        "bootstrap_95_ci": [0.008248, 0.28269],
+        "permutation_p_two_sided": 0.02997,
+        "paired_gain_vs_exp32_primary_same_subjects": {"delta_r": 0.024135, "delta_r_ci95": [-0.101173, 0.145783]}
+      }
+    ],
+    "matched_ensemble_200_secondary": {"tasks": ["workingmemory", "gstroop"], "n": 202, "transfer_r": 0.01783, "bootstrap_95_ci": [-0.128173, 0.170417], "permutation_p_two_sided": 0.825175},
+    "bootstrap": {"n_boot": 1000, "seed": 20270126, "unit": "subject resample"},
+    "permutation_null": {"n_perm": 1000, "seed": 20270127, "scheme": "labels permuted, same predictions"},
+    "paired_bootstrap": {"n_boot": 1000, "seed": 20270128, "unit": "paired subject resample"},
+    "no_refit_no_piop1_scaling": true,
+    "exp32_reconstruction_check": {"primary_r": 0.13021, "task200_r": 0.09869}
+  },
+  "gap_decomposition": {
+    "total_exp32_gap_record_to_0.1302": 0.55,
+    "hcp_single_scale_base_vs_record": {"gap": 0.077634, "fraction_of_total": 0.141},
+    "task_mismatch": {"point_gain": 0.024135, "ci95": [-0.101173, 0.145783], "fraction_of_total_point": 0.044, "fraction_of_total_ci_high": 0.265, "significant": false, "note": "matched wm->workingmemory r 0.1543 is below exp32 workingmemory-only ensemble r 0.1905; no evidence task matching recovers the gap"},
+    "residual_hcp_to_piop1_loss": {"gap": 0.448221, "fraction_of_total": 0.815, "note": "mix of preprocessing/atlas/scanner shift and weak single Raven raw-score target; cannot separate without within-PIOP1 ceiling/reliability or full-scale IQ"}
+  },
+  "next_lever": "Build a within-PIOP1 upper bound and target/reliability check using the five extracted tasks and the same features (plus full-scale IQ if available) to separate preprocessing/measurement shift from the weak single Raven raw-score target before more HCP-to-PIOP1 task mapping; no PIOP1 refit in any cross-dataset transfer; record 0.6802 and bar 0.68 unchanged.",
+  "files": {
+    "kill_rule": "experiments/exp34_taskmatch/KILL_RULE.md",
+    "hcp_crosstask_script": "experiments/exp34_taskmatch/exp34_hcp_crosstask.py",
+    "piop1_prepare_script": "experiments/exp34_taskmatch/exp34_piop1_prepare.py",
+    "transfer_script": "experiments/exp34_taskmatch/exp34_transfer.py",
+    "hcp_crosstask_json": "experiments/results/exp34_hcp_crosstask.json",
+    "piop1_features_meta_json": "experiments/results/exp34_piop1_features_meta.json",
+    "results_json": "experiments/results/exp34_taskmatch_results.json",
+    "status_json": "experiments/results/exp34_taskmatch_status.json",
+    "report": "docs/exp34-report.md",
+    "site_update_script": "experiments/exp34_taskmatch/exp34_taskmatch_site_update.py",
+    "site_results_json": "site/public/exp34_taskmatch_results.json"
+  },
+  "site_url": "https://knukworks-lab-5wmjsg.freebuff.site"
+}

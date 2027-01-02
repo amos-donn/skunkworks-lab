@@ -2,6 +2,8 @@
 
 **Label: dead end.** No non-OpenNeuro cohort can run the frozen 0.6802 transfer test. The record line stays **0.6802** (HCP Young Adult, n = 960, within-cohort seven-input stack) and the bar stays **r = 0.68** across any scan type.
 
+**Audit date:** 2027-01-02 (public pages, dictionaries, anonymous S3 listings and HTTP HEAD checks only).
+
 **Status:** finished · pre-registered and pushed before any imaging pull (`experiments/exp40_unseen/KILL_RULE.md`, commit `95bb22b7ecdf5d1ced914ead45987c7944091c42`, blob `c20356462dbca0e52fb83cb09167a04a2624e5c3`) · 16 candidate/platform rows audited · ABIDE I and ABIDE II clear only the archival gate · Part 2 stops as a dead end before download · **0 imaging files pulled, no IQ fit, no transfer r** · report/status/JSON pushed · production site deployed and verified.
 
 ## Bottom line
@@ -70,7 +72,7 @@ The kill rule pre-registered the exp37 true split-half, task-decoding positive c
 1. You cannot do this alone with a personal email. NKI-RS requires an institutional affiliation and a designated institutional official.
 2. Have an authorized institutional representative **sign and notarize** the NKI-RS DUA. This is not an online click-through; the DUA defines the recipient PI and institution and asks for a scope of work and PI CV/biosketch.
 3. Email the signed DUA to `RocklandSample.Enduser@nki.rfmh.org`; NKI staff review and approve.
-4. After approval, request a LORIS or COINS account by email and download the full phenotype plus imaging. No dataset fee was found; notarization cost is external.
+4. After approval, request a LORIS or COINS account by email and download the full phenotype plus imaging. No dataset fee was found; notarization cost is external. No parent/guardian certificate is involved for NKI-RS because the Rockland Sample I participants are adults; an institutional official and notarization are the requirements.
 
 **Important limit:** NKI task fMRI is checkerboard/breath-hold, not the HCP seven-task battery. Even unlocked, NKI-RS **cannot** supply the five Schaefer task scales and 86-contrast score for the exact 0.6802 seven-input stack. It could support a frozen HCP rest-block test or a new pre-registered model. The NDA alternatives (BSNIP-1/2, HCP-D) need an eRA Commons PI account, institutional email, active FWA and institutional Signing Official; BSNIP has no FSIQ and rest only, and HCP-D has no FSIQ and CIFTI-only fMRI. None is a better unlock for this transfer test. No available non-OpenNeuro cohort has both a full-scale IQ and the HCP seven-task battery.
 
@@ -88,5 +90,26 @@ The kill rule pre-registered the exp37 true split-half, task-decoding positive c
 - `experiments/results/exp40_unseen_status.json` — status summary.
 - `experiments/exp40_unseen/exp40_unseen_site_update.py` — site section builder.
 - `site/public/exp40_unseen_results.json` — aggregate JSON served with the site.
+
+## Audit date and direct sources
+
+All pages and endpoints below were checked on **2027-01-02**. Direct per-candidate URL arrays are also stored in `experiments/results/exp40_unseen_results.json` under `candidates[].urls`.
+
+- BSNIP-1: https://nda.nih.gov/edit_collection.html?id=2274 · https://nda.nih.gov/nda/access-data-info · https://pmc.ncbi.nlm.nih.gov/articles/PMC5314430/
+- BSNIP-2: https://nda.nih.gov/edit_collection.html?id=2165 · https://pmc.ncbi.nlm.nih.gov/articles/PMC11908281/ · https://pmc.ncbi.nlm.nih.gov/articles/PMC8781330/
+- COBRE: https://schizconnect.org/documentation/data-usage-agreements · https://schizconnect.org/uploads/data-dictionaries/COBRE_Data_Dictionary.xlsx · https://pmc.ncbi.nlm.nih.gov/articles/PMC4682903/
+- fBIRN: https://pmc.ncbi.nlm.nih.gov/articles/PMC4651841/ · https://schizconnect.org/documentation/by-project
+- MCICShare: https://schizconnect.org/uploads/data-dictionaries/MCIC_Data_Dictionary.xlsx · https://schizconnect.org/documentation/data-usage-agreements
+- Other SchizConnect sources: https://schizconnect.org/documentation/by-project · https://schizconnect.org/uploads/data-dictionaries/NUSDAST_data_dictionary_181009.csv · https://schizconnect.org/uploads/data-dictionaries/NMorphCH_data_dictionary_181009.csv · https://schizconnect.org/uploads/data-dictionaries/REWARD_data_dictionaries_final.csv
+- NKI-RS: https://rocklandsample.org/for-researchers/step-2-data-usage-agreement · https://rocklandsample.org/phenotypic-data · https://rocklandsample.org/wp-content/uploads/2023/03/DUA.pdf · https://reprobrainchart.github.io/docs/datasets/
+- NKI longitudinal: https://www.nature.com/articles/s41597-022-01329-y · https://pmc.ncbi.nlm.nih.gov/articles/PMC13424306 · https://rocklandsample.org/phenotypic-data
+- COINS: https://coins.trendscenter.org/ · https://pmc.ncbi.nlm.nih.gov/articles/PMC4651833/
+- NITRC: https://www.nitrc.org/account/register.php · http://fcon_1000.projects.nitrc.org/indi/req_access.html · https://www.nitrc.org/xnat/index.php
+- PING: https://www.nitrc.org/projects/ping · https://pmc.ncbi.nlm.nih.gov/articles/PMC4628902/ · https://nda.nih.gov/nda/access-data-info
+- ABIDE I: http://fcon_1000.projects.nitrc.org/indi/abide/abide_I.html · http://preprocessed-connectomes-project.org/abide/download.html · https://s3.amazonaws.com/fcp-indi/data/Projects/ABIDE_Initiative/Phenotypic_V1_0b_preprocessed1.csv · https://registry.opendata.aws/fcp-indi/
+- ABIDE II: http://fcon_1000.projects.nitrc.org/indi/abide/abide_II.html · https://fcon_1000.projects.nitrc.org/indi/abide/ABIDEII_Data_Legend.pdf · https://fcp-indi.s3.amazonaws.com/?list-type=2&prefix=data/Projects/ABIDE2/Outputs/fmriprep/fmriprep/&delimiter=/
+- LOOKit / Children Helping Science: https://childrenhelpingscience.com/termsofuse · https://lookit.mit.edu/faq
+- OpenNeuro mirrors: https://registry.opendata.aws/openneuro/ · https://lens.elifesciences.org/71774
+- HCP-Development: https://www.humanconnectome.org/study/hcp-lifespan-development/data-releases · https://www.humanconnectome.org/storage/app/media/documentation/LS2.0/LS_Release_2.0_Access_Instructions_June2022.pdf · https://nda.nih.gov/nda/access-data-info
 
 **Claim label repeated:** non-OpenNeuro audit dead end; no cohort can run the frozen 0.6802 transfer test; no imaging pull, no IQ fit; record 0.6802 and bar 0.68 unchanged.

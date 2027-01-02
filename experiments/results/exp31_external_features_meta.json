@@ -1,0 +1,47 @@
+{
+  "dataset": "ds002785",
+  "dataset_name": "AOMIC-PIOP1",
+  "license": "CC0",
+  "n_usable": 205,
+  "n_requested": 205,
+  "n_missing_parts": 0,
+  "n_demo_complete": 198,
+  "n_demo_missing": 7,
+  "target": "Raven's Standard Progressive Matrices raw score (raven_score; named intelligence total, not full-scale IQ)",
+  "target_col": "raven_score",
+  "target_mean": 24.663,
+  "target_sd": 4.729,
+  "target_range": [
+    12.0,
+    35.0
+  ],
+  "age_mean_sd": [
+    22.17,
+    1.79
+  ],
+  "age_range": [
+    18.25,
+    26.25
+  ],
+  "sex_counts": {
+    "M": 87,
+    "F": 111,
+    "missing": 7
+  },
+  "fd_task_mean": {
+    "emomatching": 0.121,
+    "workingmemory": 0.138
+  },
+  "n_conditions_mean": {
+    "emomatching": 2.0,
+    "workingmemory": 3.0
+  },
+  "parcel_atlas": "Schaefer-2018 7-network fsaverage5 surface parcels (200: 100 per hemisphere; 1000: 500 per hemisphere); left+right parcel means",
+  "tasks": [
+    "emomatching",
+    "workingmemory"
+  ],
+  "tr_s": 2.0,
+  "preprocessing": "fMRIPrep fsaverage5 surface BOLD (gifti) + confounds TSV; raw BIDS events TSV",
+  "notes": "Task-only (no resting-state). Raven raw score is a named intelligence total, not full-scale IQ. Transfer test only; no IQ record claim. Missing age/sex handled by HCP-mean covariate profile at model application."
+}

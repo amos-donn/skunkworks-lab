@@ -8,7 +8,7 @@ Kill rule: `experiments/exp30_audit/KILL_RULE.md`, written before the scan. Gate
 
 - **Top candidate: AOMIC-PIOP1 (OpenNeuro ds002785) — CLEARS THE GATE on counts.** It has 209 subjects with fMRIPrep derivatives on 2+ tasks (with per-subject events) and Raven scores for 208 of them; CC0; public.
 - **But ds002785 is on the exp30 skip list by name ("AOMIC-PIOP1").** So it is not eligible in this audit as written.
-- **ID/name check:** OpenNeuro metadata says **ds002785 = AOMIC-PIOP1** and **ds002790 = AOMIC-PIOP2**. exp28 used **ds002790** but its report calls it "AOMIC-PIOP1" (a mislabel in our earlier docs). If the skip list meant "the AOMIC cohort already tested", it points at the tested ds002790 (PIOP2), and AOMIC-PIOP1 (ds002785) was never tested. This needs an owner decision.
+- **ID/name correction:** OpenNeuro metadata says **ds002785 = AOMIC-PIOP1** and **ds002790 = AOMIC-PIOP2**. exp28 used **ds002790** but its report called it "AOMIC-PIOP1". That label is fixed in `docs/exp28-report.md` (2027-01-02): exp28 tested **ds002790 (AOMIC-PIOP2)** and stays a dead end for what it actually tested. **AOMIC-PIOP1 (ds002785) was never tested.** exp31 now runs the task-only test on ds002785.
 - **With the skip list as written, no eligible cohort clears the gate.** The closest eligible new cohort is **ds003604**: 4 tasks, 304 subjects with raw BOLD + events on 2+ tasks, and KBIT scores for 277 of those at ses-7 — but it has **0 preprocessed MNI BOLD derivatives** (raw BOLD only, must be preprocessed). Gate: failed.
 - No download was started.
 
@@ -70,7 +70,7 @@ Skip list applied: ds007286, ds005237, ds004796, ds000030, NKI-RS-wide, AOMIC-ID
 
 Estimated download for ds002785 if it is un-skipped: fsaverage5 surface (gifti both hemispheres + confounds + raw events + phenotype) **19.9 GB for the 5 task runs** (29.2 GB with rest); cheapest two tasks 5.6 GB. MNI-space preprocessed BOLD is **50.2 GB for the two cheapest tasks** (all 5 tasks ≈ 177 GB; + rest ≈ 257 GB). Whole dataset ≈ 126 GB per API.
 
-**Name/ID fact check (source: OpenNeuro `dataset_description.json`):** ds002785 Name = "AOMIC-PIOP1"; ds002790 Name = "AOMIC-PIOP2". exp28 used ds002790 (226 rows, Raven 225, tasks restingstate/workingmemory/stopsignal/emomatching; n=217 usable) and its report calls it "AOMIC-PIOP1". ds002790 was tested in exp28 (stack r = −0.1519, dead end) and is not re-ranked. ds003097 (AOMIC-ID1000) failed the exp29 gate (1 task, 0 subjects with ≥2 tasks).
+**Name/ID fact (source: OpenNeuro `dataset_description.json`):** **ds002785 = AOMIC-PIOP1**; **ds002790 = AOMIC-PIOP2**. exp28 used **ds002790** (226 rows, Raven 225, tasks restingstate/workingmemory/stopsignal/emomatching; n=217 usable). The exp28 report called ds002790 "AOMIC-PIOP1"; that mislabel is corrected in `docs/exp28-report.md` (2027-01-02). ds002790 was tested in exp28 (stack r = −0.1519, dead end) and stays a dead end for what it actually tested. **ds002785 (AOMIC-PIOP1) was never tested** and is not re-ranked here; exp31 tests it. ds003097 (AOMIC-ID1000) failed the exp29 gate (1 task, 0 subjects with ≥2 tasks).
 
 ## 4. External repositories and lab releases
 
@@ -90,7 +90,7 @@ Estimated download for ds002785 if it is un-skipped: fsaverage5 surface (gifti b
 - **Gate verdict:** No non-skipped cohort clears the gate. The only cohort that clears it, **ds002785 AOMIC-PIOP1**, is on the skip list by name. The top eligible new candidate, **ds003604**, fails the gate because it has no preprocessed MNI BOLD derivatives (raw BOLD only; KBIT target is present for 294/277 at ses-7).
 - **Download:** none started. If the owner removes ds002785 from the skip list, it is small enough to fetch: 19.9 GB lean for 5 task runs (29.2 GB with rest), or 50.2 GB for two MNI preprocessed task runs.
 - **Record:** unchanged at 0.6802. No test ran, so no new r values and no site deploy. A record claim still needs full-scale IQ.
-- **Next lever:** (a) owner decision on the AOMIC name/ID mix-up — if AOMIC-PIOP1 was skipped only because exp28 was thought to have tested it, reopen ds002785 and run the task-only transfer test; (b) otherwise, the only viable open route is to preprocess raw task fMRI ourselves (ds003604 has 4 tasks + KBIT for 277 subjects at ses-7; ds006148 has 12 tasks but a DUA and only a premorbid IQ estimate), which is outside the current "preprocessed MNI BOLD" gate; (c) NDA/NBDC cohorts (ABCD, PNC, HBN) remain blocked by access and mostly lack a full-scale IQ total.
+- **Next lever:** (a) resolved: the AOMIC name/ID mix-up is corrected (ds002785 = AOMIC-PIOP1, ds002790 = AOMIC-PIOP2) and exp31 (2027-01-02) tests ds002785 task-only transfer against the Raven score; (b) otherwise, the only viable open route is to preprocess raw task fMRI ourselves (ds003604 has 4 tasks + KBIT for 277 subjects at ses-7; ds006148 has 12 tasks but a DUA and only a premorbid IQ estimate), which is outside the current "preprocessed MNI BOLD" gate; (c) NDA/NBDC cohorts (ABCD, PNC, HBN) remain blocked by access and mostly lack a full-scale IQ total.
 
 ## 6. Limits
 

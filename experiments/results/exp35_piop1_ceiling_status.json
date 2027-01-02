@@ -1,0 +1,155 @@
+{
+  "experiment": "exp35_piop1_ceiling",
+  "dataset": "ds002785",
+  "dataset_name": "AOMIC-PIOP1",
+  "license": "CC0",
+  "status": "completed_dead_end",
+  "result_finished": true,
+  "fits_ran": true,
+  "site_deployed": true,
+  "record_unchanged": true,
+  "record_line": "0.6802 (HCP Young Adult, n = 960, within-cohort seven-input stack)",
+  "record_bar_r": 0.68,
+  "claim_label": "within-PIOP1 diagnostic on Raven raw score (36-item Raven APM Set II sum); named intelligence measure, never an IQ record",
+  "verdict": "dead end",
+  "verdict_label": "dead end",
+  "verdict_reason": "pre-registered primary within-PIOP1 ceiling (five-task feature stack, Schaefer-1000, n=193) r = 0.032582, bootstrap 95% CI [-0.097489, 0.176627], permutation p = 0.664336; CI includes zero and point estimate < 0.20 -> dead end under the pre-registered label rule",
+  "line_of_work": {
+    "state": "dead end",
+    "sentence": "DEAD END for the within-PIOP1 ceiling diagnostic: the lab recipe extracts near-zero Raven raw-score signal inside PIOP1 itself (r = 0.033, 95% CI [-0.097, 0.177]); the HCP-to-PIOP1 failure cannot be explained by cohort shift alone because the within-PIOP1 ceiling is already near zero. Record 0.6802 unchanged; Raven raw score is never an IQ record."
+  },
+  "pre_registration": {
+    "file": "experiments/exp35_piop1_ceiling/KILL_RULE.md",
+    "commit": "3e54732d56462c2008aeff49b34d891924cd3779",
+    "registered_before_any_fit": true
+  },
+  "target_audit": {
+    "only_intelligence_test": "raven_score (Raven's Advanced Progressive Matrices 36-item Set II sum score)",
+    "full_scale_or_total_iq_available": false,
+    "other_intelligence_tests_in_release": [],
+    "distribution": {
+      "n": 205,
+      "mean": 24.6634,
+      "sd_sample": 4.7402,
+      "sd_population": 4.7286,
+      "median": 25.0,
+      "q1": 22.0,
+      "q3": 28.0,
+      "iqr": 6.0,
+      "min": 12.0,
+      "max": 35.0,
+      "n_unique": 23,
+      "skew_sample": -0.1926,
+      "histogram_bins": [10, 15, 20, 25, 30, 36],
+      "histogram_counts": [5, 29, 65, 73, 33]
+    },
+    "age_sex": {
+      "age_n": 198,
+      "age_mean": 22.1717,
+      "age_sd": 1.7917,
+      "age_range": [18.25, 26.25],
+      "sex_M": 87,
+      "sex_F": 111,
+      "sex_missing": 7,
+      "demo_complete": 198,
+      "demo_missing": 7,
+      "raven_age_r": 0.048547,
+      "raven_age_spearman": 0.062044,
+      "raven_sex_r_M1_F0": 0.090309,
+      "ols_age_sex_r2": 0.012017,
+      "ols_age_coef": 0.165197,
+      "ols_sex_M_minus_F_coef": 0.940864
+    },
+    "reliability": {
+      "test_retest_available": false,
+      "split_half_item_level_available": false,
+      "target_reliability_estimable_from_release": false,
+      "task_feature_test_retest_available": false,
+      "task_feature_split_half_available": false,
+      "reason": "ds002785 has one session/run per task and one Raven sum score per participant, with no item-level responses; no repeated Raven administration exists in PIOP1. AOMIC-PIOP2 (ds002790) is an independent sample, not a longitudinal retest, so it cannot provide test-retest reliability.",
+      "external_context_alpha_range": [0.82, 0.84],
+      "external_context_attenuation_ceiling_sqrt_alpha": [0.9055, 0.9165],
+      "external_context_note": "Published external internal-consistency estimates only; not a PIOP1 estimate. sqrt(.82-.84)=.906-.917 is far above the .033 ceiling, so ordinary target unreliability alone does not explain the near-zero ceiling."
+    }
+  },
+  "protocol": {
+    "within_cohort_only": true,
+    "hcp_data_used": false,
+    "tasks": ["anticipation", "emomatching", "faces", "gstroop", "workingmemory"],
+    "scales": [200, 1000],
+    "primary_scale": 1000,
+    "schaefer1000_columns": 998,
+    "outer_cv": {"folds": 5, "repeats": 5, "seed": 20270125, "unit": "subject-unique grouped"},
+    "bootstrap": {"n_boot": 1000, "seed": 20270126, "unit": "subject resample"},
+    "permutation_null": {"n_perm": 1000, "seed": 20270127},
+    "stack_solver": "exact dual-SVD ridge equivalent to lab primal recipe; validated max abs prediction diff 0.0 vs primal",
+    "age_resid": "within outer training fold OLS raven ~ 1 + age + sex; residual target; ridge covariates sex + task FD"
+  },
+  "within_piop1": {
+    "stacked_raw_1000": {"n": 193, "p": 4990, "r": 0.032582, "ci95": [-0.097489, 0.176627], "p_perm": 0.664336, "r_by_repeat": [0.086374, 0.010793, 0.00495, 0.05868, -0.011781]},
+    "stacked_raw_200": {"n": 193, "p": 1000, "r": 0.013951, "ci95": [-0.119685, 0.168111], "p_perm": 0.86014, "r_by_repeat": [0.1409, -0.01279, 0.029825, 0.051186, -0.086584]},
+    "stacked_age_resid_1000": {"n": 186, "r": -0.017642, "ci95": [-0.140307, 0.125364], "p_perm": 0.82018},
+    "stacked_age_resid_200": {"n": 186, "r": -0.001612, "ci95": [-0.133873, 0.147455], "p_perm": 0.979021},
+    "mean_ensemble_1000": {"n": 193, "r": 0.090196, "ci95": [-0.047503, 0.232122], "p_perm": 0.22977},
+    "mean_ensemble_200": {"n": 193, "r": 0.094666, "ci95": [-0.043868, 0.234171], "p_perm": 0.208791},
+    "per_task_raw_1000": {
+      "anticipation": {"n": 200, "r": 0.126341, "ci95": [0.002064, 0.255501], "p_perm": 0.072927},
+      "emomatching": {"n": 205, "r": 0.048943, "ci95": [-0.087921, 0.192347], "p_perm": 0.508492},
+      "faces": {"n": 199, "r": 0.051741, "ci95": [-0.095667, 0.191663], "p_perm": 0.454545},
+      "gstroop": {"n": 202, "r": 0.017246, "ci95": [-0.121636, 0.145898], "p_perm": 0.805195},
+      "workingmemory": {"n": 205, "r": 0.057264, "ci95": [-0.068212, 0.187978], "p_perm": 0.395604}
+    },
+    "per_task_age_resid_1000": {
+      "anticipation": {"n": 193, "r": 0.084215, "ci95": [-0.048834, 0.216537], "p_perm": 0.237762},
+      "emomatching": {"n": 198, "r": 0.003331, "ci95": [-0.137405, 0.135384], "p_perm": 0.961039},
+      "faces": {"n": 192, "r": 0.083665, "ci95": [-0.0571, 0.228239], "p_perm": 0.257742},
+      "gstroop": {"n": 195, "r": 0.04841, "ci95": [-0.088007, 0.179642], "p_perm": 0.513487},
+      "workingmemory": {"n": 198, "r": 0.04372, "ci95": [-0.086701, 0.172593], "p_perm": 0.537463}
+    },
+    "per_task_raw_200": {
+      "anticipation": {"n": 200, "r": 0.124802, "ci95": [-0.001622, 0.263111], "p_perm": 0.083916},
+      "emomatching": {"n": 205, "r": 0.062243, "ci95": [-0.076362, 0.204597], "p_perm": 0.382617},
+      "faces": {"n": 199, "r": 0.062784, "ci95": [-0.079573, 0.202413], "p_perm": 0.364635},
+      "gstroop": {"n": 202, "r": 0.043562, "ci95": [-0.093036, 0.167609], "p_perm": 0.541459},
+      "workingmemory": {"n": 205, "r": 0.025839, "ci95": [-0.100564, 0.157746], "p_perm": 0.718282}
+    },
+    "per_task_age_resid_200": {
+      "anticipation": {"n": 193, "r": 0.108969, "ci95": [-0.016171, 0.240139], "p_perm": 0.111888},
+      "emomatching": {"n": 198, "r": 0.020035, "ci95": [-0.121934, 0.153084], "p_perm": 0.791209},
+      "faces": {"n": 192, "r": 0.058228, "ci95": [-0.079492, 0.193094], "p_perm": 0.442557},
+      "gstroop": {"n": 195, "r": 0.043567, "ci95": [-0.084291, 0.170214], "p_perm": 0.559441},
+      "workingmemory": {"n": 198, "r": 0.018037, "ci95": [-0.102116, 0.146961], "p_perm": 0.789211}
+    }
+  },
+  "ceiling_interpretation": {
+    "primary_ceiling_r": 0.032582,
+    "primary_ci95": [-0.097489, 0.176627],
+    "support_transfer": "no",
+    "support_note": "ceiling < 0.30 with CI upper < 0.40; even inside PIOP1 the lab recipe extracts weak signal; recipe is HCP-specific or Raven target too weak",
+    "thresholds": {"support_min_r": 0.40, "strong_support_min_r": 0.60, "hcp_specific_or_weak_max_r": 0.30, "hcp_specific_ci_upper_max": 0.40}
+  },
+  "side_by_side_summary": {
+    "within_hcp_oof_1000": 0.602566,
+    "within_hcp_oof_200": 0.56986,
+    "within_hcp_record": 0.6802,
+    "cross_cohort_exp32": 0.13021,
+    "cross_cohort_exp34": 0.154345,
+    "within_piop1_stack_1000": 0.032582,
+    "within_piop1_mean_ensemble_1000": 0.090196,
+    "within_piop1_best_single_task_1000": 0.126341,
+    "within_piop1_age_resid_stack_1000": -0.017642,
+    "bar": 0.68,
+    "answer": "Cohort shift alone cannot explain the HCP-to-PIOP1 failure: the within-PIOP1 ceiling is already near zero (0.033 vs 0.603 within-HCP and 0.130 cross-cohort). The lab recipe and/or Raven raw target in PIOP1 is the block; ordinary target unreliability (published alpha .82-.84) is unlikely to be the sole cause, while task-feature reliability is not estimable from the single-run release."
+  },
+  "next_lever": "Measure task-feature reliability directly with split-half condition contrasts and a positive-control task-decoding check inside PIOP1; if features are reliable, retire the HCP-to-PIOP1 transfer mapping line and move to an open cohort with full-scale IQ and repeated task scans. Record 0.6802 and bar 0.68 stay unchanged; no PIOP1 refit enters cross-cohort transfer.",
+  "files": {
+    "kill_rule": "experiments/exp35_piop1_ceiling/KILL_RULE.md",
+    "script": "experiments/exp35_piop1_ceiling/exp35_ceiling.py",
+    "results_json": "experiments/results/exp35_piop1_ceiling_results.json",
+    "status_json": "experiments/results/exp35_piop1_ceiling_status.json",
+    "report": "docs/exp35-report.md",
+    "site_update_script": "experiments/exp35_piop1_ceiling/exp35_piop1_ceiling_site_update.py",
+    "site_results_json": "site/public/exp35_piop1_ceiling_results.json"
+  },
+  "site_url": "https://knukworks-lab-5wmjsg.freebuff.site"
+}

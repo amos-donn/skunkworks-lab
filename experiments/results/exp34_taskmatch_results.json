@@ -1,0 +1,747 @@
+{
+  "experiment": "exp34_taskmatch",
+  "dataset": "ds002785",
+  "dataset_name": "AOMIC-PIOP1",
+  "license": "CC0",
+  "target": "Raven's Standard Progressive Matrices raw score (raven_score; named intelligence total, not full-scale IQ)",
+  "claim_label": "external transfer test on Raven's Standard Progressive Matrices raw score (raven_score); named intelligence measure, never an IQ record",
+  "record_unchanged": true,
+  "record_line": "0.6802 (HCP Young Adult, n = 960, within-cohort seven-input stack)",
+  "record_bar_r": 0.68,
+  "pre_registration": {
+    "file": "experiments/exp34_taskmatch/KILL_RULE.md",
+    "commit": "072bcd1e315f809acb43989534eb6ae35a9794b8",
+    "registered_before_any_fit": true
+  },
+  "exp32_reference": {
+    "primary_r": 0.13021,
+    "primary_ci95": [
+      0.001687,
+      0.264193
+    ],
+    "primary_p_two_sided": 0.042957,
+    "task200_r": 0.09869,
+    "n": 205,
+    "reconstruction_check_primary_r": 0.13021,
+    "reconstruction_check_task200_r": 0.09869
+  },
+  "hcp_crosstask": {
+    "matrix_json": "experiments/results/exp34_hcp_crosstask.json",
+    "matrix_commit": "pending_report_commit",
+    "proxy_map": {
+      "workingmemory": "wm",
+      "emomatching": "emotion",
+      "faces": "emotion",
+      "gstroop": "wm",
+      "anticipation": "emotion"
+    },
+    "selection_1000": {
+      "workingmemory": {
+        "proxy_hcp_task": "wm",
+        "selected_hcp_model_task": "wm",
+        "hcp_crosstask_oof_r": 0.5758,
+        "passes_0.40_gate": true,
+        "column_r_by_train_task": {
+          "wm": 0.5758,
+          "relational": 0.448668,
+          "social": 0.171051,
+          "motor": 0.28553,
+          "language": -0.195832,
+          "emotion": 0.221273,
+          "gambling": 0.212903
+        }
+      },
+      "emomatching": {
+        "proxy_hcp_task": "emotion",
+        "selected_hcp_model_task": "emotion",
+        "hcp_crosstask_oof_r": 0.354025,
+        "passes_0.40_gate": false,
+        "column_r_by_train_task": {
+          "wm": 0.112083,
+          "relational": 0.200652,
+          "social": 0.161746,
+          "motor": 0.18767,
+          "language": 0.088458,
+          "emotion": 0.354025,
+          "gambling": 0.193782
+        }
+      },
+      "faces": {
+        "proxy_hcp_task": "emotion",
+        "selected_hcp_model_task": "emotion",
+        "hcp_crosstask_oof_r": 0.354025,
+        "passes_0.40_gate": false,
+        "column_r_by_train_task": {
+          "wm": 0.112083,
+          "relational": 0.200652,
+          "social": 0.161746,
+          "motor": 0.18767,
+          "language": 0.088458,
+          "emotion": 0.354025,
+          "gambling": 0.193782
+        }
+      },
+      "gstroop": {
+        "proxy_hcp_task": "wm",
+        "selected_hcp_model_task": "wm",
+        "hcp_crosstask_oof_r": 0.5758,
+        "passes_0.40_gate": true,
+        "column_r_by_train_task": {
+          "wm": 0.5758,
+          "relational": 0.448668,
+          "social": 0.171051,
+          "motor": 0.28553,
+          "language": -0.195832,
+          "emotion": 0.221273,
+          "gambling": 0.212903
+        }
+      },
+      "anticipation": {
+        "proxy_hcp_task": "emotion",
+        "selected_hcp_model_task": "emotion",
+        "hcp_crosstask_oof_r": 0.354025,
+        "passes_0.40_gate": false,
+        "column_r_by_train_task": {
+          "wm": 0.112083,
+          "relational": 0.200652,
+          "social": 0.161746,
+          "motor": 0.18767,
+          "language": 0.088458,
+          "emotion": 0.354025,
+          "gambling": 0.193782
+        }
+      }
+    },
+    "selection_200": {
+      "workingmemory": {
+        "proxy_hcp_task": "wm",
+        "selected_hcp_model_task": "wm",
+        "hcp_crosstask_oof_r": 0.554462,
+        "passes_0.40_gate": true,
+        "column_r_by_train_task": {
+          "wm": 0.554462,
+          "relational": 0.416924,
+          "social": 0.178832,
+          "motor": 0.213084,
+          "language": -0.174416,
+          "emotion": 0.220573,
+          "gambling": 0.224109
+        }
+      },
+      "emomatching": {
+        "proxy_hcp_task": "emotion",
+        "selected_hcp_model_task": "emotion",
+        "hcp_crosstask_oof_r": 0.356821,
+        "passes_0.40_gate": false,
+        "column_r_by_train_task": {
+          "wm": 0.139018,
+          "relational": 0.209179,
+          "social": 0.155871,
+          "motor": 0.174265,
+          "language": 0.10238,
+          "emotion": 0.356821,
+          "gambling": 0.207407
+        }
+      },
+      "faces": {
+        "proxy_hcp_task": "emotion",
+        "selected_hcp_model_task": "emotion",
+        "hcp_crosstask_oof_r": 0.356821,
+        "passes_0.40_gate": false,
+        "column_r_by_train_task": {
+          "wm": 0.139018,
+          "relational": 0.209179,
+          "social": 0.155871,
+          "motor": 0.174265,
+          "language": 0.10238,
+          "emotion": 0.356821,
+          "gambling": 0.207407
+        }
+      },
+      "gstroop": {
+        "proxy_hcp_task": "wm",
+        "selected_hcp_model_task": "wm",
+        "hcp_crosstask_oof_r": 0.554462,
+        "passes_0.40_gate": true,
+        "column_r_by_train_task": {
+          "wm": 0.554462,
+          "relational": 0.416924,
+          "social": 0.178832,
+          "motor": 0.213084,
+          "language": -0.174416,
+          "emotion": 0.220573,
+          "gambling": 0.224109
+        }
+      },
+      "anticipation": {
+        "proxy_hcp_task": "emotion",
+        "selected_hcp_model_task": "emotion",
+        "hcp_crosstask_oof_r": 0.356821,
+        "passes_0.40_gate": false,
+        "column_r_by_train_task": {
+          "wm": 0.139018,
+          "relational": 0.209179,
+          "social": 0.155871,
+          "motor": 0.174265,
+          "language": 0.10238,
+          "emotion": 0.356821,
+          "gambling": 0.207407
+        }
+      }
+    },
+    "selected_pairings_1000": [
+      "workingmemory",
+      "gstroop"
+    ],
+    "selected_pairings_200": [
+      "workingmemory",
+      "gstroop"
+    ],
+    "gate": 0.4
+  },
+  "piop1_tasks": {
+    "all_available": [
+      "anticipation",
+      "emomatching",
+      "faces",
+      "gstroop",
+      "workingmemory"
+    ],
+    "tasks_used": [
+      "gstroop",
+      "workingmemory"
+    ],
+    "tasks_extracted": [
+      "anticipation",
+      "faces",
+      "gstroop"
+    ],
+    "tasks_reused_from_exp31": [
+      "emomatching",
+      "workingmemory"
+    ],
+    "not_used_reason": {
+      "anticipation": "proxy pairing excluded by pre-registered HCP-only 0.40 gate",
+      "emomatching": "proxy pairing excluded by pre-registered HCP-only 0.40 gate",
+      "faces": "proxy pairing excluded by pre-registered HCP-only 0.40 gate"
+    },
+    "usable_counts": {
+      "anticipation": 200,
+      "emomatching": 205,
+      "faces": 199,
+      "gstroop": 202,
+      "workingmemory": 205
+    },
+    "all_five_usable": 193,
+    "n_transfer": 205,
+    "n_demo_complete": 198,
+    "n_demo_missing": 7,
+    "label_to_column_mapping": {
+      "schaefer200_columns_used": 200,
+      "schaefer1000_columns_used": 998,
+      "schaefer1000_missing_hcp_labels": [
+        533,
+        903
+      ]
+    }
+  },
+  "imputation": {
+    "rule": "missing PIOP1 age/sex replaced with HCP training mean covariate profile before frozen application",
+    "hcp_age_mean": 28.8016,
+    "hcp_sex_mean": 0.4708,
+    "n_missing_age": 7,
+    "n_missing_sex": 7,
+    "piop1_motion_rule": "task motion set to each HCP model's training mean motion (standardized z=0); PIOP1 FD is not on HCP Movement_RelativeRMS scale"
+  },
+  "protocol": {
+    "no_refit_no_piop1_scaling": true,
+    "primary_scale": 1000,
+    "primary_pairing": "workingmemory",
+    "pair_selection": "HCP-only cross-task 7x7 OOF matrix; A*(B)=argmax_A R[A,B]; keep if R>=0.40; proxy map fixed in KILL_RULE",
+    "frozen_application": "full-HCP per-task ridge model A* applied to PIOP1 task vector after exact label slicing and within-subject row-z; age/sex from PIOP1 with HCP-mean imputation; motion z=0",
+    "bootstrap": {
+      "n_boot": 1000,
+      "seed": 20270126,
+      "unit": "subject resample"
+    },
+    "permutation_null": {
+      "n_perm": 1000,
+      "seed": 20270127,
+      "scheme": "labels permuted, same predictions"
+    },
+    "paired_bootstrap": {
+      "n_boot": 1000,
+      "seed": 20270128,
+      "unit": "paired subject resample",
+      "bar": "delta r point > 0 and 95% CI excludes zero"
+    }
+  },
+  "pairings": [
+    {
+      "scale": 200,
+      "piop1_task": "workingmemory",
+      "proxy_hcp_task": "wm",
+      "selected_hcp_model_task": "wm",
+      "hcp_crosstask_oof_r": 0.554462,
+      "hcp_gate_0.40_passed": true,
+      "pairing": "wm -> workingmemory",
+      "n": 205,
+      "transfer_ran": true,
+      "transfer_r": 0.154748,
+      "bootstrap_95_ci": [
+        0.018205,
+        0.283663
+      ],
+      "permutation_p_two_sided": 0.023976,
+      "permutation_p_one_sided_positive": 0.011988,
+      "permutation_null": {
+        "r_mean": 0.001235,
+        "r_sd": 0.069193,
+        "r_q95": 0.116317,
+        "n_abs_ge_obs": 23
+      },
+      "bootstrap": {
+        "n_boot": 1000,
+        "seed": 20270126,
+        "r_median": 0.153524,
+        "r_mean": 0.153783
+      },
+      "paired_gain_vs_exp32": {
+        "reference": "exp32_task200",
+        "n": 205,
+        "n_boot": 1000,
+        "seed": 20270128,
+        "r_new": 0.154748,
+        "r_ref": 0.09869,
+        "delta_r": 0.056058,
+        "delta_r_ci95": [
+          -0.08153,
+          0.188817
+        ],
+        "delta_r_median": 0.056423,
+        "delta_r_boot_mean": 0.055806,
+        "ci_excludes_zero": false,
+        "gain_positive_and_excludes_zero": false
+      },
+      "pred_mean": 110.5297,
+      "pred_sd": 5.7709,
+      "target_mean_subset": 24.6634,
+      "target_sd_subset": 4.7286
+    },
+    {
+      "scale": 200,
+      "piop1_task": "emomatching",
+      "proxy_hcp_task": "emotion",
+      "selected_hcp_model_task": "emotion",
+      "hcp_crosstask_oof_r": 0.356821,
+      "hcp_gate_0.40_passed": false,
+      "pairing": "emotion -> emomatching",
+      "n": 0,
+      "transfer_ran": false,
+      "note": "excluded by pre-registered HCP-only 0.40 gate; no transfer run"
+    },
+    {
+      "scale": 200,
+      "piop1_task": "faces",
+      "proxy_hcp_task": "emotion",
+      "selected_hcp_model_task": "emotion",
+      "hcp_crosstask_oof_r": 0.356821,
+      "hcp_gate_0.40_passed": false,
+      "pairing": "emotion -> faces",
+      "n": 0,
+      "transfer_ran": false,
+      "note": "excluded by pre-registered HCP-only 0.40 gate; no transfer run"
+    },
+    {
+      "scale": 200,
+      "piop1_task": "gstroop",
+      "proxy_hcp_task": "wm",
+      "selected_hcp_model_task": "wm",
+      "hcp_crosstask_oof_r": 0.554462,
+      "hcp_gate_0.40_passed": true,
+      "pairing": "wm -> gstroop",
+      "n": 202,
+      "transfer_ran": true,
+      "transfer_r": -0.062423,
+      "bootstrap_95_ci": [
+        -0.20319,
+        0.073479
+      ],
+      "permutation_p_two_sided": 0.377622,
+      "permutation_p_one_sided_positive": 0.815185,
+      "permutation_null": {
+        "r_mean": 0.000111,
+        "r_sd": 0.07212,
+        "r_q95": 0.12123,
+        "n_abs_ge_obs": 377
+      },
+      "bootstrap": {
+        "n_boot": 1000,
+        "seed": 20270126,
+        "r_median": -0.062807,
+        "r_mean": -0.063645
+      },
+      "paired_gain_vs_exp32": {
+        "reference": "exp32_task200",
+        "n": 202,
+        "n_boot": 1000,
+        "seed": 20270128,
+        "r_new": -0.062423,
+        "r_ref": 0.09968,
+        "delta_r": -0.162102,
+        "delta_r_ci95": [
+          -0.324353,
+          0.02053
+        ],
+        "delta_r_median": -0.157637,
+        "delta_r_boot_mean": -0.157794,
+        "ci_excludes_zero": false,
+        "gain_positive_and_excludes_zero": false
+      },
+      "pred_mean": 92.8027,
+      "pred_sd": 10.2681,
+      "target_mean_subset": 24.6188,
+      "target_sd_subset": 4.7155
+    },
+    {
+      "scale": 200,
+      "piop1_task": "anticipation",
+      "proxy_hcp_task": "emotion",
+      "selected_hcp_model_task": "emotion",
+      "hcp_crosstask_oof_r": 0.356821,
+      "hcp_gate_0.40_passed": false,
+      "pairing": "emotion -> anticipation",
+      "n": 0,
+      "transfer_ran": false,
+      "note": "excluded by pre-registered HCP-only 0.40 gate; no transfer run"
+    },
+    {
+      "scale": 1000,
+      "piop1_task": "workingmemory",
+      "proxy_hcp_task": "wm",
+      "selected_hcp_model_task": "wm",
+      "hcp_crosstask_oof_r": 0.5758,
+      "hcp_gate_0.40_passed": true,
+      "pairing": "wm -> workingmemory",
+      "n": 205,
+      "transfer_ran": true,
+      "transfer_r": 0.154345,
+      "bootstrap_95_ci": [
+        0.008248,
+        0.28269
+      ],
+      "permutation_p_two_sided": 0.02997,
+      "permutation_p_one_sided_positive": 0.011988,
+      "permutation_null": {
+        "r_mean": 0.000978,
+        "r_sd": 0.069358,
+        "r_q95": 0.114565,
+        "n_abs_ge_obs": 29
+      },
+      "bootstrap": {
+        "n_boot": 1000,
+        "seed": 20270126,
+        "r_median": 0.154562,
+        "r_mean": 0.154089
+      },
+      "paired_gain_vs_exp32": {
+        "reference": "exp32_primary_task1000",
+        "n": 205,
+        "n_boot": 1000,
+        "seed": 20270128,
+        "r_new": 0.154345,
+        "r_ref": 0.13021,
+        "delta_r": 0.024135,
+        "delta_r_ci95": [
+          -0.101173,
+          0.145783
+        ],
+        "delta_r_median": 0.024883,
+        "delta_r_boot_mean": 0.023634,
+        "ci_excludes_zero": false,
+        "gain_positive_and_excludes_zero": false
+      },
+      "pred_mean": 108.2588,
+      "pred_sd": 8.1809,
+      "target_mean_subset": 24.6634,
+      "target_sd_subset": 4.7286
+    },
+    {
+      "scale": 1000,
+      "piop1_task": "emomatching",
+      "proxy_hcp_task": "emotion",
+      "selected_hcp_model_task": "emotion",
+      "hcp_crosstask_oof_r": 0.354025,
+      "hcp_gate_0.40_passed": false,
+      "pairing": "emotion -> emomatching",
+      "n": 0,
+      "transfer_ran": false,
+      "note": "excluded by pre-registered HCP-only 0.40 gate; no transfer run"
+    },
+    {
+      "scale": 1000,
+      "piop1_task": "faces",
+      "proxy_hcp_task": "emotion",
+      "selected_hcp_model_task": "emotion",
+      "hcp_crosstask_oof_r": 0.354025,
+      "hcp_gate_0.40_passed": false,
+      "pairing": "emotion -> faces",
+      "n": 0,
+      "transfer_ran": false,
+      "note": "excluded by pre-registered HCP-only 0.40 gate; no transfer run"
+    },
+    {
+      "scale": 1000,
+      "piop1_task": "gstroop",
+      "proxy_hcp_task": "wm",
+      "selected_hcp_model_task": "wm",
+      "hcp_crosstask_oof_r": 0.5758,
+      "hcp_gate_0.40_passed": true,
+      "pairing": "wm -> gstroop",
+      "n": 202,
+      "transfer_ran": true,
+      "transfer_r": -0.057226,
+      "bootstrap_95_ci": [
+        -0.194102,
+        0.079565
+      ],
+      "permutation_p_two_sided": 0.394605,
+      "permutation_p_one_sided_positive": 0.806194,
+      "permutation_null": {
+        "r_mean": 0.000602,
+        "r_sd": 0.069423,
+        "r_q95": 0.11633,
+        "n_abs_ge_obs": 394
+      },
+      "bootstrap": {
+        "n_boot": 1000,
+        "seed": 20270126,
+        "r_median": -0.05791,
+        "r_mean": -0.05745
+      },
+      "paired_gain_vs_exp32": {
+        "reference": "exp32_primary_task1000",
+        "n": 202,
+        "n_boot": 1000,
+        "seed": 20270128,
+        "r_new": -0.057226,
+        "r_ref": 0.130444,
+        "delta_r": -0.18767,
+        "delta_r_ci95": [
+          -0.347591,
+          -0.009829
+        ],
+        "delta_r_median": -0.185293,
+        "delta_r_boot_mean": -0.184315,
+        "ci_excludes_zero": true,
+        "gain_positive_and_excludes_zero": false
+      },
+      "pred_mean": 90.0243,
+      "pred_sd": 12.2462,
+      "target_mean_subset": 24.6188,
+      "target_sd_subset": 4.7155
+    },
+    {
+      "scale": 1000,
+      "piop1_task": "anticipation",
+      "proxy_hcp_task": "emotion",
+      "selected_hcp_model_task": "emotion",
+      "hcp_crosstask_oof_r": 0.354025,
+      "hcp_gate_0.40_passed": false,
+      "pairing": "emotion -> anticipation",
+      "n": 0,
+      "transfer_ran": false,
+      "note": "excluded by pre-registered HCP-only 0.40 gate; no transfer run"
+    }
+  ],
+  "primary": {
+    "scale": 1000,
+    "piop1_task": "workingmemory",
+    "proxy_hcp_task": "wm",
+    "selected_hcp_model_task": "wm",
+    "hcp_crosstask_oof_r": 0.5758,
+    "hcp_gate_0.40_passed": true,
+    "pairing": "wm -> workingmemory",
+    "n": 205,
+    "transfer_ran": true,
+    "transfer_r": 0.154345,
+    "bootstrap_95_ci": [
+      0.008248,
+      0.28269
+    ],
+    "permutation_p_two_sided": 0.02997,
+    "permutation_p_one_sided_positive": 0.011988,
+    "permutation_null": {
+      "r_mean": 0.000978,
+      "r_sd": 0.069358,
+      "r_q95": 0.114565,
+      "n_abs_ge_obs": 29
+    },
+    "bootstrap": {
+      "n_boot": 1000,
+      "seed": 20270126,
+      "r_median": 0.154562,
+      "r_mean": 0.154089
+    },
+    "paired_gain_vs_exp32": {
+      "reference": "exp32_primary_task1000",
+      "n": 205,
+      "n_boot": 1000,
+      "seed": 20270128,
+      "r_new": 0.154345,
+      "r_ref": 0.13021,
+      "delta_r": 0.024135,
+      "delta_r_ci95": [
+        -0.101173,
+        0.145783
+      ],
+      "delta_r_median": 0.024883,
+      "delta_r_boot_mean": 0.023634,
+      "ci_excludes_zero": false,
+      "gain_positive_and_excludes_zero": false
+    },
+    "pred_mean": 108.2588,
+    "pred_sd": 8.1809,
+    "target_mean_subset": 24.6634,
+    "target_sd_subset": 4.7286,
+    "bar_met": false,
+    "verdict": "dead end",
+    "verdict_reason": "paired bootstrapped gain CI includes zero / not positive, or matched r CI includes zero"
+  },
+  "matched_ensemble_1000": {
+    "kind": "matched_ensemble",
+    "label": "matched_ensemble_workingmemory+gstroop",
+    "tasks": [
+      "workingmemory",
+      "gstroop"
+    ],
+    "n": 202,
+    "scale": 1000,
+    "transfer_r": 0.032173,
+    "bootstrap_95_ci": [
+      -0.111501,
+      0.181939
+    ],
+    "permutation_p_two_sided": 0.65035,
+    "permutation_null": {
+      "r_mean": 0.001103,
+      "r_sd": 0.070625,
+      "r_q95": 0.114762,
+      "n_abs_ge_obs": 650
+    },
+    "paired_gain_vs_exp32_primary_same_subjects": {
+      "n": 202,
+      "n_boot": 1000,
+      "seed": 20270128,
+      "r_new": 0.032173,
+      "r_ref": 0.130444,
+      "delta_r": -0.098271,
+      "delta_r_ci95": [
+        -0.245133,
+        0.051212
+      ],
+      "delta_r_median": -0.095586,
+      "delta_r_boot_mean": -0.094525,
+      "ci_excludes_zero": false,
+      "gain_positive_and_excludes_zero": false
+    }
+  },
+  "leave_one_task_out_ensembles_1000": [
+    {
+      "kind": "leave_one_task_out",
+      "label": "leave_out_workingmemory",
+      "tasks": [
+        "gstroop"
+      ],
+      "n": 202,
+      "scale": 1000,
+      "transfer_r": -0.057226,
+      "bootstrap_95_ci": [
+        -0.194102,
+        0.079565
+      ],
+      "permutation_p_two_sided": 0.394605,
+      "permutation_null": {
+        "r_mean": 0.000602,
+        "r_sd": 0.069423,
+        "r_q95": 0.11633,
+        "n_abs_ge_obs": 394
+      },
+      "paired_gain_vs_exp32_primary_same_subjects": {
+        "n": 202,
+        "n_boot": 1000,
+        "seed": 20270128,
+        "r_new": -0.057226,
+        "r_ref": 0.130444,
+        "delta_r": -0.18767,
+        "delta_r_ci95": [
+          -0.347591,
+          -0.009829
+        ],
+        "delta_r_median": -0.185293,
+        "delta_r_boot_mean": -0.184315,
+        "ci_excludes_zero": true,
+        "gain_positive_and_excludes_zero": false
+      }
+    },
+    {
+      "kind": "leave_one_task_out",
+      "label": "leave_out_gstroop",
+      "tasks": [
+        "workingmemory"
+      ],
+      "n": 205,
+      "scale": 1000,
+      "transfer_r": 0.154345,
+      "bootstrap_95_ci": [
+        0.008248,
+        0.28269
+      ],
+      "permutation_p_two_sided": 0.02997,
+      "permutation_null": {
+        "r_mean": 0.000978,
+        "r_sd": 0.069358,
+        "r_q95": 0.114565,
+        "n_abs_ge_obs": 29
+      },
+      "paired_gain_vs_exp32_primary_same_subjects": {
+        "n": 205,
+        "n_boot": 1000,
+        "seed": 20270128,
+        "r_new": 0.154345,
+        "r_ref": 0.13021,
+        "delta_r": 0.024135,
+        "delta_r_ci95": [
+          -0.101173,
+          0.145783
+        ],
+        "delta_r_median": 0.024883,
+        "delta_r_boot_mean": 0.023634,
+        "ci_excludes_zero": false,
+        "gain_positive_and_excludes_zero": false
+      }
+    }
+  ],
+  "matched_ensemble_200_secondary": {
+    "tasks": [
+      "workingmemory",
+      "gstroop"
+    ],
+    "n": 202,
+    "scale": 200,
+    "transfer_r": 0.01783,
+    "bootstrap_95_ci": [
+      -0.128173,
+      0.170417
+    ],
+    "permutation_p_two_sided": 0.825175
+  },
+  "verdict": {
+    "label": "dead end",
+    "bar_met": false,
+    "dead_end": true,
+    "line_of_work_state": "dead end",
+    "note": "Raven raw score transfer test only; never an IQ record. Record line 0.6802 unchanged."
+  },
+  "runtime_s": 6.7
+}

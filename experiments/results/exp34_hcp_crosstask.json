@@ -1,0 +1,380 @@
+{
+  "experiment": "exp34_hcp_crosstask",
+  "source": "exp32 saved HCP features: 960 HCP-YA subjects, 7 level-2 MSMAll tfMRI contrasts, exact CBIG Schaefer labels, target CogTotalComp_AgeAdj",
+  "n_subjects": 960,
+  "n_tasks": 7,
+  "tasks": [
+    "wm",
+    "relational",
+    "social",
+    "motor",
+    "language",
+    "emotion",
+    "gambling"
+  ],
+  "outer_folds": {
+    "reps": 5,
+    "folds": 5,
+    "seed": 20270125,
+    "group": "subject-unique"
+  },
+  "ridge_recipe": "row-z task features; train-fold covariate residualisation (age, sex, motion_A); training standardisation; inner 4-fold subject-unique alpha tuning 0.01..100000; covariate add-back; prediction on task B features with age, sex, motion_B",
+  "matrices": {
+    "200": {
+      "rows_train_task": [
+        "wm",
+        "relational",
+        "social",
+        "motor",
+        "language",
+        "emotion",
+        "gambling"
+      ],
+      "cols_test_task": [
+        "wm",
+        "relational",
+        "social",
+        "motor",
+        "language",
+        "emotion",
+        "gambling"
+      ],
+      "oof_r": [
+        [
+          0.554462,
+          0.352832,
+          0.06688,
+          0.046579,
+          -0.037693,
+          0.139018,
+          0.0308
+        ],
+        [
+          0.416924,
+          0.465922,
+          -0.026046,
+          0.238931,
+          0.169923,
+          0.209179,
+          0.154513
+        ],
+        [
+          0.178832,
+          0.01697,
+          0.367215,
+          0.161785,
+          0.236512,
+          0.155871,
+          0.086768
+        ],
+        [
+          0.213084,
+          0.241249,
+          0.053797,
+          0.394735,
+          0.296943,
+          0.174265,
+          0.064487
+        ],
+        [
+          -0.174416,
+          0.115954,
+          0.097194,
+          0.221326,
+          0.501659,
+          0.10238,
+          0.03635
+        ],
+        [
+          0.220573,
+          0.296832,
+          0.136564,
+          0.201575,
+          0.221189,
+          0.356821,
+          0.069327
+        ],
+        [
+          0.224109,
+          0.281993,
+          0.246555,
+          0.260797,
+          0.221553,
+          0.207407,
+          0.214769
+        ]
+      ]
+    },
+    "1000": {
+      "rows_train_task": [
+        "wm",
+        "relational",
+        "social",
+        "motor",
+        "language",
+        "emotion",
+        "gambling"
+      ],
+      "cols_test_task": [
+        "wm",
+        "relational",
+        "social",
+        "motor",
+        "language",
+        "emotion",
+        "gambling"
+      ],
+      "oof_r": [
+        [
+          0.5758,
+          0.316837,
+          0.08313,
+          0.01281,
+          -0.101931,
+          0.112083,
+          0.039733
+        ],
+        [
+          0.448668,
+          0.465796,
+          -0.022126,
+          0.221726,
+          0.174479,
+          0.200652,
+          0.175653
+        ],
+        [
+          0.171051,
+          0.044001,
+          0.387522,
+          0.143763,
+          0.237498,
+          0.161746,
+          0.099091
+        ],
+        [
+          0.28553,
+          0.240298,
+          0.067173,
+          0.43578,
+          0.255331,
+          0.18767,
+          0.063747
+        ],
+        [
+          -0.195832,
+          0.148758,
+          0.075451,
+          0.140547,
+          0.499289,
+          0.088458,
+          0.024964
+        ],
+        [
+          0.221273,
+          0.319878,
+          0.152982,
+          0.176987,
+          0.243942,
+          0.354025,
+          0.106191
+        ],
+        [
+          0.212903,
+          0.291039,
+          0.230788,
+          0.254302,
+          0.220938,
+          0.193782,
+          0.229507
+        ]
+      ]
+    }
+  },
+  "matrix_by_rep": {
+    "200": {
+      "reps": [
+        0.1824,
+        0.185531,
+        0.189107,
+        0.190613,
+        0.18832
+      ]
+    },
+    "1000": {
+      "reps": [
+        0.175134,
+        0.178228,
+        0.181489,
+        0.179264,
+        0.183035
+      ]
+    }
+  },
+  "proxy_map": {
+    "workingmemory": "wm",
+    "emomatching": "emotion",
+    "faces": "emotion",
+    "gstroop": "wm",
+    "anticipation": "emotion"
+  },
+  "gate": 0.4,
+  "selection": {
+    "200": {
+      "workingmemory": {
+        "proxy_hcp_task": "wm",
+        "selected_hcp_model_task": "wm",
+        "hcp_crosstask_oof_r": 0.554462,
+        "passes_0.40_gate": true,
+        "column_r_by_train_task": {
+          "wm": 0.554462,
+          "relational": 0.416924,
+          "social": 0.178832,
+          "motor": 0.213084,
+          "language": -0.174416,
+          "emotion": 0.220573,
+          "gambling": 0.224109
+        }
+      },
+      "emomatching": {
+        "proxy_hcp_task": "emotion",
+        "selected_hcp_model_task": "emotion",
+        "hcp_crosstask_oof_r": 0.356821,
+        "passes_0.40_gate": false,
+        "column_r_by_train_task": {
+          "wm": 0.139018,
+          "relational": 0.209179,
+          "social": 0.155871,
+          "motor": 0.174265,
+          "language": 0.10238,
+          "emotion": 0.356821,
+          "gambling": 0.207407
+        }
+      },
+      "faces": {
+        "proxy_hcp_task": "emotion",
+        "selected_hcp_model_task": "emotion",
+        "hcp_crosstask_oof_r": 0.356821,
+        "passes_0.40_gate": false,
+        "column_r_by_train_task": {
+          "wm": 0.139018,
+          "relational": 0.209179,
+          "social": 0.155871,
+          "motor": 0.174265,
+          "language": 0.10238,
+          "emotion": 0.356821,
+          "gambling": 0.207407
+        }
+      },
+      "gstroop": {
+        "proxy_hcp_task": "wm",
+        "selected_hcp_model_task": "wm",
+        "hcp_crosstask_oof_r": 0.554462,
+        "passes_0.40_gate": true,
+        "column_r_by_train_task": {
+          "wm": 0.554462,
+          "relational": 0.416924,
+          "social": 0.178832,
+          "motor": 0.213084,
+          "language": -0.174416,
+          "emotion": 0.220573,
+          "gambling": 0.224109
+        }
+      },
+      "anticipation": {
+        "proxy_hcp_task": "emotion",
+        "selected_hcp_model_task": "emotion",
+        "hcp_crosstask_oof_r": 0.356821,
+        "passes_0.40_gate": false,
+        "column_r_by_train_task": {
+          "wm": 0.139018,
+          "relational": 0.209179,
+          "social": 0.155871,
+          "motor": 0.174265,
+          "language": 0.10238,
+          "emotion": 0.356821,
+          "gambling": 0.207407
+        }
+      }
+    },
+    "1000": {
+      "workingmemory": {
+        "proxy_hcp_task": "wm",
+        "selected_hcp_model_task": "wm",
+        "hcp_crosstask_oof_r": 0.5758,
+        "passes_0.40_gate": true,
+        "column_r_by_train_task": {
+          "wm": 0.5758,
+          "relational": 0.448668,
+          "social": 0.171051,
+          "motor": 0.28553,
+          "language": -0.195832,
+          "emotion": 0.221273,
+          "gambling": 0.212903
+        }
+      },
+      "emomatching": {
+        "proxy_hcp_task": "emotion",
+        "selected_hcp_model_task": "emotion",
+        "hcp_crosstask_oof_r": 0.354025,
+        "passes_0.40_gate": false,
+        "column_r_by_train_task": {
+          "wm": 0.112083,
+          "relational": 0.200652,
+          "social": 0.161746,
+          "motor": 0.18767,
+          "language": 0.088458,
+          "emotion": 0.354025,
+          "gambling": 0.193782
+        }
+      },
+      "faces": {
+        "proxy_hcp_task": "emotion",
+        "selected_hcp_model_task": "emotion",
+        "hcp_crosstask_oof_r": 0.354025,
+        "passes_0.40_gate": false,
+        "column_r_by_train_task": {
+          "wm": 0.112083,
+          "relational": 0.200652,
+          "social": 0.161746,
+          "motor": 0.18767,
+          "language": 0.088458,
+          "emotion": 0.354025,
+          "gambling": 0.193782
+        }
+      },
+      "gstroop": {
+        "proxy_hcp_task": "wm",
+        "selected_hcp_model_task": "wm",
+        "hcp_crosstask_oof_r": 0.5758,
+        "passes_0.40_gate": true,
+        "column_r_by_train_task": {
+          "wm": 0.5758,
+          "relational": 0.448668,
+          "social": 0.171051,
+          "motor": 0.28553,
+          "language": -0.195832,
+          "emotion": 0.221273,
+          "gambling": 0.212903
+        }
+      },
+      "anticipation": {
+        "proxy_hcp_task": "emotion",
+        "selected_hcp_model_task": "emotion",
+        "hcp_crosstask_oof_r": 0.354025,
+        "passes_0.40_gate": false,
+        "column_r_by_train_task": {
+          "wm": 0.112083,
+          "relational": 0.200652,
+          "social": 0.161746,
+          "motor": 0.18767,
+          "language": 0.088458,
+          "emotion": 0.354025,
+          "gambling": 0.193782
+        }
+      }
+    }
+  },
+  "piop1_data_used": false,
+  "runtime_s": 90.4
+}

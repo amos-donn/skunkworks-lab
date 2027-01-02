@@ -1,0 +1,143 @@
+{
+  "experiment": "exp41_hcp_split",
+  "title": "HCP 960-subject split-half reliability repair with LR and RL run-level maps",
+  "date": "2027-01-02",
+  "status": "completed_dead_end",
+  "result_finished": true,
+  "pre_registration": {
+    "file": "experiments/exp41_hcp_split/KILL_RULE.md",
+    "commit": "ffb0cf97251c5d7be74acd3478a9e5d88bcb82df",
+    "addendum_file": "experiments/exp41_hcp_split/KILL_RULE_ADDENDUM.md",
+    "addendum_commit": "aa788830596db78e1ab189947fd6dd8b44b01963",
+    "registered_before_cohort_extraction": true,
+    "note": "Kill rule pushed before any extraction; addendum pushed before cohort extraction after S3 metadata/FEAT inspection showed mixed_yn=3 is weighted fixed effects (pe1 precision-weighted mean; res4d 2 per-run residuals; run_i = pe1 + res_i). Thresholds, gates and labels unchanged."
+  },
+  "cohort": "HCP Young Adult open-access S3 hcp-openaccess/HCP_1200, 960 all-7-task-complete subjects (same rows/order as exp11/exp20/exp32), 7 tasks, in-cohort only",
+  "data_recovery": "No literal LR/RL cope files under run directories. Combined level-2 MSMAll FEAT fixed-effects (mixed_yn=3, design [1,1]) pe1 weighted mean + 2-volume res4d per-run residuals; run_i = pe1 + res4d[:, i] in design.fsf input order; all 6,720 subject-tasks were RL then LR. CIFTI time-fastest cortical range read and reshaped (59,412, 2).",
+  "extraction": {
+    "total_bytes_decimal": 4856960142,
+    "subject_task_parts_bytes": 4856831040,
+    "motion_bytes": 129102,
+    "total_gib": 4.5234,
+    "budget_bytes": 6000000000,
+    "under_budget": true,
+    "raw_files_saved": false,
+    "raw_files_deleted_after_parcel_means": true,
+    "qc": {
+      "pe200_vs_exp32_cached_max_abs": 0.0,
+      "pe1000_vs_exp32_cached_max_abs": 0.0,
+      "residual_opposite_sign_min_frac": 1.0,
+      "residual_opposite_sign_mean_frac": 1.0,
+      "all_finite": true,
+      "design_order_counts": {
+        "RL_then_LR": 6720,
+        "LR_then_RL": 0
+      },
+      "motion_vs_exp32_cached_max_abs": 0.0
+    },
+    "descriptive_full_unweighted_vs_pe1": {
+      "200": {
+        "corr_full_unweighted_vs_pe1": 0.985338,
+        "mean_abs_parcel_diff": 2.385849,
+        "max_abs_parcel_diff": 545.439636
+      },
+      "1000": {
+        "corr_full_unweighted_vs_pe1": 0.982963,
+        "mean_abs_parcel_diff": 3.117809,
+        "max_abs_parcel_diff": 792.122925
+      }
+    }
+  },
+  "gates": {
+    "schaefer200": {
+      "n": 960,
+      "split_half_pooled_r": 0.497841,
+      "split_half_pooled_ci95": [0.493097, 0.503147],
+      "split_half_min_task_r": 0.021817,
+      "split_half_min_task_ci95": [0.009353, 0.035718],
+      "split_half_min_task_name": "gambling",
+      "split_half_per_task": {
+        "wm": 0.517982,
+        "relational": 0.339048,
+        "social": 0.372934,
+        "motor": 0.742149,
+        "language": 0.738841,
+        "emotion": 0.523835,
+        "gambling": 0.021817
+      },
+      "positive_control_accuracy": 0.918899,
+      "positive_control_balanced_accuracy": 0.918899,
+      "motion_mean_abs_r": 0.289808,
+      "motion_adjusted_accuracy": 0.918601,
+      "motion_adjusted_balanced_accuracy": 0.918601,
+      "pass_split_half": false,
+      "pass_positive_control": true,
+      "pass_nuisance_control": true
+    },
+    "schaefer1000": {
+      "n": 960,
+      "split_half_pooled_r": 0.426862,
+      "split_half_pooled_ci95": [0.422888, 0.43138],
+      "split_half_min_task_r": 0.021226,
+      "split_half_min_task_ci95": [0.013242, 0.02977],
+      "split_half_min_task_name": "gambling",
+      "split_half_per_task": {
+        "wm": 0.421479,
+        "relational": 0.269652,
+        "social": 0.316408,
+        "motor": 0.650018,
+        "language": 0.666051,
+        "emotion": 0.491911,
+        "gambling": 0.021226
+      },
+      "positive_control_accuracy": 0.946429,
+      "positive_control_balanced_accuracy": 0.946429,
+      "motion_mean_abs_r": 0.30299,
+      "motion_adjusted_accuracy": 0.946726,
+      "motion_adjusted_balanced_accuracy": 0.946726,
+      "pass_split_half": false,
+      "pass_positive_control": true,
+      "pass_nuisance_control": true
+    },
+    "gate_rule": "All three controls must pass at both Schaefer-200 and Schaefer-1000: pooled split-half r >= 0.50 with 95% CI lower > 0.30, every task mean r >= 0.50, decoding accuracy >= 0.50 and balanced >= 0.40, motion mean |r| < 0.50 and motion-adjusted accuracy >= 0.50 and balanced >= 0.40.",
+    "control_gate_pass": false,
+    "stack_required": false,
+    "stack_run": false,
+    "stack_result": null
+  },
+  "iq_fit_run": false,
+  "record_unchanged": true,
+  "record_line": "0.6802 (HCP Young Adult, n = 960, within-cohort seven-input stack)",
+  "record_bar_r": 0.68,
+  "label": "dead end",
+  "verdict": "GATE_FAIL_HCP_SPLITHALF_STAYS_RETIRED",
+  "decision_summary": "The task-decoding and motion controls pass at both atlases, but true split-half reliability fails at both Schaefer-200 and Schaefer-1000: pooled r 0.4978 and 0.4269 (bar >= 0.50) and minimum task r 0.0218 and 0.0212 (gambling; bar >= 0.50 every task). Under the fixed rule the 0.6802 line stays retired as a record attempt; it is not reinstated as a replication; no seven-input stack rerun; no IQ fit; record 0.6802 and bar 0.68 unchanged; exp41 never assigns a record. The full 960-subject HCP-YA repair confirms the exp37 HCP failure seen on 50 subjects.",
+  "owner_ask": "None for this result. The 0.6802 line stays retired; reviving it would need a new pre-registered test with independently reliable run-level features, not a re-analysis of these maps.",
+  "site_deployed": true,
+  "site_verified": true,
+  "production_deploy_request_id": "exp41-production-20270102a",
+  "production_deployed_at": "2027-01-02T08:18:12.378Z",
+  "site_url": "https://knukworks-lab-5wmjsg.freebuff.site",
+  "site_check": {
+    "html_http": 200,
+    "html_bytes": 747813,
+    "json_http": 200,
+    "json_bytes": 24846,
+    "exp41_markers_present": true,
+    "served_label": "dead end",
+    "served_stack_ran": false
+  },
+  "notebook_updated_local": true,
+  "files": {
+    "kill_rule": "experiments/exp41_hcp_split/KILL_RULE.md",
+    "kill_rule_addendum": "experiments/exp41_hcp_split/KILL_RULE_ADDENDUM.md",
+    "extract_script": "experiments/exp41_hcp_split/exp41_extract.py",
+    "controls_script": "experiments/exp41_hcp_split/exp41_controls.py",
+    "site_update_script": "experiments/exp41_hcp_split/exp41_site_update.py",
+    "notebook_update_script": "experiments/exp41_hcp_split/exp41_notebook_update.py",
+    "results_json": "experiments/results/exp41_hcp_split_results.json",
+    "status_json": "experiments/results/exp41_hcp_split_status.json",
+    "report": "docs/exp41-report.md",
+    "site_results_json": "site/public/exp41_hcp_split_results.json"
+  }
+}

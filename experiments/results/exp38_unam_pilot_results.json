@@ -1,0 +1,387 @@
+{
+  "experiment": "exp38_unam_pilot",
+  "title": "Small feasibility pilot on UNAM TLE ds004469: Sternberg condition betas + WAIS-IV Global IQ",
+  "label": "small feasibility pilot; not a record attempt",
+  "claim_label": "pilot feasibility check on ds004469; no IQ record claim; record 0.6802 and bar 0.68 unchanged",
+  "record_unchanged": true,
+  "record_line": "0.6802 (HCP Young Adult, n = 960, within-cohort seven-input stack)",
+  "record_bar_r": 0.68,
+  "dataset": "OpenNeuro ds004469 v1.2.0 (Temporal Lobe Epilepsy - UNAM; CC0; 460 S3 objects, 7.698 GB decimal downloaded)",
+  "license": "CC0",
+  "pre_registration": {
+    "file": "experiments/exp38_unam_pilot/KILL_RULE.md",
+    "commit": "8ba275841613ec04c62e7a2c8417e91eff1dbaf1",
+    "registered_before_any_run": true
+  },
+  "cohorts": {
+    "flagged": {
+      "n": 49,
+      "healthy": 23,
+      "patient": 26
+    },
+    "excluded_by_public_task_flags": {
+      "subject": "sub-27960",
+      "group": "Patient",
+      "reason": "IQ and task files present but task_fmri_vw=0 and task.fmri_cognition=0"
+    },
+    "eligibility": "IQ non-missing (WAIS-IV Global IQ), task_fmri_vw==1, task.fmri_cognition==1, Sternberg BOLD/events present",
+    "description": "23 Healthy controls and 26 Patients with temporal lobe epilepsy; one Sternberg run per subject; conditions Coding/Retention/Test (12 trials each); TR 2.0 s; 190 volumes"
+  },
+  "protocol": {
+    "pipeline": "raw native BIDS; SimpleITK rigid motion correction, rigid BOLD->T1w and affine T1w->MNI152 2mm registration; Schaefer-200/1000 MNI atlas nearest-neighbour resampling; HRF-convolved condition GLM with motion/trend nuisance; condition-level betas",
+    "split_half": "conditions sorted alphabetically Coding/Retention/Test; half A = Coding+Test mean, half B = Retention; true split-half Pearson r across parcels per subject, Fisher-z mean, 1000 subject-bootstrap seed 20270126",
+    "positive_control": "condition-identity nearest-centroid classifier on row-z condition betas (3 classes, 147 rows), 5-fold x 5-repeat subject grouped folds seed 20270125; chance 1/3",
+    "motion_control": "mean FD from rigid motion parameters; motion predictability ridge alpha 1000 (5x5 grouped folds) and motion-adjusted condition classifier; same thresholds as exp37",
+    "atlases": "Schaefer-2018 7-network MNI152 2mm 200 parcels and 1000 labels, using the 998 common labels excluding 533 and 903 at 1000; per subject, row-z is computed over parcels present on the BOLD grid after nearest-neighbour resampling and absent parcels are set to subject mean (0); present-count range reported (geometry only)",
+    "thresholds": {
+      "split_half_pooled_mean_r_min": 0.5,
+      "split_half_ci95_lower_min": 0.3,
+      "split_half_every_task_mean_r_min": 0.3,
+      "positive_control_accuracy_min": 0.5,
+      "positive_control_balanced_accuracy_min": 0.4,
+      "motion_mean_abs_r_max": 0.5,
+      "motion_adjusted_accuracy_min": 0.5,
+      "motion_adjusted_balanced_accuracy_min": 0.4
+    },
+    "target_iq_used_in_controls": false,
+    "iq_fit_run": false
+  },
+  "preprocessing_differences_vs_exp37": [
+    "ds004469 is raw native-space BIDS with no fMRIPrep derivatives; exp37 PIOP1 used fMRIPrep fsaverage5 surface BOLD",
+    "motion correction and atlas registration are run here in volume space with SimpleITK (Euler3D motion, 6DOF BOLD->T1w rigid, 12DOF T1w->MNI152 2mm affine)",
+    "one 190-volume Sternberg run per subject, TR 2.0 s, 3 conditions (Coding/Retention/Test) with 12 trials each; this is the only task available in ds004469",
+    "atlas parcellation is nearest-neighbour MNI152 2mm volume Schaefer-2018 resampled to BOLD grid, not fsaverage5 surface"
+  ],
+  "extraction_qc": {
+    "fd_mean": 0.3788,
+    "fd_median": 0.3321,
+    "fd_range": [
+      0.1283,
+      1.2989
+    ],
+    "fd_max_mean": 2.5932,
+    "t1_mni_corr_mean": 0.4032,
+    "t1_mni_corr_min": 0.0934,
+    "t1_mni_corr_max": 0.6211,
+    "n_present_200_min": 161,
+    "n_present_1000_min": 754,
+    "n_labels_200_min": 161,
+    "n_labels_1000_min": 754,
+    "cov_bold_200_mean": 0.1438,
+    "cov_bold_1000_mean": 0.1438,
+    "mean_epi_in_label_200": 5814.49,
+    "mean_epi_out_label_200": 933.14,
+    "metric_t1_mni_mean": -0.1577,
+    "metric_epi_t1_mean": -0.6248
+  },
+  "controls": {
+    "200": {
+      "scale": 200,
+      "n_subjects": 49,
+      "n_parcels": 200,
+      "n_parcels_present_per_subject_min": 161,
+      "n_parcels_present_per_subject_mean": 195.69,
+      "n_parcels_present_per_subject_max": 200,
+      "n_conditions": 3,
+      "condition_names": [
+        "Coding",
+        "Retention",
+        "Test"
+      ],
+      "usable_rows": 147,
+      "split_half": {
+        "method": "true split-half between independent condition maps: half A = mean(Coding, Test), half B = Retention; Pearson r across parcels per subject, Fisher-z mean across subjects, back-transformed",
+        "scale": 200,
+        "n_parcels": 200,
+        "n_parcels_present_per_subject_min": 161,
+        "n_parcels_present_per_subject_mean": 195.69,
+        "n_parcels_present_per_subject_max": 200,
+        "n_subjects": 49,
+        "bootstrap_n": 1000,
+        "bootstrap_seed": 20270126,
+        "pooled_mean_r": 0.481556,
+        "pooled_ci95": [
+          0.393228,
+          0.555814
+        ],
+        "mean_r": 0.481556,
+        "min_task_mean_r": 0.481556,
+        "sd_r": 0.302658,
+        "min_r": -0.676969,
+        "max_r": 0.844372,
+        "per_task": {
+          "sternberg": {
+            "n": 49,
+            "mean_r": 0.481556,
+            "mean_fisher_z": 0.525008,
+            "sd_r": 0.302658,
+            "min_r": -0.676969,
+            "max_r": 0.844372
+          }
+        },
+        "thresholds": {
+          "pooled_mean_r_min": 0.5,
+          "ci95_lower_min": 0.3,
+          "every_task_mean_r_min": 0.3
+        },
+        "pass": false
+      },
+      "positive_control": {
+        "method": "nearest-centroid (minimum Euclidean distance to training-fold condition mean) on row-z condition-level beta maps (Coding/Retention/Test, 3 classes, 3 rows per subject); 5-fold x 5-repeat subject-grouped folds; averaged distances over repeats",
+        "n_rows": 147,
+        "n_classes": 3,
+        "accuracy": 0.938776,
+        "balanced_accuracy": 0.938776,
+        "chance_accuracy": 0.333333,
+        "chance_ratio": 2.816328,
+        "per_task_recall": {
+          "0": 0.959184,
+          "1": 0.959184,
+          "2": 0.897959
+        },
+        "per_condition_recall": {
+          "0": 0.959184,
+          "1": 0.959184,
+          "2": 0.897959
+        },
+        "confusion_matrix": [
+          [
+            47,
+            2,
+            0
+          ],
+          [
+            0,
+            47,
+            2
+          ],
+          [
+            2,
+            3,
+            44
+          ]
+        ],
+        "thresholds": {
+          "accuracy_min": 0.5,
+          "balanced_accuracy_min": 0.4
+        },
+        "pass": true
+      },
+      "motion_control": {
+        "predictability": {
+          "method": "within-sample z-scored mean FD predicted from row-z full Sternberg feature; ridge fixed alpha 1000, intercept; 5-fold x 5-repeat subject-grouped folds; OOF mean over repeats",
+          "alpha": 1000.0,
+          "n": 49,
+          "n_fits": 25,
+          "oof_r_motion": 0.037056,
+          "mean_abs_r": 0.037056,
+          "threshold_mean_abs_r_max": 0.5,
+          "pass": true
+        },
+        "motion_adjusted_classifier": {
+          "method": "training-fold OLS residualisation of each feature on global intercept + within-sample z-scored mean FD (pooled rows); same nearest-centroid condition classifier/folds",
+          "accuracy": 0.938776,
+          "balanced_accuracy": 0.938776,
+          "per_class_recall": {
+            "0": 0.959184,
+            "1": 0.959184,
+            "2": 0.897959
+          },
+          "confusion_matrix": [
+            [
+              47,
+              2,
+              0
+            ],
+            [
+              0,
+              47,
+              2
+            ],
+            [
+              2,
+              3,
+              44
+            ]
+          ],
+          "thresholds": {
+            "accuracy_min": 0.5,
+            "balanced_accuracy_min": 0.4
+          },
+          "pass": true
+        },
+        "pass": true
+      },
+      "pass_split_half": false,
+      "pass_positive_control": true,
+      "pass_nuisance_control": true,
+      "runtime_s": 0.3
+    },
+    "1000": {
+      "scale": 1000,
+      "n_subjects": 49,
+      "n_parcels": 998,
+      "n_parcels_present_per_subject_min": 752,
+      "n_parcels_present_per_subject_mean": 961.47,
+      "n_parcels_present_per_subject_max": 998,
+      "n_conditions": 3,
+      "condition_names": [
+        "Coding",
+        "Retention",
+        "Test"
+      ],
+      "usable_rows": 147,
+      "split_half": {
+        "method": "true split-half between independent condition maps: half A = mean(Coding, Test), half B = Retention; Pearson r across parcels per subject, Fisher-z mean across subjects, back-transformed",
+        "scale": 1000,
+        "n_parcels": 998,
+        "n_parcels_present_per_subject_min": 752,
+        "n_parcels_present_per_subject_mean": 961.47,
+        "n_parcels_present_per_subject_max": 998,
+        "n_subjects": 49,
+        "bootstrap_n": 1000,
+        "bootstrap_seed": 20270126,
+        "pooled_mean_r": 0.4881,
+        "pooled_ci95": [
+          0.430157,
+          0.541181
+        ],
+        "mean_r": 0.4881,
+        "min_task_mean_r": 0.4881,
+        "sd_r": 0.209904,
+        "min_r": -0.2982,
+        "max_r": 0.769104,
+        "per_task": {
+          "sternberg": {
+            "n": 49,
+            "mean_r": 0.4881,
+            "mean_fisher_z": 0.533563,
+            "sd_r": 0.209904,
+            "min_r": -0.2982,
+            "max_r": 0.769104
+          }
+        },
+        "thresholds": {
+          "pooled_mean_r_min": 0.5,
+          "ci95_lower_min": 0.3,
+          "every_task_mean_r_min": 0.3
+        },
+        "pass": false
+      },
+      "positive_control": {
+        "method": "nearest-centroid (minimum Euclidean distance to training-fold condition mean) on row-z condition-level beta maps (Coding/Retention/Test, 3 classes, 3 rows per subject); 5-fold x 5-repeat subject-grouped folds; averaged distances over repeats",
+        "n_rows": 147,
+        "n_classes": 3,
+        "accuracy": 0.952381,
+        "balanced_accuracy": 0.952381,
+        "chance_accuracy": 0.333333,
+        "chance_ratio": 2.857143,
+        "per_task_recall": {
+          "0": 0.959184,
+          "1": 0.959184,
+          "2": 0.938776
+        },
+        "per_condition_recall": {
+          "0": 0.959184,
+          "1": 0.959184,
+          "2": 0.938776
+        },
+        "confusion_matrix": [
+          [
+            47,
+            2,
+            0
+          ],
+          [
+            0,
+            47,
+            2
+          ],
+          [
+            1,
+            2,
+            46
+          ]
+        ],
+        "thresholds": {
+          "accuracy_min": 0.5,
+          "balanced_accuracy_min": 0.4
+        },
+        "pass": true
+      },
+      "motion_control": {
+        "predictability": {
+          "method": "within-sample z-scored mean FD predicted from row-z full Sternberg feature; ridge fixed alpha 1000, intercept; 5-fold x 5-repeat subject-grouped folds; OOF mean over repeats",
+          "alpha": 1000.0,
+          "n": 49,
+          "n_fits": 25,
+          "oof_r_motion": 0.051299,
+          "mean_abs_r": 0.051299,
+          "threshold_mean_abs_r_max": 0.5,
+          "pass": true
+        },
+        "motion_adjusted_classifier": {
+          "method": "training-fold OLS residualisation of each feature on global intercept + within-sample z-scored mean FD (pooled rows); same nearest-centroid condition classifier/folds",
+          "accuracy": 0.952381,
+          "balanced_accuracy": 0.952381,
+          "per_class_recall": {
+            "0": 0.959184,
+            "1": 0.959184,
+            "2": 0.938776
+          },
+          "confusion_matrix": [
+            [
+              47,
+              2,
+              0
+            ],
+            [
+              0,
+              47,
+              2
+            ],
+            [
+              1,
+              2,
+              46
+            ]
+          ],
+          "thresholds": {
+            "accuracy_min": 0.5,
+            "balanced_accuracy_min": 0.4
+          },
+          "pass": true
+        },
+        "pass": true
+      },
+      "pass_split_half": false,
+      "pass_positive_control": true,
+      "pass_nuisance_control": true,
+      "runtime_s": 3.4
+    }
+  },
+  "decision": {
+    "gate_status": "GATE_FAIL",
+    "decision": "GATE_FAIL",
+    "note": "split-half or condition positive control fails at one or both scales; stop with gate failure numbers and do not fit IQ",
+    "core_pass_both_scales": false,
+    "all_three_pass_both_scales": false,
+    "iq_fit_allowed": false,
+    "iq_fit_run": false,
+    "record_unchanged": true,
+    "bar_r": 0.68
+  },
+  "files": {
+    "kill_rule": "experiments/exp38_unam_pilot/KILL_RULE.md",
+    "download_script": "experiments/exp38_unam_pilot/exp38_download.py",
+    "extract_script": "experiments/exp38_unam_pilot/exp38_extract.py",
+    "controls_script": "experiments/exp38_unam_pilot/exp38_controls.py",
+    "iq_script": "experiments/exp38_unam_pilot/exp38_iq_fit.py",
+    "results_json": "experiments/results/exp38_unam_pilot_results.json",
+    "status_json": "experiments/results/exp38_unam_pilot_status.json",
+    "report": "docs/exp38-report.md",
+    "site_update_script": "experiments/exp38_unam_pilot/exp38_unam_pilot_site_update.py",
+    "site_results_json": "site/public/exp38_unam_pilot_results.json"
+  },
+  "runtime_s": 3.6
+}

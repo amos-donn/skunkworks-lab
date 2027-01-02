@@ -1,0 +1,82 @@
+{
+  "experiment": "exp36_reliability",
+  "dataset_hcp": "HCP-YA (saved exp32 features)",
+  "dataset_piop1": "AOMIC-PIOP1 ds002785 (saved exp34 features)",
+  "license_piop1": "CC0",
+  "status": "completed_fail_fix_first",
+  "result_finished": true,
+  "controls_ran": true,
+  "site_deployed": true,
+  "record_unchanged": true,
+  "record_line": "0.6802 (HCP Young Adult, n = 960, within-cohort seven-input stack)",
+  "record_bar_r": 0.68,
+  "claim_label": "feature reliability and positive-control diagnostic; no IQ target predicted, no record attempt; Raven raw-score line remains transfer-only, never an IQ record",
+  "verdict": "dead end",
+  "verdict_label": "dead end",
+  "decision": "FAIL_FIX_FIRST",
+  "decision_reason": "PIOP1 fails pre-registered split-half (pooled mean r 0.370872 < 0.50; min task faces 0.291706 < 0.30), although positive control (accuracy 0.854599, balanced 0.853938) and motion/nuisance control (mean |motion r| 0.161426; motion-adjusted accuracy 0.854599) pass. Pre-registered label rule: fail split-half OR positive control -> dead end.",
+  "decision_caveat": "HCP also fails the same split-half rule: pooled mean r 0.332501, min task gambling 0.239237. HCP passes positive control (0.949702) and nuisance control (mean |motion r| 0.294199; motion-adjusted 0.950149). Per the pre-registered caveat, the spatial odd/even parcel split-half control may be invalid or both pipelines have low parcel-level spatial split-half; do not infer a PIOP1-specific pipeline fault from this check alone. Thresholds were not changed.",
+  "line_of_work": {
+    "state": "fail_fix_first",
+    "sentence": "Decision rule went FAIL/FIX FIRST with label dead end: PIOP1 split-half reliability failed (0.371 vs 0.50 threshold; min task 0.292 vs 0.30), even though task identity (85.5% accuracy, chance 20%) and motion controls passed. HCP also failed split-half (0.333; min task 0.239), so the reliability check itself is suspect and must be fixed before blaming the PIOP1 pipeline or retiring the mapping line. Record 0.6802 unchanged; never an IQ record."
+  },
+  "pre_registration": {
+    "file": "experiments/exp36_reliability/KILL_RULE.md",
+    "commit": "d2117deb996b1b27dc3004d3b5928b81fb47d510",
+    "registered_before_any_run": true
+  },
+  "controls": {
+    "HCP": {
+      "n_subjects": 960,
+      "n_tasks": 7,
+      "tasks": ["wm", "relational", "social", "motor", "language", "emotion", "gambling"],
+      "runs_per_task": "2 per task (LR+RL combined into one level-2 cope map)",
+      "usable_rows": 6720,
+      "split_half": {"pooled_mean_r": 0.332501, "ci95": [0.330659, 0.334455], "min_task_mean_r": 0.239237, "min_task": "gambling", "pass": false},
+      "positive_control": {"accuracy": 0.949702, "balanced_accuracy": 0.949702, "chance": 0.142857, "pass": true},
+      "motion_predictability": {"mean_abs_r": 0.294199, "pooled_mean_r": 0.297363, "pass": true},
+      "motion_adjusted_classifier": {"accuracy": 0.950149, "balanced_accuracy": 0.950149, "pass": true},
+      "nuisance_pass": true,
+      "all_three_pass": false
+    },
+    "PIOP1": {
+      "n_subjects": 205,
+      "n_tasks": 5,
+      "tasks": ["anticipation", "emomatching", "faces", "gstroop", "workingmemory"],
+      "runs_per_task": "1 per task",
+      "usable_rows": 1011,
+      "split_half": {"pooled_mean_r": 0.370872, "ci95": [0.365303, 0.377105], "min_task_mean_r": 0.291706, "min_task": "faces", "pass": false},
+      "positive_control": {"accuracy": 0.854599, "balanced_accuracy": 0.853938, "chance": 0.2, "pass": true},
+      "motion_predictability": {"mean_abs_r": 0.161426, "pooled_mean_r": 0.038461, "pass": true},
+      "motion_adjusted_classifier": {"accuracy": 0.854599, "balanced_accuracy": 0.853923, "pass": true},
+      "nuisance_pass": true,
+      "all_three_pass": false
+    },
+    "thresholds": {
+      "split_half_pooled_mean_r_min": 0.50,
+      "split_half_ci95_lower_min": 0.30,
+      "split_half_every_task_mean_r_min": 0.30,
+      "positive_control_accuracy_min": 0.50,
+      "positive_control_balanced_accuracy_min": 0.40,
+      "motion_mean_abs_r_max": 0.50,
+      "motion_adjusted_accuracy_min": 0.50,
+      "motion_adjusted_balanced_accuracy_min": 0.40
+    }
+  },
+  "preprocessing_difference_note": "PIOP1 contrasts are NOT built the same way as HCP maps: HCP uses HCP-YA level-2 MSMAll tfMRI cope contrast maps (2 runs/task LR+RL combined, group surface alignment/smoothing, one chosen contrast per task); PIOP1 uses fMRIPrep fsaverage5 single-subject surface BOLD with an event-condition GLM (HRF-convolved conditions with >=3 trials, motion/trend nuisance, condition-mean beta vs implicit baseline, 1 run/task, acquisitions seq or mb3, no level-2 MSMAll group smoothing). Motion metrics differ: HCP mean relative RMS (LR+RL) vs PIOP1 mean FD.",
+  "cohort_hunt": {
+    "performed": false,
+    "reason": "Decision is FAIL_FIX_FIRST, not RETIRE; conditional cohort hunt not triggered."
+  },
+  "next_job": "Rebuild the split-half reliability check with a true split-half across independent runs or conditions (condition-level betas for PIOP1; run-level maps for HCP) and rerun the same controls before deciding retire vs pipeline fix.",
+  "files": {
+    "kill_rule": "experiments/exp36_reliability/KILL_RULE.md",
+    "script": "experiments/exp36_reliability/exp36_controls.py",
+    "results_json": "experiments/results/exp36_reliability_results.json",
+    "status_json": "experiments/results/exp36_reliability_status.json",
+    "report": "docs/exp36-report.md",
+    "site_update_script": "experiments/exp36_reliability/exp36_reliability_site_update.py",
+    "site_results_json": "site/public/exp36_reliability_results.json"
+  },
+  "site_url": "https://knukworks-lab-5wmjsg.freebuff.site"
+}

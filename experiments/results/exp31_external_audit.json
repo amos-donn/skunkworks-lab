@@ -1,0 +1,143 @@
+{
+  "experiment": "exp31_audit",
+  "dataset": "ds002785",
+  "name": "AOMIC-PIOP1",
+  "license": "CC0",
+  "target": "raven_score",
+  "n_participants_rows": 216,
+  "n_with_raven": 215,
+  "n_with_raven_demo": 208,
+  "n_gate_subjects_ge2_usable_tasks_events_and_raven": 208,
+  "gate_pass": true,
+  "rest_note": "rest is excluded from this task-only test",
+  "per_task": {
+    "anticipation": {
+      "subjects_gifti_both": 203,
+      "subjects_confounds": 203,
+      "subjects_events": 205,
+      "subjects_usable_all4": 203,
+      "subjects_usable_with_raven": 202,
+      "subjects_usable_with_raven_demo": 195,
+      "download_gb_all_subjects": 3.663,
+      "download_gb_with_raven": 3.645
+    },
+    "emomatching": {
+      "subjects_gifti_both": 208,
+      "subjects_confounds": 208,
+      "subjects_events": 209,
+      "subjects_usable_all4": 208,
+      "subjects_usable_with_raven": 207,
+      "subjects_usable_with_raven_demo": 200,
+      "download_gb_all_subjects": 2.524,
+      "download_gb_with_raven": 2.512
+    },
+    "faces": {
+      "subjects_gifti_both": 203,
+      "subjects_confounds": 203,
+      "subjects_events": 208,
+      "subjects_usable_all4": 203,
+      "subjects_usable_with_raven": 202,
+      "subjects_usable_with_raven_demo": 195,
+      "download_gb_all_subjects": 6.125,
+      "download_gb_with_raven": 6.094
+    },
+    "gstroop": {
+      "subjects_gifti_both": 205,
+      "subjects_confounds": 205,
+      "subjects_events": 207,
+      "subjects_usable_all4": 205,
+      "subjects_usable_with_raven": 204,
+      "subjects_usable_with_raven_demo": 197,
+      "download_gb_all_subjects": 4.553,
+      "download_gb_with_raven": 4.531
+    },
+    "workingmemory": {
+      "subjects_gifti_both": 207,
+      "subjects_confounds": 207,
+      "subjects_events": 208,
+      "subjects_usable_all4": 207,
+      "subjects_usable_with_raven": 206,
+      "subjects_usable_with_raven_demo": 199,
+      "download_gb_all_subjects": 3.017,
+      "download_gb_with_raven": 3.002
+    },
+    "restingstate": {
+      "subjects_gifti_both": 210,
+      "subjects_confounds": 210,
+      "subjects_events": 0,
+      "subjects_usable_all4": 0,
+      "subjects_usable_with_raven": 0,
+      "subjects_usable_with_raven_demo": 0,
+      "download_gb_all_subjects": 9.307,
+      "download_gb_with_raven": 9.262
+    }
+  },
+  "pairs": {
+    "anticipation+emomatching": {
+      "n_with_raven_and_both_tasks": 201,
+      "n_with_raven_demo_and_both_tasks": 194,
+      "download_gb": 6.066,
+      "clears_gate": true
+    },
+    "anticipation+faces": {
+      "n_with_raven_and_both_tasks": 196,
+      "n_with_raven_demo_and_both_tasks": 189,
+      "download_gb": 9.45,
+      "clears_gate": false
+    },
+    "anticipation+gstroop": {
+      "n_with_raven_and_both_tasks": 199,
+      "n_with_raven_demo_and_both_tasks": 192,
+      "download_gb": 8.011,
+      "clears_gate": false
+    },
+    "anticipation+workingmemory": {
+      "n_with_raven_and_both_tasks": 201,
+      "n_with_raven_demo_and_both_tasks": 194,
+      "download_gb": 6.556,
+      "clears_gate": true
+    },
+    "emomatching+faces": {
+      "n_with_raven_and_both_tasks": 201,
+      "n_with_raven_demo_and_both_tasks": 194,
+      "download_gb": 8.503,
+      "clears_gate": true
+    },
+    "emomatching+gstroop": {
+      "n_with_raven_and_both_tasks": 204,
+      "n_with_raven_demo_and_both_tasks": 197,
+      "download_gb": 7.006,
+      "clears_gate": true
+    },
+    "emomatching+workingmemory": {
+      "n_with_raven_and_both_tasks": 205,
+      "n_with_raven_demo_and_both_tasks": 198,
+      "download_gb": 5.475,
+      "clears_gate": true
+    },
+    "faces+gstroop": {
+      "n_with_raven_and_both_tasks": 199,
+      "n_with_raven_demo_and_both_tasks": 192,
+      "download_gb": 10.423,
+      "clears_gate": false
+    },
+    "faces+workingmemory": {
+      "n_with_raven_and_both_tasks": 199,
+      "n_with_raven_demo_and_both_tasks": 192,
+      "download_gb": 8.903,
+      "clears_gate": false
+    },
+    "gstroop+workingmemory": {
+      "n_with_raven_and_both_tasks": 202,
+      "n_with_raven_demo_and_both_tasks": 195,
+      "download_gb": 7.43,
+      "clears_gate": true
+    }
+  },
+  "cheapest_gate_pair": "emomatching+workingmemory",
+  "cheapest_gate_pair_download_gb": 5.475,
+  "cheapest_gate_pair_n": 205,
+  "cheapest_gate_pair_n_complete_covariates": 198,
+  "all_five_tasks_download_gb_with_raven": 19.784,
+  "notes": "Sizes are S3 object sums for fsaverage5 gifti L+R + confounds TSV + raw events TSV. Gate requires Raven + 2 usable task runs with events; age/sex completeness is reported separately (missing covariates handled by the pre-specified HCP-mean covariate rule). No image data downloaded."
+}

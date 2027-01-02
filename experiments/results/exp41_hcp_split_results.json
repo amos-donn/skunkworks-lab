@@ -1,0 +1,865 @@
+{
+  "experiment": "exp41_hcp_split",
+  "dataset": "HCP Young Adult open-access S3 hcp-openaccess/HCP_1200, 960 all-7-task-complete subjects; run-level LR and RL task maps recovered from combined level-2 MSMAll fixed-effects outputs",
+  "license": "HCP open access (data use terms); Public Brainmarks family batches (MIT) only if stack is run",
+  "record_unchanged": true,
+  "record_line": "0.6802 (HCP Young Adult, n = 960, within-cohort seven-input stack)",
+  "record_bar_r": 0.68,
+  "claim_label": "dead end",
+  "claim_note": "At least one control fails at one or both atlases; the 0.6802 line stays retired as a record attempt; no seven-input stack rerun.",
+  "forbidden_claims": [
+    "record",
+    "new record",
+    "beats 0.68",
+    "generalizes beyond HCP Young Adult"
+  ],
+  "pre_registration": {
+    "file": "experiments/exp41_hcp_split/KILL_RULE.md",
+    "commit": "ffb0cf97251c5d7be74acd3478a9e5d88bcb82df",
+    "addendum_file": "experiments/exp41_hcp_split/KILL_RULE_ADDENDUM.md",
+    "addendum_commit": "aa788830596db78e1ab189947fd6dd8b44b01963",
+    "registered_before_cohort_extraction": true
+  },
+  "protocol": {
+    "cohort": "HCP Young Adult 960 task-complete subjects, same rows/order as exp11/exp20/exp32",
+    "data_recovery": "FSL fixed effects (mixed_yn=3), design [1,1]: pe1 is the precision-weighted mean across runs; res4d has 2 volumes (per-input residuals y_i - pe1); run_i = pe1 + res_i; design.fsf input order mapped to canonical [RL, LR]; CIFTI time-fastest cortical range read and reshaped (59412, 2)",
+    "contrasts": {
+      "wm": {
+        "cope": 11,
+        "name": "2BK-0BK"
+      },
+      "relational": {
+        "cope": 4,
+        "name": "REL-MATCH"
+      },
+      "social": {
+        "cope": 6,
+        "name": "TOM-RANDOM"
+      },
+      "motor": {
+        "cope": 21,
+        "name": "AVG-CUE"
+      },
+      "language": {
+        "cope": 4,
+        "name": "STORY-MATH"
+      },
+      "emotion": {
+        "cope": 3,
+        "name": "FACES-SHAPES"
+      },
+      "gambling": {
+        "cope": 6,
+        "name": "REWARD-PUNISH"
+      }
+    },
+    "atlases": "Schaefer-2018 7-network CBIG fslr32k exact labels on 59,412 HCP cortical grayordinates; 200 labels 1..200; 1000 labels 1..1000 excluding 533 and 903 (998 populated)",
+    "full_task_feature": "0.5*(run_LR + run_RL), row-z across parcels within subject/task; not the FE-weighted pe1",
+    "split_half": "Pearson r across parcels between independent LR and RL runs per subject/task; Fisher-z mean across subjects per task; pooled r = tanh(mean of seven task mean z); bootstrap 1000 subject resamples within task, seed 20270126; per-task, pooled and min-task percentile CIs",
+    "outer_folds": {
+      "folds": 5,
+      "repeats": 5,
+      "seed": 20270125,
+      "unit": "subject-unique grouped"
+    },
+    "positive_control": "nearest-centroid on row-z full task features; averaged distances across 5 repeats",
+    "motion_control": "per-task motion predictability ridge alpha 1000 (intercept) with 5-fold x 5-repeat subject-grouped CV; motion-adjusted classifier residualises features on training-fold global intercept + within-task z-scored motion; same folds/classifier",
+    "target_iq_used": false,
+    "thresholds": {
+      "split_half_pooled_mean_r_min": 0.5,
+      "split_half_ci95_lower_min": 0.3,
+      "split_half_every_task_mean_r_min": 0.5,
+      "positive_control_accuracy_min": 0.5,
+      "positive_control_balanced_accuracy_min": 0.4,
+      "motion_mean_abs_r_max": 0.5,
+      "motion_adjusted_accuracy_min": 0.5,
+      "motion_adjusted_balanced_accuracy_min": 0.4
+    }
+  },
+  "extraction": {
+    "bytes": {
+      "subject_task_parts_bytes": 4856831040,
+      "motion_bytes": 129102,
+      "total_bytes_decimal": 4856960142,
+      "total_gib": 4.5234,
+      "budget_bytes": 6000000000,
+      "projected_per_subject_task_bytes": 714024,
+      "under_budget": true
+    },
+    "qc": {
+      "pe200_vs_exp32_cached_max_abs": 0.0,
+      "pe1000_vs_exp32_cached_max_abs": 0.0,
+      "residual_opposite_sign_min_frac": 1.0,
+      "residual_opposite_sign_mean_frac": 1.0,
+      "all_finite": true,
+      "design_order_counts": {
+        "RL_then_LR": 6720,
+        "LR_then_RL": 0
+      },
+      "motion_vs_exp32_cached_max_abs": 0.0
+    },
+    "descriptive_full_unweighted_vs_pe1": {
+      "200": {
+        "corr_full_unweighted_vs_pe1": 0.985338,
+        "mean_abs_parcel_diff": 2.385849,
+        "max_abs_parcel_diff": 545.439636
+      },
+      "1000": {
+        "corr_full_unweighted_vs_pe1": 0.982963,
+        "mean_abs_parcel_diff": 3.117809,
+        "max_abs_parcel_diff": 792.122925
+      }
+    },
+    "raw_files_saved": false,
+    "raw_files_deleted_after_parcel_means": true
+  },
+  "cohorts": {
+    "HCP_YA_960": {
+      "200": {
+        "cohort": "HCP_YA_960",
+        "scale": 200,
+        "n_subjects": 960,
+        "n_tasks": 7,
+        "tasks": [
+          "wm",
+          "relational",
+          "social",
+          "motor",
+          "language",
+          "emotion",
+          "gambling"
+        ],
+        "runs_per_task": "2 independent run maps (RL vs LR) recovered from combined level-2 FE fixed effects pe1 + res4d",
+        "usable_rows": 6720,
+        "split_half": {
+          "method": "true split-half between independent LR and RL run maps: Pearson r across parcels per subject/task, Fisher-z mean across subjects, back-transformed; bootstrap 1000 subject resamples within task (seed 20270126)",
+          "scale": 200,
+          "atlas": "Schaefer-2018 7-network 200 parcels",
+          "n_parcels": 200,
+          "bootstrap_n": 1000,
+          "bootstrap_seed": 20270126,
+          "pooled_mean_r": 0.497841,
+          "pooled_ci95": [
+            0.493097,
+            0.503147
+          ],
+          "min_task_mean_r": 0.021817,
+          "min_task_ci95": [
+            0.009353,
+            0.035718
+          ],
+          "min_task_name": "gambling",
+          "per_task": {
+            "wm": {
+              "n": 960,
+              "mean_r": 0.517982,
+              "mean_fisher_z": 0.573577,
+              "sd_r": 0.270795,
+              "min_r": -0.721136,
+              "max_r": 0.92324,
+              "ci95": [
+                0.502149,
+                0.534205
+              ]
+            },
+            "relational": {
+              "n": 960,
+              "mean_r": 0.339048,
+              "mean_fisher_z": 0.353017,
+              "sd_r": 0.23399,
+              "min_r": -0.774285,
+              "max_r": 0.842174,
+              "ci95": [
+                0.324113,
+                0.35412
+              ]
+            },
+            "social": {
+              "n": 960,
+              "mean_r": 0.372934,
+              "mean_fisher_z": 0.391827,
+              "sd_r": 0.201895,
+              "min_r": -0.787444,
+              "max_r": 0.907423,
+              "ci95": [
+                0.359621,
+                0.387072
+              ]
+            },
+            "motor": {
+              "n": 960,
+              "mean_r": 0.742149,
+              "mean_fisher_z": 0.955245,
+              "sd_r": 0.153216,
+              "min_r": -0.493733,
+              "max_r": 0.924528,
+              "ci95": [
+                0.733646,
+                0.749895
+              ]
+            },
+            "language": {
+              "n": 960,
+              "mean_r": 0.738841,
+              "mean_fisher_z": 0.947921,
+              "sd_r": 0.16976,
+              "min_r": -0.546467,
+              "max_r": 0.936417,
+              "ci95": [
+                0.729955,
+                0.746894
+              ]
+            },
+            "emotion": {
+              "n": 960,
+              "mean_r": 0.523835,
+              "mean_fisher_z": 0.581611,
+              "sd_r": 0.207442,
+              "min_r": -0.408013,
+              "max_r": 0.962845,
+              "ci95": [
+                0.510438,
+                0.537119
+              ]
+            },
+            "gambling": {
+              "n": 960,
+              "mean_r": 0.021817,
+              "mean_fisher_z": 0.02182,
+              "sd_r": 0.186558,
+              "min_r": -0.705963,
+              "max_r": 0.930628,
+              "ci95": [
+                0.009353,
+                0.035718
+              ]
+            }
+          },
+          "thresholds": {
+            "pooled_mean_r_min": 0.5,
+            "ci95_lower_min": 0.3,
+            "every_task_mean_r_min": 0.5
+          },
+          "pass": false
+        },
+        "positive_control": {
+          "method": "nearest-centroid (minimum Euclidean distance to training-fold task mean) on row-z full task features (0.5*(LR+RL)); 5-fold x 5-repeat subject-grouped folds; averaged distances over repeats",
+          "n_rows": 6720,
+          "accuracy": 0.918899,
+          "balanced_accuracy": 0.918899,
+          "chance_accuracy": 0.142857,
+          "chance_ratio": 6.432293,
+          "per_task_recall": {
+            "0": 0.889583,
+            "1": 0.808333,
+            "2": 0.944792,
+            "3": 0.994792,
+            "4": 0.9875,
+            "5": 0.952083,
+            "6": 0.855208
+          },
+          "confusion_matrix": [
+            [
+              854,
+              26,
+              1,
+              2,
+              1,
+              1,
+              75
+            ],
+            [
+              26,
+              776,
+              0,
+              51,
+              5,
+              3,
+              99
+            ],
+            [
+              3,
+              4,
+              907,
+              1,
+              8,
+              8,
+              29
+            ],
+            [
+              0,
+              0,
+              0,
+              955,
+              1,
+              0,
+              4
+            ],
+            [
+              0,
+              0,
+              1,
+              2,
+              948,
+              2,
+              7
+            ],
+            [
+              2,
+              6,
+              6,
+              1,
+              15,
+              914,
+              16
+            ],
+            [
+              28,
+              68,
+              5,
+              15,
+              21,
+              2,
+              821
+            ]
+          ],
+          "thresholds": {
+            "accuracy_min": 0.5,
+            "balanced_accuracy_min": 0.4
+          },
+          "pass": true
+        },
+        "motion_control": {
+          "predictability": {
+            "method": "per-task within-task z-scored motion predicted from row-z features; ridge fixed alpha 1000, intercept; 5-fold x 5-repeat subject-grouped folds; OOF mean over repeats",
+            "alpha": 1000.0,
+            "per_task": {
+              "wm": {
+                "n": 960,
+                "oof_r_motion": 0.288336,
+                "n_fits": 25,
+                "alpha": 1000.0
+              },
+              "relational": {
+                "n": 960,
+                "oof_r_motion": 0.291064,
+                "n_fits": 25,
+                "alpha": 1000.0
+              },
+              "social": {
+                "n": 960,
+                "oof_r_motion": 0.334252,
+                "n_fits": 25,
+                "alpha": 1000.0
+              },
+              "motor": {
+                "n": 960,
+                "oof_r_motion": 0.396815,
+                "n_fits": 25,
+                "alpha": 1000.0
+              },
+              "language": {
+                "n": 960,
+                "oof_r_motion": 0.376155,
+                "n_fits": 25,
+                "alpha": 1000.0
+              },
+              "emotion": {
+                "n": 960,
+                "oof_r_motion": 0.247079,
+                "n_fits": 25,
+                "alpha": 1000.0
+              },
+              "gambling": {
+                "n": 960,
+                "oof_r_motion": 0.094954,
+                "n_fits": 25,
+                "alpha": 1000.0
+              }
+            },
+            "pooled_mean_r": 0.292235,
+            "signed_mean_r": 0.289808,
+            "mean_abs_r": 0.289808,
+            "threshold_mean_abs_r_max": 0.5,
+            "pass": true
+          },
+          "motion_adjusted_classifier": {
+            "method": "training-fold OLS residualisation of each feature on global intercept + within-task z-scored motion (pooled rows, task mean maps preserved); same nearest-centroid classifier/folds",
+            "accuracy": 0.918601,
+            "balanced_accuracy": 0.918601,
+            "per_task_recall": {
+              "0": 0.889583,
+              "1": 0.808333,
+              "2": 0.944792,
+              "3": 0.994792,
+              "4": 0.9875,
+              "5": 0.952083,
+              "6": 0.853125
+            },
+            "confusion_matrix": [
+              [
+                854,
+                29,
+                1,
+                2,
+                1,
+                1,
+                72
+              ],
+              [
+                26,
+                776,
+                0,
+                51,
+                5,
+                3,
+                99
+              ],
+              [
+                3,
+                4,
+                907,
+                1,
+                10,
+                7,
+                28
+              ],
+              [
+                0,
+                0,
+                0,
+                955,
+                1,
+                0,
+                4
+              ],
+              [
+                0,
+                0,
+                1,
+                2,
+                948,
+                2,
+                7
+              ],
+              [
+                2,
+                6,
+                7,
+                0,
+                16,
+                914,
+                15
+              ],
+              [
+                28,
+                69,
+                6,
+                15,
+                21,
+                2,
+                819
+              ]
+            ],
+            "thresholds": {
+              "accuracy_min": 0.5,
+              "balanced_accuracy_min": 0.4
+            },
+            "pass": true
+          },
+          "pass": true
+        },
+        "pass_split_half": false,
+        "pass_positive_control": true,
+        "pass_nuisance_control": true,
+        "pass_all_three": false,
+        "runtime_s": 3.1
+      },
+      "1000": {
+        "cohort": "HCP_YA_960",
+        "scale": 1000,
+        "n_subjects": 960,
+        "n_tasks": 7,
+        "tasks": [
+          "wm",
+          "relational",
+          "social",
+          "motor",
+          "language",
+          "emotion",
+          "gambling"
+        ],
+        "runs_per_task": "2 independent run maps (RL vs LR) recovered from combined level-2 FE fixed effects pe1 + res4d",
+        "usable_rows": 6720,
+        "split_half": {
+          "method": "true split-half between independent LR and RL run maps: Pearson r across parcels per subject/task, Fisher-z mean across subjects, back-transformed; bootstrap 1000 subject resamples within task (seed 20270126)",
+          "scale": 1000,
+          "atlas": "Schaefer-2018 7-network 1000 parcels (998 populated labels, 533 and 903 missing)",
+          "n_parcels": 998,
+          "bootstrap_n": 1000,
+          "bootstrap_seed": 20270126,
+          "pooled_mean_r": 0.426862,
+          "pooled_ci95": [
+            0.422888,
+            0.43138
+          ],
+          "min_task_mean_r": 0.021226,
+          "min_task_ci95": [
+            0.013242,
+            0.02977
+          ],
+          "min_task_name": "gambling",
+          "per_task": {
+            "wm": {
+              "n": 960,
+              "mean_r": 0.421479,
+              "mean_fisher_z": 0.449489,
+              "sd_r": 0.229617,
+              "min_r": -0.591399,
+              "max_r": 0.876627,
+              "ci95": [
+                0.406965,
+                0.435874
+              ]
+            },
+            "relational": {
+              "n": 960,
+              "mean_r": 0.269652,
+              "mean_fisher_z": 0.276488,
+              "sd_r": 0.176384,
+              "min_r": -0.664668,
+              "max_r": 0.765663,
+              "ci95": [
+                0.258745,
+                0.280506
+              ]
+            },
+            "social": {
+              "n": 960,
+              "mean_r": 0.316408,
+              "mean_fisher_z": 0.32765,
+              "sd_r": 0.161315,
+              "min_r": -0.6817,
+              "max_r": 0.847249,
+              "ci95": [
+                0.306151,
+                0.327451
+              ]
+            },
+            "motor": {
+              "n": 960,
+              "mean_r": 0.650018,
+              "mean_fisher_z": 0.77533,
+              "sd_r": 0.134535,
+              "min_r": -0.367751,
+              "max_r": 0.875699,
+              "ci95": [
+                0.641957,
+                0.657244
+              ]
+            },
+            "language": {
+              "n": 960,
+              "mean_r": 0.666051,
+              "mean_fisher_z": 0.803612,
+              "sd_r": 0.159406,
+              "min_r": -0.419811,
+              "max_r": 0.892538,
+              "ci95": [
+                0.657314,
+                0.67461
+              ]
+            },
+            "emotion": {
+              "n": 960,
+              "mean_r": 0.491911,
+              "mean_fisher_z": 0.538578,
+              "sd_r": 0.16974,
+              "min_r": -0.239231,
+              "max_r": 0.923613,
+              "ci95": [
+                0.48164,
+                0.503168
+              ]
+            },
+            "gambling": {
+              "n": 960,
+              "mean_r": 0.021226,
+              "mean_fisher_z": 0.021229,
+              "sd_r": 0.123103,
+              "min_r": -0.459586,
+              "max_r": 0.888166,
+              "ci95": [
+                0.013242,
+                0.02977
+              ]
+            }
+          },
+          "thresholds": {
+            "pooled_mean_r_min": 0.5,
+            "ci95_lower_min": 0.3,
+            "every_task_mean_r_min": 0.5
+          },
+          "pass": false
+        },
+        "positive_control": {
+          "method": "nearest-centroid (minimum Euclidean distance to training-fold task mean) on row-z full task features (0.5*(LR+RL)); 5-fold x 5-repeat subject-grouped folds; averaged distances over repeats",
+          "n_rows": 6720,
+          "accuracy": 0.946429,
+          "balanced_accuracy": 0.946429,
+          "chance_accuracy": 0.142857,
+          "chance_ratio": 6.625003,
+          "per_task_recall": {
+            "0": 0.892708,
+            "1": 0.854167,
+            "2": 0.960417,
+            "3": 0.998958,
+            "4": 0.990625,
+            "5": 0.98125,
+            "6": 0.946875
+          },
+          "confusion_matrix": [
+            [
+              857,
+              16,
+              0,
+              0,
+              0,
+              1,
+              86
+            ],
+            [
+              14,
+              820,
+              0,
+              33,
+              3,
+              0,
+              90
+            ],
+            [
+              2,
+              0,
+              922,
+              0,
+              3,
+              0,
+              33
+            ],
+            [
+              0,
+              0,
+              0,
+              959,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              951,
+              1,
+              7
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              6,
+              942,
+              9
+            ],
+            [
+              19,
+              22,
+              1,
+              3,
+              6,
+              0,
+              909
+            ]
+          ],
+          "thresholds": {
+            "accuracy_min": 0.5,
+            "balanced_accuracy_min": 0.4
+          },
+          "pass": true
+        },
+        "motion_control": {
+          "predictability": {
+            "method": "per-task within-task z-scored motion predicted from row-z features; ridge fixed alpha 1000, intercept; 5-fold x 5-repeat subject-grouped folds; OOF mean over repeats",
+            "alpha": 1000.0,
+            "per_task": {
+              "wm": {
+                "n": 960,
+                "oof_r_motion": 0.283429,
+                "n_fits": 25,
+                "alpha": 1000.0
+              },
+              "relational": {
+                "n": 960,
+                "oof_r_motion": 0.302637,
+                "n_fits": 25,
+                "alpha": 1000.0
+              },
+              "social": {
+                "n": 960,
+                "oof_r_motion": 0.323726,
+                "n_fits": 25,
+                "alpha": 1000.0
+              },
+              "motor": {
+                "n": 960,
+                "oof_r_motion": 0.465218,
+                "n_fits": 25,
+                "alpha": 1000.0
+              },
+              "language": {
+                "n": 960,
+                "oof_r_motion": 0.384905,
+                "n_fits": 25,
+                "alpha": 1000.0
+              },
+              "emotion": {
+                "n": 960,
+                "oof_r_motion": 0.280497,
+                "n_fits": 25,
+                "alpha": 1000.0
+              },
+              "gambling": {
+                "n": 960,
+                "oof_r_motion": 0.080517,
+                "n_fits": 25,
+                "alpha": 1000.0
+              }
+            },
+            "pooled_mean_r": 0.306701,
+            "signed_mean_r": 0.30299,
+            "mean_abs_r": 0.30299,
+            "threshold_mean_abs_r_max": 0.5,
+            "pass": true
+          },
+          "motion_adjusted_classifier": {
+            "method": "training-fold OLS residualisation of each feature on global intercept + within-task z-scored motion (pooled rows, task mean maps preserved); same nearest-centroid classifier/folds",
+            "accuracy": 0.946726,
+            "balanced_accuracy": 0.946726,
+            "per_task_recall": {
+              "0": 0.89375,
+              "1": 0.855208,
+              "2": 0.963542,
+              "3": 0.997917,
+              "4": 0.990625,
+              "5": 0.980208,
+              "6": 0.945833
+            },
+            "confusion_matrix": [
+              [
+                858,
+                17,
+                0,
+                0,
+                0,
+                1,
+                84
+              ],
+              [
+                14,
+                821,
+                0,
+                33,
+                3,
+                0,
+                89
+              ],
+              [
+                2,
+                1,
+                925,
+                0,
+                3,
+                0,
+                29
+              ],
+              [
+                0,
+                0,
+                0,
+                958,
+                0,
+                0,
+                2
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                951,
+                1,
+                7
+              ],
+              [
+                1,
+                1,
+                2,
+                0,
+                6,
+                941,
+                9
+              ],
+              [
+                19,
+                22,
+                1,
+                4,
+                6,
+                0,
+                908
+              ]
+            ],
+            "thresholds": {
+              "accuracy_min": 0.5,
+              "balanced_accuracy_min": 0.4
+            },
+            "pass": true
+          },
+          "pass": true
+        },
+        "pass_split_half": false,
+        "pass_positive_control": true,
+        "pass_nuisance_control": true,
+        "pass_all_three": false,
+        "runtime_s": 30.2
+      }
+    }
+  },
+  "decision": {
+    "control_gate_pass": false,
+    "split_half_pass_both_scales": false,
+    "positive_control_pass_both_scales": true,
+    "nuisance_control_pass_both_scales": true,
+    "gate_rule": "all three controls must pass at both Schaefer-200 and Schaefer-1000",
+    "label": "dead end",
+    "record_never_assigned": true,
+    "record_unchanged": true,
+    "bar_r": 0.68,
+    "stack_required": false,
+    "stack_ran": false,
+    "stack_result": null,
+    "note": "At least one control fails at one or both atlases; the 0.6802 line stays retired as a record attempt; no seven-input stack rerun."
+  },
+  "files": {
+    "kill_rule": "experiments/exp41_hcp_split/KILL_RULE.md",
+    "kill_rule_addendum": "experiments/exp41_hcp_split/KILL_RULE_ADDENDUM.md",
+    "script_extract": "experiments/exp41_hcp_split/exp41_extract.py",
+    "script_controls": "experiments/exp41_hcp_split/exp41_controls.py",
+    "results_json": "experiments/results/exp41_hcp_split_results.json",
+    "status_json": "experiments/results/exp41_hcp_split_status.json",
+    "report": "docs/exp41-report.md"
+  },
+  "runtime_s": 34.4
+}

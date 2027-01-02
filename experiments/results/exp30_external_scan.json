@@ -1,0 +1,186 @@
+{
+  "experiment": "exp30_audit",
+  "date": "2027-01-02",
+  "sources": {
+    "zenodo": {
+      "query": "title:fMRI, type=dataset",
+      "total_datasets": 191,
+      "scanned": 191,
+      "relevant_title_hits": [
+        {
+          "id": 16903949,
+          "title": "Functional Fusion: HCP unrelated 100 - task fMRI",
+          "license": "cc-by-4.0",
+          "url": "https://zenodo.org/records/16903949"
+        },
+        {
+          "id": 24850847,
+          "title": "Training and Task Materials: Reinterpretation Study (fMRI)",
+          "license": "cc-by-4.0",
+          "url": "https://zenodo.org/records/24850847"
+        },
+        {
+          "id": 20073538,
+          "title": "Task-evoked deactivations: dissociation between BOLD fMRI and FDG",
+          "license": "mit-license",
+          "url": "https://zenodo.org/records/20073538"
+        },
+        {
+          "id": 23801723,
+          "title": "Behavioural and resting-state fMRI data (age, gender, group, attention measure)",
+          "license": "cc-by-4.0",
+          "url": "https://zenodo.org/records/23801723"
+        },
+        {
+          "id": 22661422,
+          "title": "Preprocessed fMRI, behavioral, and questionnaire data from self-other-touch, self-referential, & agency tasks",
+          "license": "cc-by-4.0",
+          "url": "https://zenodo.org/records/22661422"
+        },
+        {
+          "id": 4960795,
+          "title": "Data from: Simultaneous fMRI and EEG during the multi-source interference task",
+          "license": "cc-zero",
+          "url": "https://zenodo.org/records/4960795"
+        },
+        {
+          "id": 7986333,
+          "title": "Simultaneous fMRI and tDCS for Enhancing Training of Flight Tasks Supplementary Information",
+          "license": "cc-by-4.0",
+          "url": "https://zenodo.org/records/7986333"
+        },
+        {
+          "id": 23718599,
+          "title": "Shared Reward and Trust outcome fMRI maps for teaching cross-task social-context decoding",
+          "license": "cc-zero",
+          "url": "https://zenodo.org/records/23718599"
+        },
+        {
+          "id": 8161802,
+          "title": "Resting-state fMRI data for locating causal hubs of memory consolidation in spontaneous brain network",
+          "license": "cc-by-4.0",
+          "url": "https://zenodo.org/records/8161802"
+        },
+        {
+          "id": 12686151,
+          "title": "From Maps to Models: A Survey on the Reliability of Small Studies of Task-Based fMRI",
+          "license": "cc-by-4.0",
+          "url": "https://zenodo.org/records/12686151"
+        },
+        {
+          "id": 23804678,
+          "title": "Data file \"Schizophrenia and laterality:  A meta-review on the hemispheric distribution of task-related fMRI group diffe",
+          "license": "cc-by-4.0",
+          "url": "https://zenodo.org/records/23804678"
+        },
+        {
+          "id": 6373554,
+          "title": "FSS7B - Inhibiting human aversive memory by transcranial theta-burst stimulation to primary sensory cortex: Supplementar",
+          "license": "cc-by-4.0",
+          "url": "https://zenodo.org/records/6373554"
+        },
+        {
+          "id": 3583091,
+          "title": "fMRI dataset for: Cognitive control of orofacial motor and vocal responses in the ventrolateral and dorsomedial human fr",
+          "license": null,
+          "url": "https://zenodo.org/records/3583091"
+        },
+        {
+          "id": 25524297,
+          "title": "MemoryLane: trial-level fMRI activity maps, brain masks and individual atlases of emotional memory retrieval before and ",
+          "license": "cc-by-4.0",
+          "url": "https://zenodo.org/records/25524297"
+        },
+        {
+          "id": 4942579,
+          "title": "Data from: Does older adults' cognitive function disrupt the malleability of their attitudes toward outgroup members?: a",
+          "license": "cc-zero",
+          "url": "https://zenodo.org/records/4942579"
+        },
+        {
+          "id": 7411249,
+          "title": "fMRI study of a VR-based motor imagery and observation task, a conventional motor imagery task, and a motor execution ta",
+          "license": "cc-by-4.0",
+          "url": "https://zenodo.org/records/7411249"
+        },
+        {
+          "id": 6983543,
+          "title": "PCF05: fMRI data in a Pavlovian delay threat conditioning task with four visual CS with different rates of electrical US",
+          "license": "cc-by-4.0",
+          "url": "https://zenodo.org/records/6983543"
+        },
+        {
+          "id": 13938767,
+          "title": "Dataset fMRI of two healthy subjects for simultaneous ASL and BOLD functional imaging of the whole brain during breath-h",
+          "license": "cc-by-4.0",
+          "url": "https://zenodo.org/records/13938767"
+        },
+        {
+          "id": 22138440,
+          "title": "Testosterone fMRI on TG task; between-subject placebo controlled",
+          "license": "cc-by-4.0",
+          "url": "https://zenodo.org/records/22138440"
+        },
+        {
+          "id": 22886369,
+          "title": "Data supporting: Task-related fMRI comparison of neural activation patterns across four swallowing conditions in healthy",
+          "license": "cc-by-4.0",
+          "url": "https://zenodo.org/records/22886369"
+        },
+        {
+          "id": 17661600,
+          "title": "fMRI derivatives (task runs subject 101 - 132) for \"Inter-individual similarities in internal models of the world shape ",
+          "license": "cc-by-4.0",
+          "url": "https://zenodo.org/records/17661600"
+        },
+        {
+          "id": 17929617,
+          "title": "fMRI derivatives (localizer runs and task runs subject 133) for \"Inter-individual similarities in internal models of the",
+          "license": "cc-by-4.0",
+          "url": "https://zenodo.org/records/17929617"
+        }
+      ],
+      "finding": "No Zenodo title:fMRI dataset with a named intelligence total or FSIQ for 200+ subjects and 2+ task runs with events. Hits are small task/project releases or single-task datasets."
+    },
+    "osf": {
+      "query": "OSF public API nodes title contains 'fMRI'",
+      "scanned_title_fmri_nodes": 300,
+      "iq_word_hits": [
+        {
+          "id": "fcuxh",
+          "title": "AI-based resting-state fMRI biomarkers for schizophrenia classification: a systematic review and meta-analysis"
+        }
+      ],
+      "finding": "No OSF node found with open multi-task fMRI + IQ for 200+ subjects. OSF search is title/description based; web search found no candidate either."
+    },
+    "nspn_ucl_cambridge": {
+      "url": "https://portal.camide.cam.ac.uk/overview/6/managed",
+      "u_change_mri_section": "U-Change MRI Data collected as part of the In Unit Assessment (IUA) completed at two time-points (IUA1, IUA2), comprising structural MRI and functional MRI assessments at baseline and follow-up, separated by 1-3 years. A subgroup of participants also completed an IUA at 6 months after baseline (IUA1.5). Around 300 participants are in the dataset with approximately 600 images available for download. View and Select Datasets Title Description Update Structural Scan Data Structural Scan Data Structural neuroimaging data collected as part of the Neuroscience in Psychiatry Network is shared as it and in line with the data used in prior publication (see for example Whitaker, Vertes et al. 2.... Read More Update Functional Scan Data Functional Scan Data Functional MRI Scanning was performed at 3 sites, all operating identical 3T MRI systems (Magnetom TIM Trio; Siemens Healthcare; VB17 software)",
+      "resting_state_text": true,
+      "task_fmri_named": false,
+      "wasi_text": true,
+      "finding": "NSPN U-Change MRI (~300 participants) has resting-state fMRI only; WASI IQ in cognitive data; access through portal login/request. Fails 2 tasks and access."
+    },
+    "camcan": {
+      "url": "https://camcan-archive.mrc-cbu.cam.ac.uk/",
+      "snippet": "Projects and Datasets skip to primary navigation skip to content View menu Search Study at Cambridge About the University Research at Cambridge Quick Links For staff For alumni For business Colleges & departments Libraries & facilities Museums & collections Email & phone search Site Search Site Search Home Study at Cambridge Undergraduate Courses Applying Events and open days Fees and funding Student blogs and videos Graduate Why Cambridge Qualifications directory How to apply Fees and funding Frequently asked questions International students Continuing education Executive and professional education Courses in education About the University How the University and Colleges work History Visiti",
+      "finding": "Cam-CAN (~650 MRI): rest + movie + sensorimotor tasks, cognitive battery includes Cattell (fluid intelligence), no full-scale IQ total; access by proposal + online data usage agreement. Fails access and full-scale IQ. Brainlife mirror lists 652 subjects CC BY 4.0 but only resting-state fMRI preprocessed (func/task rest)."
+    },
+    "dmcc": {
+      "url": "https://sites.wustl.edu/dualmechanisms/released-data-sets",
+      "dmcc55b": true,
+      "dmcc13benchmark": true,
+      "finding": "Public DMCC releases: DMCC55B (55 participants, 4 tasks) and DMCC13benchmark (13). Fails 200+; wider data via Data Use Request."
+    },
+    "nda_nbdc": {
+      "finding": "NDA collections (ABCD, PNC, HBN and others) require an NDA Data Use Certification signed by the institution; ABCD release 6.0 is via the NBDC Data Hub with an access application. Current credentials do not include an NDA DUC, so these fail the access limb. ABCD has 3 task runs with event files (MID, SST, EN-back) and minimally processed MRI, but no full-scale IQ total (NIH Toolbox fluid/crystallized composites).",
+      "urls": [
+        "https://nda.nih.gov/abcd",
+        "https://nda.nih.gov/ndapublicweb/Documents/NDA+Data+Access+Request+DUC+FINAL.pdf"
+      ]
+    },
+    "ucl_rdr": {
+      "finding": "UCL Research Data Repository API returned an AWS WAF challenge; web search of rdr.ucl.ac.uk found no open multi-task task-fMRI + IQ cohort. NSPN (UCL/Cambridge) checked separately."
+    }
+  }
+}

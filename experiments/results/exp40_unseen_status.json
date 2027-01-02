@@ -1,0 +1,108 @@
+{
+  "experiment": "exp40_unseen",
+  "title": "Non-OpenNeuro unseen-cohort audit and conditional frozen 0.6802 transfer check",
+  "date": "2027-01-02",
+  "status": "completed_audit_no_transfer_test",
+  "result_finished": true,
+  "pre_registration": {
+    "file": "experiments/exp40_unseen/KILL_RULE.md",
+    "commit": "95bb22b7ecdf5d1ced914ead45987c7944091c42",
+    "blob_sha": "c20356462dbca0e52fb83cb09167a04a2624e5c3",
+    "registered_before_any_imaging_pull": true,
+    "note": "Pushed before any BOLD/derivative download. Audit used public pages, public dictionaries, anonymous S3 listings, HTTP HEAD checks, and the public ABIDE I phenotype CSV for counts; no imaging file or BOLD derivative was pulled."
+  },
+  "archival_gate": {
+    "a": "full-scale IQ or named general-intelligence total",
+    "b": "preprocessed MNI BOLD (task or rest) truly reachable by HTTP/S3 or documented account route",
+    "c": "n >= 200 with target and usable derivative",
+    "d": "private individual can complete alone online, no institutional email, no fee",
+    "rule": "(a), (b), (c) all required; (d) required for usable private-individual path; fail any => DEAD END"
+  },
+  "candidates_checked": 16,
+  "archival_clearing_cohorts": [
+    "ABIDE I (Autism Brain Imaging Data Exchange I) and PCP derivatives",
+    "ABIDE II and fMRIPrep / DCAN derivatives"
+  ],
+  "part2_transfer_run": false,
+  "part2_status": "DEAD_END_BEFORE_DOWNLOAD",
+  "part2_blocker": "ABIDE I/II are rest-only: exp37 task positive control cannot run and the seven-input 0.6802 stack cannot be formed",
+  "gates_run": false,
+  "iq_fit_run": false,
+  "iq_fit_number": null,
+  "imaging_files_downloaded": 0,
+  "imaging_gb_downloaded": 0.0,
+  "record_unchanged": true,
+  "record_line": "0.6802 (HCP Young Adult, n = 960, within-cohort seven-input stack)",
+  "record_bar_r": 0.68,
+  "label": "dead end",
+  "verdict": "NO_COHORT_CAN_RUN_FROZEN_TRANSFER",
+  "blocking_gate_counts": {
+    "a": 2,
+    "b": 2,
+    "c": 1,
+    "d": 6,
+    "mirror_only": 1,
+    "not_a_cohort": 2,
+    "part2_positive_control_no_task": 2
+  },
+  "blocking_gate_examples": {
+    "a": [
+      "mcicshare",
+      "other_schizconnect"
+    ],
+    "b": [
+      "fbirn",
+      "lookit"
+    ],
+    "c": [
+      "cobre"
+    ],
+    "d": [
+      "bsnip1",
+      "bsnip2",
+      "nki_rs",
+      "nki_longitudinal",
+      "ping",
+      "hcpd"
+    ],
+    "mirror_only": [
+      "openneuro_mirrors"
+    ],
+    "not_a_cohort": [
+      "coins",
+      "nitrc"
+    ],
+    "part2_positive_control_no_task": [
+      "abide_i",
+      "abide_ii"
+    ]
+  },
+  "best_candidate_to_unlock": {
+    "candidate": "NKI-RS / Rockland Sample I",
+    "why": "n=1,500, WASI-II FSIQ-4, resting and checkerboard/breath-hold fMRI, and open processed MNI imaging derivatives; the only blocker is the institutional DUA for IQ.",
+    "owner_actions": [
+      "You cannot complete this alone with a personal email. NKI-RS requires an institutional affiliation and a designated institutional official.",
+      "Have an authorized institutional representative sign and notarize the NKI-RS DUA (the DUA defines the recipient PI and institution and asks for scope of work and PI CV/biosketch). This is not an online click-through.",
+      "Email the signed/notarized DUA to RocklandSample.Enduser@nki.rfmh.org; NKI staff approve the request.",
+      "After approval, request a LORIS or COINS account by email and download the full phenotype plus imaging. No dataset fee was found; notarization cost is external."
+    ],
+    "still_cannot_do": "NKI task fMRI is checkerboard/breath-hold, not the HCP seven-task battery. Even unlocked, NKI-RS cannot supply the five Schaefer task scales and 86-contrast score for the exact 0.6802 seven-input stack; it could support a frozen HCP rest-block test or a new pre-registered model.",
+    "alternative_nda": "BSNIP-1/BSNIP-2 and HCP-D are NDA-gated: they need an NDA account, eRA Commons PI role, institutional email, active FWA, and an institutional Signing Official, with annual renewal. BSNIP has no full-scale IQ and rest only; HCP-D has no FSIQ and recommended fMRI is CIFTI only. Neither is a better unlock for this transfer test."
+  },
+  "owner_ask": "None for this audit. To unlock the best blocked candidate (NKI-RS), an authorized institutional official must sign and notarize the NKI-RS DUA; this cannot be completed by a private individual alone with a personal email. No fee was found.",
+  "decision_summary": "No non-OpenNeuro cohort can run the Part 2 frozen 0.6802 transfer test. ABIDE I and ABIDE II clear the archival gate (FIQ, public preprocessed MNI BOLD on S3, n>200, no-institution public access) but are resting-state only, so the mandatory exp37 task positive control cannot run and the seven-input 0.6802 stack cannot be formed. Every other candidate fails at least one archival gate: mostly (d) institutional sign-off, with (a) no full-scale IQ, (b) no preprocessed MNI derivative, or (c) n<200. No imaging was pulled and no IQ fit was run. Record 0.6802 and bar 0.68 are unchanged.",
+  "site_deployed": true,
+  "site_verified": true,
+  "production_deploy_request_id": "exp40-production-20270102a",
+  "production_deployed_at": "2027-01-02T06:59:33.062Z",
+  "site_url": "https://knukworks-lab-5wmjsg.freebuff.site",
+  "files": {
+    "kill_rule": "experiments/exp40_unseen/KILL_RULE.md",
+    "audit_script": "experiments/exp40_unseen/exp40_unseen_audit.py",
+    "results_json": "experiments/results/exp40_unseen_results.json",
+    "status_json": "experiments/results/exp40_unseen_status.json",
+    "report": "docs/exp40-report.md",
+    "site_update_script": "experiments/exp40_unseen/exp40_unseen_site_update.py",
+    "site_results_json": "site/public/exp40_unseen_results.json"
+  }
+}

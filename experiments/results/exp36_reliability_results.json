@@ -1,0 +1,650 @@
+{
+  "experiment": "exp36_reliability",
+  "dataset_hcp": "HCP-YA (saved exp32 features)",
+  "dataset_piop1": "AOMIC-PIOP1 ds002785 (saved exp34 features)",
+  "license_piop1": "CC0",
+  "record_unchanged": true,
+  "record_line": "0.6802 (HCP Young Adult, n = 960, within-cohort seven-input stack)",
+  "record_bar_r": 0.68,
+  "claim_label": "feature reliability and positive-control diagnostic; no IQ target predicted, no record attempt; Raven raw-score line remains transfer-only, never an IQ record",
+  "pre_registration": {
+    "file": "experiments/exp36_reliability/KILL_RULE.md",
+    "commit": "d2117deb996b1b27dc3004d3b5928b81fb47d510",
+    "registered_before_any_run": true
+  },
+  "protocol": {
+    "features": "row-z per subject/task, 998 Schaefer-1000 columns (CBIG labels 1..1000 excluding 533, 903)",
+    "outer_folds": {
+      "folds": 5,
+      "repeats": 5,
+      "seed": 20270125,
+      "unit": "subject-unique grouped"
+    },
+    "split_half": "deterministic odd/even present-parcel spatial split-half; Fisher-z mean across subjects; bootstrap 1000 subject resamples within task, seed 20270126",
+    "positive_control": "nearest-centroid (minimum Euclidean distance to training-fold task mean); averaged distances across 5 repeats",
+    "motion_control": "per-task motion predictability by ridge fixed alpha 1000 (intercept) with 5-fold x 5-repeat group CV; motion-adjusted classifier residualises features on training-fold OLS intercept + within-task z-scored motion",
+    "target_iq_used": false,
+    "hcp_runs": "2 runs per task (LR+RL) combined into one level-2 MSMAll tfMRI cope map per task",
+    "piop1_runs": "1 run per task; exp31 event-condition GLM mean beta (2-5 conditions/task), no level-2 MSMAll group smoothing",
+    "preprocessing_difference_note": "PIOP1 contrasts are NOT built the same way as HCP maps: HCP uses HCP-YA level-2 MSMAll tfMRI cope contrast maps (2 runs/task combined, group surface alignment/smoothing, one chosen contrast per task); PIOP1 uses fMRIPrep fsaverage5 single-subject surface BOLD with an event-condition GLM (HRF-convolved conditions >=3 trials, motion/trend nuisance, condition-mean beta vs implicit baseline, 1 run/task, acquisition seq or mb3). Motion metrics differ: HCP mean relative RMS (LR+RL) vs PIOP1 mean FD. These differences can lower split-half reliability and classification.",
+    "thresholds": {
+      "split_half_pooled_mean_r_min": 0.5,
+      "split_half_ci95_lower_min": 0.3,
+      "split_half_every_task_mean_r_min": 0.3,
+      "positive_control_accuracy_min": 0.5,
+      "positive_control_balanced_accuracy_min": 0.4,
+      "motion_mean_abs_r_max": 0.5,
+      "motion_adjusted_accuracy_min": 0.5,
+      "motion_adjusted_balanced_accuracy_min": 0.4
+    }
+  },
+  "cohorts": {
+    "HCP": {
+      "cohort": "HCP",
+      "n_subjects": 960,
+      "n_tasks": 7,
+      "tasks": [
+        "wm",
+        "relational",
+        "social",
+        "motor",
+        "language",
+        "emotion",
+        "gambling"
+      ],
+      "runs_per_task": "2 per task (LR+RL combined into one level-2 cope map)",
+      "usable_rows": 6720,
+      "split_half": {
+        "method": "odd/even present-parcel spatial split-half within subject/task; Fisher-z mean across subjects, back-transformed",
+        "n_parcels_half_a": 499,
+        "n_parcels_half_b": 499,
+        "bootstrap_n": 1000,
+        "bootstrap_seed": 20270126,
+        "pooled_mean_r": 0.332501,
+        "pooled_ci95": [
+          0.330659,
+          0.334455
+        ],
+        "min_task_mean_r": 0.239237,
+        "per_task": {
+          "wm": {
+            "n": 960,
+            "mean_r": 0.355593,
+            "mean_fisher_z": 0.371832,
+            "sd_r": 0.084654,
+            "min_r": 0.021264,
+            "max_r": 0.71326
+          },
+          "relational": {
+            "n": 960,
+            "mean_r": 0.269926,
+            "mean_fisher_z": 0.276784,
+            "sd_r": 0.086068,
+            "min_r": 0.036341,
+            "max_r": 0.614371
+          },
+          "social": {
+            "n": 960,
+            "mean_r": 0.273165,
+            "mean_fisher_z": 0.28028,
+            "sd_r": 0.073989,
+            "min_r": 0.061502,
+            "max_r": 0.668076
+          },
+          "motor": {
+            "n": 960,
+            "mean_r": 0.429814,
+            "mean_fisher_z": 0.459668,
+            "sd_r": 0.07901,
+            "min_r": 0.168438,
+            "max_r": 0.628097
+          },
+          "language": {
+            "n": 960,
+            "mean_r": 0.406784,
+            "mean_fisher_z": 0.431751,
+            "sd_r": 0.056012,
+            "min_r": 0.133912,
+            "max_r": 0.650897
+          },
+          "emotion": {
+            "n": 960,
+            "mean_r": 0.340966,
+            "mean_fisher_z": 0.355185,
+            "sd_r": 0.081743,
+            "min_r": 0.102734,
+            "max_r": 0.691943
+          },
+          "gambling": {
+            "n": 960,
+            "mean_r": 0.239237,
+            "mean_fisher_z": 0.243965,
+            "sd_r": 0.085939,
+            "min_r": 0.033691,
+            "max_r": 0.688719
+          }
+        },
+        "thresholds": {
+          "pooled_mean_r_min": 0.5,
+          "ci95_lower_min": 0.3,
+          "every_task_mean_r_min": 0.3
+        },
+        "pass": false
+      },
+      "positive_control": {
+        "method": "nearest-centroid (minimum Euclidean distance to training-fold task mean) on row-z features; 5-fold x 5-repeat subject-grouped folds; averaged distances over repeats",
+        "n_rows": 6720,
+        "accuracy": 0.949702,
+        "balanced_accuracy": 0.949702,
+        "chance_accuracy": 0.142857,
+        "chance_ratio": 6.647914,
+        "per_task_recall": {
+          "0": 0.898958,
+          "1": 0.8625,
+          "2": 0.966667,
+          "3": 0.997917,
+          "4": 0.994792,
+          "5": 0.983333,
+          "6": 0.94375
+        },
+        "confusion_matrix": [
+          [
+            863,
+            13,
+            0,
+            0,
+            0,
+            1,
+            83
+          ],
+          [
+            12,
+            828,
+            0,
+            35,
+            2,
+            0,
+            83
+          ],
+          [
+            2,
+            0,
+            928,
+            0,
+            4,
+            0,
+            26
+          ],
+          [
+            0,
+            0,
+            0,
+            958,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            955,
+            1,
+            4
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            7,
+            944,
+            6
+          ],
+          [
+            18,
+            28,
+            0,
+            4,
+            4,
+            0,
+            906
+          ]
+        ],
+        "thresholds": {
+          "accuracy_min": 0.5,
+          "balanced_accuracy_min": 0.4
+        },
+        "pass": true
+      },
+      "motion_control": {
+        "predictability": {
+          "method": "per-task within-task z-scored motion predicted from row-z features; ridge fixed alpha 1000, intercept; 5-fold x 5-repeat subject-grouped folds; OOF mean over repeats",
+          "alpha": 1000.0,
+          "per_task": {
+            "wm": {
+              "n": 960,
+              "oof_r_motion": 0.264629,
+              "n_fits": 25,
+              "alpha": 1000.0
+            },
+            "relational": {
+              "n": 960,
+              "oof_r_motion": 0.298847,
+              "n_fits": 25,
+              "alpha": 1000.0
+            },
+            "social": {
+              "n": 960,
+              "oof_r_motion": 0.337396,
+              "n_fits": 25,
+              "alpha": 1000.0
+            },
+            "motor": {
+              "n": 960,
+              "oof_r_motion": 0.449872,
+              "n_fits": 25,
+              "alpha": 1000.0
+            },
+            "language": {
+              "n": 960,
+              "oof_r_motion": 0.356441,
+              "n_fits": 25,
+              "alpha": 1000.0
+            },
+            "emotion": {
+              "n": 960,
+              "oof_r_motion": 0.259463,
+              "n_fits": 25,
+              "alpha": 1000.0
+            },
+            "gambling": {
+              "n": 960,
+              "oof_r_motion": 0.092746,
+              "n_fits": 25,
+              "alpha": 1000.0
+            }
+          },
+          "pooled_mean_r": 0.297363,
+          "mean_abs_r": 0.294199,
+          "threshold_mean_abs_r_max": 0.5,
+          "pass": true
+        },
+        "motion_adjusted_classifier": {
+          "method": "training-fold OLS residualisation of each feature on within-task z-scored motion (intercept + motion); same nearest-centroid classifier/folds",
+          "accuracy": 0.950149,
+          "balanced_accuracy": 0.950149,
+          "per_task_recall": {
+            "0": 0.898958,
+            "1": 0.863542,
+            "2": 0.967708,
+            "3": 0.997917,
+            "4": 0.994792,
+            "5": 0.984375,
+            "6": 0.94375
+          },
+          "confusion_matrix": [
+            [
+              863,
+              14,
+              0,
+              0,
+              0,
+              1,
+              82
+            ],
+            [
+              12,
+              829,
+              0,
+              34,
+              2,
+              0,
+              83
+            ],
+            [
+              2,
+              0,
+              929,
+              0,
+              4,
+              0,
+              25
+            ],
+            [
+              0,
+              0,
+              0,
+              958,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              955,
+              1,
+              4
+            ],
+            [
+              1,
+              1,
+              2,
+              0,
+              7,
+              945,
+              4
+            ],
+            [
+              18,
+              28,
+              0,
+              4,
+              4,
+              0,
+              906
+            ]
+          ],
+          "thresholds": {
+            "accuracy_min": 0.5,
+            "balanced_accuracy_min": 0.4
+          },
+          "pass": true
+        },
+        "pass": true
+      },
+      "pass_split_half": false,
+      "pass_positive_control": true,
+      "pass_nuisance_control": true,
+      "runtime_s": 20.2
+    },
+    "PIOP1": {
+      "cohort": "PIOP1",
+      "n_subjects": 205,
+      "n_tasks": 5,
+      "tasks": [
+        "anticipation",
+        "emomatching",
+        "faces",
+        "gstroop",
+        "workingmemory"
+      ],
+      "runs_per_task": "1 per task",
+      "usable_rows": 1011,
+      "split_half": {
+        "method": "odd/even present-parcel spatial split-half within subject/task; Fisher-z mean across subjects, back-transformed",
+        "n_parcels_half_a": 499,
+        "n_parcels_half_b": 499,
+        "bootstrap_n": 1000,
+        "bootstrap_seed": 20270126,
+        "pooled_mean_r": 0.370872,
+        "pooled_ci95": [
+          0.365303,
+          0.377105
+        ],
+        "min_task_mean_r": 0.291706,
+        "per_task": {
+          "anticipation": {
+            "n": 200,
+            "mean_r": 0.403013,
+            "mean_fisher_z": 0.427241,
+            "sd_r": 0.115747,
+            "min_r": 0.135151,
+            "max_r": 0.689042
+          },
+          "emomatching": {
+            "n": 205,
+            "mean_r": 0.319695,
+            "mean_fisher_z": 0.331307,
+            "sd_r": 0.098931,
+            "min_r": 0.057621,
+            "max_r": 0.547911
+          },
+          "faces": {
+            "n": 199,
+            "mean_r": 0.291706,
+            "mean_fisher_z": 0.30043,
+            "sd_r": 0.089647,
+            "min_r": 0.049011,
+            "max_r": 0.547086
+          },
+          "gstroop": {
+            "n": 202,
+            "mean_r": 0.331501,
+            "mean_fisher_z": 0.344514,
+            "sd_r": 0.087814,
+            "min_r": 0.114595,
+            "max_r": 0.572308
+          },
+          "workingmemory": {
+            "n": 205,
+            "mean_r": 0.495767,
+            "mean_fisher_z": 0.543678,
+            "sd_r": 0.079844,
+            "min_r": 0.168642,
+            "max_r": 0.665347
+          }
+        },
+        "thresholds": {
+          "pooled_mean_r_min": 0.5,
+          "ci95_lower_min": 0.3,
+          "every_task_mean_r_min": 0.3
+        },
+        "pass": false
+      },
+      "positive_control": {
+        "method": "nearest-centroid (minimum Euclidean distance to training-fold task mean) on row-z features; 5-fold x 5-repeat subject-grouped folds; averaged distances over repeats",
+        "n_rows": 1011,
+        "accuracy": 0.854599,
+        "balanced_accuracy": 0.853938,
+        "chance_accuracy": 0.2,
+        "chance_ratio": 4.272995,
+        "per_task_recall": {
+          "0": 0.835,
+          "1": 0.878049,
+          "2": 0.80402,
+          "3": 0.762376,
+          "4": 0.990244
+        },
+        "confusion_matrix": [
+          [
+            167,
+            5,
+            16,
+            8,
+            4
+          ],
+          [
+            2,
+            180,
+            2,
+            16,
+            5
+          ],
+          [
+            11,
+            3,
+            160,
+            18,
+            7
+          ],
+          [
+            5,
+            19,
+            20,
+            154,
+            4
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            203
+          ]
+        ],
+        "thresholds": {
+          "accuracy_min": 0.5,
+          "balanced_accuracy_min": 0.4
+        },
+        "pass": true
+      },
+      "motion_control": {
+        "predictability": {
+          "method": "per-task within-task z-scored motion predicted from row-z features; ridge fixed alpha 1000, intercept; 5-fold x 5-repeat subject-grouped folds; OOF mean over repeats",
+          "alpha": 1000.0,
+          "per_task": {
+            "anticipation": {
+              "n": 200,
+              "oof_r_motion": -0.094528,
+              "n_fits": 25,
+              "alpha": 1000.0
+            },
+            "emomatching": {
+              "n": 205,
+              "oof_r_motion": 0.187715,
+              "n_fits": 25,
+              "alpha": 1000.0
+            },
+            "faces": {
+              "n": 199,
+              "oof_r_motion": -0.213437,
+              "n_fits": 25,
+              "alpha": 1000.0
+            },
+            "gstroop": {
+              "n": 202,
+              "oof_r_motion": 0.161334,
+              "n_fits": 25,
+              "alpha": 1000.0
+            },
+            "workingmemory": {
+              "n": 205,
+              "oof_r_motion": 0.150113,
+              "n_fits": 25,
+              "alpha": 1000.0
+            }
+          },
+          "pooled_mean_r": 0.038461,
+          "mean_abs_r": 0.161426,
+          "threshold_mean_abs_r_max": 0.5,
+          "pass": true
+        },
+        "motion_adjusted_classifier": {
+          "method": "training-fold OLS residualisation of each feature on within-task z-scored motion (intercept + motion); same nearest-centroid classifier/folds",
+          "accuracy": 0.854599,
+          "balanced_accuracy": 0.853923,
+          "per_task_recall": {
+            "0": 0.835,
+            "1": 0.882927,
+            "2": 0.80402,
+            "3": 0.757426,
+            "4": 0.990244
+          },
+          "confusion_matrix": [
+            [
+              167,
+              5,
+              16,
+              8,
+              4
+            ],
+            [
+              2,
+              181,
+              2,
+              15,
+              5
+            ],
+            [
+              11,
+              3,
+              160,
+              18,
+              7
+            ],
+            [
+              6,
+              18,
+              21,
+              153,
+              4
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              203
+            ]
+          ],
+          "thresholds": {
+            "accuracy_min": 0.5,
+            "balanced_accuracy_min": 0.4
+          },
+          "pass": true
+        },
+        "pass": true
+      },
+      "pass_split_half": false,
+      "pass_positive_control": true,
+      "pass_nuisance_control": true,
+      "runtime_s": 8.7
+    }
+  },
+  "per_task_usable": {
+    "HCP": {
+      "wm": 960,
+      "relational": 960,
+      "social": 960,
+      "motor": 960,
+      "language": 960,
+      "emotion": 960,
+      "gambling": 960
+    },
+    "PIOP1": {
+      "anticipation": 200,
+      "emomatching": 205,
+      "faces": 199,
+      "gstroop": 202,
+      "workingmemory": 205
+    }
+  },
+  "decision": {
+    "decision": "FAIL_FIX_FIRST",
+    "label": "dead end",
+    "note": "PIOP1 fails split-half reliability or task-identity positive control; pipeline or extracted contrasts are the fault and get fixed first; mapping line not retired",
+    "core_pass_piop1": false,
+    "all_three_pass_piop1": false,
+    "hcp_comparison": {
+      "pass_split_half": false,
+      "pass_positive_control": true,
+      "pass_nuisance_control": true,
+      "all_three_pass": false
+    },
+    "cohort_hunt_required": false,
+    "record_unchanged": true,
+    "bar_r": 0.68,
+    "decision_caveat": "Pre-registered rule applied: PIOP1 fails split-half (0.3709 < 0.50; min task 0.2917 < 0.30), so decision = FAIL_FIX_FIRST and label = dead end. However HCP also fails the same split-half rule (0.3325 < 0.50; min task 0.2392 < 0.30, lower than PIOP1). Per the pre-registered caveat, this flags the spatial odd/even parcel split-half control as possibly invalid or both pipelines as having low parcel-level spatial split-half; do not infer a PIOP1-specific pipeline fault from this check alone. Thresholds were not relaxed.",
+    "cohort_hunt": {
+      "performed": false,
+      "reason": "Decision is FAIL_FIX_FIRST (not RETIRE), so the conditional cohort hunt was not triggered; mapping line is not retired.",
+      "criterion": "open datasets with full-scale/total IQ plus task fMRI or repeated scans; run only if decision is RETIRE"
+    },
+    "next_job": "Rebuild the split-half reliability check with a true split-half across independent runs or conditions (condition-level betas for PIOP1; run-level maps for HCP) and rerun the same controls before deciding retire vs pipeline fix."
+  },
+  "files": {
+    "kill_rule": "experiments/exp36_reliability/KILL_RULE.md",
+    "script": "experiments/exp36_reliability/exp36_controls.py",
+    "results_json": "experiments/results/exp36_reliability_results.json",
+    "status_json": "experiments/results/exp36_reliability_status.json",
+    "report": "docs/exp36-report.md",
+    "site_update_script": "experiments/exp36_reliability/exp36_reliability_site_update.py",
+    "site_results_json": "site/public/exp36_reliability_results.json"
+  },
+  "runtime_s": 29.3
+}

@@ -1,0 +1,605 @@
+{
+  "experiment": "exp39_id1000",
+  "title": "AOMIC-ID1000 ds003097 passive movie pilot: first-vs-second-half split-half, movie-locked ISC positive control, motion control, and frozen recipe vs IST total intelligence",
+  "label": "feasibility pilot on passive movie cohort; label assigned only by pre-registered numeric rule",
+  "target_name": "IST_intelligence_total (IST total intelligence; not WAIS full-scale IQ)",
+  "claim_label": "passive movie pilot on ds003097; pre-registered pilot rule (primary OOF r < 0.68) on IST total intelligence; record 0.6802 and bar 0.68 unchanged",
+  "record_unchanged": true,
+  "record_line": "0.6802 (HCP Young Adult, n = 960, within-cohort seven-input stack)",
+  "record_bar_r": 0.68,
+  "dataset": "OpenNeuro ds003097 v1.2.1 AOMIC-ID1000 (CC0); 928 participants; 881 with movie raw BOLD/fMRIPrep fsaverage5 files; 926 with IST_intelligence_total",
+  "license": "CC0",
+  "pre_registration": {
+    "file": "experiments/exp39_id1000/KILL_RULE.md",
+    "commit": "2d2a5805e092ec3320fd26d4744b417581a9d3e3",
+    "registered_before_any_dataset_file_download": true
+  },
+  "eligibility": {
+    "participants_rows": 928,
+    "surface_complete_subjects": 881,
+    "surface_and_iq_nonmissing": 879,
+    "surface_without_iq": 2,
+    "participants_without_movie_surface": 47,
+    "extracted": 879,
+    "failed": 0,
+    "errors": []
+  },
+  "target_summary": {
+    "name": "IST_intelligence_total",
+    "n": 879,
+    "mean": 200.4471,
+    "sd": 40.6876,
+    "min": 68.0,
+    "max": 296.0,
+    "missing": 0
+  },
+  "extraction_qc": {
+    "experiment": "exp39_id1000_extract",
+    "dataset": "OpenNeuro ds003097 v1.2.1 AOMIC-ID1000 (CC0), passive movie",
+    "license": "CC0",
+    "manifest": {
+      "participants_rows": 928,
+      "surface_complete_subjects": 881,
+      "surface_and_iq": 879,
+      "surface_without_iq": 2,
+      "participants_without_surface": 47,
+      "missing_surface_with_iq": 47
+    },
+    "eligible_subjects": 879,
+    "extracted": 879,
+    "failed": 0,
+    "status_counts": {
+      "ok": 876,
+      "cached": 0,
+      "error": 0
+    },
+    "download_bytes_from_new_parts": 23047800958,
+    "download_gb_decimal_from_new_parts": 23.048,
+    "T_values": {
+      "290": 879
+    },
+    "T_common": 290,
+    "T_truncated_subjects": 0,
+    "fd_mean": 0.1778,
+    "fd_median": 0.1517,
+    "fd_range": [
+      0.0421,
+      1.4384
+    ],
+    "target": {
+      "name": "IST_intelligence_total",
+      "n": 879,
+      "mean": 200.4471,
+      "sd": 40.6876,
+      "min": 68.0,
+      "max": 296.0,
+      "missing": 0
+    },
+    "covariates_missing": {
+      "age": 0,
+      "sex": 0
+    },
+    "parcels_present": {
+      "200": 200,
+      "1000_common": 998
+    },
+    "parcel_vertex_counts": {
+      "200_nonempty_min": 23,
+      "200_nonempty_max": 219,
+      "1000_nonempty_min": 4,
+      "1000_nonempty_max": 53
+    },
+    "runtime_s": 363.0
+  },
+  "protocol": {
+    "pipeline": "fMRIPrep v1.4.1 fsaverage5 surface BOLD (L+R func.gii) + confounds only; parcel means via exp28/exp31 Schaefer-2018 fsaverage5 annotations; no raw BOLD/T1w/MNI volume download; no extra smoothing",
+    "atlases": "Schaefer-200 (200 parcels) and Schaefer-1000 (998 common labels excluding 533 and 903), identical parcel space to exp37 PIOP1",
+    "half_beta": "OLS per parcel with [h1,h2,6 motion,6 motion first differences,centered linear,centered quadratic]; h1=first floor(T/2) volumes, h2=second half; full=0.5*(half_A+half_B); row-z across parcels within subject",
+    "events": "root task-moviewatching_events.tsv has only onset_movie (0,638) and end_movie (638,1); no scene/task conditions; one passive run; TR=2.2 s; expected T=290",
+    "split_half": "Pearson r across parcels between first-half and second-half raw beta maps per subject; Fisher-z mean across subjects; bootstrap 1000 subject resamples seed 20270126",
+    "positive_control": "movie-locked leave-one-subject-out ISC on nuisance-residual parcel time series; movie has no task conditions/scenes so no task decoding is run or claimed; pass mean r >=0.10 and CI lower >0.05 at both atlases",
+    "motion_control": "FD predictability ridge alpha 1000 (5x5 grouped folds seed 20270125) plus motion-adjusted ISC (residualise nuisance residuals on intercept + zFD across subjects at each parcel/time); both partners must pass at both atlases",
+    "target_iq_used_in_controls": false,
+    "iq_fit_run": true,
+    "thresholds": {
+      "split_half_pooled_mean_r_min": 0.5,
+      "split_half_ci95_lower_min": 0.3,
+      "split_half_every_task_mean_r_min": 0.3,
+      "isc_mean_r_min": 0.1,
+      "isc_ci95_lower_min": 0.05,
+      "motion_mean_abs_r_max": 0.5,
+      "motion_adjusted_isc_mean_r_min": 0.1,
+      "motion_adjusted_isc_ci95_lower_min": 0.05
+    }
+  },
+  "passive_paradigm_differences_vs_exp37_exp38": [
+    "no task conditions or scene labels in events; only one continuous passive movie block; no condition/task decoding claim",
+    "one run per subject and no repeats; true split-half uses first vs second temporal half of the same movie run by volume index",
+    "fMRIPrep v1.4.1 fsaverage5 surface BOLD is used directly; no raw-space motion correction or anatomical registration (unlike exp38) and no MNI volume resampling (unlike HCP)",
+    "half-run beta maps are mean-level movie responses per time half adjusted for shared motion and quadratic drift; they are not task-vs-baseline condition betas"
+  ],
+  "controls": {
+    "200": {
+      "scale": 200,
+      "n_subjects": 879,
+      "n_parcels": 200,
+      "n_parcels_present_per_subject_min": 200,
+      "n_parcels_present_per_subject_mean": 200.0,
+      "n_parcels_present_per_subject_max": 200,
+      "split_half": {
+        "method": "true split-half between independent temporal halves: first floor(T/2) volumes vs remaining volumes; half-run beta maps from OLS [h1,h2,motion,first-diff motion,linear,quadratic]; Pearson r across parcels per subject, Fisher-z mean across subjects, back-transformed",
+        "scale": 200,
+        "n_subjects": 879,
+        "n_parcels": 200,
+        "bootstrap_n": 1000,
+        "bootstrap_seed": 20270126,
+        "pooled_mean_r": 0.999835,
+        "pooled_ci95": [
+          0.999826,
+          0.999843
+        ],
+        "mean_r": 0.999835,
+        "min_task_mean_r": 0.999835,
+        "sd_r": 0.00037,
+        "min_r": 0.991318,
+        "max_r": 0.999984,
+        "per_task": {
+          "moviewatching": {
+            "n": 879,
+            "mean_r": 0.999835,
+            "mean_fisher_z": 4.700717,
+            "sd_r": 0.00037,
+            "min_r": 0.991318,
+            "max_r": 0.999984
+          }
+        },
+        "thresholds": {
+          "pooled_mean_r_min": 0.5,
+          "ci95_lower_min": 0.3,
+          "every_task_mean_r_min": 0.3
+        },
+        "pass": true
+      },
+      "positive_control": {
+        "method": "leave-one-subject-out intersubject correlation of nuisance-residual movie parcel time series; each subject-parcel residual series standardised over time; Pearson r to mean of other subjects at same movie time, Fisher-z mean over subjects and parcels, back-transformed; subject bootstrap 1000 seed 20270126",
+        "n_subjects": 879,
+        "n_parcels": 200,
+        "n_invalid_subject_parcel_series": 0,
+        "bootstrap_n": 1000,
+        "bootstrap_seed": 20270126,
+        "pooled_mean_r": 0.154928,
+        "mean_r": 0.154928,
+        "pooled_ci95": [
+          0.150821,
+          0.159278
+        ],
+        "mean_fisher_z": 0.156186,
+        "sd_subject_fisher_z": 0.062864,
+        "thresholds": {
+          "mean_r_min": 0.1,
+          "ci95_lower_min": 0.05
+        },
+        "pass": true,
+        "name": "movie-locked leave-one-subject-out intersubject correlation (ISC) positive control",
+        "why": "passive continuous movie has no task conditions or scene labels, so condition/task decoding is not possible; ISC is the standard naturalistic positive control for shared time-locked BOLD signal across subjects; no task decoding claim"
+      },
+      "motion_control": {
+        "predictability": {
+          "method": "within-sample z-scored mean FD predicted from row-z full movie feature; ridge fixed alpha 1000, intercept; 5-fold x 5-repeat subject-grouped folds; OOF mean over repeats",
+          "scale": 200,
+          "alpha": 1000.0,
+          "n": 879,
+          "n_fits": 25,
+          "oof_r_motion": 0.14781,
+          "mean_abs_r": 0.14781,
+          "threshold_mean_abs_r_max": 0.5,
+          "pass": true
+        },
+        "motion_adjusted_isc": {
+          "method": "leave-one-subject-out intersubject correlation of nuisance-residual movie parcel time series; each subject-parcel residual series standardised over time; Pearson r to mean of other subjects at same movie time, Fisher-z mean over subjects and parcels, back-transformed; subject bootstrap 1000 seed 20270126",
+          "n_subjects": 879,
+          "n_parcels": 200,
+          "n_invalid_subject_parcel_series": 0,
+          "bootstrap_n": 1000,
+          "bootstrap_seed": 20270126,
+          "pooled_mean_r": 0.720394,
+          "mean_r": 0.720394,
+          "pooled_ci95": [
+            0.681325,
+            0.751901
+          ],
+          "mean_fisher_z": 0.908463,
+          "sd_subject_fisher_z": 1.057814,
+          "thresholds": {
+            "mean_r_min": 0.1,
+            "ci95_lower_min": 0.05
+          },
+          "pass": true
+        },
+        "pass": true
+      },
+      "pass_split_half": true,
+      "pass_positive_control": true,
+      "pass_nuisance_control": true,
+      "runtime_s": 2.4
+    },
+    "1000": {
+      "scale": 1000,
+      "n_subjects": 879,
+      "n_parcels": 998,
+      "n_parcels_present_per_subject_min": 998,
+      "n_parcels_present_per_subject_mean": 998.0,
+      "n_parcels_present_per_subject_max": 998,
+      "split_half": {
+        "method": "true split-half between independent temporal halves: first floor(T/2) volumes vs remaining volumes; half-run beta maps from OLS [h1,h2,motion,first-diff motion,linear,quadratic]; Pearson r across parcels per subject, Fisher-z mean across subjects, back-transformed",
+        "scale": 1000,
+        "n_subjects": 879,
+        "n_parcels": 998,
+        "bootstrap_n": 1000,
+        "bootstrap_seed": 20270126,
+        "pooled_mean_r": 0.999768,
+        "pooled_ci95": [
+          0.999756,
+          0.99978
+        ],
+        "mean_r": 0.999768,
+        "min_task_mean_r": 0.999768,
+        "sd_r": 0.000433,
+        "min_r": 0.99039,
+        "max_r": 0.999974,
+        "per_task": {
+          "moviewatching": {
+            "n": 879,
+            "mean_r": 0.999768,
+            "mean_fisher_z": 4.53077,
+            "sd_r": 0.000433,
+            "min_r": 0.99039,
+            "max_r": 0.999974
+          }
+        },
+        "thresholds": {
+          "pooled_mean_r_min": 0.5,
+          "ci95_lower_min": 0.3,
+          "every_task_mean_r_min": 0.3
+        },
+        "pass": true
+      },
+      "positive_control": {
+        "method": "leave-one-subject-out intersubject correlation of nuisance-residual movie parcel time series; each subject-parcel residual series standardised over time; Pearson r to mean of other subjects at same movie time, Fisher-z mean over subjects and parcels, back-transformed; subject bootstrap 1000 seed 20270126",
+        "n_subjects": 879,
+        "n_parcels": 998,
+        "n_invalid_subject_parcel_series": 5,
+        "bootstrap_n": 1000,
+        "bootstrap_seed": 20270126,
+        "pooled_mean_r": 0.152291,
+        "mean_r": 0.152291,
+        "pooled_ci95": [
+          0.148618,
+          0.156124
+        ],
+        "mean_fisher_z": 0.153485,
+        "sd_subject_fisher_z": 0.056531,
+        "thresholds": {
+          "mean_r_min": 0.1,
+          "ci95_lower_min": 0.05
+        },
+        "pass": true,
+        "name": "movie-locked leave-one-subject-out intersubject correlation (ISC) positive control",
+        "why": "passive continuous movie has no task conditions or scene labels, so condition/task decoding is not possible; ISC is the standard naturalistic positive control for shared time-locked BOLD signal across subjects; no task decoding claim"
+      },
+      "motion_control": {
+        "predictability": {
+          "method": "within-sample z-scored mean FD predicted from row-z full movie feature; ridge fixed alpha 1000, intercept; 5-fold x 5-repeat subject-grouped folds; OOF mean over repeats",
+          "scale": 1000,
+          "alpha": 1000.0,
+          "n": 879,
+          "n_fits": 25,
+          "oof_r_motion": 0.166583,
+          "mean_abs_r": 0.166583,
+          "threshold_mean_abs_r_max": 0.5,
+          "pass": true
+        },
+        "motion_adjusted_isc": {
+          "method": "leave-one-subject-out intersubject correlation of nuisance-residual movie parcel time series; each subject-parcel residual series standardised over time; Pearson r to mean of other subjects at same movie time, Fisher-z mean over subjects and parcels, back-transformed; subject bootstrap 1000 seed 20270126",
+          "n_subjects": 879,
+          "n_parcels": 998,
+          "n_invalid_subject_parcel_series": 0,
+          "bootstrap_n": 1000,
+          "bootstrap_seed": 20270126,
+          "pooled_mean_r": 0.72175,
+          "mean_r": 0.72175,
+          "pooled_ci95": [
+            0.682835,
+            0.753106
+          ],
+          "mean_fisher_z": 0.911288,
+          "sd_subject_fisher_z": 1.055378,
+          "thresholds": {
+            "mean_r_min": 0.1,
+            "ci95_lower_min": 0.05
+          },
+          "pass": true
+        },
+        "pass": true
+      },
+      "pass_split_half": true,
+      "pass_positive_control": true,
+      "pass_nuisance_control": true,
+      "runtime_s": 12.5
+    }
+  },
+  "decision": {
+    "gate_status": "GATES_PASS",
+    "decision": "PILOT",
+    "note": "all three gates passed at both atlases; frozen ridge recipe fit against IST_intelligence_total; primary Schaefer-1000 OOF r=0.2398 [0.1662,0.3144] vs record 0.6802 and bar 0.68; pre-registered label=pilot",
+    "core_pass_both_scales": true,
+    "all_three_pass_both_scales": true,
+    "iq_fit_allowed": true,
+    "iq_fit_run": true,
+    "record_unchanged": true,
+    "bar_r": 0.68,
+    "final_label": "pilot",
+    "label_rule_applied": "pilot",
+    "record_rule_met": false
+  },
+  "label_rule": {
+    "dead_end": "gate failure or nuisance failure: stop, no intelligence fit",
+    "record": "primary Schaefer-1000 OOF r > 0.6802 AND bootstrap 95% CI lower bound > 0.68",
+    "replication": "primary OOF r >= 0.68 but record rule not met",
+    "pilot": "primary OOF r < 0.68"
+  },
+  "files": {
+    "kill_rule": "experiments/exp39_id1000/KILL_RULE.md",
+    "extract_script": "experiments/exp39_id1000/exp39_extract.py",
+    "controls_script": "experiments/exp39_id1000/exp39_controls.py",
+    "iq_script": "experiments/exp39_id1000/exp39_iq_fit.py",
+    "results_json": "experiments/results/exp39_id1000_results.json",
+    "status_json": "experiments/results/exp39_id1000_status.json",
+    "report": "docs/exp39-report.md",
+    "site_update_script": "experiments/exp39_id1000/exp39_id1000_site_update.py",
+    "site_results_json": "site/public/exp39_id1000_results.json"
+  },
+  "runtime_s": 14.9,
+  "iq_fit": {
+    "label": "pilot",
+    "target_name": "IST_intelligence_total (IST total intelligence; not WAIS full-scale IQ)",
+    "claim_label": "passive movie pilot on ds003097; pre-registered pilot rule (primary OOF r < 0.68) on IST total intelligence; record 0.6802 and bar 0.68 unchanged",
+    "recipe": "frozen lab ridge recipe: row-z full movie feature (mean of first-half and second-half beta maps); training-fold covariate residualisation of features and target; training standardisation; inner 4-fold subject-unique alpha tuning on [0.01,0.1,1,10,100,1000,10000,100000]; covariate add-back; outer 5-fold x 5-repeat subject-grouped CV seed 20270125; per-subject OOF mean over repeats; bootstrap 1000 subject resamples seed 20270126; permutation 1000 labels seed 20270127",
+    "features": "full movie feature = 0.5 * (half_A + half_B), half_A first floor(T/2) volumes, half_B remaining volumes; row-z across parcels within subject",
+    "covariates": [
+      "age",
+      "sex (male=1, female=0; other/missing NaN, training-fold median imputation)",
+      "mean FD"
+    ],
+    "atlases": "Schaefer-200 (200 parcels) and Schaefer-1000 (998 common labels excluding 533 and 903), fsaverage5 surface, same parcel space as exp37 PIOP1",
+    "primary": "Schaefer-1000",
+    "secondary": "Schaefer-200",
+    "target_summary": {
+      "name": "IST_intelligence_total",
+      "n": 879,
+      "mean": 200.4471,
+      "sd": 40.6876,
+      "min": 68.0,
+      "max": 296.0,
+      "missing": 0
+    },
+    "fits": {
+      "200": {
+        "scale": 200,
+        "n": 879,
+        "r": 0.227421,
+        "r_ci95": [
+          0.153196,
+          0.299769
+        ],
+        "perm_p_two_sided": 0.000999,
+        "perm_p_one_sided_positive": 0.000999,
+        "target_mean": 200.4471,
+        "target_sd": 40.6644,
+        "pred_mean": 200.6744,
+        "pred_sd": 10.6009,
+        "r_by_repeat": [
+          0.199375,
+          0.207072,
+          0.227193,
+          0.211783,
+          0.227097
+        ],
+        "alpha": {
+          "n_fits": 25,
+          "min": 1000.0,
+          "median": 1000.0,
+          "max": 100000.0,
+          "counts": {
+            "1000.0": 13,
+            "10000.0": 11,
+            "100000.0": 1
+          },
+          "inner_r_median": 0.117174,
+          "inner_r_min": -0.016174,
+          "inner_r_max": 0.201782
+        },
+        "bootstrap": {
+          "n_boot": 1000,
+          "seed": 20270126,
+          "unit": "subject resample",
+          "r": {
+            "median": 0.230691,
+            "mean": 0.228372,
+            "ci95_low": 0.153196,
+            "ci95_high": 0.299769
+          }
+        },
+        "permutation_null": {
+          "n_perm": 1000,
+          "seed": 20270127,
+          "r_mean": -0.000207,
+          "r_sd": 0.03351,
+          "r_q025": -0.06181,
+          "r_q975": 0.068972,
+          "r_q95": 0.055393,
+          "n_abs_ge_obs": 0,
+          "p_two_sided": 0.000999,
+          "p_one_sided_positive": 0.000999
+        },
+        "evaluation": {
+          "n": 879,
+          "r": 0.227421,
+          "r_ci95": [
+            0.153196,
+            0.299769
+          ],
+          "pred_mean": 200.6744,
+          "pred_sd": 10.6009,
+          "target_mean": 200.4471,
+          "target_sd": 40.6644,
+          "bootstrap": {
+            "n_boot": 1000,
+            "seed": 20270126,
+            "unit": "subject resample",
+            "r": {
+              "median": 0.230691,
+              "mean": 0.228372,
+              "ci95_low": 0.153196,
+              "ci95_high": 0.299769
+            }
+          },
+          "permutation_null": {
+            "n_perm": 1000,
+            "seed": 20270127,
+            "r_mean": -0.000207,
+            "r_sd": 0.03351,
+            "r_q025": -0.06181,
+            "r_q975": 0.068972,
+            "r_q95": 0.055393,
+            "n_abs_ge_obs": 0,
+            "p_two_sided": 0.000999,
+            "p_one_sided_positive": 0.000999
+          }
+        },
+        "runtime_s": 1.0
+      },
+      "1000": {
+        "scale": 1000,
+        "n": 879,
+        "r": 0.239826,
+        "r_ci95": [
+          0.166171,
+          0.314445
+        ],
+        "perm_p_two_sided": 0.000999,
+        "perm_p_one_sided_positive": 0.000999,
+        "target_mean": 200.4471,
+        "target_sd": 40.6644,
+        "pred_mean": 200.5698,
+        "pred_sd": 10.3652,
+        "r_by_repeat": [
+          0.226533,
+          0.232408,
+          0.23557,
+          0.226957,
+          0.250084
+        ],
+        "alpha": {
+          "n_fits": 25,
+          "min": 10000.0,
+          "median": 10000.0,
+          "max": 100000.0,
+          "counts": {
+            "10000.0": 24,
+            "100000.0": 1
+          },
+          "inner_r_median": 0.128505,
+          "inner_r_min": 0.019129,
+          "inner_r_max": 0.203189
+        },
+        "bootstrap": {
+          "n_boot": 1000,
+          "seed": 20270126,
+          "unit": "subject resample",
+          "r": {
+            "median": 0.241294,
+            "mean": 0.240809,
+            "ci95_low": 0.166171,
+            "ci95_high": 0.314445
+          }
+        },
+        "permutation_null": {
+          "n_perm": 1000,
+          "seed": 20270127,
+          "r_mean": -0.000561,
+          "r_sd": 0.033759,
+          "r_q025": -0.063867,
+          "r_q975": 0.066745,
+          "r_q95": 0.054737,
+          "n_abs_ge_obs": 0,
+          "p_two_sided": 0.000999,
+          "p_one_sided_positive": 0.000999
+        },
+        "evaluation": {
+          "n": 879,
+          "r": 0.239826,
+          "r_ci95": [
+            0.166171,
+            0.314445
+          ],
+          "pred_mean": 200.5698,
+          "pred_sd": 10.3652,
+          "target_mean": 200.4471,
+          "target_sd": 40.6644,
+          "bootstrap": {
+            "n_boot": 1000,
+            "seed": 20270126,
+            "unit": "subject resample",
+            "r": {
+              "median": 0.241294,
+              "mean": 0.240809,
+              "ci95_low": 0.166171,
+              "ci95_high": 0.314445
+            }
+          },
+          "permutation_null": {
+            "n_perm": 1000,
+            "seed": 20270127,
+            "r_mean": -0.000561,
+            "r_sd": 0.033759,
+            "r_q025": -0.063867,
+            "r_q975": 0.066745,
+            "r_q95": 0.054737,
+            "n_abs_ge_obs": 0,
+            "p_two_sided": 0.000999,
+            "p_one_sided_positive": 0.000999
+          }
+        },
+        "runtime_s": 12.1
+      }
+    },
+    "comparison_vs_record_and_bar": {
+      "record_before": 0.6802,
+      "bar_r": 0.68,
+      "primary_scale": 1000,
+      "primary_r": 0.239826,
+      "primary_ci95": [
+        0.166171,
+        0.314445
+      ],
+      "delta_vs_record": -0.440374,
+      "delta_vs_bar": -0.440174,
+      "record_rule": "primary OOF r > 0.6802 AND bootstrap 95% CI lower bound > 0.68",
+      "record_rule_met": false,
+      "bar_met": false,
+      "label_rule_applied": "pilot"
+    },
+    "label_rule": {
+      "dead_end": "gate failure or nuisance failure: stop, no intelligence fit",
+      "record": "primary Schaefer-1000 OOF r > 0.6802 AND bootstrap 95% CI lower bound > 0.68",
+      "replication": "primary OOF r >= 0.68 but record rule not met",
+      "pilot": "primary OOF r < 0.68"
+    },
+    "record_unchanged": true,
+    "record_line_after": "0.6802 (HCP Young Adult, n = 960, within-cohort seven-input stack)",
+    "record_bar_r": 0.68,
+    "runtime_s": 13.1
+  },
+  "final_label": "pilot"
+}

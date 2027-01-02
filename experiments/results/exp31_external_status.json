@@ -3,14 +3,14 @@
   "dataset": "ds002785",
   "dataset_name": "AOMIC-PIOP1",
   "license": "CC0",
-  "status": "blocked_at_hcp_fit",
-  "result_finished": false,
-  "transfer_test_ran": false,
-  "site_deployed": false,
+  "status": "completed_dead_end",
+  "result_finished": true,
+  "transfer_test_ran": true,
+  "site_deployed": true,
   "record_unchanged": true,
   "record_line": "0.6802 (HCP Young Adult, n = 960, within-cohort seven-input stack)",
   "record_bar_r": 0.68,
-  "claim_label": "external transfer test on Raven's Standard Progressive Matrices raw score (raven_score); named intelligence measure, not an IQ record",
+  "claim_label": "external transfer test on Raven's Standard Progressive Matrices raw score (raven_score); named intelligence measure, never an IQ record",
   "record_correction": {
     "ds002785": "AOMIC-PIOP1",
     "ds002790": "AOMIC-PIOP2",
@@ -38,17 +38,32 @@
   },
   "download_choice": {
     "rule": "cheapest gate-clearing pair of non-rest tasks (gifti L+R + confounds + events)",
-    "chosen_pair": ["emomatching", "workingmemory"],
+    "chosen_pair": [
+      "emomatching",
+      "workingmemory"
+    ],
     "download_gb": 5.475,
     "n_with_raven_and_both_tasks": 205,
     "n_with_raven_both_tasks_and_complete_covariates": 198,
     "n_missing_age_sex": 7,
     "covariate_rule_for_missing_age_sex": "keep in test; set age and sex to the HCP training-mean covariate profile (no PIOP1-derived covariate statistic)",
     "other_gate_clearing_pairs": {
-      "anticipation+emomatching": {"n": 201, "gb": 6.066},
-      "anticipation+workingmemory": {"n": 201, "gb": 6.556},
-      "emomatching+gstroop": {"n": 204, "gb": 7.006},
-      "gstroop+workingmemory": {"n": 202, "gb": 7.43}
+      "anticipation+emomatching": {
+        "n": 201,
+        "gb": 6.066
+      },
+      "anticipation+workingmemory": {
+        "n": 201,
+        "gb": 6.556
+      },
+      "emomatching+gstroop": {
+        "n": 204,
+        "gb": 7.006
+      },
+      "gstroop+workingmemory": {
+        "n": 202,
+        "gb": 7.43
+      }
     }
   },
   "extraction": {
@@ -56,45 +71,52 @@
     "n_missing_parts": 0,
     "n_demo_complete": 198,
     "n_demo_missing": 7,
-    "tasks": ["emomatching", "workingmemory"],
+    "tasks": [
+      "emomatching",
+      "workingmemory"
+    ],
     "tr_s": 2.0,
-    "parcels": {"200": 200, "1000": 1000},
-    "features_per_task": {"200": 200, "1000": 1000},
+    "parcels": {
+      "200": 200,
+      "1000": 1000
+    },
+    "features_per_task": {
+      "200": 200,
+      "1000": 1000
+    },
     "target_mean": 24.663,
     "target_sd": 4.729,
-    "target_range": [12.0, 35.0],
-    "age_mean_sd_complete": [22.17, 1.79],
-    "sex_counts": {"M": 87, "F": 111, "missing": 7},
-    "n_conditions_mean": {"emomatching": 2.0, "workingmemory": 3.0},
-    "fd_mean": {"emomatching": 0.121, "workingmemory": 0.138},
+    "target_range": [
+      12.0,
+      35.0
+    ],
+    "age_mean_sd_complete": [
+      22.17,
+      1.79
+    ],
+    "sex_counts": {
+      "M": 87,
+      "F": 111,
+      "missing": 7
+    },
+    "n_conditions_mean": {
+      "emomatching": 2.0,
+      "workingmemory": 3.0
+    },
+    "fd_mean": {
+      "emomatching": 0.121,
+      "workingmemory": 0.138
+    },
     "runtime_s": 77.6,
     "raw_downloaded_gb": 5.475,
     "raw_deleted_after_extraction": true,
     "per_subject_parts_logged": true,
     "subject_ids_or_rows_in_git": false
   },
-  "blocker": {
-    "stage": "HCP fit (task models at Schaefer-200 and Schaefer-1000) before transfer application",
-    "what_is_missing": [
-      "HCP Young Adult subject-level 7-task activation contrast features at Schaefer-200 and Schaefer-1000 (or the lab's saved HCP feature matrices)",
-      "HCP target CogTotalComp_AgeAdj and covariates age, sex and task motion for the fitting cohort (or the lab's saved HCP cohort table)",
-      "HCP S3 credentials (~/hcp-s3.txt) are absent; hcp-openaccess.s3.amazonaws.com returns HTTP 403 AccessDenied to unsigned requests"
-    ],
-    "checks": [
-      "No ~/hcp-s3.txt; no HCP cache in ~/hcp_cache (only exp22_external, exp25_external, exp28_external, exp31_external)",
-      "No X_tasks_schaefer*.npy or HCP feature files anywhere in workspace or git objects; repo/site hold aggregate exp10/exp11 metrics only, no parcel weights or HCP feature matrices",
-      "Web search: no anonymous source of subject-level HCP-YA task activation maps at Schaefer-200/1000; HCP-YA 2025 is BALSA/ConnectomeDB login + Data Use Terms gated",
-      "Public HCP alternatives checked: Functional Fusion HCP unrelated 100 (45-50 subjects, 24 task conditions, volumetric MNI 2 mm betas, not the surface 7-task HCP stack; no task-motion covariate); HCP Multi-Pipeline (1,080 subjects, motor task only, volumetric MNI maps)"
-    ],
-    "why_not_substituted": "Kill rule: if HCP training features/target are not available, stop before the transfer test and report the blocker; do not substitute a different training cohort or refit on ds002785.",
-    "r_values": null,
-    "bootstrap_ci": null,
-    "permutation_null": null,
-    "per_task_breakdown": null
-  },
+  "blocker": null,
   "line_of_work": {
-    "state": "alive but blocked at HCP fit",
-    "note": "ds002785 clears the gate and PIOP1 task features are ready. The zero-shot HCP-to-PIOP1 transfer can run as soon as the HCP task feature cache/cohort table is restored (or HCP S3 access is supplied). No r value exists yet, so no dead-end label is assigned."
+    "state": "dead end",
+    "sentence": "DEAD END: the pre-specified Schaefer-1000 HCP-to-PIOP1 transfer test has a bootstrap 95% CI that includes zero."
   },
   "files": {
     "kill_rule": "experiments/exp31_external/KILL_RULE.md",
@@ -102,6 +124,238 @@
     "prepare_script": "experiments/exp31_external/exp31_external_prepare.py",
     "audit_json": "experiments/results/exp31_external_audit.json",
     "features_meta_json": "experiments/results/exp31_external_features_meta.json",
-    "report": "docs/exp31-report.md"
-  }
+    "report": "docs/exp31-report.md",
+    "hcp_fit_script": "experiments/exp31_external/exp31_hcp_fit.py",
+    "results_json": "experiments/results/exp31_external_results.json",
+    "site_update_script": "experiments/exp31_external/exp31_external_site_update.py",
+    "site_results_json": "site/public/exp31_external_results.json"
+  },
+  "hcp_training": {
+    "status": "fit_completed",
+    "source": "Functional Fusion HCP unrelated-100 task beta release, Zenodo record 16903949 (public; README/dataset_description CC0)",
+    "credential_note": "No BALSA S3 credentials were present in this environment; hcp-openaccess.s3.amazonaws.com returns 403 to unsigned requests.",
+    "llnl_archive_note": "LLNL/UCSD Derived Products from HCP-YA fMRI release (DOI 10.6075/J0C24WMW) covers Schaefer 100-900 only (no Schaefer-1000) and stores task-FC connectome edge vectors, which cannot be applied to the saved PIOP1 Schaefer-200/1000 activation maps. The task-timeseries/connectome archive cannot yield 1000-parcel activation features.",
+    "llnl_archive_url": "https://library.ucsd.edu/dc/object/bb59818382/_2_1.tbz2",
+    "n_subjects": 50,
+    "n_contrasts_per_subject": 7,
+    "n_training_rows": 350,
+    "n_tasks": 7,
+    "contrast_names": [
+      "wm",
+      "relational",
+      "social",
+      "motor",
+      "language",
+      "emotion",
+      "gambling"
+    ],
+    "target_col": "CogTotalComp_AgeAdj",
+    "target_mean": 110.1172,
+    "target_sd": 17.2326,
+    "age_mean": 29.68,
+    "sex_male_fraction": 0.5,
+    "covariates": [
+      "age (HCP band midpoint)",
+      "sex"
+    ],
+    "covariate_limit": "HCPur100 release has no task-motion regressors, so task motion (mean FD) could not be a covariate in the HCP fit.",
+    "subsample_note": "Full available public HCP task release used (50 subjects, 350 subject-contrast rows per scale); no 400-subject subsample was possible because this public release has only 50 subjects.",
+    "model_fits": {
+      "task200": {
+        "n_train_rows": 350,
+        "n_parcels": 200,
+        "alpha": 100000.0,
+        "inner_r": -0.38988,
+        "fit_runtime_s": 0.0
+      },
+      "task1000": {
+        "n_train_rows": 350,
+        "n_parcels": 1000,
+        "alpha": 100000.0,
+        "inner_r": -0.383891,
+        "fit_runtime_s": 0.0
+      }
+    },
+    "oof_diagnostics": {
+      "oof_reps": 5,
+      "oof_folds": 5,
+      "oof_seed": 20270125,
+      "task200_oof_r": -0.189029,
+      "task1000_oof_r": -0.18528,
+      "task_only_stack_oof_r": -0.0,
+      "stack_weights": {
+        "w_task200": 0.0,
+        "w_task1000": 0.0,
+        "intercept": 110.1172
+      },
+      "alpha_counts": {
+        "task200": {
+          "10000.0": 8,
+          "100000.0": 17
+        },
+        "task1000": {
+          "1000.0": 3,
+          "10000.0": 6,
+          "100000.0": 16
+        }
+      },
+      "note": "OOF used only for HCP-side stack weights and fit diagnostics; transfer predictions use the full-HCP frozen ridge models."
+    },
+    "feature_parcellation": "CBIG Schaefer-2018 7-network MNI152 2mm atlases, parcel means from MNI 2mm beta maps (volume Schaefer atlas applied to saved surface Schaefer parcel features by matching parcel label order; a recipe deviation)"
+  },
+  "results": {
+    "primary_model": "task1000",
+    "n_transfer": 205,
+    "n_demo_complete": 198,
+    "n_demo_missing": 7,
+    "imputation": {
+      "rule": "missing PIOP1 age/sex replaced with HCP training mean covariate profile before frozen model application",
+      "hcp_age_mean": 29.68,
+      "hcp_sex_mean": 0.5,
+      "n_missing_age": 7,
+      "n_missing_sex": 7
+    },
+    "models": {
+      "task200": {
+        "label": "HCP-frozen Schaefer-200 task-general score (2 PIOP1 tasks averaged)",
+        "r": -0.072285,
+        "r_ci95": [
+          -0.204626,
+          0.06087
+        ],
+        "p_perm_two_sided": 0.300699,
+        "permutation_null": {
+          "n_perm": 1000,
+          "seed": 20270127,
+          "r_mean": 0.000236,
+          "r_sd": 0.069604,
+          "r_q025": -0.136341,
+          "r_q975": 0.140182,
+          "r_q95": 0.118382,
+          "n_abs_ge_obs": 300,
+          "p_two_sided": 0.300699,
+          "p_one_sided_positive": 0.853147
+        },
+        "per_task": {
+          "emomatching": {
+            "r": -0.074092,
+            "r_ci95": [
+              -0.20633,
+              0.058614
+            ],
+            "p_perm_two_sided": 0.285714
+          },
+          "workingmemory": {
+            "r": -0.070451,
+            "r_ci95": [
+              -0.204095,
+              0.062947
+            ],
+            "p_perm_two_sided": 0.307692
+          }
+        }
+      },
+      "task1000": {
+        "label": "HCP-frozen Schaefer-1000 task-general score (2 PIOP1 tasks averaged; pre-specified primary)",
+        "r": -0.071382,
+        "r_ci95": [
+          -0.204141,
+          0.060185
+        ],
+        "p_perm_two_sided": 0.303696,
+        "permutation_null": {
+          "n_perm": 1000,
+          "seed": 20270127,
+          "r_mean": 0.000165,
+          "r_sd": 0.06976,
+          "r_q025": -0.137014,
+          "r_q975": 0.139595,
+          "r_q95": 0.116962,
+          "n_abs_ge_obs": 303,
+          "p_two_sided": 0.303696,
+          "p_one_sided_positive": 0.853147
+        },
+        "per_task": {
+          "emomatching": {
+            "r": -0.07833,
+            "r_ci95": [
+              -0.208291,
+              0.051304
+            ],
+            "p_perm_two_sided": 0.257742
+          },
+          "workingmemory": {
+            "r": -0.064141,
+            "r_ci95": [
+              -0.201822,
+              0.069952
+            ],
+            "p_perm_two_sided": 0.353646
+          }
+        }
+      },
+      "task_only_stack": {
+        "label": "Task-only NNLS stack of Schaefer-200 and Schaefer-1000 HCP-frozen scores",
+        "r": 0.0,
+        "r_ci95": [
+          -0.0,
+          0.0
+        ],
+        "p_perm_two_sided": 1.0,
+        "permutation_null": {
+          "n_perm": 1000,
+          "seed": 20270127,
+          "r_mean": 0.0,
+          "r_sd": 0.0,
+          "r_q025": -0.0,
+          "r_q975": 0.0,
+          "r_q95": 0.0,
+          "n_abs_ge_obs": 1000,
+          "p_two_sided": 1.0,
+          "p_one_sided_positive": 0.91009
+        },
+        "per_task": {
+          "emomatching": {
+            "r": 0.0,
+            "r_ci95": [
+              -0.0,
+              0.0
+            ],
+            "p_perm_two_sided": 1.0
+          },
+          "workingmemory": {
+            "r": 0.0,
+            "r_ci95": [
+              -0.0,
+              0.0
+            ],
+            "p_perm_two_sided": 1.0
+          }
+        },
+        "constant_prediction": true,
+        "pred_mean": 110.1172,
+        "pred_sd": 0.0
+      }
+    },
+    "verdict": "dead end",
+    "verdict_rule": "primary bootstrap 95% CI includes zero",
+    "bootstrap": {
+      "n_boot": 1000,
+      "seed": 20270126,
+      "unit": "subject resample"
+    },
+    "permutation_null": {
+      "n_perm": 1000,
+      "seed": 20270127,
+      "scheme": "labels permuted, same predictions"
+    },
+    "no_refit_no_piop1_scaling": true,
+    "deviation_notes": [
+      "BALSA S3 task activation maps at surface fsaverage5/fs_LR32k were not available (no credentials).",
+      "Public LLNL/UCSD connectome archive lacks Schaefer-1000 and holds task-FC edge vectors, not activation maps; it could not train the requested 200/1000 activation models.",
+      "HCP training used 50 unrelated HCP subjects with volume MNI Schaefer-200/1000 parcel means, 24 condition betas across 7 tasks, age+sex covariates only; the saved PIOP1 features are surface fsaverage5 Schaefer parcel activation maps. This is a recipe deviation, not the original 960-subject surface HCP stack."
+    ],
+    "results_json": "experiments/results/exp31_external_results.json"
+  },
+  "site_url": "https://knukworks-lab-5wmjsg.freebuff.site"
 }

@@ -1,0 +1,454 @@
+{
+  "experiment": "exp31_external",
+  "dataset": "ds002785",
+  "dataset_name": "AOMIC-PIOP1",
+  "license": "CC0",
+  "target": "Raven's Standard Progressive Matrices raw score (raven_score; named intelligence total, not full-scale IQ)",
+  "claim_label": "external transfer test on Raven's Standard Progressive Matrices raw score (raven_score); named intelligence measure, never an IQ record",
+  "record_unchanged": true,
+  "record_line": "0.6802 (HCP Young Adult, n = 960, within-cohort seven-input stack)",
+  "record_bar_r": 0.68,
+  "n_transfer": 205,
+  "n_demo_complete": 198,
+  "n_demo_missing": 7,
+  "imputation": {
+    "rule": "missing PIOP1 age/sex replaced with HCP training mean covariate profile before frozen model application",
+    "hcp_age_mean": 29.68,
+    "hcp_sex_mean": 0.5,
+    "n_missing_age": 7,
+    "n_missing_sex": 7
+  },
+  "primary_model": "task1000",
+  "primary_verdict": "dead end",
+  "primary_verdict_rule": "primary bootstrap 95% CI includes zero",
+  "line_of_work": {
+    "state": "dead end",
+    "sentence": "DEAD END: the pre-specified Schaefer-1000 HCP-to-PIOP1 transfer test has a bootstrap 95% CI that includes zero."
+  },
+  "models": {
+    "task200": {
+      "label": "HCP-frozen Schaefer-200 task-general score (2 PIOP1 tasks averaged)",
+      "task_score_mean": {
+        "n": 205,
+        "r": -0.072285,
+        "r_ci95": [
+          -0.204626,
+          0.06087
+        ],
+        "pred_mean": 107.0066,
+        "pred_sd": 1.9826,
+        "target_mean": 24.6634,
+        "target_sd": 4.7286,
+        "metric_note": "Pearson r is the transfer statistic. Predictions are on the HCP CogTotalComp_AgeAdj scale, so r2/MAE against Raven raw points are not interpretable and are omitted.",
+        "bootstrap": {
+          "n_boot": 1000,
+          "seed": 20270126,
+          "r": {
+            "median": -0.074151,
+            "mean": -0.074484,
+            "ci95_low": -0.204626,
+            "ci95_high": 0.06087
+          }
+        },
+        "permutation_null": {
+          "n_perm": 1000,
+          "seed": 20270127,
+          "r_mean": 0.000236,
+          "r_sd": 0.069604,
+          "r_q025": -0.136341,
+          "r_q975": 0.140182,
+          "r_q95": 0.118382,
+          "n_abs_ge_obs": 300,
+          "p_two_sided": 0.300699,
+          "p_one_sided_positive": 0.853147
+        }
+      },
+      "per_task": {
+        "emomatching": {
+          "n": 205,
+          "r": -0.074092,
+          "r_ci95": [
+            -0.20633,
+            0.058614
+          ],
+          "pred_mean": 106.9815,
+          "pred_sd": 1.9872,
+          "target_mean": 24.6634,
+          "target_sd": 4.7286,
+          "metric_note": "Pearson r is the transfer statistic. Predictions are on the HCP CogTotalComp_AgeAdj scale, so r2/MAE against Raven raw points are not interpretable and are omitted.",
+          "bootstrap": {
+            "n_boot": 1000,
+            "seed": 20270126,
+            "r": {
+              "median": -0.075845,
+              "mean": -0.076221,
+              "ci95_low": -0.20633,
+              "ci95_high": 0.058614
+            }
+          },
+          "permutation_null": {
+            "n_perm": 1000,
+            "seed": 20270127,
+            "r_mean": 0.000208,
+            "r_sd": 0.069611,
+            "r_q025": -0.13565,
+            "r_q975": 0.140933,
+            "r_q95": 0.118501,
+            "n_abs_ge_obs": 285,
+            "p_two_sided": 0.285714,
+            "p_one_sided_positive": 0.858142
+          }
+        },
+        "workingmemory": {
+          "n": 205,
+          "r": -0.070451,
+          "r_ci95": [
+            -0.204095,
+            0.062947
+          ],
+          "pred_mean": 107.0317,
+          "pred_sd": 1.9785,
+          "target_mean": 24.6634,
+          "target_sd": 4.7286,
+          "metric_note": "Pearson r is the transfer statistic. Predictions are on the HCP CogTotalComp_AgeAdj scale, so r2/MAE against Raven raw points are not interpretable and are omitted.",
+          "bootstrap": {
+            "n_boot": 1000,
+            "seed": 20270126,
+            "r": {
+              "median": -0.07273,
+              "mean": -0.07272,
+              "ci95_low": -0.204095,
+              "ci95_high": 0.062947
+            }
+          },
+          "permutation_null": {
+            "n_perm": 1000,
+            "seed": 20270127,
+            "r_mean": 0.000263,
+            "r_sd": 0.069598,
+            "r_q025": -0.13826,
+            "r_q975": 0.139287,
+            "r_q95": 0.118231,
+            "n_abs_ge_obs": 307,
+            "p_two_sided": 0.307692,
+            "p_one_sided_positive": 0.85015
+          }
+        }
+      }
+    },
+    "task1000": {
+      "label": "HCP-frozen Schaefer-1000 task-general score (2 PIOP1 tasks averaged; pre-specified primary)",
+      "task_score_mean": {
+        "n": 205,
+        "r": -0.071382,
+        "r_ci95": [
+          -0.204141,
+          0.060185
+        ],
+        "pred_mean": 107.2683,
+        "pred_sd": 1.9884,
+        "target_mean": 24.6634,
+        "target_sd": 4.7286,
+        "metric_note": "Pearson r is the transfer statistic. Predictions are on the HCP CogTotalComp_AgeAdj scale, so r2/MAE against Raven raw points are not interpretable and are omitted.",
+        "bootstrap": {
+          "n_boot": 1000,
+          "seed": 20270126,
+          "r": {
+            "median": -0.073859,
+            "mean": -0.073711,
+            "ci95_low": -0.204141,
+            "ci95_high": 0.060185
+          }
+        },
+        "permutation_null": {
+          "n_perm": 1000,
+          "seed": 20270127,
+          "r_mean": 0.000165,
+          "r_sd": 0.06976,
+          "r_q025": -0.137014,
+          "r_q975": 0.139595,
+          "r_q95": 0.116962,
+          "n_abs_ge_obs": 303,
+          "p_two_sided": 0.303696,
+          "p_one_sided_positive": 0.853147
+        }
+      },
+      "per_task": {
+        "emomatching": {
+          "n": 205,
+          "r": -0.07833,
+          "r_ci95": [
+            -0.208291,
+            0.051304
+          ],
+          "pred_mean": 107.2103,
+          "pred_sd": 2.0039,
+          "target_mean": 24.6634,
+          "target_sd": 4.7286,
+          "metric_note": "Pearson r is the transfer statistic. Predictions are on the HCP CogTotalComp_AgeAdj scale, so r2/MAE against Raven raw points are not interpretable and are omitted.",
+          "bootstrap": {
+            "n_boot": 1000,
+            "seed": 20270126,
+            "r": {
+              "median": -0.080464,
+              "mean": -0.080437,
+              "ci95_low": -0.208291,
+              "ci95_high": 0.051304
+            }
+          },
+          "permutation_null": {
+            "n_perm": 1000,
+            "seed": 20270127,
+            "r_mean": 6e-05,
+            "r_sd": 0.069823,
+            "r_q025": -0.133221,
+            "r_q975": 0.142224,
+            "r_q95": 0.117459,
+            "n_abs_ge_obs": 257,
+            "p_two_sided": 0.257742,
+            "p_one_sided_positive": 0.871129
+          }
+        },
+        "workingmemory": {
+          "n": 205,
+          "r": -0.064141,
+          "r_ci95": [
+            -0.201822,
+            0.069952
+          ],
+          "pred_mean": 107.3262,
+          "pred_sd": 1.9786,
+          "target_mean": 24.6634,
+          "target_sd": 4.7286,
+          "metric_note": "Pearson r is the transfer statistic. Predictions are on the HCP CogTotalComp_AgeAdj scale, so r2/MAE against Raven raw points are not interpretable and are omitted.",
+          "bootstrap": {
+            "n_boot": 1000,
+            "seed": 20270126,
+            "r": {
+              "median": -0.066763,
+              "mean": -0.066693,
+              "ci95_low": -0.201822,
+              "ci95_high": 0.069952
+            }
+          },
+          "permutation_null": {
+            "n_perm": 1000,
+            "seed": 20270127,
+            "r_mean": 0.000271,
+            "r_sd": 0.069698,
+            "r_q025": -0.135333,
+            "r_q975": 0.137478,
+            "r_q95": 0.114211,
+            "n_abs_ge_obs": 353,
+            "p_two_sided": 0.353646,
+            "p_one_sided_positive": 0.823177
+          }
+        }
+      }
+    },
+    "task_only_stack": {
+      "label": "Task-only NNLS stack of Schaefer-200 and Schaefer-1000 HCP-frozen scores",
+      "task_score_mean": {
+        "n": 205,
+        "r": 0.0,
+        "r_ci95": [
+          -0.0,
+          0.0
+        ],
+        "pred_mean": 110.1172,
+        "pred_sd": 0.0,
+        "target_mean": 24.6634,
+        "target_sd": 4.7286,
+        "metric_note": "Pearson r is the transfer statistic. Predictions are on the HCP CogTotalComp_AgeAdj scale, so r2/MAE against Raven raw points are not interpretable and are omitted.",
+        "bootstrap": {
+          "n_boot": 1000,
+          "seed": 20270126,
+          "r": {
+            "median": 0.0,
+            "mean": 0.0,
+            "ci95_low": -0.0,
+            "ci95_high": 0.0
+          }
+        },
+        "permutation_null": {
+          "n_perm": 1000,
+          "seed": 20270127,
+          "r_mean": 0.0,
+          "r_sd": 0.0,
+          "r_q025": -0.0,
+          "r_q975": 0.0,
+          "r_q95": 0.0,
+          "n_abs_ge_obs": 1000,
+          "p_two_sided": 1.0,
+          "p_one_sided_positive": 0.91009
+        }
+      },
+      "per_task": {
+        "emomatching": {
+          "n": 205,
+          "r": 0.0,
+          "r_ci95": [
+            -0.0,
+            0.0
+          ],
+          "pred_mean": 110.1172,
+          "pred_sd": 0.0,
+          "target_mean": 24.6634,
+          "target_sd": 4.7286,
+          "metric_note": "Pearson r is the transfer statistic. Predictions are on the HCP CogTotalComp_AgeAdj scale, so r2/MAE against Raven raw points are not interpretable and are omitted.",
+          "bootstrap": {
+            "n_boot": 1000,
+            "seed": 20270126,
+            "r": {
+              "median": 0.0,
+              "mean": 0.0,
+              "ci95_low": -0.0,
+              "ci95_high": 0.0
+            }
+          },
+          "permutation_null": {
+            "n_perm": 1000,
+            "seed": 20270127,
+            "r_mean": 0.0,
+            "r_sd": 0.0,
+            "r_q025": -0.0,
+            "r_q975": 0.0,
+            "r_q95": 0.0,
+            "n_abs_ge_obs": 1000,
+            "p_two_sided": 1.0,
+            "p_one_sided_positive": 0.91009
+          }
+        },
+        "workingmemory": {
+          "n": 205,
+          "r": 0.0,
+          "r_ci95": [
+            -0.0,
+            0.0
+          ],
+          "pred_mean": 110.1172,
+          "pred_sd": 0.0,
+          "target_mean": 24.6634,
+          "target_sd": 4.7286,
+          "metric_note": "Pearson r is the transfer statistic. Predictions are on the HCP CogTotalComp_AgeAdj scale, so r2/MAE against Raven raw points are not interpretable and are omitted.",
+          "bootstrap": {
+            "n_boot": 1000,
+            "seed": 20270126,
+            "r": {
+              "median": 0.0,
+              "mean": 0.0,
+              "ci95_low": -0.0,
+              "ci95_high": 0.0
+            }
+          },
+          "permutation_null": {
+            "n_perm": 1000,
+            "seed": 20270127,
+            "r_mean": 0.0,
+            "r_sd": 0.0,
+            "r_q025": -0.0,
+            "r_q975": 0.0,
+            "r_q95": 0.0,
+            "n_abs_ge_obs": 1000,
+            "p_two_sided": 1.0,
+            "p_one_sided_positive": 0.91009
+          }
+        }
+      }
+    }
+  },
+  "hcp_training": {
+    "source": "Functional Fusion HCP unrelated-100 task beta release, Zenodo record 16903949 (public; README/dataset_description CC0)",
+    "reason_not_s3": "No BALSA S3 credentials were present in this environment; hcp-openaccess.s3.amazonaws.com returns 403 to unsigned requests.",
+    "reason_not_llnl": "LLNL/UCSD Derived Products from HCP-YA fMRI release (DOI 10.6075/J0C24WMW) covers Schaefer 100-900 only (no Schaefer-1000) and stores task-FC connectome edge vectors, which cannot be applied to the saved PIOP1 Schaefer-200/1000 activation maps. The task-timeseries/connectome archive cannot yield 1000-parcel activation features.",
+    "n_subjects": 50,
+    "n_contrasts_per_subject": 7,
+    "n_training_rows": 350,
+    "contrast_names": [
+      "wm",
+      "relational",
+      "social",
+      "motor",
+      "language",
+      "emotion",
+      "gambling"
+    ],
+    "n_tasks": 7,
+    "contrasts_note": "7 HCP task contrasts computed from 24 condition beta maps (two run halves averaged per condition) using the HCP stack contrast definitions: wm 2BK-0BK, relational REL-MATCH, social TOM-RANDOM, motor AVG-CUE, language STORY-MATH, emotion FACES-SHAPES, gambling REWARD-PUNISH",
+    "feature_parcellation": "CBIG Schaefer-2018 7-network MNI152 2mm atlases, parcel means from MNI 2mm beta maps (volume Schaefer atlas applied to saved surface Schaefer parcel features by matching parcel label order; a recipe deviation)",
+    "covariates": [
+      "age (HCP band midpoint)",
+      "sex"
+    ],
+    "covariate_limit": "HCPur100 release has no task-motion regressors, so task motion (mean FD) could not be a covariate in the HCP fit.",
+    "target_col": "CogTotalComp_AgeAdj",
+    "target_mean": 110.1172,
+    "target_sd": 17.2326,
+    "age_mean": 29.68,
+    "sex_male_fraction": 0.5,
+    "subsample_note": "Full available public HCP task release used (50 subjects, 350 subject-contrast rows per scale); no 400-subject subsample was possible because this public release has only 50 subjects.",
+    "ridge_recipe": "row-z feature block; training-fold covariate residualisation; training standardisation; linear ridge; inner 4-fold subject-unique alpha tuning; covariate add-back",
+    "model_fits": {
+      "task200": {
+        "n_train_rows": 350,
+        "n_parcels": 200,
+        "alpha": 100000.0,
+        "inner_r": -0.38988,
+        "fit_runtime_s": 0.0
+      },
+      "task1000": {
+        "n_train_rows": 350,
+        "n_parcels": 1000,
+        "alpha": 100000.0,
+        "inner_r": -0.383891,
+        "fit_runtime_s": 0.0
+      }
+    },
+    "oof_diagnostics": {
+      "oof_reps": 5,
+      "oof_folds": 5,
+      "oof_seed": 20270125,
+      "task200_oof_r": -0.189029,
+      "task1000_oof_r": -0.18528,
+      "task_only_stack_oof_r": -0.0,
+      "stack_weights": {
+        "w_task200": 0.0,
+        "w_task1000": 0.0,
+        "intercept": 110.1172
+      },
+      "alpha_counts": {
+        "task200": {
+          "10000.0": 8,
+          "100000.0": 17
+        },
+        "task1000": {
+          "1000.0": 3,
+          "10000.0": 6,
+          "100000.0": 16
+        }
+      },
+      "note": "OOF used only for HCP-side stack weights and fit diagnostics; transfer predictions use the full-HCP frozen ridge models."
+    }
+  },
+  "protocol": {
+    "no_refit_no_piop1_scaling": true,
+    "piop1_operation": "within-subject row-z of each saved task activation vector only (no cohort mean/SD, alpha, calibration or weights fitted on PIOP1)",
+    "stack": "NNLS weights and intercept fitted on HCP-only OOF base scores; frozen for PIOP1",
+    "bootstrap": {
+      "n_boot": 1000,
+      "seed": 20270126,
+      "unit": "subject resample"
+    },
+    "permutation_null": {
+      "n_perm": 1000,
+      "seed": 20270127,
+      "scheme": "labels permuted, same predictions"
+    }
+  },
+  "deviation_notes": [
+    "BALSA S3 task activation maps at surface fsaverage5/fs_LR32k were not available (no credentials).",
+    "Public LLNL/UCSD connectome archive lacks Schaefer-1000 and holds task-FC edge vectors, not activation maps; it could not train the requested 200/1000 activation models.",
+    "HCP training used 50 unrelated HCP subjects with volume MNI Schaefer-200/1000 parcel means, 24 condition betas across 7 tasks, age+sex covariates only; the saved PIOP1 features are surface fsaverage5 Schaefer parcel activation maps. This is a recipe deviation, not the original 960-subject surface HCP stack."
+  ],
+  "runtime_s": 2.7
+}

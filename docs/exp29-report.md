@@ -34,7 +34,7 @@ The release does not contain three tasks. Both the fMRIPrep derivatives and the 
 ## What this means for the next lever
 
 The task-only transfer route needs an open cohort that actually has **at least two tasks with per-subject event timing** plus a named general-intelligence total (or full-scale IQ) and preprocessed BOLD. Candidates to audit next:
-- `ds002790` AOMIC-PIOP1 already has three tasks (workingmemory, stopsignal, emomatching) and was tested in exp28 (stack r = −0.1519, dead end; Raven raw score, narrow range 13–35). It cannot be made stronger for cognition by more tasks, but it is the only open cohort with ≥2 task event tables that this lab has tested.
+- `ds002790` AOMIC-PIOP2 already has three tasks (workingmemory, stopsignal, emomatching) and was tested in exp28 (stack r = −0.1519, dead end; Raven raw score, narrow range 13–35). It cannot be made stronger for cognition by more tasks, but it is the only open cohort with ≥2 task event tables that this lab has tested.
 - Other OpenNeuro cohorts with multiple tasks and IQ: for example `ds003097` is out; check `ds000221` (blocked earlier), `ds003823`/`ds004889` only if they pass the full-scale IQ rule, or any CC0 cohort with WASI/WAIS FSIQ plus ≥2 tasks. No audited cohort passes both today.
 - A record claim still needs **full-scale IQ** (not just a named total) and preprocessed MNI BOLD for rest plus tasks.
 

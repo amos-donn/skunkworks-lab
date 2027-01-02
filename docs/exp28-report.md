@@ -1,14 +1,16 @@
-# Experiment 28 — External transfer test on AOMIC-PIOP1 (ds002790), target Raven raw score
+# Experiment 28 — External transfer test on AOMIC-PIOP2 (ds002790), target Raven raw score
 
 **Date:** 2027-01-01. **Status:** transfer test finished on one cohort. **Labels:** every model is a dead end. **No IQ record.** The bar stays r = 0.68 and the record line stays 0.6802.
 
 Kill rule (amended by owner): full-scale IQ is required for any record claim. A named general-intelligence total may be used for a transfer test only, labelled by its target name and never called IQ. See `experiments/exp28_external/KILL_RULE.md`.
 
+**Correction note (2027-01-02):** OpenNeuro metadata gives **ds002790 = AOMIC-PIOP2** and **ds002785 = AOMIC-PIOP1**. This experiment tested **ds002790**, not ds002785. Earlier text here called ds002790 "AOMIC-PIOP1"; that label was wrong and is fixed in this report. exp28 never tested ds002785 (AOMIC-PIOP1). All counts and results below are for ds002790 (AOMIC-PIOP2). exp28 stays a dead end for what it actually tested, and the record line stays 0.6802.
+
 ## 1. What passed the amended rule
 
 | Cohort | Status |
 |---|---|
-| **ds002790 AOMIC-PIOP1** | PASS for a transfer test. CC0. 226 participants, 225 with `raven_score` (Raven's Standard Progressive Matrices raw score, mean 24.31 SD 4.83, range 13–35). fMRIPrep derivatives (fsaverage5 surface BOLD gifti + confounds) for restingstate plus workingmemory, stopsignal, emomatching. 217 usable subjects (9 excluded: 2 missing target/demographics, 7 missing a run or events). |
+| **ds002790 AOMIC-PIOP2** | PASS for a transfer test. CC0. 226 participants, 225 with `raven_score` (Raven's Standard Progressive Matrices raw score, mean 24.31 SD 4.83, range 13–35). fMRIPrep derivatives (fsaverage5 surface BOLD gifti + confounds) for restingstate plus workingmemory, stopsignal, emomatching. 217 usable subjects (9 excluded: 2 missing target/demographics, 7 missing a run or events). |
 | **ds003097 AOMIC-ID1000** | NOT TESTED. The OpenNeuro derivatives and raw data contain only the moviewatching task (881 subjects in derivatives). There is no resting-state run and no second task in the release, so the exp25 fixed-parcel set (rest200, task200, task1000, stack) cannot be built. Recorded as a blocked check, not a failed model. |
 | ds000030, NKI-RS-wide, ds001021, ds000221, HCP-Aging | Failed the earlier audit (no full-scale IQ column / no MNI derivatives / DUA / blocked). No new download. |
 

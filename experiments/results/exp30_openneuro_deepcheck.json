@@ -1,0 +1,349 @@
+{
+  "experiment": "exp30_audit",
+  "datasets": {
+    "ds002785": {
+      "name": "AOMIC-PIOP1",
+      "license": "CC0",
+      "n_rows": 216,
+      "summary_subjects": 216,
+      "summary_tasks": [
+        "anticipation",
+        "emomatching",
+        "gstroop",
+        "faces",
+        "restingstate",
+        "workingmemory"
+      ],
+      "size_gb": 126.37,
+      "target_present": {
+        "participants.tsv:raven_score": 215
+      },
+      "target_overlaps": {
+        "participants.tsv:raven_score": {
+          "target_n": 215,
+          "target_and_deriv_ge2": 209,
+          "target_and_deriv_ge2_with_events": 208,
+          "target_and_raw_ge2_with_events": 208
+        }
+      },
+      "raw_bold_subjects": {
+        "anticipation": 203,
+        "emomatching": 208,
+        "faces": 203,
+        "gstroop": 205,
+        "restingstate": 210,
+        "workingmemory": 207
+      },
+      "raw_events_subjects": {
+        "anticipation": 205,
+        "emomatching": 209,
+        "faces": 208,
+        "gstroop": 207,
+        "workingmemory": 208
+      },
+      "raw_subjects_ge2_tasks_with_events": 209,
+      "derivatives_dirs": [
+        "dwipreproc",
+        "fmriprep",
+        "freesurfer",
+        "fs_stats",
+        "mriqc",
+        "physiology",
+        "vbm"
+      ],
+      "deriv_mni_subjects": {
+        "anticipation": 203,
+        "emomatching": 208,
+        "faces": 203,
+        "gstroop": 205,
+        "restingstate": 210,
+        "workingmemory": 207
+      },
+      "deriv_gifti_subjects": {
+        "anticipation": 203,
+        "emomatching": 208,
+        "faces": 203,
+        "gstroop": 205,
+        "restingstate": 210,
+        "workingmemory": 207
+      },
+      "deriv_confounds_subjects": {
+        "anticipation": 203,
+        "emomatching": 208,
+        "faces": 203,
+        "gstroop": 205,
+        "restingstate": 210,
+        "workingmemory": 207
+      },
+      "deriv_usable_subjects": {
+        "anticipation": 203,
+        "emomatching": 208,
+        "faces": 203,
+        "gstroop": 205,
+        "restingstate": 210,
+        "workingmemory": 207
+      },
+      "deriv_subjects_ge2_usable_tasks": 210,
+      "deriv_subjects_ge2_usable_tasks_with_events": 209,
+      "sizes_gb": {
+        "gifti": 27.97,
+        "confounds": 1.22,
+        "raw_events": 0.003,
+        "mni_preproc_bold": 256.83
+      }
+    },
+    "ds003604": {
+      "name": "A longitudinal neuroimaging dataset on language processing in children ages 5, 7, and 9 years old",
+      "license": "CC0",
+      "n_rows": 322,
+      "summary_subjects": 322,
+      "summary_tasks": [
+        "Grammaticality Task",
+        "Sound Task",
+        "Plausability Task",
+        "Meaning Task"
+      ],
+      "size_gb": 728.72,
+      "target_present": {
+        "phenotype/kbit.tsv:KBIT_Nonverbal_StS": 163,
+        "phenotype/ses-5/kbit.tsv:KBIT_Nonverbal_StS": 163,
+        "phenotype/ses-7/kbit.tsv:KBIT_Nonverbal_StS": 294,
+        "phenotype/ses-9/kbit.tsv:KBIT_Nonverbal_StS": 111
+      },
+      "target_overlaps": {
+        "phenotype/kbit.tsv:KBIT_Nonverbal_StS": {
+          "target_n": 163,
+          "target_and_deriv_ge2": 0,
+          "target_and_deriv_ge2_with_events": 0,
+          "target_and_raw_ge2_with_events": 156
+        },
+        "phenotype/ses-5/kbit.tsv:KBIT_Nonverbal_StS": {
+          "target_n": 163,
+          "target_and_deriv_ge2": 0,
+          "target_and_deriv_ge2_with_events": 0,
+          "target_and_raw_ge2_with_events": 156
+        },
+        "phenotype/ses-7/kbit.tsv:KBIT_Nonverbal_StS": {
+          "target_n": 294,
+          "target_and_deriv_ge2": 0,
+          "target_and_deriv_ge2_with_events": 0,
+          "target_and_raw_ge2_with_events": 277
+        },
+        "phenotype/ses-9/kbit.tsv:KBIT_Nonverbal_StS": {
+          "target_n": 111,
+          "target_and_deriv_ge2": 0,
+          "target_and_deriv_ge2_with_events": 0,
+          "target_and_raw_ge2_with_events": 111
+        }
+      },
+      "raw_bold_subjects": {
+        "Gram": 294,
+        "Phon": 295,
+        "Plaus": 253,
+        "Sem": 255
+      },
+      "raw_events_subjects": {
+        "Gram": 294,
+        "Phon": 295,
+        "Plaus": 253,
+        "Sem": 255
+      },
+      "raw_subjects_ge2_tasks_with_events": 304,
+      "derivatives_dirs": [
+        "mriqc"
+      ],
+      "deriv_mni_subjects": {},
+      "deriv_gifti_subjects": {},
+      "deriv_confounds_subjects": {},
+      "deriv_usable_subjects": {},
+      "deriv_subjects_ge2_usable_tasks": 0,
+      "deriv_subjects_ge2_usable_tasks_with_events": 0,
+      "sizes_gb": {
+        "gifti": 0.0,
+        "confounds": 0.0,
+        "raw_events": 0.016,
+        "mni_preproc_bold": 0.0
+      }
+    },
+    "ds007111": {
+      "name": "NEUROLINGUA: A Neuroimaging Database Tailored to Unraveling the Complexity of Multilingual Comprehension.",
+      "license": "CC0",
+      "n_rows": 725,
+      "summary_subjects": 725,
+      "summary_tasks": [
+        "ep2dboldPinelSpanish",
+        "ep2dboldPinelBasque",
+        "ep2dboldPinelEnglish"
+      ],
+      "size_gb": 252.35,
+      "target_present": {
+        "derivatives/phenotype/participants.tsv:KBIT.composite": 346,
+        "derivatives/phenotype/participants.tsv:KBIT.matrices": 382
+      },
+      "target_overlaps": {
+        "derivatives/phenotype/participants.tsv:KBIT.composite": {
+          "target_n": 346,
+          "target_and_deriv_ge2": 0,
+          "target_and_deriv_ge2_with_events": 0,
+          "target_and_raw_ge2_with_events": 196
+        },
+        "derivatives/phenotype/participants.tsv:KBIT.matrices": {
+          "target_n": 382,
+          "target_and_deriv_ge2": 0,
+          "target_and_deriv_ge2_with_events": 0,
+          "target_and_raw_ge2_with_events": 196
+        }
+      },
+      "raw_bold_subjects": {
+        "ep2dboldPinelBasque": 294,
+        "ep2dboldPinelEnglish": 57,
+        "ep2dboldPinelSpanish": 717
+      },
+      "raw_events_subjects": {
+        "ep2dboldPinelBasque": 294,
+        "ep2dboldPinelEnglish": 57,
+        "ep2dboldPinelSpanish": 717
+      },
+      "raw_subjects_ge2_tasks_with_events": 294,
+      "derivatives_dirs": [
+        "CAT12",
+        "SPM12"
+      ],
+      "deriv_mni_subjects": {},
+      "deriv_gifti_subjects": {},
+      "deriv_confounds_subjects": {},
+      "deriv_usable_subjects": {},
+      "deriv_subjects_ge2_usable_tasks": 0,
+      "deriv_subjects_ge2_usable_tasks_with_events": 0,
+      "sizes_gb": {
+        "gifti": 0.0,
+        "confounds": 0.0,
+        "raw_events": 0.007,
+        "mni_preproc_bold": 0.0
+      }
+    },
+    "ds006169": {
+      "name": "Longitudinal-Trajectories-Early-Brain-Development-Language",
+      "license": "CC0",
+      "n_rows": 259,
+      "summary_subjects": 80,
+      "summary_tasks": [],
+      "size_gb": 6.6,
+      "target_present": {
+        "participants.tsv:kbit2_standard": 239
+      },
+      "target_overlaps": {
+        "participants.tsv:kbit2_standard": {
+          "target_n": 72,
+          "target_and_deriv_ge2": 0,
+          "target_and_deriv_ge2_with_events": 0,
+          "target_and_raw_ge2_with_events": 0
+        }
+      },
+      "raw_bold_subjects": {},
+      "raw_events_subjects": {},
+      "raw_subjects_ge2_tasks_with_events": 0,
+      "derivatives_dirs": [],
+      "deriv_mni_subjects": {},
+      "deriv_gifti_subjects": {},
+      "deriv_confounds_subjects": {},
+      "deriv_usable_subjects": {},
+      "deriv_subjects_ge2_usable_tasks": 0,
+      "deriv_subjects_ge2_usable_tasks_with_events": 0,
+      "sizes_gb": {
+        "gifti": 0.0,
+        "confounds": 0.0,
+        "raw_events": 0.0,
+        "mni_preproc_bold": 0.0
+      }
+    },
+    "ds006148": {
+      "name": "The Multimodal Dataset to Investigate Task-Evoked Negative BOLD Response and Neurodegeneration",
+      "license": "CC0",
+      "n_rows": 266,
+      "summary_subjects": 266,
+      "summary_tasks": [
+        "tfMRI_Harm_PatCom_InvPE-On",
+        "rfMRI_Harm_InvPE-On",
+        "tfMRI_Harm_LetSet_InvPE-On",
+        "tfMRI_Harm_DigSym_InvPE-Off",
+        "tfMRI_Harm_AntNym_InvPE-Off",
+        "tfMRI_Harm_WorMem_InvPE-On",
+        "tfMRI_Harm_MatRes_InvPE-Off",
+        "tfMRI_Harm_PicVoc_InvPE-On",
+        "tfMRI_Harm_ParAso_InvPE-Off",
+        "tfMRI_Harm_LetCom_InvPE-Off",
+        "tfMRI_Harm_PapFol_InvPE-On",
+        "tfMRI_Harm_SynNym_InvPE-On",
+        "tfMRI_Harm_LogMem_InvPE-On",
+        "tfMRI_Harm_WorMem_InvPE-Off",
+        "tfMRI_Harm_PatCom_InvPE-Off",
+        "tfMRI_Harm_SynNym_InvPE-Off",
+        "tfMRI_Harm_ParAso_InvPE-On",
+        "tfMRI_Harm_AntNym_InvPE-On",
+        "tfMRI_Harm_LogMem_InvPE-Off",
+        "tfMRI_Harm_MatRes_InvPE-On",
+        "tfMRI_Harm_PapFol_InvPE-Off",
+        "rfMRI_Harm_InvPE-Off"
+      ],
+      "size_gb": 2626.58,
+      "target_present": {
+        "QNLD_cognitive_scores_logfile.csv:WTAR_score": 235
+      },
+      "target_overlaps": {
+        "QNLD_cognitive_scores_logfile.csv:WTAR_score": {
+          "target_n": 235,
+          "target_and_deriv_ge2": 0,
+          "target_and_deriv_ge2_with_events": 0,
+          "target_and_raw_ge2_with_events": 235
+        }
+      },
+      "raw_bold_subjects": {
+        "AntNym": 249,
+        "DigSym": 236,
+        "LetCom": 230,
+        "LetSet": 253,
+        "LogMem": 241,
+        "MatRes": 253,
+        "PapFol": 247,
+        "ParAso": 240,
+        "PatCom": 245,
+        "PicVoc": 239,
+        "SynNym": 239,
+        "WorMem": 252,
+        "rest": 255
+      },
+      "raw_events_subjects": {
+        "AntNym": 249,
+        "DigSym": 235,
+        "LetCom": 229,
+        "LetSet": 253,
+        "LogMem": 241,
+        "MatRes": 251,
+        "PapFol": 245,
+        "ParAso": 239,
+        "PatCom": 245,
+        "PicVoc": 237,
+        "SynNym": 238,
+        "WorMem": 251
+      },
+      "raw_subjects_ge2_tasks_with_events": 258,
+      "derivatives_dirs": [
+        "TAU_NativeSpaceAnalysis",
+        "rfMRI_NativeSpaceAnalysis"
+      ],
+      "deriv_mni_subjects": {},
+      "deriv_gifti_subjects": {},
+      "deriv_confounds_subjects": {},
+      "deriv_usable_subjects": {},
+      "deriv_subjects_ge2_usable_tasks": 0,
+      "deriv_subjects_ge2_usable_tasks_with_events": 0,
+      "sizes_gb": {
+        "gifti": 0.0,
+        "confounds": 0.0,
+        "raw_events": 0.002,
+        "mni_preproc_bold": 0.0
+      }
+    }
+  }
+}

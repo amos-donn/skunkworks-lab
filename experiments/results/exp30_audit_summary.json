@@ -1,0 +1,106 @@
+{
+  "experiment": "exp30_audit",
+  "date": "2027-01-02",
+  "claim_type": "audit only; no test ran; no IQ record",
+  "bar_r": 0.68,
+  "record_line": 0.6802,
+  "record_changed": false,
+  "image_data_downloaded": false,
+  "site_deployed": false,
+  "kill_rule": "experiments/exp30_audit/KILL_RULE.md",
+  "gate": {
+    "rule": ">=200 subjects with usable derivatives on >=2 tasks AND named general-intelligence total or full-scale IQ per subject for >=200 subjects AND license/access allows our use",
+    "eligible_cohort_passes": false,
+    "note": "No non-skipped cohort passes. Skipped AOMIC-PIOP1 (ds002785) passes the gate on counts but is excluded by the literal skip list."
+  },
+  "scan": {
+    "openneuro_datasets_cataloged": 1992,
+    "openneuro_participants_tables_fetched": 1531,
+    "openneuro_rows_ge_200": 71,
+    "openneuro_rows_ge_200_iq_like_columns": 8,
+    "openneuro_finalists_metadata_scanned": 25,
+    "openneuro_deep_checked": 5,
+    "zenodo_title_fmri_datasets_scanned": 191,
+    "osf_fmri_titled_nodes_scanned": 300,
+    "skip_list": ["ds007286", "ds005237", "ds004796", "ds000030", "NKI-RS-wide", "AOMIC-ID1000", "AOMIC-PIOP1", "LEMON", "HCP-Aging", "HCP-D"]
+  },
+  "skipped_gate_clearer": {
+    "id": "ds002785",
+    "name": "AOMIC-PIOP1",
+    "on_skip_list": true,
+    "gate_pass": true,
+    "rows": 216,
+    "tasks": ["anticipation", "emomatching", "faces", "gstroop", "workingmemory", "restingstate"],
+    "deriv_subjects_ge2_usable_tasks": 210,
+    "deriv_subjects_ge2_usable_tasks_with_events": 209,
+    "target": "raven_score",
+    "target_present": 215,
+    "target_and_deriv_ge2_with_events": 208,
+    "license": "CC0",
+    "download_gb": {"lean_gifti_confounds_events_5tasks": 19.9, "lean_incl_rest": 29.2, "mni_preproc_2_tasks": 50.2, "mni_preproc_5_tasks": 177.0},
+    "note": "Not downloaded. On the skip list by name; exp28 actually tested ds002790 (AOMIC-PIOP2), which the exp28 docs mislabeled AOMIC-PIOP1."
+  },
+  "ranked_eligible_candidates": [
+    {
+      "rank": 1,
+      "id": "ds003604",
+      "name": "Longitudinal neuroimaging language processing ages 5/7/9",
+      "gate_pass": false,
+      "fail_reason": "no preprocessed MNI BOLD derivatives (0 usable; raw BOLD + events only); KBIT Nonverbal standard score 294 at ses-7 (277 with >=2 raw task runs + events; 163 in main phenotype table)",
+      "rows": 322,
+      "raw_counts": {"tasks": 4, "subjects_ge2_raw_tasks_with_events": 304},
+      "license": "CC0",
+      "size_gb": 728.72
+    },
+    {
+      "rank": 2,
+      "id": "ds007111",
+      "name": "NEUROLINGUA",
+      "gate_pass": false,
+      "fail_reason": "no preprocessed BOLD derivatives; 3 language-version runs; KBIT composite 346 but only 196 with >=2 raw runs + events",
+      "rows": 725,
+      "license": "CC0",
+      "size_gb": 252.35
+    },
+    {
+      "rank": 3,
+      "id": "ds004856",
+      "name": "The Dallas Lifespan Brain Study",
+      "gate_pass": false,
+      "fail_reason": "no preprocessed BOLD derivatives; no single intelligence total (domain scores only); 325 subjects >=2 raw BOLD+events",
+      "rows": 464,
+      "license": "CC0",
+      "size_gb": 227.87
+    },
+    {
+      "rank": 4,
+      "id": "ds006148",
+      "name": "Task-evoked negative BOLD and neurodegeneration",
+      "gate_pass": false,
+      "fail_reason": "no MNI preprocessed task BOLD; only WTAR premorbid IQ estimate (235), not full-scale IQ/total; README requires signed DUA; 258 subjects >=2 raw task+events",
+      "rows": 266,
+      "license": "CC0 declared, but DUA.pdf + README requires DUA",
+      "size_gb": 2626.58
+    }
+  ],
+  "external": {
+    "camcan": "fail: proposal + DUA; Cattell only, no full-scale IQ total; Brainlife mirror rest-only",
+    "nspn_ucl_cambridge": "fail: resting-state only; WASI present; portal request",
+    "nda_nbdc": "fail: DUC/application required (ABCD, PNC, HBN); ABCD has 3 tasks but no full-scale IQ total",
+    "dmcc": "fail: public DMCC55B 55 + DMCC13benchmark 13",
+    "zenodo": "no candidate among 191 title:fMRI datasets",
+    "osf": "no candidate among 300 fMRI-title nodes",
+    "ucl_rdr": "WAF-blocked; no candidate found by web search"
+  },
+  "name_id_check": {
+    "ds002785_name": "AOMIC-PIOP1",
+    "ds002790_name": "AOMIC-PIOP2",
+    "exp28_used_dataset": "ds002790",
+    "exp28_report_label": "AOMIC-PIOP1 (mislabel)"
+  },
+  "notes": [
+    "No image data downloaded; metadata-only S3/HTTP audit.",
+    "All aggregate counts only; no subject IDs.",
+    "Catalog/participants/finalists JSON are workspace-only (too large for inline GitHub push)."
+  ]
+}

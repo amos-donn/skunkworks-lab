@@ -1,0 +1,200 @@
+{
+  "experiment": "exp32_external",
+  "dataset": "ds002785",
+  "dataset_name": "AOMIC-PIOP1",
+  "license": "CC0",
+  "target": "Raven's Standard Progressive Matrices raw score (raven_score; named intelligence total, not full-scale IQ)",
+  "claim_label": "external transfer test on Raven's Standard Progressive Matrices raw score (raven_score); named intelligence measure, never an IQ record",
+  "record_unchanged": true,
+  "record_line": "0.6802 (HCP Young Adult, n = 960, within-cohort seven-input stack)",
+  "record_bar_r": 0.68,
+  "hcp_training": {
+    "source": "HCP open-access S3 hcp-openaccess/HCP_1200 level-2 MSMAll tfMRI cope maps",
+    "credentials": "Attached key file copied to ~/hcp-s3.txt (mode 600, outside repo); signed list on HCP_1200/ verified; secret never committed or logged.",
+    "cohort_rule": "reconstructed exp7/exp8/exp10/exp11/exp20 rule: HCP behavioral CogTotalComp_AgeAdj non-missing (1,187) -> complete WM cope11 + 4 cleaned rest runs + 2 WM task runs + WM/rest motion (996) -> complete all 7 task cope maps + 14 task motion files (960)",
+    "n_subjects": 960,
+    "n_tasks": 7,
+    "n_contrasts_per_subject": 7,
+    "n_training_rows_per_scale": 6720,
+    "tasks": ["wm", "relational", "social", "motor", "language", "emotion", "gambling"],
+    "contrasts": {
+      "wm": {"cope": 11, "name": "2BK-0BK"},
+      "relational": {"cope": 4, "name": "REL-MATCH"},
+      "social": {"cope": 6, "name": "TOM-RANDOM"},
+      "motor": {"cope": 21, "name": "AVG-CUE"},
+      "language": {"cope": 4, "name": "STORY-MATH"},
+      "emotion": {"cope": 3, "name": "FACES-SHAPES"},
+      "gambling": {"cope": 6, "name": "REWARD-PUNISH"}
+    },
+    "target": "CogTotalComp_AgeAdj",
+    "target_mean": 114.2097,
+    "target_sd": 20.1132,
+    "age_mean": 28.8016,
+    "sex_male_fraction": 0.4708,
+    "motion_task_mean_by_task": {"wm": 0.0876, "relational": 0.0906, "social": 0.0877, "motor": 0.0941, "language": 0.0897, "emotion": 0.0863, "gambling": 0.0856},
+    "covariates": ["age (HCP band midpoint)", "sex", "task motion (mean relative RMS of LR+RL runs)"],
+    "atlas": "CBIG Schaefer-2018 7-network fslr32k dlabel labels mapped to HCP 59,412 cortical grayordinates (exp9/exp11 reference-surface medial-wall nearest-neighbour rule); exact label IDs",
+    "parcel_labels": {
+      "200": {"n_rows": 200, "label_ids": "1..200"},
+      "1000": {"n_rows": 998, "missing_labels": [533, 903], "label_ids": "ascending 1..1000 except 533, 903"}
+    },
+    "model_form": "7-task per-task ridge ensemble per scale (Amendment 1), one model per HCP contrast, subject score = mean of 7 task-model predictions",
+    "ridge_recipe": "row-z features per task contrast; training-fold covariate residualisation of features and target; training standardisation; linear ridge solved by primal covariance; inner 4-fold subject-unique alpha tuning on 0.01..100000; covariate add-back; per-task model covariates age, sex, that task's motion",
+    "model_fits": {
+      "task200": {
+        "model_form": "ensemble of 7 per-task ridge models (one per HCP contrast); subject score = mean of 7 model predictions",
+        "n_models_per_scale": 7,
+        "n_train_rows_per_model": 960,
+        "n_train_rows_total": 6720,
+        "n_features": 200,
+        "n_subjects": 960,
+        "n_contrasts_per_subject": 7,
+        "alpha_by_task": {"wm": 1000.0, "relational": 1000.0, "social": 1000.0, "motor": 1000.0, "language": 1000.0, "emotion": 1000.0, "gambling": 10000.0},
+        "inner_r": 0.577167,
+        "inner_r_definition": "Pearson r over 960 subjects between y and mean across 7 task models of inner 4-fold subject-unique CV predictions with covariate add-back",
+        "per_task_inner_r_sample": {"wm": 0.550868, "relational": 0.470089, "social": 0.377385, "motor": 0.39556, "language": 0.498869, "emotion": 0.362859, "gambling": 0.237092},
+        "per_task_inner_r_residual": {"wm": 0.509684, "relational": 0.39189, "social": 0.2689, "motor": 0.287005, "language": 0.447424, "emotion": 0.281269, "gambling": 0.032218},
+        "fit_runtime_s": 0.2
+      },
+      "task1000": {
+        "model_form": "ensemble of 7 per-task ridge models (one per HCP contrast); subject score = mean of 7 model predictions",
+        "n_models_per_scale": 7,
+        "n_train_rows_per_model": 960,
+        "n_train_rows_total": 6720,
+        "n_features": 998,
+        "n_subjects": 960,
+        "n_contrasts_per_subject": 7,
+        "alpha_by_task": {"wm": 1000.0, "relational": 10000.0, "social": 10000.0, "motor": 10000.0, "language": 1000.0, "emotion": 10000.0, "gambling": 10000.0},
+        "inner_r": 0.593589,
+        "inner_r_definition": "Pearson r over 960 subjects between y and mean across 7 task models of inner 4-fold subject-unique CV predictions with covariate add-back",
+        "per_task_inner_r_sample": {"wm": 0.569338, "relational": 0.482162, "social": 0.390641, "motor": 0.405509, "language": 0.49129, "emotion": 0.363922, "gambling": 0.258242},
+        "per_task_inner_r_residual": {"wm": 0.530613, "relational": 0.412319, "social": 0.299905, "motor": 0.321997, "language": 0.439513, "emotion": 0.289793, "gambling": 0.107539},
+        "fit_runtime_s": 3.9
+      }
+    },
+    "oof_diagnostics": {
+      "oof_reps": 5,
+      "oof_folds": 5,
+      "oof_seed": 20270125,
+      "subject_score": "mean over 7 per-task model OOF predictions per subject (mean over reps and task models)",
+      "task200_oof_r": 0.56986,
+      "task1000_oof_r": 0.602566,
+      "task200_oof_r_by_rep": [0.567901, 0.559913, 0.567396, 0.564838, 0.571539],
+      "task1000_oof_r_by_rep": [0.589705, 0.589451, 0.597664, 0.599873, 0.596831],
+      "per_task_oof_r": {
+        "task200": {"wm": 0.554462, "relational": 0.465922, "social": 0.367215, "motor": 0.394735, "language": 0.501659, "emotion": 0.356821, "gambling": 0.214769},
+        "task1000": {"wm": 0.5758, "relational": 0.465796, "social": 0.387522, "motor": 0.43578, "language": 0.499289, "emotion": 0.354025, "gambling": 0.229507}
+      },
+      "task_only_stack_oof_r": 0.602566,
+      "stack_weights": {"w_task200": 0.0, "w_task1000": 1.85443, "intercept": -97.702305},
+      "note": "OOF used only for HCP fit diagnostics and HCP-only NNLS stack weights; transfer uses full-HCP frozen per-task ridge models."
+    }
+  },
+  "initial_preregistered_pooled_fit": {
+    "status": "failed pre-registered fit-quality gate; no PIOP1 transfer was run under this model",
+    "fit_quality": {
+      "gate_thresholds": {"inner_r_min_both_scales": 0.4, "oof_r_min_both_scales": 0.4, "stack_oof_r_min": 0.4},
+      "inner_r": {"200": 0.173849, "1000": 0.214585},
+      "oof_r": {"200": 0.387162, "1000": 0.414088},
+      "stack_oof_r": 0.414088,
+      "checks": {"task200_inner_r_ge_0.40": false, "task200_oof_r_ge_0.40": false, "task1000_inner_r_ge_0.40": false, "task1000_oof_r_ge_0.40": true, "stack_oof_r_ge_0.40": true},
+      "passed": false
+    },
+    "model_fits": {
+      "task200": {"n_train_rows": 6720, "n_features": 200, "n_subjects": 960, "n_contrasts_per_subject": 7, "alpha": 1000.0, "inner_r": 0.173849, "fit_runtime_s": 0.1},
+      "task1000": {"n_train_rows": 6720, "n_features": 998, "n_subjects": 960, "n_contrasts_per_subject": 7, "alpha": 10000.0, "inner_r": 0.214585, "fit_runtime_s": 1.2}
+    }
+  },
+  "fit_quality": {
+    "model_form": "7-task per-task ensemble per scale (Amendment 1)",
+    "gate_thresholds": {"inner_r_min_both_scales": 0.4, "oof_r_min_both_scales": 0.4, "stack_oof_r_min": 0.4},
+    "inner_r": {"200": 0.577167, "1000": 0.593589},
+    "oof_r": {"200": 0.56986, "1000": 0.602566},
+    "stack_oof_r": 0.602566,
+    "checks": {"task200_inner_r_ge_0.40": true, "task200_oof_r_ge_0.40": true, "task1000_inner_r_ge_0.40": true, "task1000_oof_r_ge_0.40": true, "stack_oof_r_ge_0.40": true},
+    "passed": true
+  },
+  "protocol": {
+    "no_refit_no_piop1_scaling": true,
+    "model_form": "ensemble of 7 HCP per-task ridge models per scale (Amendment 1); each model applied to each PIOP1 task vector and averaged",
+    "transfer_model_application": "per scale: all 7 HCP task models applied to each of 2 PIOP1 task vectors; scale score = mean over 7 HCP models x 2 PIOP1 tasks; per-task score = mean over 7 HCP models; stack = frozen HCP-OOF NNLS weights",
+    "piop1_operation": "within-subject row-z of each saved task activation vector after slicing Schaefer-1000 columns by exact HCP label IDs; no PIOP1 cohort mean/SD, alpha, calibration or weights",
+    "stack": "NNLS weights and intercept fitted on HCP-only OOF base scores; frozen for PIOP1",
+    "bootstrap": {"n_boot": 1000, "seed": 20270126, "unit": "subject resample"},
+    "permutation_null": {"n_perm": 1000, "seed": 20270127, "scheme": "labels permuted, same predictions"},
+    "primary_model": "task1000",
+    "missing_age_sex_rule": "replace with HCP training mean covariate profile before frozen application",
+    "piop1_motion_covariate": "set to each HCP task model's training mean motion (standardized z=0); PIOP1 mean FD is not on the HCP Movement_RelativeRMS scale and is not used"
+  },
+  "n_transfer": 205,
+  "n_demo_complete": 198,
+  "n_demo_missing": 7,
+  "imputation": {
+    "rule": "missing PIOP1 age/sex replaced with HCP training mean covariate profile before frozen model application",
+    "hcp_age_mean": 28.8016,
+    "hcp_sex_mean": 0.4708,
+    "n_missing_age": 7,
+    "n_missing_sex": 7,
+    "piop1_motion_rule": "task motion covariate set to each HCP task model's training mean motion (standardized z=0); PIOP1 mean FD is not on HCP Movement_RelativeRMS scale"
+  },
+  "primary_model": "task1000",
+  "primary_verdict": "tie or replication",
+  "primary_verdict_rule": "primary r <= 0.68 with bootstrap 95% CI above zero",
+  "line_of_work": {
+    "state": "alive",
+    "sentence": "ALIVE: the pre-specified Schaefer-1000 HCP-to-PIOP1 transfer test is above zero (bootstrap 95% CI excludes zero) but does not clear the r = 0.68 bar."
+  },
+  "models": {
+    "task200": {
+      "label": "HCP-frozen Schaefer-200 7-task-model ensemble score (mean over 7 HCP task models x 2 PIOP1 tasks)",
+      "task_score_mean": {
+        "n": 205, "r": 0.09869, "r_ci95": [-0.032136, 0.229128], "pred_mean": 108.8309, "pred_sd": 2.3021, "target_mean": 24.6634, "target_sd": 4.7286,
+        "bootstrap": {"n_boot": 1000, "seed": 20270126, "unit": "subject resample", "r": {"median": 0.097913, "mean": 0.098701, "ci95_low": -0.032136, "ci95_high": 0.229128}},
+        "permutation_null": {"n_perm": 1000, "seed": 20270127, "r_mean": -0.000993, "r_sd": 0.068205, "r_q025": -0.135229, "r_q975": 0.126981, "r_q95": 0.110097, "n_abs_ge_obs": 130, "p_two_sided": 0.130869, "p_one_sided_positive": 0.065934}
+      },
+      "per_task": {
+        "emomatching": {"n": 205, "r": 0.033296, "r_ci95": [-0.09795, 0.171295], "pred_mean": 107.345, "pred_sd": 3.0011, "target_mean": 24.6634, "target_sd": 4.7286, "bootstrap": {"n_boot": 1000, "seed": 20270126, "unit": "subject resample", "r": {"median": 0.032167, "mean": 0.032954, "ci95_low": -0.09795, "ci95_high": 0.171295}}, "permutation_null": {"n_perm": 1000, "seed": 20270127, "r_mean": -0.00125, "r_sd": 0.069687, "r_q025": -0.141939, "r_q975": 0.141219, "r_q95": 0.113701, "n_abs_ge_obs": 603, "p_two_sided": 0.603397, "p_one_sided_positive": 0.288711}},
+        "workingmemory": {"n": 205, "r": 0.134712, "r_ci95": [-0.010693, 0.276307], "pred_mean": 110.3167, "pred_sd": 2.6313, "target_mean": 24.6634, "target_sd": 4.7286, "bootstrap": {"n_boot": 1000, "seed": 20270126, "unit": "subject resample", "r": {"median": 0.135447, "mean": 0.133556, "ci95_low": -0.010693, "ci95_high": 0.276307}}, "permutation_null": {"n_perm": 1000, "seed": 20270127, "r_mean": -0.000312, "r_sd": 0.06897, "r_q025": -0.133947, "r_q975": 0.134162, "r_q95": 0.109783, "n_abs_ge_obs": 47, "p_two_sided": 0.047952, "p_one_sided_positive": 0.024975}}
+      }
+    },
+    "task1000": {
+      "label": "HCP-frozen Schaefer-1000 7-task-model ensemble score (mean over 7 HCP task models x 2 PIOP1 tasks; pre-specified primary)",
+      "task_score_mean": {
+        "n": 205, "r": 0.13021, "r_ci95": [0.001687, 0.264193], "pred_mean": 109.5811, "pred_sd": 2.1264, "target_mean": 24.6634, "target_sd": 4.7286,
+        "bootstrap": {"n_boot": 1000, "seed": 20270126, "unit": "subject resample", "r": {"median": 0.129141, "mean": 0.130422, "ci95_low": 0.001687, "ci95_high": 0.264193}},
+        "permutation_null": {"n_perm": 1000, "seed": 20270127, "r_mean": -0.00136, "r_sd": 0.066538, "r_q025": -0.125252, "r_q975": 0.123222, "r_q95": 0.107307, "n_abs_ge_obs": 42, "p_two_sided": 0.042957, "p_one_sided_positive": 0.01998}
+      },
+      "per_task": {
+        "emomatching": {"n": 205, "r": 0.033428, "r_ci95": [-0.099619, 0.176508], "pred_mean": 108.1321, "pred_sd": 2.9715, "target_mean": 24.6634, "target_sd": 4.7286, "bootstrap": {"n_boot": 1000, "seed": 20270126, "unit": "subject resample", "r": {"median": 0.035782, "mean": 0.034685, "ci95_low": -0.099619, "ci95_high": 0.176508}}, "permutation_null": {"n_perm": 1000, "seed": 20270127, "r_mean": -0.002092, "r_sd": 0.068846, "r_q025": -0.142406, "r_q975": 0.12862, "r_q95": 0.111098, "n_abs_ge_obs": 602, "p_two_sided": 0.602398, "p_one_sided_positive": 0.298701}},
+        "workingmemory": {"n": 205, "r": 0.190515, "r_ci95": [0.040141, 0.322043], "pred_mean": 111.03, "pred_sd": 2.3852, "target_mean": 24.6634, "target_sd": 4.7286, "bootstrap": {"n_boot": 1000, "seed": 20270126, "unit": "subject resample", "r": {"median": 0.194222, "mean": 0.188156, "ci95_low": 0.040141, "ci95_high": 0.322043}}, "permutation_null": {"n_perm": 1000, "seed": 20270127, "r_mean": 0.000182, "r_sd": 0.06726, "r_q025": -0.127076, "r_q975": 0.131323, "r_q95": 0.110977, "n_abs_ge_obs": 7, "p_two_sided": 0.007992, "p_one_sided_positive": 0.004995}}
+      }
+    },
+    "task_only_stack": {
+      "label": "Task-only NNLS stack of Schaefer-200 and Schaefer-1000 HCP-frozen 7-task-model ensemble scores",
+      "task_score_mean": {
+        "n": 205, "r": 0.13021, "r_ci95": [0.001687, 0.264193], "pred_mean": 105.5081, "pred_sd": 3.9432, "target_mean": 24.6634, "target_sd": 4.7286,
+        "bootstrap": {"n_boot": 1000, "seed": 20270126, "unit": "subject resample", "r": {"median": 0.129141, "mean": 0.130422, "ci95_low": 0.001687, "ci95_high": 0.264193}},
+        "permutation_null": {"n_perm": 1000, "seed": 20270127, "r_mean": -0.00136, "r_sd": 0.066538, "r_q025": -0.125252, "r_q975": 0.123222, "r_q95": 0.107307, "n_abs_ge_obs": 42, "p_two_sided": 0.042957, "p_one_sided_positive": 0.01998}
+      },
+      "per_task": {
+        "emomatching": {"n": 205, "r": 0.033428, "r_ci95": [-0.099619, 0.176508], "pred_mean": 102.8211, "pred_sd": 5.5104, "target_mean": 24.6634, "target_sd": 4.7286, "bootstrap": {"n_boot": 1000, "seed": 20270126, "unit": "subject resample", "r": {"median": 0.035782, "mean": 0.034685, "ci95_low": -0.099619, "ci95_high": 0.176508}}, "permutation_null": {"n_perm": 1000, "seed": 20270127, "r_mean": -0.002092, "r_sd": 0.068846, "r_q025": -0.142406, "r_q975": 0.12862, "r_q95": 0.111098, "n_abs_ge_obs": 602, "p_two_sided": 0.602398, "p_one_sided_positive": 0.298701}},
+        "workingmemory": {"n": 205, "r": 0.190515, "r_ci95": [0.040141, 0.322043], "pred_mean": 108.1951, "pred_sd": 4.4233, "target_mean": 24.6634, "target_sd": 4.7286, "bootstrap": {"n_boot": 1000, "seed": 20270126, "unit": "subject resample", "r": {"median": 0.194222, "mean": 0.188156, "ci95_low": 0.040141, "ci95_high": 0.322043}}, "permutation_null": {"n_perm": 1000, "seed": 20270127, "r_mean": 0.000182, "r_sd": 0.06726, "r_q025": -0.127076, "r_q975": 0.131323, "r_q95": 0.110977, "n_abs_ge_obs": 7, "p_two_sided": 0.007992, "p_one_sided_positive": 0.004995}}
+      }
+    }
+  },
+  "transfer_ran": true,
+  "label_to_column_mapping": {
+    "rule": "PIOP1 Schaefer-2018 fsaverage5 columns are left labels 1..n/2 then right labels 1..n/2; HCP CBIG label l maps to PIOP1 column l-1",
+    "schaefer200_columns_used": 200,
+    "schaefer1000_columns_used": 998,
+    "schaefer1000_missing_hcp_labels": [533, 903]
+  },
+  "deviation_notes": [
+    "Schaefer-1000 training has 998 populated labels because public CBIG fslr32k dlabel labels 533 and 903 have zero vertices (same as exp11); PIOP1 columns are sliced by exact label ID.",
+    "Initial pre-registered pooled-row task-general model failed the HCP fit-quality gate (row inner r=0.1738/0.2146; OOF r=0.3872/0.4141; stack OOF r=0.4141) and no PIOP1 transfer was run under it. Amendment 1 (pushed before the ensemble fit) pre-registered the 7 per-task model ensemble, which is the HCP fit reported here.",
+    "PIOP1 has two tasks (emomatching, workingmemory) that differ from the 7 HCP tasks; the frozen 7-task-model ensemble is applied to each PIOP1 task then averaged over HCP models and tasks, as pre-registered in Amendment 1.",
+    "Task motion covariate at PIOP1 transfer is set to each HCP model's training mean motion (z=0); PIOP1 mean FD differs in metric from HCP Movement_RelativeRMS and is not used.",
+    "Transfer test is on Raven raw score, a named intelligence measure, not full-scale IQ; the 0.6802 record line is unchanged."
+  ],
+  "runtime_s": 86.3
+}

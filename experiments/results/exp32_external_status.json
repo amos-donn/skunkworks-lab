@@ -1,0 +1,153 @@
+{
+  "experiment": "exp32_external",
+  "dataset": "ds002785",
+  "dataset_name": "AOMIC-PIOP1",
+  "license": "CC0",
+  "status": "completed_tie_or_replication_weak",
+  "result_finished": true,
+  "transfer_test_ran": true,
+  "site_deployed": true,
+  "record_unchanged": true,
+  "record_line": "0.6802 (HCP Young Adult, n = 960, within-cohort seven-input stack)",
+  "record_bar_r": 0.68,
+  "claim_label": "external transfer test on Raven's Standard Progressive Matrices raw score (raven_score); named intelligence measure, never an IQ record",
+  "verdict": "tie or replication",
+  "verdict_rule": "primary r <= 0.68 with bootstrap 95% CI above zero",
+  "verdict_note": "Weak: primary r = 0.1302, bootstrap 95% CI [0.001687, 0.264193], lower bound barely above zero; far below the r = 0.68 bar and not a replication of the 0.6802 record line.",
+  "line_of_work": {
+    "state": "alive",
+    "sentence": "ALIVE (weak tie or replication): the pre-specified Schaefer-1000 HCP-to-PIOP1 transfer test is above zero (bootstrap 95% CI excludes zero) but does not clear the r = 0.68 bar."
+  },
+  "gate": {
+    "rule": "at least 200 subjects with 2+ usable task runs (fsaverage5 gifti L+R + confounds + per-subject events) and a Raven score; reused saved exp31 features",
+    "n_participant_rows": 216,
+    "n_with_raven": 215,
+    "n_with_raven_and_complete_age_sex": 208,
+    "n_gate_subjects_ge2_usable_tasks_events_and_raven": 208,
+    "gate_pass": true,
+    "chosen_pair": ["emomatching", "workingmemory"],
+    "n_with_raven_and_both_tasks": 205,
+    "n_with_raven_both_tasks_and_complete_covariates": 198,
+    "n_missing_age_sex": 7
+  },
+  "extraction": {
+    "source": "saved exp31 AOMIC-PIOP1 features reused unchanged; no new PIOP1 extraction",
+    "n_subjects": 205,
+    "n_demo_complete": 198,
+    "n_demo_missing": 7,
+    "tasks": ["emomatching", "workingmemory"],
+    "target_mean": 24.663,
+    "target_sd": 4.729,
+    "target_range": [12.0, 35.0],
+    "fd_mean": {"emomatching": 0.121, "workingmemory": 0.138},
+    "subject_ids_or_rows_in_git": false
+  },
+  "blocker": null,
+  "hcp_training": {
+    "status": "fit_completed_gate_passed",
+    "source": "HCP open-access S3 hcp-openaccess/HCP_1200 level-2 MSMAll tfMRI cope maps",
+    "credential_note": "Attached hcp-s3.txt copied to ~/hcp-s3.txt (mode 600, outside repo); signed S3 list on HCP_1200/ verified first (KeyCount=5); secret never committed, printed or logged.",
+    "cohort_rule": "HCP behavioral CogTotalComp_AgeAdj non-missing (1,187) -> complete WM cope11 + 4 cleaned rest runs + 2 WM task runs + WM/rest motion (996) -> complete all 7 task cope maps + 14 task motion files (960)",
+    "n_subjects": 960,
+    "n_tasks": 7,
+    "n_models_per_scale": 7,
+    "n_training_rows_per_model": 960,
+    "n_training_rows_total": 6720,
+    "target_col": "CogTotalComp_AgeAdj",
+    "target_mean": 114.2097,
+    "target_sd": 20.1132,
+    "age_mean": 28.8016,
+    "sex_male_fraction": 0.4708,
+    "tasks": ["wm", "relational", "social", "motor", "language", "emotion", "gambling"],
+    "contrasts": {
+      "wm": {"cope": 11, "name": "2BK-0BK"},
+      "relational": {"cope": 4, "name": "REL-MATCH"},
+      "social": {"cope": 6, "name": "TOM-RANDOM"},
+      "motor": {"cope": 21, "name": "AVG-CUE"},
+      "language": {"cope": 4, "name": "STORY-MATH"},
+      "emotion": {"cope": 3, "name": "FACES-SHAPES"},
+      "gambling": {"cope": 6, "name": "REWARD-PUNISH"}
+    },
+    "covariates": ["age (HCP band midpoint)", "sex", "task motion (mean relative RMS of LR+RL runs)"],
+    "motion_task_mean_by_task": {"wm": 0.0876, "relational": 0.0906, "social": 0.0877, "motor": 0.0941, "language": 0.0897, "emotion": 0.0863, "gambling": 0.0856},
+    "atlas": "CBIG Schaefer-2018 7-network fslr32k dlabel mapped to HCP 59,412 cortical grayordinates (exp9/exp11 reference-surface medial-wall nearest-neighbour rule); exact label IDs",
+    "parcel_labels": {
+      "200": {"n_rows": 200, "label_ids": "1..200"},
+      "1000": {"n_rows": 998, "missing_labels": [533, 903], "label_ids": "ascending 1..1000 except 533, 903"}
+    },
+    "extraction_run": {
+      "n_subjects": 960,
+      "errors": 0,
+      "runtime_s": 73,
+      "workers": 24,
+      "feature_checks": ["WM Schaefer-200 single-task OOF r = 0.550 (exp10 published 0.555)", "all-7-task concatenated Schaefer-200 OOF r = 0.641 (exp11 published 0.639)"]
+    },
+    "pre_registration": {
+      "kill_rule": "experiments/exp32_external/KILL_RULE.md",
+      "initial_kill_rule_commit": "a49a7012233cc61f3746ec1e59d47af6f7032311",
+      "amendment_1_commit": "d3a37111fa60979a1b45cbb4df511e720ca73607",
+      "initial_pooled_fit": {
+        "status": "failed pre-registered fit gate; no PIOP1 transfer run under this model",
+        "task200": {"model": "pooled rows (960 x 7 = 6,720 rows)", "alpha": 1000.0, "row_inner_r": 0.173849, "oof_r": 0.387162},
+        "task1000": {"model": "pooled rows (960 x 7 = 6,720 rows)", "alpha": 10000.0, "row_inner_r": 0.214585, "oof_r": 0.414088},
+        "stack_oof_r": 0.414088
+      },
+      "amendment_1": "7 per-task ridge models per scale (one per HCP contrast), same numeric thresholds, pre-registered before ensemble fit"
+    },
+    "model_fits": {
+      "task200": {"model_form": "ensemble of 7 per-task ridge models; subject score = mean of 7 predictions", "n_features": 200, "n_models_per_scale": 7, "alpha_by_task": {"wm": 1000.0, "relational": 1000.0, "social": 1000.0, "motor": 1000.0, "language": 1000.0, "emotion": 1000.0, "gambling": 10000.0}, "inner_r": 0.577167, "oof_r": 0.56986},
+      "task1000": {"model_form": "ensemble of 7 per-task ridge models; subject score = mean of 7 predictions", "n_features": 998, "n_models_per_scale": 7, "alpha_by_task": {"wm": 1000.0, "relational": 10000.0, "social": 10000.0, "motor": 10000.0, "language": 1000.0, "emotion": 10000.0, "gambling": 10000.0}, "inner_r": 0.593589, "oof_r": 0.602566}
+    },
+    "oof_diagnostics": {
+      "oof_reps": 5, "oof_folds": 5, "oof_seed": 20270125,
+      "subject_score": "mean over 7 per-task model OOF predictions per subject",
+      "task200_oof_r": 0.56986,
+      "task1000_oof_r": 0.602566,
+      "task200_oof_r_by_rep": [0.567901, 0.559913, 0.567396, 0.564838, 0.571539],
+      "task1000_oof_r_by_rep": [0.589705, 0.589451, 0.597664, 0.599873, 0.596831],
+      "per_task_oof_r": {
+        "task200": {"wm": 0.554462, "relational": 0.465922, "social": 0.367215, "motor": 0.394735, "language": 0.501659, "emotion": 0.356821, "gambling": 0.214769},
+        "task1000": {"wm": 0.5758, "relational": 0.465796, "social": 0.387522, "motor": 0.43578, "language": 0.499289, "emotion": 0.354025, "gambling": 0.229507}
+      },
+      "task_only_stack_oof_r": 0.602566,
+      "stack_weights": {"w_task200": 0.0, "w_task1000": 1.85443, "intercept": -97.702305},
+      "note": "OOF used only for HCP fit diagnostics and HCP-only NNLS stack weights; transfer uses full-HCP frozen per-task ridge models."
+    },
+    "fit_quality": {
+      "thresholds": {"inner_r_min_both_scales": 0.4, "oof_r_min_both_scales": 0.4, "stack_oof_r_min": 0.4},
+      "inner_r": {"200": 0.577167, "1000": 0.593589},
+      "oof_r": {"200": 0.56986, "1000": 0.602566},
+      "stack_oof_r": 0.602566,
+      "passed": true
+    }
+  },
+  "results": {
+    "primary_model": "task1000",
+    "n_transfer": 205,
+    "n_demo_complete": 198,
+    "n_demo_missing": 7,
+    "imputation": {"rule": "missing PIOP1 age/sex replaced with HCP training mean covariate profile before frozen model application", "hcp_age_mean": 28.8016, "hcp_sex_mean": 0.4708, "n_missing_age": 7, "n_missing_sex": 7, "piop1_motion_rule": "task motion covariate set to each HCP task model's training mean motion (standardized z=0); PIOP1 mean FD is not on HCP Movement_RelativeRMS scale"},
+    "models": {
+      "task200": {"r": 0.09869, "r_ci95": [-0.032136, 0.229128], "p_perm_two_sided": 0.130869, "pred_mean": 108.8309, "pred_sd": 2.3021, "per_task": {"emomatching": {"r": 0.033296, "r_ci95": [-0.09795, 0.171295], "p_perm_two_sided": 0.603397}, "workingmemory": {"r": 0.134712, "r_ci95": [-0.010693, 0.276307], "p_perm_two_sided": 0.047952}}},
+      "task1000": {"r": 0.13021, "r_ci95": [0.001687, 0.264193], "p_perm_two_sided": 0.042957, "p_perm_one_sided_positive": 0.01998, "permutation_null": {"n_perm": 1000, "seed": 20270127, "r_mean": -0.00136, "r_sd": 0.066538, "r_q025": -0.125252, "r_q975": 0.123222, "r_q95": 0.107307, "n_abs_ge_obs": 42}, "bootstrap": {"n_boot": 1000, "seed": 20270126, "r_median": 0.129141, "r_mean": 0.130422}, "pred_mean": 109.5811, "pred_sd": 2.1264, "per_task": {"emomatching": {"r": 0.033428, "r_ci95": [-0.099619, 0.176508], "p_perm_two_sided": 0.602398}, "workingmemory": {"r": 0.190515, "r_ci95": [0.040141, 0.322043], "p_perm_two_sided": 0.007992}}},
+      "task_only_stack": {"r": 0.13021, "r_ci95": [0.001687, 0.264193], "p_perm_two_sided": 0.042957, "pred_mean": 105.5081, "pred_sd": 3.9432, "weights": {"w_task200": 0.0, "w_task1000": 1.85443, "intercept": -97.702305}, "per_task": {"emomatching": {"r": 0.033428, "r_ci95": [-0.099619, 0.176508], "p_perm_two_sided": 0.602398}, "workingmemory": {"r": 0.190515, "r_ci95": [0.040141, 0.322043], "p_perm_two_sided": 0.007992}}}
+    },
+    "bootstrap": {"n_boot": 1000, "seed": 20270126, "unit": "subject resample"},
+    "permutation_null": {"n_perm": 1000, "seed": 20270127, "scheme": "labels permuted, same predictions"},
+    "no_refit_no_piop1_scaling": true,
+    "transfer_model_application": "per scale: 7 HCP per-task models applied to each of 2 PIOP1 task vectors; scale score = mean over 7 HCP models x 2 PIOP1 tasks; per-task = mean over 7 HCP models; stack = frozen HCP-OOF NNLS weights",
+    "results_json": "experiments/results/exp32_external_results.json"
+  },
+  "next_lever": "Pre-register a task-matched frozen HCP-to-PIOP1 mapping instead of a uniform all-7-task average (workingmemory -> HCP WM first; choose other pairings using HCP-only cross-task validation, not PIOP1 labels) and/or extract more PIOP1 tasks (faces, gstroop, anticipation); no PIOP1 refit; record 0.6802 and bar r = 0.68 unchanged.",
+  "files": {
+    "kill_rule": "experiments/exp32_external/KILL_RULE.md",
+    "manifest_script": "experiments/exp32_external/exp32_hcp_manifest.py",
+    "hcp_fit_script": "experiments/exp32_external/exp32_hcp_fit.py",
+    "report": "docs/exp32-report.md",
+    "results_json": "experiments/results/exp32_external_results.json",
+    "status_json": "experiments/results/exp32_external_status.json",
+    "site_update_script": "experiments/exp32_external/exp32_external_site_update.py",
+    "site_results_json": "site/public/exp32_external_results.json"
+  },
+  "site_url": "https://knukworks-lab-5wmjsg.freebuff.site"
+}

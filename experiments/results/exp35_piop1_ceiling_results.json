@@ -1,0 +1,1403 @@
+{
+  "experiment": "exp35_piop1_ceiling",
+  "dataset": "ds002785",
+  "dataset_name": "AOMIC-PIOP1",
+  "license": "CC0",
+  "target": "Raven's Advanced Progressive Matrices Test, 36-item Set II, sum score (raven_score); named intelligence measure, never an IQ record",
+  "claim_label": "within-PIOP1 diagnostic on Raven raw score (36-item Raven APM Set II sum); named intelligence measure, never an IQ record",
+  "record_unchanged": true,
+  "record_line": "0.6802 (HCP Young Adult, n = 960, within-cohort seven-input stack)",
+  "record_bar_r": 0.68,
+  "pre_registration": {
+    "file": "experiments/exp35_piop1_ceiling/KILL_RULE.md",
+    "commit": "3e54732d56462c2008aeff49b34d891924cd3779",
+    "registered_before_any_fit": true
+  },
+  "target_audit": {
+    "dataset": "ds002785",
+    "dataset_name": "AOMIC-PIOP1",
+    "license": "CC0",
+    "n_cohort": 205,
+    "target_name": "Raven's Advanced Progressive Matrices Test, 36-item Set II, sum score (raven_score)",
+    "target_is_full_scale_iq": false,
+    "full_scale_or_total_iq_available": false,
+    "other_intelligence_tests_in_release": [],
+    "claim_label": "within-PIOP1 diagnostic on Raven raw score (36-item Raven APM Set II sum); named intelligence measure, never an IQ record",
+    "distribution": {
+      "n": 205,
+      "mean": 24.6634,
+      "sd_sample": 4.7402,
+      "sd_population": 4.7286,
+      "median": 25.0,
+      "q1": 22.0,
+      "q3": 28.0,
+      "iqr": 6.0,
+      "min": 12.0,
+      "max": 35.0,
+      "n_unique": 23,
+      "skew_sample": -0.1926,
+      "histogram_bins": [
+        10,
+        15,
+        20,
+        25,
+        30,
+        36
+      ],
+      "histogram_counts": [
+        5,
+        29,
+        65,
+        73,
+        33
+      ]
+    },
+    "age_sex": {
+      "age": {
+        "n_observed": 198,
+        "n_missing": 7,
+        "mean": 22.1717,
+        "sd": 1.7917,
+        "min": 18.25,
+        "max": 26.25
+      },
+      "sex": {
+        "M": 87,
+        "F": 111,
+        "missing": 7
+      },
+      "demo_complete": 198,
+      "demo_missing": 7,
+      "raven_age_r": 0.048547,
+      "raven_age_spearman": 0.062044,
+      "raven_sex_r_M1_F0": 0.090309,
+      "ols_raven_on_age_sex": {
+        "n": 198,
+        "intercept": 20.651161,
+        "age_coef": 0.165197,
+        "sex_coef_M_minus_F": 0.940864,
+        "r2": 0.012017
+      },
+      "education_counts": {
+        "academic": 114,
+        "applied": 91
+      }
+    },
+    "reliability": {
+      "test_retest_available": false,
+      "split_half_item_level_available": false,
+      "target_reliability_estimable_from_release": false,
+      "reason": "ds002785 has a single session/run per task and one Raven sum score per participant, with no item-level responses; no repeated Raven administration exists in PIOP1. AOMIC-PIOP2 (ds002790) is an independent sample, not a longitudinal retest (collected 2017, different participants), so it cannot provide test-retest reliability.",
+      "task_feature_test_retest_available": false,
+      "task_feature_split_half_available": false,
+      "task_reason": "one run per task per subject; saved features are condition-mean betas, with 2-5 modeled conditions per task and no repeated sessions/runs, so test-retest and split-half task reliability are not estimable from the release.",
+      "note": "No reliability coefficient is fabricated or computed from PIOP2. Published Raven APM reliability may be cited only as external context; no direct PIOP1 reliability estimate exists."
+    },
+    "external_reliability_context": {
+      "measure": "36-item Raven's Advanced Progressive Matrices Set II sum score",
+      "published_internal_consistency_alpha_range": [
+        0.82,
+        0.84
+      ],
+      "sources_note": "Published external literature (Bors & Stokes 1998 alpha=.84; Arthur & Day 1994 alpha=.84; Springer Behavior Research Methods 2018 validation alpha=.82 in sample and .84 in other data sets); not a PIOP1 estimate and not a test-retest coefficient.",
+      "implied_attenuation_ceiling_sqrt_alpha_range": [
+        0.9055,
+        0.9165
+      ],
+      "note": "Context only: no repeated Raven administration and no item-level responses exist in ds002785, so reliability was not measured in PIOP1. A published alpha of .82-.84 implies an attenuation ceiling of about .906-.917, far above the observed .033 within-PIOP1 ceiling; ordinary target unreliability alone does not explain the near-zero ceiling."
+    }
+  },
+  "protocol": {
+    "within_cohort_only": true,
+    "hcp_data_used": false,
+    "tasks": [
+      "anticipation",
+      "emomatching",
+      "faces",
+      "gstroop",
+      "workingmemory"
+    ],
+    "scales": [
+      200,
+      1000
+    ],
+    "primary_scale": 1000,
+    "schaefer1000_columns": "998 HCP-populated CBIG labels (1..1000 excluding 533, 903)",
+    "features": "row-z per subject per task; no cohort-level scaling outside training folds",
+    "recipe": "lab ridge: training-fold covariate residualisation of features and target; training standardisation; inner 4-fold subject-unique alpha tuning 0.01..100000; covariate add-back; primal covariance eigensolve for single-task models, exact dual-SVD equivalent for 5-task concatenated stack (validated vs primal)",
+    "covariates": {
+      "per_task": [
+        "age",
+        "sex",
+        "task mean FD"
+      ],
+      "stack": [
+        "age",
+        "sex",
+        "five task mean FD values"
+      ],
+      "missing_covariate_rule": "training-fold median (lab recipe _impute_cov)",
+      "age_resid_secondary": "within each outer training fold OLS raven ~ 1 + age + sex; residual target; ridge covariates sex + task FD (age removed)"
+    },
+    "outer_cv": {
+      "folds": 5,
+      "repeats": 5,
+      "seed": 20270125,
+      "unit": "subject-unique grouped",
+      "score": "mean of 5 repeat OOF predictions per subject"
+    },
+    "bootstrap": {
+      "n_boot": 1000,
+      "seed": 20270126,
+      "unit": "subject resample"
+    },
+    "permutation_null": {
+      "n_perm": 1000,
+      "seed": 20270127,
+      "scheme": "labels permuted, same predictions"
+    },
+    "primary_ceiling_definition": "five-task feature stack OOF r at Schaefer-1000, Raven raw target, n=193",
+    "no_hcp_refit": true,
+    "no_piop1_pretraining_outcome_selection": true
+  },
+  "within_piop1": {
+    "per_task_raw": {
+      "200": {
+        "anticipation": {
+          "task": "anticipation",
+          "n": 200,
+          "target": "raven_score_raw",
+          "oof_r": 0.124802,
+          "bootstrap_95_ci": [
+            -0.001622,
+            0.263111
+          ],
+          "permutation_p_two_sided": 0.083916,
+          "permutation_p_one_sided_positive": 0.053946,
+          "r_by_repeat": [
+            0.111799,
+            0.190477,
+            0.008573,
+            0.117003,
+            0.116412
+          ],
+          "alpha": {
+            "n_fits": 25,
+            "min": 100.0,
+            "median": 1000.0,
+            "max": 100000.0,
+            "counts": {
+              "100.0": 2,
+              "1000.0": 15,
+              "10000.0": 7,
+              "100000.0": 1
+            },
+            "inner_r_median": 0.098305,
+            "inner_r_min": -0.167652,
+            "inner_r_max": 0.360267
+          },
+          "pred_mean": 24.5853,
+          "pred_sd": 1.2112,
+          "target_mean_subset": 24.6,
+          "target_sd_subset": 4.7159
+        },
+        "emomatching": {
+          "task": "emomatching",
+          "n": 205,
+          "target": "raven_score_raw",
+          "oof_r": 0.062243,
+          "bootstrap_95_ci": [
+            -0.076362,
+            0.204597
+          ],
+          "permutation_p_two_sided": 0.382617,
+          "permutation_p_one_sided_positive": 0.183816,
+          "r_by_repeat": [
+            0.0867,
+            -0.01958,
+            0.110493,
+            0.070095,
+            0.052384
+          ],
+          "alpha": {
+            "n_fits": 25,
+            "min": 10000.0,
+            "median": 100000.0,
+            "max": 100000.0,
+            "counts": {
+              "10000.0": 2,
+              "100000.0": 23
+            },
+            "inner_r_median": -0.146602,
+            "inner_r_min": -0.251709,
+            "inner_r_max": -0.02609
+          },
+          "pred_mean": 24.6707,
+          "pred_sd": 0.8728,
+          "target_mean_subset": 24.6634,
+          "target_sd_subset": 4.7286
+        },
+        "faces": {
+          "task": "faces",
+          "n": 199,
+          "target": "raven_score_raw",
+          "oof_r": 0.062784,
+          "bootstrap_95_ci": [
+            -0.079573,
+            0.202413
+          ],
+          "permutation_p_two_sided": 0.364635,
+          "permutation_p_one_sided_positive": 0.195804,
+          "r_by_repeat": [
+            0.044095,
+            0.064465,
+            0.109477,
+            0.065476,
+            0.014523
+          ],
+          "alpha": {
+            "n_fits": 25,
+            "min": 1000.0,
+            "median": 100000.0,
+            "max": 100000.0,
+            "counts": {
+              "1000.0": 4,
+              "10000.0": 3,
+              "100000.0": 18
+            },
+            "inner_r_median": -0.127419,
+            "inner_r_min": -0.263318,
+            "inner_r_max": 0.113538
+          },
+          "pred_mean": 24.6268,
+          "pred_sd": 1.0097,
+          "target_mean_subset": 24.6533,
+          "target_sd_subset": 4.7875
+        },
+        "gstroop": {
+          "task": "gstroop",
+          "n": 202,
+          "target": "raven_score_raw",
+          "oof_r": 0.043562,
+          "bootstrap_95_ci": [
+            -0.093036,
+            0.167609
+          ],
+          "permutation_p_two_sided": 0.541459,
+          "permutation_p_one_sided_positive": 0.266733,
+          "r_by_repeat": [
+            0.048689,
+            0.012766,
+            0.088111,
+            0.00029,
+            0.040703
+          ],
+          "alpha": {
+            "n_fits": 25,
+            "min": 1000.0,
+            "median": 10000.0,
+            "max": 100000.0,
+            "counts": {
+              "1000.0": 6,
+              "10000.0": 17,
+              "100000.0": 2
+            },
+            "inner_r_median": -0.022242,
+            "inner_r_min": -0.203828,
+            "inner_r_max": 0.214302
+          },
+          "pred_mean": 24.598,
+          "pred_sd": 0.8732,
+          "target_mean_subset": 24.6188,
+          "target_sd_subset": 4.7155
+        },
+        "workingmemory": {
+          "task": "workingmemory",
+          "n": 205,
+          "target": "raven_score_raw",
+          "oof_r": 0.025839,
+          "bootstrap_95_ci": [
+            -0.100564,
+            0.157746
+          ],
+          "permutation_p_two_sided": 0.718282,
+          "permutation_p_one_sided_positive": 0.360639,
+          "r_by_repeat": [
+            0.024844,
+            -0.045538,
+            0.079988,
+            0.019245,
+            0.021654
+          ],
+          "alpha": {
+            "n_fits": 25,
+            "min": 1000.0,
+            "median": 10000.0,
+            "max": 100000.0,
+            "counts": {
+              "1000.0": 11,
+              "10000.0": 7,
+              "100000.0": 7
+            },
+            "inner_r_median": -0.006069,
+            "inner_r_min": -0.242162,
+            "inner_r_max": 0.127327
+          },
+          "pred_mean": 24.7044,
+          "pred_sd": 0.8198,
+          "target_mean_subset": 24.6634,
+          "target_sd_subset": 4.7286
+        }
+      },
+      "1000": {
+        "anticipation": {
+          "task": "anticipation",
+          "n": 200,
+          "target": "raven_score_raw",
+          "oof_r": 0.126341,
+          "bootstrap_95_ci": [
+            0.002064,
+            0.255501
+          ],
+          "permutation_p_two_sided": 0.072927,
+          "permutation_p_one_sided_positive": 0.040959,
+          "r_by_repeat": [
+            0.10956,
+            0.124506,
+            0.052942,
+            0.140551,
+            0.108118
+          ],
+          "alpha": {
+            "n_fits": 25,
+            "min": 100.0,
+            "median": 10000.0,
+            "max": 100000.0,
+            "counts": {
+              "100.0": 1,
+              "1000.0": 11,
+              "10000.0": 10,
+              "100000.0": 3
+            },
+            "inner_r_median": 0.138029,
+            "inner_r_min": -0.201771,
+            "inner_r_max": 0.355497
+          },
+          "pred_mean": 24.5749,
+          "pred_sd": 1.3587,
+          "target_mean_subset": 24.6,
+          "target_sd_subset": 4.7159
+        },
+        "emomatching": {
+          "task": "emomatching",
+          "n": 205,
+          "target": "raven_score_raw",
+          "oof_r": 0.048943,
+          "bootstrap_95_ci": [
+            -0.087921,
+            0.192347
+          ],
+          "permutation_p_two_sided": 0.508492,
+          "permutation_p_one_sided_positive": 0.257742,
+          "r_by_repeat": [
+            0.078449,
+            -0.013586,
+            0.102235,
+            0.027383,
+            0.04245
+          ],
+          "alpha": {
+            "n_fits": 25,
+            "min": 10000.0,
+            "median": 100000.0,
+            "max": 100000.0,
+            "counts": {
+              "10000.0": 1,
+              "100000.0": 24
+            },
+            "inner_r_median": -0.157117,
+            "inner_r_min": -0.263897,
+            "inner_r_max": 0.006336
+          },
+          "pred_mean": 24.6722,
+          "pred_sd": 0.8772,
+          "target_mean_subset": 24.6634,
+          "target_sd_subset": 4.7286
+        },
+        "faces": {
+          "task": "faces",
+          "n": 199,
+          "target": "raven_score_raw",
+          "oof_r": 0.051741,
+          "bootstrap_95_ci": [
+            -0.095667,
+            0.191663
+          ],
+          "permutation_p_two_sided": 0.454545,
+          "permutation_p_one_sided_positive": 0.235764,
+          "r_by_repeat": [
+            0.043872,
+            0.032232,
+            0.108869,
+            0.070098,
+            -0.005213
+          ],
+          "alpha": {
+            "n_fits": 25,
+            "min": 1000.0,
+            "median": 100000.0,
+            "max": 100000.0,
+            "counts": {
+              "1000.0": 2,
+              "10000.0": 3,
+              "100000.0": 20
+            },
+            "inner_r_median": -0.129766,
+            "inner_r_min": -0.267785,
+            "inner_r_max": 0.154556
+          },
+          "pred_mean": 24.6214,
+          "pred_sd": 1.0253,
+          "target_mean_subset": 24.6533,
+          "target_sd_subset": 4.7875
+        },
+        "gstroop": {
+          "task": "gstroop",
+          "n": 202,
+          "target": "raven_score_raw",
+          "oof_r": 0.017246,
+          "bootstrap_95_ci": [
+            -0.121636,
+            0.145898
+          ],
+          "permutation_p_two_sided": 0.805195,
+          "permutation_p_one_sided_positive": 0.402597,
+          "r_by_repeat": [
+            0.037643,
+            0.034225,
+            -0.010667,
+            -0.019057,
+            0.045017
+          ],
+          "alpha": {
+            "n_fits": 25,
+            "min": 100.0,
+            "median": 10000.0,
+            "max": 100000.0,
+            "counts": {
+              "100.0": 1,
+              "10000.0": 15,
+              "100000.0": 9
+            },
+            "inner_r_median": 0.012306,
+            "inner_r_min": -0.238113,
+            "inner_r_max": 0.324687
+          },
+          "pred_mean": 24.5979,
+          "pred_sd": 0.8976,
+          "target_mean_subset": 24.6188,
+          "target_sd_subset": 4.7155
+        },
+        "workingmemory": {
+          "task": "workingmemory",
+          "n": 205,
+          "target": "raven_score_raw",
+          "oof_r": 0.057264,
+          "bootstrap_95_ci": [
+            -0.068212,
+            0.187978
+          ],
+          "permutation_p_two_sided": 0.395604,
+          "permutation_p_one_sided_positive": 0.195804,
+          "r_by_repeat": [
+            0.070003,
+            0.033849,
+            0.10663,
+            0.056833,
+            0.013984
+          ],
+          "alpha": {
+            "n_fits": 25,
+            "min": 100.0,
+            "median": 10000.0,
+            "max": 100000.0,
+            "counts": {
+              "100.0": 1,
+              "1000.0": 6,
+              "10000.0": 13,
+              "100000.0": 5
+            },
+            "inner_r_median": 0.041642,
+            "inner_r_min": -0.164037,
+            "inner_r_max": 0.33209
+          },
+          "pred_mean": 24.7189,
+          "pred_sd": 1.0362,
+          "target_mean_subset": 24.6634,
+          "target_sd_subset": 4.7286
+        }
+      }
+    },
+    "per_task_age_sex_residualised": {
+      "200": {
+        "anticipation": {
+          "task": "anticipation",
+          "n": 193,
+          "target": "raven_score_age_sex_residualised_foldwise",
+          "oof_r": 0.108969,
+          "bootstrap_95_ci": [
+            -0.016171,
+            0.240139
+          ],
+          "permutation_p_two_sided": 0.111888,
+          "permutation_p_one_sided_positive": 0.04995,
+          "r_by_repeat": [
+            0.093996,
+            0.101267,
+            0.098953,
+            0.070751,
+            0.116765
+          ],
+          "alpha": {
+            "n_fits": 25,
+            "min": 1000.0,
+            "median": 1000.0,
+            "max": 100000.0,
+            "counts": {
+              "1000.0": 17,
+              "10000.0": 7,
+              "100000.0": 1
+            },
+            "inner_r_median": 0.0,
+            "inner_r_min": 0.0,
+            "inner_r_max": 0.0
+          },
+          "target_mean": 0.0069,
+          "target_sd": 4.7278
+        },
+        "emomatching": {
+          "task": "emomatching",
+          "n": 198,
+          "target": "raven_score_age_sex_residualised_foldwise",
+          "oof_r": 0.020035,
+          "bootstrap_95_ci": [
+            -0.121934,
+            0.153084
+          ],
+          "permutation_p_two_sided": 0.791209,
+          "permutation_p_one_sided_positive": 0.38961,
+          "r_by_repeat": [
+            0.041574,
+            0.035023,
+            -0.10091,
+            0.051388,
+            0.04199
+          ],
+          "alpha": {
+            "n_fits": 25,
+            "min": 100000.0,
+            "median": 100000.0,
+            "max": 100000.0,
+            "counts": {
+              "100000.0": 25
+            },
+            "inner_r_median": 0.0,
+            "inner_r_min": 0.0,
+            "inner_r_max": 0.0
+          },
+          "target_mean": 0.0077,
+          "target_sd": 4.7852
+        },
+        "faces": {
+          "task": "faces",
+          "n": 192,
+          "target": "raven_score_age_sex_residualised_foldwise",
+          "oof_r": 0.058228,
+          "bootstrap_95_ci": [
+            -0.079492,
+            0.193094
+          ],
+          "permutation_p_two_sided": 0.442557,
+          "permutation_p_one_sided_positive": 0.211788,
+          "r_by_repeat": [
+            0.058304,
+            0.039245,
+            0.071431,
+            0.036366,
+            0.072663
+          ],
+          "alpha": {
+            "n_fits": 25,
+            "min": 100.0,
+            "median": 10000.0,
+            "max": 100000.0,
+            "counts": {
+              "100.0": 1,
+              "1000.0": 7,
+              "10000.0": 7,
+              "100000.0": 10
+            },
+            "inner_r_median": 0.0,
+            "inner_r_min": 0.0,
+            "inner_r_max": 0.0
+          },
+          "target_mean": 0.0167,
+          "target_sd": 4.8334
+        },
+        "gstroop": {
+          "task": "gstroop",
+          "n": 195,
+          "target": "raven_score_age_sex_residualised_foldwise",
+          "oof_r": 0.043567,
+          "bootstrap_95_ci": [
+            -0.084291,
+            0.170214
+          ],
+          "permutation_p_two_sided": 0.559441,
+          "permutation_p_one_sided_positive": 0.283716,
+          "r_by_repeat": [
+            0.085938,
+            0.070201,
+            0.121686,
+            0.001294,
+            -0.027346
+          ],
+          "alpha": {
+            "n_fits": 25,
+            "min": 100.0,
+            "median": 10000.0,
+            "max": 10000.0,
+            "counts": {
+              "100.0": 1,
+              "1000.0": 4,
+              "10000.0": 20
+            },
+            "inner_r_median": 0.0,
+            "inner_r_min": 0.0,
+            "inner_r_max": 0.0
+          },
+          "target_mean": 0.0075,
+          "target_sd": 4.7327
+        },
+        "workingmemory": {
+          "task": "workingmemory",
+          "n": 198,
+          "target": "raven_score_age_sex_residualised_foldwise",
+          "oof_r": 0.018037,
+          "bootstrap_95_ci": [
+            -0.102116,
+            0.146961
+          ],
+          "permutation_p_two_sided": 0.789211,
+          "permutation_p_one_sided_positive": 0.390609,
+          "r_by_repeat": [
+            0.132838,
+            -0.03857,
+            -0.018486,
+            0.071758,
+            -0.05895
+          ],
+          "alpha": {
+            "n_fits": 25,
+            "min": 100.0,
+            "median": 1000.0,
+            "max": 100000.0,
+            "counts": {
+              "100.0": 1,
+              "1000.0": 14,
+              "10000.0": 8,
+              "100000.0": 2
+            },
+            "inner_r_median": 0.0,
+            "inner_r_min": 0.0,
+            "inner_r_max": 0.0
+          },
+          "target_mean": 0.0077,
+          "target_sd": 4.7852
+        }
+      },
+      "1000": {
+        "anticipation": {
+          "task": "anticipation",
+          "n": 193,
+          "target": "raven_score_age_sex_residualised_foldwise",
+          "oof_r": 0.084215,
+          "bootstrap_95_ci": [
+            -0.048834,
+            0.216537
+          ],
+          "permutation_p_two_sided": 0.237762,
+          "permutation_p_one_sided_positive": 0.11988,
+          "r_by_repeat": [
+            0.066228,
+            0.076501,
+            0.101013,
+            0.030219,
+            0.060361
+          ],
+          "alpha": {
+            "n_fits": 25,
+            "min": 100.0,
+            "median": 10000.0,
+            "max": 100000.0,
+            "counts": {
+              "100.0": 1,
+              "1000.0": 7,
+              "10000.0": 16,
+              "100000.0": 1
+            },
+            "inner_r_median": 0.0,
+            "inner_r_min": 0.0,
+            "inner_r_max": 0.0
+          },
+          "target_mean": 0.0069,
+          "target_sd": 4.7278
+        },
+        "emomatching": {
+          "task": "emomatching",
+          "n": 198,
+          "target": "raven_score_age_sex_residualised_foldwise",
+          "oof_r": 0.003331,
+          "bootstrap_95_ci": [
+            -0.137405,
+            0.135384
+          ],
+          "permutation_p_two_sided": 0.961039,
+          "permutation_p_one_sided_positive": 0.48951,
+          "r_by_repeat": [
+            0.024439,
+            0.023137,
+            -0.117301,
+            0.040479,
+            0.018284
+          ],
+          "alpha": {
+            "n_fits": 25,
+            "min": 100000.0,
+            "median": 100000.0,
+            "max": 100000.0,
+            "counts": {
+              "100000.0": 25
+            },
+            "inner_r_median": 0.0,
+            "inner_r_min": 0.0,
+            "inner_r_max": 0.0
+          },
+          "target_mean": 0.0077,
+          "target_sd": 4.7852
+        },
+        "faces": {
+          "task": "faces",
+          "n": 192,
+          "target": "raven_score_age_sex_residualised_foldwise",
+          "oof_r": 0.083665,
+          "bootstrap_95_ci": [
+            -0.0571,
+            0.228239
+          ],
+          "permutation_p_two_sided": 0.257742,
+          "permutation_p_one_sided_positive": 0.120879,
+          "r_by_repeat": [
+            0.090311,
+            0.073125,
+            0.073187,
+            0.061192,
+            0.108482
+          ],
+          "alpha": {
+            "n_fits": 25,
+            "min": 1000.0,
+            "median": 100000.0,
+            "max": 100000.0,
+            "counts": {
+              "1000.0": 1,
+              "10000.0": 11,
+              "100000.0": 13
+            },
+            "inner_r_median": 0.0,
+            "inner_r_min": 0.0,
+            "inner_r_max": 0.0
+          },
+          "target_mean": 0.0167,
+          "target_sd": 4.8334
+        },
+        "gstroop": {
+          "task": "gstroop",
+          "n": 195,
+          "target": "raven_score_age_sex_residualised_foldwise",
+          "oof_r": 0.04841,
+          "bootstrap_95_ci": [
+            -0.088007,
+            0.179642
+          ],
+          "permutation_p_two_sided": 0.513487,
+          "permutation_p_one_sided_positive": 0.258741,
+          "r_by_repeat": [
+            0.047786,
+            0.077753,
+            0.100279,
+            0.025413,
+            -0.034575
+          ],
+          "alpha": {
+            "n_fits": 25,
+            "min": 10000.0,
+            "median": 10000.0,
+            "max": 100000.0,
+            "counts": {
+              "10000.0": 18,
+              "100000.0": 7
+            },
+            "inner_r_median": 0.0,
+            "inner_r_min": 0.0,
+            "inner_r_max": 0.0
+          },
+          "target_mean": 0.0075,
+          "target_sd": 4.7327
+        },
+        "workingmemory": {
+          "task": "workingmemory",
+          "n": 198,
+          "target": "raven_score_age_sex_residualised_foldwise",
+          "oof_r": 0.04372,
+          "bootstrap_95_ci": [
+            -0.086701,
+            0.172593
+          ],
+          "permutation_p_two_sided": 0.537463,
+          "permutation_p_one_sided_positive": 0.268731,
+          "r_by_repeat": [
+            0.104227,
+            0.009872,
+            -0.025464,
+            0.067519,
+            -0.008454
+          ],
+          "alpha": {
+            "n_fits": 25,
+            "min": 1000.0,
+            "median": 10000.0,
+            "max": 100000.0,
+            "counts": {
+              "1000.0": 10,
+              "10000.0": 14,
+              "100000.0": 1
+            },
+            "inner_r_median": 0.0,
+            "inner_r_min": 0.0,
+            "inner_r_max": 0.0
+          },
+          "target_mean": 0.0077,
+          "target_sd": 4.7852
+        }
+      }
+    },
+    "stacked_raw": {
+      "200": {
+        "label": "five_task_feature_stack",
+        "scale": 200,
+        "tasks": [
+          "anticipation",
+          "emomatching",
+          "faces",
+          "gstroop",
+          "workingmemory"
+        ],
+        "n": 193,
+        "n_features": 1000,
+        "target": "raven_score_raw",
+        "solver": "dual_svd (exact ridge equivalent; validated vs primal)",
+        "oof_r": 0.013951,
+        "bootstrap_95_ci": [
+          -0.119685,
+          0.168111
+        ],
+        "permutation_p_two_sided": 0.86014,
+        "permutation_p_one_sided_positive": 0.402597,
+        "r_by_repeat": [
+          0.1409,
+          -0.01279,
+          0.029825,
+          0.051186,
+          -0.086584
+        ],
+        "alpha": {
+          "n_fits": 25,
+          "min": 0.1,
+          "median": 10000.0,
+          "max": 100000.0,
+          "counts": {
+            "0.1": 1,
+            "1.0": 1,
+            "10.0": 2,
+            "1000.0": 1,
+            "10000.0": 9,
+            "100000.0": 11
+          },
+          "inner_r_median": -0.024118,
+          "inner_r_min": -0.199651,
+          "inner_r_max": 0.443635
+        },
+        "pred_mean": 24.6502,
+        "pred_sd": 1.4881,
+        "target_mean_subset": 24.5544,
+        "target_sd_subset": 4.7397
+      },
+      "1000": {
+        "label": "five_task_feature_stack",
+        "scale": 1000,
+        "tasks": [
+          "anticipation",
+          "emomatching",
+          "faces",
+          "gstroop",
+          "workingmemory"
+        ],
+        "n": 193,
+        "n_features": 4990,
+        "target": "raven_score_raw",
+        "solver": "dual_svd (exact ridge equivalent; validated vs primal)",
+        "oof_r": 0.032582,
+        "bootstrap_95_ci": [
+          -0.097489,
+          0.176627
+        ],
+        "permutation_p_two_sided": 0.664336,
+        "permutation_p_one_sided_positive": 0.307692,
+        "r_by_repeat": [
+          0.086374,
+          0.010793,
+          0.00495,
+          0.05868,
+          -0.011781
+        ],
+        "alpha": {
+          "n_fits": 25,
+          "min": 0.01,
+          "median": 10.0,
+          "max": 100000.0,
+          "counts": {
+            "0.01": 6,
+            "10.0": 7,
+            "100.0": 4,
+            "10000.0": 1,
+            "100000.0": 7
+          },
+          "inner_r_median": 0.297324,
+          "inner_r_min": -0.183167,
+          "inner_r_max": 0.528942
+        },
+        "pred_mean": 24.5831,
+        "pred_sd": 1.8296,
+        "target_mean_subset": 24.5544,
+        "target_sd_subset": 4.7397
+      }
+    },
+    "stacked_age_sex_residualised": {
+      "200": {
+        "label": "five_task_feature_stack_age_sex_residualised",
+        "scale": 200,
+        "tasks": [
+          "anticipation",
+          "emomatching",
+          "faces",
+          "gstroop",
+          "workingmemory"
+        ],
+        "n": 186,
+        "n_features": 1000,
+        "target": "raven_score_age_sex_residualised_foldwise",
+        "solver": "dual_svd (exact ridge equivalent; validated vs primal)",
+        "oof_r": -0.001612,
+        "bootstrap_95_ci": [
+          -0.133873,
+          0.147455
+        ],
+        "permutation_p_two_sided": 0.979021,
+        "permutation_p_one_sided_positive": 0.502498,
+        "r_by_repeat": [
+          0.082258,
+          -0.055681,
+          0.012635,
+          0.011091,
+          -0.010286
+        ],
+        "alpha": {
+          "n_fits": 25,
+          "min": 10.0,
+          "median": 10000.0,
+          "max": 100000.0,
+          "counts": {
+            "10.0": 1,
+            "1000.0": 4,
+            "10000.0": 10,
+            "100000.0": 10
+          },
+          "inner_r_median": 0.0,
+          "inner_r_min": 0.0,
+          "inner_r_max": 0.0
+        },
+        "target_mean": 0.0251,
+        "target_sd": 4.7772
+      },
+      "1000": {
+        "label": "five_task_feature_stack_age_sex_residualised",
+        "scale": 1000,
+        "tasks": [
+          "anticipation",
+          "emomatching",
+          "faces",
+          "gstroop",
+          "workingmemory"
+        ],
+        "n": 186,
+        "n_features": 4990,
+        "target": "raven_score_age_sex_residualised_foldwise",
+        "solver": "dual_svd (exact ridge equivalent; validated vs primal)",
+        "oof_r": -0.017642,
+        "bootstrap_95_ci": [
+          -0.140307,
+          0.125364
+        ],
+        "permutation_p_two_sided": 0.82018,
+        "permutation_p_one_sided_positive": 0.602398,
+        "r_by_repeat": [
+          0.042112,
+          -0.077655,
+          -0.031397,
+          0.028419,
+          -0.044582
+        ],
+        "alpha": {
+          "n_fits": 25,
+          "min": 0.01,
+          "median": 100.0,
+          "max": 100000.0,
+          "counts": {
+            "0.01": 5,
+            "10.0": 4,
+            "100.0": 7,
+            "10000.0": 4,
+            "100000.0": 5
+          },
+          "inner_r_median": 0.0,
+          "inner_r_min": 0.0,
+          "inner_r_max": 0.0
+        },
+        "target_mean": 0.0251,
+        "target_sd": 4.7772
+      }
+    },
+    "mean_prediction_ensemble_raw": {
+      "200": {
+        "label": "five_task_mean_prediction_ensemble",
+        "scale": 200,
+        "tasks": [
+          "anticipation",
+          "emomatching",
+          "faces",
+          "gstroop",
+          "workingmemory"
+        ],
+        "n": 193,
+        "target": "raven_score_raw",
+        "oof_r": 0.094666,
+        "bootstrap_95_ci": [
+          -0.043868,
+          0.234171
+        ],
+        "permutation_p_two_sided": 0.208791,
+        "permutation_p_one_sided_positive": 0.104895,
+        "pred_mean": 24.6323,
+        "pred_sd": 0.7778
+      },
+      "1000": {
+        "label": "five_task_mean_prediction_ensemble",
+        "scale": 1000,
+        "tasks": [
+          "anticipation",
+          "emomatching",
+          "faces",
+          "gstroop",
+          "workingmemory"
+        ],
+        "n": 193,
+        "target": "raven_score_raw",
+        "oof_r": 0.090196,
+        "bootstrap_95_ci": [
+          -0.047503,
+          0.232122
+        ],
+        "permutation_p_two_sided": 0.22977,
+        "permutation_p_one_sided_positive": 0.114885,
+        "pred_mean": 24.6327,
+        "pred_sd": 0.8135
+      }
+    }
+  },
+  "ceiling_interpretation": {
+    "primary_ceiling_r": 0.032582,
+    "primary_ci95": [
+      -0.097489,
+      0.176627
+    ],
+    "support_transfer": "no",
+    "support_note": "ceiling < 0.30 with CI upper < 0.40; even inside PIOP1 the lab recipe extracts weak signal; recipe is HCP-specific or Raven target too weak",
+    "thresholds": {
+      "support_min_r": 0.4,
+      "strong_support_min_r": 0.6,
+      "hcp_specific_or_weak_max_r": 0.3,
+      "hcp_specific_ci_upper_max": 0.4,
+      "hcp_within_cohort_oof_r_1000": 0.602566,
+      "exp32_transfer_r": 0.13021,
+      "exp34_transfer_r": 0.154345
+    },
+    "reliability_cap_note": "Target reliability is not estimable from ds002785 (single Raven administration, no item-level responses, no repeated sessions/runs); no empirical reliability cap can be computed. Published external Raven APM reliability, if quoted, would give an attenuation ceiling sqrt(rho); this is context only."
+  },
+  "verdict": {
+    "label": "dead end",
+    "label_rule_applied": "primary within-PIOP1 ceiling CI includes zero or point estimate < 0.20; lab recipe/target in PIOP1 cannot support prediction toward the bar",
+    "record_line_unchanged": true,
+    "bar_r": 0.68,
+    "note": "Within-PIOP1 Raven raw-score diagnostic; never an IQ record. Record 0.6802 unchanged."
+  },
+  "side_by_side_table": [
+    {
+      "row": "HCP record line (within-HCP, seven-input stack, full-scale composite)",
+      "experiment": "record",
+      "cohort": "HCP-YA",
+      "target": "CogTotalComp_AgeAdj (full-scale composite)",
+      "model": "seven-input stack",
+      "n": 960,
+      "r": 0.6802,
+      "ci95": [
+        0.6706,
+        0.6853
+      ],
+      "label": "record (unchanged)"
+    },
+    {
+      "row": "HCP bar",
+      "experiment": "bar",
+      "cohort": "any",
+      "target": "any",
+      "model": "bar across scan types",
+      "n": null,
+      "r": 0.68,
+      "ci95": null,
+      "label": "bar"
+    },
+    {
+      "row": "within-HCP OOF, Schaefer-1000 (seven tasks)",
+      "experiment": "exp32",
+      "cohort": "HCP-YA",
+      "target": "CogTotalComp_AgeAdj",
+      "model": "7-task per-task ensemble (within-cohort OOF)",
+      "n": 960,
+      "r": 0.602566,
+      "ci95": null,
+      "label": "reference"
+    },
+    {
+      "row": "within-HCP OOF, Schaefer-200 (seven tasks)",
+      "experiment": "exp32",
+      "cohort": "HCP-YA",
+      "target": "CogTotalComp_AgeAdj",
+      "model": "7-task per-task ensemble (within-cohort OOF)",
+      "n": 960,
+      "r": 0.56986,
+      "ci95": null,
+      "label": "reference"
+    },
+    {
+      "row": "cross-cohort exp32 primary (unmatched HCP ensemble -> PIOP1)",
+      "experiment": "exp32",
+      "cohort": "HCP -> PIOP1",
+      "target": "Raven raw score",
+      "model": "unmatched 7-model x 2-task ensemble, Schaefer-1000",
+      "n": 205,
+      "r": 0.13021,
+      "ci95": [
+        0.001687,
+        0.264193
+      ],
+      "label": "alive (positive, below bar)"
+    },
+    {
+      "row": "cross-cohort exp34 primary (task-matched wm -> workingmemory)",
+      "experiment": "exp34",
+      "cohort": "HCP -> PIOP1",
+      "target": "Raven raw score",
+      "model": "frozen matched wm -> workingmemory, Schaefer-1000",
+      "n": 205,
+      "r": 0.154345,
+      "ci95": [
+        0.008248,
+        0.28269
+      ],
+      "label": "dead end (paired gain bar not met)"
+    },
+    {
+      "row": "within-PIOP1 five-task feature stack, Schaefer-200",
+      "experiment": "exp35",
+      "cohort": "PIOP1",
+      "target": "Raven raw score",
+      "model": "five-task feature stack (lab ridge, within-PIOP1 OOF)",
+      "n": 193,
+      "r": 0.013951,
+      "ci95": [
+        -0.119685,
+        0.168111
+      ],
+      "label": "secondary"
+    },
+    {
+      "row": "within-PIOP1 five-task mean-prediction ensemble, Schaefer-200",
+      "experiment": "exp35",
+      "cohort": "PIOP1",
+      "target": "Raven raw score",
+      "model": "mean of five per-task OOF predictions",
+      "n": 193,
+      "r": 0.094666,
+      "ci95": [
+        -0.043868,
+        0.234171
+      ],
+      "label": "secondary"
+    },
+    {
+      "row": "within-PIOP1 five-task feature stack, age/sex-residualised Raven, Schaefer-200",
+      "experiment": "exp35",
+      "cohort": "PIOP1",
+      "target": "Raven raw score residualised on age+sex (foldwise)",
+      "model": "five-task feature stack (lab ridge, within-PIOP1 OOF)",
+      "n": 186,
+      "r": -0.001612,
+      "ci95": [
+        -0.133873,
+        0.147455
+      ],
+      "label": "secondary"
+    },
+    {
+      "row": "within-PIOP1 five-task feature stack, Schaefer-1000",
+      "experiment": "exp35",
+      "cohort": "PIOP1",
+      "target": "Raven raw score",
+      "model": "five-task feature stack (lab ridge, within-PIOP1 OOF)",
+      "n": 193,
+      "r": 0.032582,
+      "ci95": [
+        -0.097489,
+        0.176627
+      ],
+      "label": "dead end"
+    },
+    {
+      "row": "within-PIOP1 five-task mean-prediction ensemble, Schaefer-1000",
+      "experiment": "exp35",
+      "cohort": "PIOP1",
+      "target": "Raven raw score",
+      "model": "mean of five per-task OOF predictions",
+      "n": 193,
+      "r": 0.090196,
+      "ci95": [
+        -0.047503,
+        0.232122
+      ],
+      "label": "secondary"
+    },
+    {
+      "row": "within-PIOP1 five-task feature stack, age/sex-residualised Raven, Schaefer-1000",
+      "experiment": "exp35",
+      "cohort": "PIOP1",
+      "target": "Raven raw score residualised on age+sex (foldwise)",
+      "model": "five-task feature stack (lab ridge, within-PIOP1 OOF)",
+      "n": 186,
+      "r": -0.017642,
+      "ci95": [
+        -0.140307,
+        0.125364
+      ],
+      "label": "secondary"
+    },
+    {
+      "row": "within-PIOP1 per-task, Schaefer-1000: anticipation",
+      "experiment": "exp35",
+      "cohort": "PIOP1",
+      "target": "Raven raw score",
+      "model": "single task anticipation (lab ridge, within-PIOP1 OOF)",
+      "n": 200,
+      "r": 0.126341,
+      "ci95": [
+        0.002064,
+        0.255501
+      ],
+      "label": "secondary"
+    },
+    {
+      "row": "within-PIOP1 per-task, Schaefer-1000: emomatching",
+      "experiment": "exp35",
+      "cohort": "PIOP1",
+      "target": "Raven raw score",
+      "model": "single task emomatching (lab ridge, within-PIOP1 OOF)",
+      "n": 205,
+      "r": 0.048943,
+      "ci95": [
+        -0.087921,
+        0.192347
+      ],
+      "label": "secondary"
+    },
+    {
+      "row": "within-PIOP1 per-task, Schaefer-1000: faces",
+      "experiment": "exp35",
+      "cohort": "PIOP1",
+      "target": "Raven raw score",
+      "model": "single task faces (lab ridge, within-PIOP1 OOF)",
+      "n": 199,
+      "r": 0.051741,
+      "ci95": [
+        -0.095667,
+        0.191663
+      ],
+      "label": "secondary"
+    },
+    {
+      "row": "within-PIOP1 per-task, Schaefer-1000: gstroop",
+      "experiment": "exp35",
+      "cohort": "PIOP1",
+      "target": "Raven raw score",
+      "model": "single task gstroop (lab ridge, within-PIOP1 OOF)",
+      "n": 202,
+      "r": 0.017246,
+      "ci95": [
+        -0.121636,
+        0.145898
+      ],
+      "label": "secondary"
+    },
+    {
+      "row": "within-PIOP1 per-task, Schaefer-1000: workingmemory",
+      "experiment": "exp35",
+      "cohort": "PIOP1",
+      "target": "Raven raw score",
+      "model": "single task workingmemory (lab ridge, within-PIOP1 OOF)",
+      "n": 205,
+      "r": 0.057264,
+      "ci95": [
+        -0.068212,
+        0.187978
+      ],
+      "label": "secondary"
+    }
+  ],
+  "files": {
+    "kill_rule": "experiments/exp35_piop1_ceiling/KILL_RULE.md",
+    "script": "experiments/exp35_piop1_ceiling/exp35_ceiling.py",
+    "results_json": "experiments/results/exp35_piop1_ceiling_results.json",
+    "status_json": "experiments/results/exp35_piop1_ceiling_status.json",
+    "report": "docs/exp35-report.md"
+  },
+  "runtime_s": 133.9
+}
